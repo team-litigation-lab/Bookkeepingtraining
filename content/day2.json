@@ -1,0 +1,1137 @@
+{
+ "day": 2,
+ "title": "Daily Transactions, Bank Feeds & Sales in QuickBooks Online",
+ "subtitle": "The daily work of a bookkeeping assistant in QuickBooks Online: setting up customers, vendors and products and services, reviewing the bank feed (add, match, transfer or exclude), writing and testing bank rules, capturing receipts, running the sales cycle from estimate to invoice to payment to deposit, recording card-processor deposits net of fees, recurring transactions and a daily and weekly bookkeeping routine.",
+ "objective": "The goal is to keep a small business's books current, day by day, in QuickBooks Online. Participants will set up clean customer, vendor and product lists, clear the bank feed with match-first discipline so nothing is recorded twice, treat transfers and credit card payments as transfers rather than expenses, write narrow and tested bank rules, attach source documents, and follow the sales cycle from estimate and invoice through Payments to deposit to the bank deposit. They will record card-processor deposits at gross with the fee as an expense so the books tie to the bank to the penny, recognize and correct double-counted income, and follow a routine that sends every judgment call to the supervising CPA.",
+ "learningOutcomes": [
+  "Set up customers, vendors (with a Form W-9 collected before the first payment) and products and services mapped to the right income accounts",
+  "Review the bank feed and choose correctly between Add, Match, Transfer and Exclude, avoiding duplicate entries",
+  "Record transfers between accounts and credit card payments as transfers, not expenses",
+  "Create, test and safely limit bank rules, and capture and attach receipts and other source documents",
+  "Run the QBO sales cycle: estimate, invoice with terms and due date, full or partial payment, Payments to deposit and bank deposit, and choose a sales receipt for paid-on-the-spot sales",
+  "Record a card-processor deposit as gross sales less the processor fee so the deposit equals the bank line, and write the journal entries for an invoice, a payment and a deposit with fees",
+  "Detect and correct double-counted income caused by adding a deposit that should have been matched",
+  "Set up recurring transactions and follow a daily and weekly bookkeeping routine that routes judgment calls to the CPA"
+ ],
+ "sections": [
+  {
+   "title": "Overview",
+   "start": 1,
+   "end": 3,
+   "summary": "Day 2 · Lists, the bank feed, rules, receipts, the sales cycle, processor deposits and your daily routine",
+   "keyPoints": []
+  },
+  {
+   "title": "Customers, Vendors & Products",
+   "start": 4,
+   "end": 8,
+   "summary": "Before transactions come the lists. Customers are who the business sells to, vendors are who it buys from, and products and services are what it sells. Each list entry carries the details QBO reuses on every form, and each product or service is mapped to an income account so sales land in the right place on the Profit and Loss.",
+   "keyPoints": [
+    "A customer record needs a display name, contact email, billing address and default payment terms",
+    "A vendor record needs the legal name, address, tax ID from Form W-9 and the 'track payments for 1099' setting; collect the W-9 before the first payment",
+    "Products and services are service, non-inventory or inventory items, each mapped to an income account",
+    "Search the list before adding a name, so you never create a duplicate customer or vendor"
+   ]
+  },
+  {
+   "title": "The Bank Feed",
+   "start": 9,
+   "end": 14,
+   "summary": "QBO downloads bank and credit card activity into the bank feed under Transactions, then Bank transactions. Each downloaded line waits in For review until you Add it as a new transaction, Match it to one already in QBO, record it as a transfer, or Exclude it. Matching instead of adding is what keeps the books free of duplicates, and transfers and credit card payments move money between the business's own accounts, so they are never expenses.",
+   "keyPoints": [
+    "The bank feed has three tabs: For review, Categorized and Excluded",
+    "Add creates a new transaction; Match links the line to one already recorded; Exclude keeps a line out of the books",
+    "Look for a match before you add anything, or you will record it twice",
+    "Transfers between the business's accounts and credit card payments are not expenses"
+   ]
+  },
+  {
+   "title": "Bank Rules & Receipts",
+   "start": 15,
+   "end": 19,
+   "summary": "Bank rules tell QBO how to categorize lines that look alike, such as a monthly utility autopay. A good rule is narrow, tested before it is trusted, and set to auto-add only for fixed recurring bills with one category. Receipts and other source documents are captured in Transactions, then Receipts, or attached to the transaction itself, so every entry can be supported.",
+   "keyPoints": [
+    "Rules live at Transactions → Bank transactions → Rules; make the conditions narrow",
+    "Test a new rule with auto-add off and check what it categorized before switching auto-add on",
+    "Never auto-add deposits that should match Payments to deposit, transfers, owner activity or vendors with mixed categories",
+    "Attach the receipt, invoice or bill to every transaction you record"
+   ]
+  },
+  {
+   "title": "The Sales Cycle",
+   "start": 20,
+   "end": 26,
+   "summary": "In QBO the sales cycle runs from an optional estimate, to an invoice that sets the terms and due date and records accounts receivable, to Receive payment, which moves the money into Payments to deposit (formerly Undeposited Funds), to a bank deposit that groups payments the way the bank shows them. A sales receipt records a sale paid on the spot, skipping the invoice and receivable.",
+   "keyPoints": [
+    "An estimate is not a transaction in the books; convert it to an invoice when the work is done",
+    "An invoice debits Accounts Receivable and credits the income accounts of its items; terms set the due date",
+    "Receive payment debits Payments to deposit and credits Accounts Receivable, and can be partial",
+    "Use a sales receipt when the customer pays at the time of sale"
+   ]
+  },
+  {
+   "title": "Deposits & Processor Fees",
+   "start": 27,
+   "end": 32,
+   "summary": "Payments sit in Payments to deposit until a bank deposit groups them exactly as the bank shows them. A card processor deposits each batch net of its fees, so the deposit selects the gross sales receipts and adds a negative line for the fee, leaving a total equal to the bank line. Adding the bank line as new income instead of matching it records the sale twice.",
+   "keyPoints": [
+    "A bank deposit pulls payments out of Payments to deposit into the bank account",
+    "Processor deposit: gross sales minus processor fee equals the net deposit",
+    "Record the fee as a negative line on the deposit, to a Merchant Fees expense account",
+    "Adding a deposit that should match Payments to deposit double-counts income"
+   ]
+  },
+  {
+   "title": "Recurring Work & Your Routine",
+   "start": 33,
+   "end": 36,
+   "summary": "Recurring transactions let QBO create or remind you of entries that repeat, such as a monthly rent bill or a standing catering invoice. A steady daily and weekly routine keeps the bank feed short, receivables current and questions moving to the supervising CPA, so nothing ages into a backlog.",
+   "keyPoints": [
+    "Create recurring templates at ⚙ Settings → Recurring transactions; choose Scheduled, Reminder or Unscheduled",
+    "Daily: clear the bank feed, match deposits, record sales and attach receipts",
+    "Weekly: review Payments to deposit, A/R aging and the Excluded tab, and send the questions list",
+    "Flag owner activity, unclear charges and anything in a closed period to Marisol"
+   ]
+  },
+  {
+   "title": "Wrap-Up",
+   "start": 37,
+   "end": 40,
+   "summary": "Day 2 covered the daily work of a bookkeeping assistant in QuickBooks Online: clean lists, a bank feed reviewed with match-first discipline, narrow and tested bank rules, attached receipts, the full sales cycle through Payments to deposit, processor deposits recorded gross with fees, recurring transactions and a daily and weekly routine.",
+   "keyPoints": [
+    "Match before you add; transfers and card payments are not expenses",
+    "Income is recorded once: on the invoice or sales receipt, never again on the deposit",
+    "Gross sales − processor fee = net deposit, to the penny",
+    "Flag owner activity and closed-period changes to Marisol"
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Customer list",
+   "definition": "The QBO list of everyone the business sells to (Sales, then Customers). Each record holds the display name, contact, email, billing address and default payment terms used on every invoice."
+  },
+  {
+   "term": "Vendor list",
+   "definition": "The QBO list of everyone the business buys from (Expenses, then Vendors). Each record holds the legal name, address, default category, terms and, from Form W-9, the taxpayer ID used for 1099 reporting."
+  },
+  {
+   "term": "Form W-9",
+   "definition": "The IRS form a vendor completes to give its legal name, entity type and taxpayer identification number. Collect it before the first payment; the CPA decides whether the vendor needs a 1099."
+  },
+  {
+   "term": "Products and services",
+   "definition": "The QBO list of what the business sells (⚙ Settings, then Products and services). Each item is a service, non-inventory or inventory item and is mapped to an income account."
+  },
+  {
+   "term": "Service item",
+   "definition": "A product/service entry for work or time sold, such as catering setup and delivery. It does not track quantity on hand."
+  },
+  {
+   "term": "Non-inventory item",
+   "definition": "A product/service entry for goods the business sells but does not count or track on hand, such as a made-to-order cake."
+  },
+  {
+   "term": "Inventory item",
+   "definition": "A product/service entry for goods bought, stocked and counted. QBO tracks quantity on hand and cost of goods sold; turning on inventory tracking is a CPA decision."
+  },
+  {
+   "term": "Bank feed",
+   "definition": "The downloaded bank and credit card lines in QBO (Transactions, then Bank transactions), organized in three tabs: For review, Categorized and Excluded."
+  },
+  {
+   "term": "Match",
+   "definition": "Linking a bank-feed line to a transaction already recorded in QBO, such as a check, bill payment or bank deposit, so that it is recorded only once."
+  },
+  {
+   "term": "Add",
+   "definition": "Creating a new transaction in QBO from a bank-feed line. Use it only when nothing for that line is already in the books."
+  },
+  {
+   "term": "Exclude",
+   "definition": "Keeping a bank-feed line out of the books, for example a duplicate import. Excluded lines stay on the Excluded tab and each needs a reason."
+  },
+  {
+   "term": "Transfer",
+   "definition": "Money moved between two of the business's own accounts, such as checking to savings or a payment on the business credit card. It is not income or an expense."
+  },
+  {
+   "term": "Bank rule",
+   "definition": "Saved conditions (account, money in or out, bank text, amount) that tell QBO how to categorize matching bank-feed lines. Narrow conditions and testing before auto-add keep rules safe."
+  },
+  {
+   "term": "Automatically confirm (auto-add)",
+   "definition": "A bank-rule setting that records matching lines without review. Use it only for fixed recurring bills with one category, after testing; never for deposits, transfers or owner activity."
+  },
+  {
+   "term": "Invoice",
+   "definition": "A sales form that bills a customer who will pay later. It debits Accounts Receivable, credits the income accounts of its items and sets the due date from the payment terms."
+  },
+  {
+   "term": "Payment terms",
+   "definition": "The agreed time to pay an invoice, such as Net 15 or Net 30 (due 15 or 30 days after the invoice date). QBO calculates the due date from the terms."
+  },
+  {
+   "term": "Payments to deposit",
+   "definition": "The QBO holding account (formerly Undeposited Funds) for payments and sales receipts received but not yet deposited. A bank deposit moves them to the bank account."
+  },
+  {
+   "term": "Sales receipt",
+   "definition": "A sales form for a sale paid at the time of sale, such as a café's daily register or card sales. It records income and payment together, with no receivable."
+  },
+  {
+   "term": "Merchant (processor) fees",
+   "definition": "The fees a card processor deducts from card sales before depositing the net amount. Record sales at gross and the fee as an expense, so gross sales minus fees equals the net deposit."
+  },
+  {
+   "term": "Recurring transaction",
+   "definition": "A saved QBO template (⚙ Settings, then Recurring transactions) that is Scheduled (created automatically), Reminder (created after you confirm) or Unscheduled, for entries such as monthly rent."
+  }
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "title": "Daily Transactions, Bank Feeds & Sales in QBO",
+   "text": "Day 2 · Lists, the bank feed, rules, receipts, the sales cycle, processor deposits and your daily routine.",
+   "notes": "Welcome to Day 2. Yesterday we learned how the books are built; today we learn to keep them up to date every day, the work a bookkeeping assistant does most."
+  },
+  {
+   "n": 2,
+   "title": "Today's Objective",
+   "text": "By the end of today you can keep a client's daily books current in QuickBooks Online. Set up customers, vendors and products & services; Clear the bank feed: Add, Match, Exclude or Transfer; Write and test bank rules and attach receipts; Run the sales cycle: estimate → invoice → payment → deposit; Record card-processor deposits net of fees, exactly; Follow a daily and weekly routine and flag judgment calls. Marisol Vance, CPA, makes every accounting-policy and tax call. You record, match and flag.",
+   "notes": "Read the six goals aloud. Stress the last line: we prepare and flag, Marisol decides."
+  },
+  {
+   "n": 3,
+   "title": "Today's Agenda",
+   "text": "Customers, vendors & products; The bank feed; Bank rules & receipts; The sales cycle; Deposits & processor fees; Recurring work & your routine; Wrap-up; Practice Lab: The Nakamura File; Knowledge Check.",
+   "notes": "Six teaching sections, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
+  },
+  {
+   "n": 4,
+   "title": "Customers, Vendors & Products",
+   "text": "Section 1. Clean lists make every transaction faster and every report right.",
+   "notes": "Lists are the foundation. A wrong income account on one product mis-states every sale of that product."
+  },
+  {
+   "n": 5,
+   "title": "Add a Customer",
+   "text": "Path: Sales → Customers → New customer. Customer: Mariposa Event Co.: Display name: Mariposa Event Co.; Contact: Lena Ortiz; Email: billing@mariposa.example.com; Phone: (626) 555-0173; Billing address: 410 E Union St, Pasadena, CA; Terms: Net 30; Payment method: Check; Tax: Per CPA (see Day 4). Search the customer list first. One customer, one record: no 'Mariposa Events' twin.",
+   "notes": "Walk through each field. Terms set the default due date on every invoice; the tax setting is Marisol's call, and Day 4 covers sales tax.",
+   "qb": true
+  },
+  {
+   "n": 6,
+   "title": "Add a Vendor",
+   "text": "Path: Expenses → Vendors → New vendor. Vendor: San Gabriel Flour Mill LLC: Display name: San Gabriel Flour Mill; Legal name (per W-9): San Gabriel Flour Mill LLC; Email: ar@sgflour.example.com; Address: 88 Mission Rd, Alhambra, CA; Terms: Net 15; Default category: Cost of Goods Sold: Ingredients; Business ID / TIN: On W-9 · last 4: 6612; Track payments for 1099: Per Marisol. Collect a Form W-9 before the first payment. Marisol decides 1099 status.",
+   "notes": "The W-9 gives the legal name, entity type and taxpayer ID. Ask for it before the first payment, not in January. Whether a vendor gets a 1099 is Marisol's decision.",
+   "qb": true
+  },
+  {
+   "n": 7,
+   "title": "Three Kinds of Products & Services",
+   "text": "Every item is mapped to an income account. Type | Use it for | Bakery example | Tracks quantity?. Service | Work or time you sell | Catering setup & delivery | No. Non-inventory | Goods you sell but don't count | Custom cake order | No. Inventory | Goods you buy, stock and count | Bags of house coffee beans | Yes (cost + on hand). Inventory items need Plus or Advanced and Marisol's OK to turn on.",
+   "notes": "Service items are labor, non-inventory are goods not counted, inventory items track quantity on hand and cost of goods sold. Turning on inventory tracking is a policy decision for the CPA."
+  },
+  {
+   "n": 8,
+   "title": "Create a Product or Service",
+   "text": "Path: ⚙ Settings → Products and services → New. Product/service: Pastry Platter (serves 10): Type: Non-inventory; Name: Pastry Platter (serves 10); SKU: CAT-PP10; Category: Catering; Sales description: Assorted pastries, serves 10; Sales price/rate: $14.50 per guest; Income account: Catering Income; Is taxable: Per CPA (Day 4). The income account decides where every sale of this item lands on the P&L.",
+   "notes": "Check the income account before saving. If the platter mapped to Retail Sales, catering revenue would be understated on every report.",
+   "qb": true
+  },
+  {
+   "n": 9,
+   "title": "The Bank Feed",
+   "text": "Section 2. Every bank and card line, reviewed once and recorded once.",
+   "notes": "The bank feed is where you will spend most of your day. The one habit that matters most: look for a match before you add."
+  },
+  {
+   "n": 10,
+   "title": "The Bank Feed's Three Tabs",
+   "text": "Transactions → Bank transactions (menu names vary; the search bar finds any screen). Tab | What is in it | Your job. For review | Downloaded lines not yet in the books | Add, Match, Transfer or Exclude. Categorized | Lines already added or matched | Spot-check; Undo a mistake. Excluded | Lines kept out of the books | Confirm each has a reason. Pick the right account at the top first: Checking ...4417 is not Card ...8821.",
+   "notes": "Show the three tabs. For review is the to-do list, Categorized is the done list where Undo lives, and Excluded must never become a hiding place.",
+   "qb": true
+  },
+  {
+   "n": 11,
+   "title": "Add, Match, Transfer or Exclude?",
+   "text": "Action | When | Example. Match | The transaction is already in QBO | Check 2207 entered as a bill payment. Add | Nothing in QBO yet | Gas bill paid by autopay. Transfer | Money moved between own accounts | Checking → Savings; card payment. Exclude | Should never be in the books | A duplicate line; a personal charge. Always ask first: is it already in QBO? If yes, Match. Never Add.",
+   "notes": "Work the decision top to bottom. Match is first because adding something already recorded doubles it. A personal charge on the business card is excluded only with Marisol's guidance on how the owner repays it."
+  },
+  {
+   "n": 12,
+   "title": "Review a Line in the Bank Feed",
+   "text": "Path: Transactions → Bank transactions → For review. 1. Choose the account tile (e.g. Checking ...4417) and sort oldest first. 2. Open the line: read the bank description, date and amount. 3. If QBO suggests Match, compare payee, date and amount, then confirm. 4. No match? Choose Find match to search open invoices, bills and deposits. 5. Still nothing: set payee, category and memo, attach the receipt, then Add. 6. Not sure? Leave it in For review and put it on the questions list.",
+   "notes": "Demonstrate one line from start to finish. Oldest first keeps the dates in order for reconciliation. A line you are unsure of stays put and goes on your list for Marisol. Key point: An unsure line stays in For review. Never park it in Ask My Accountant without a note.",
+   "qb": true
+  },
+  {
+   "n": 13,
+   "title": "Transfers and Card Payments Are Not Expenses",
+   "text": "Moving money between the business's own accounts changes where cash sits, not how much was spent. Record it as a transfer, never an expense. Checking → Savings: a transfer. Paying the business credit card: a transfer to the card account. The card's purchases were already expensed when they hit the card feed. Expensing the payment counts those purchases twice.",
+   "notes": "This is the most common beginner error. The expense happens when the card is used, not when the card bill is paid."
+  },
+  {
+   "n": 14,
+   "title": "Worked Entry: Paying the Credit Card",
+   "text": "Journal entry Oct 28, 2026: Business Credit Card ...8821 (liability) Dr $2,350.00; Checking ...4417 Cr $2,350.00. Memo: Payment to business card ...8821 (bank text: PAYMENT THANK YOU). No expense account appears. The card balance owed goes down; cash goes down.",
+   "notes": "In the bank feed, record this as a transfer from Checking to the card, or match it to the payment line in the card's own feed. Either way, the debit is to the liability."
+  },
+  {
+   "n": 15,
+   "title": "Bank Rules & Receipts",
+   "text": "Section 3. Automate the repeatable; document everything.",
+   "notes": "Rules save time only if they are right. A bad rule with auto-add on makes the same mistake every day without anyone seeing it."
+  },
+  {
+   "n": 16,
+   "title": "Create a Bank Rule",
+   "text": "Path: Transactions → Bank transactions → Rules → New rule. 1. Name it clearly: Foothill Gas - Utilities. 2. Apply to Money out in Checking ...4417 only. 3. Condition: Bank text contains FOOTHILL GAS. 4. Set: type Expense, payee Foothill Gas Co, category Utilities. 5. Leave Automatically confirm (auto-add) off and save. 6. Check the lines it categorizes for a month, then decide on auto-add.",
+   "notes": "Build the rule live. The rule only suggests until you confirm, so you can test it safely. Turn on auto-add only once you have watched it work. Key point: Narrow conditions: one account, one direction, distinctive bank text.",
+   "qb": true
+  },
+  {
+   "n": 17,
+   "title": "The Rule, Filled In",
+   "text": "Path: Transactions → Bank transactions → Rules. Rule: Foothill Gas - Utilities: Apply this to: Money out; In: Checking ...4417; And include: All of the following; Bank text: Contains: FOOTHILL GAS; Transaction type: Expense; Payee: Foothill Gas Co; Category: Utilities; Automatically confirm: Off (testing). In the feed, a rule-categorized line shows the rule's name before you confirm it.",
+   "notes": "Point out that each condition narrows the rule. 'Contains GAS' alone would also catch the gas station on the card.",
+   "qb": true
+  },
+  {
+   "n": 18,
+   "title": "Auto-Add: Yes or No?",
+   "text": "Auto-add records lines without anyone looking. Use it rarely. OK to auto-add: Fixed monthly utility autopay; Same-amount software subscription; Bank service fee, one category; Only after a month of testing. Never auto-add: Processor or customer deposits; Transfers and card payments; Owner or shareholder activity; Vendors with mixed categories; Anything Marisol must decide. A rule like 'contains DEPOSIT → Sales, auto-add' double-counts income.",
+   "notes": "Deposits must be matched to what is already in Payments to deposit, so a rule that adds them as sales records the income a second time. Owner activity needs Marisol's call every time."
+  },
+  {
+   "n": 19,
+   "title": "Capture and Attach Receipts",
+   "text": "Path: Transactions → Receipts → Upload from computer. 1. Upload the receipt, forward it by email, or snap it in the mobile app. 2. QBO reads the date, payee and amount: check each one. 3. Choose Match if the bank line is already in the feed or books. 4. Otherwise set the category and Create expense. 5. For a bill or invoice already entered: open it and use Attachments. 6. Name files the same way: 2026-11-02_FoothillGas_312.48.pdf.",
+   "notes": "Every entry should be supported by a document. Matching a receipt to the bank line attaches the support without creating a second expense. Key point: No receipt for a business charge? Put it on the questions list.",
+   "qb": true
+  },
+  {
+   "n": 20,
+   "title": "The Sales Cycle",
+   "text": "Section 4. Estimate → invoice → payment → deposit.",
+   "notes": "Follow the money in four steps. Each step has its own form in QBO, all under + New."
+  },
+  {
+   "n": 21,
+   "title": "The Sales Cycle, Step by Step",
+   "text": "Step (+ New) | What it does | Effect on the books. Estimate | Quote for the customer | None yet. Invoice | Bills the customer; sets due date | Dr A/R · Cr Income. Receive payment | Records money received | Dr Payments to deposit · Cr A/R. Bank deposit | Groups payments as the bank does | Dr Checking · Cr Payments to deposit. Bank feed | The deposit line arrives | Match it; do not Add. Payments to deposit was formerly called Undeposited Funds.",
+   "notes": "The last row is where duplicates are born. By the time the bank line arrives, the income is already recorded, so the line is matched to the deposit."
+  },
+  {
+   "n": 22,
+   "title": "Create an Invoice",
+   "text": "Path: + New → Invoice. Invoice 1041 · Arroyo Hills Garden Club: Customer: Arroyo Hills Garden Club; Terms: Net 30; Invoice date: 12/03/2026; Due date: 01/02/2027; Line 1: Breakfast Platter · 40 × $18.00; Line 2: Delivery & Setup · 1 × $85.00; Total: $805.00; Attachment: Estimate E-112 (accepted). Net 30 from Dec 3 = due Jan 2, 2027. Sales tax is left out here; Day 4 covers it.",
+   "notes": "If an estimate exists, open it and choose Create invoice so the lines carry over. The due date comes from the terms: count 30 days from the invoice date.",
+   "qb": true
+  },
+  {
+   "n": 23,
+   "title": "Worked Entry: The Invoice",
+   "text": "Journal entry Dec 3, 2026: Accounts Receivable (A/R) Dr $805.00; Catering Income Cr $720.00; Delivery & Setup Income Cr $85.00. Memo: Invoice 1041 · Arroyo Hills Garden Club · Net 30. Each credit comes from the item's income account. 40 × $18.00 = $720.00.",
+   "notes": "QBO writes this entry for you when you save the invoice. On an accrual basis the income is earned now, even though no cash has arrived."
+  },
+  {
+   "n": 24,
+   "title": "Receive a Payment",
+   "text": "Path: + New → Receive payment. 1. Choose the customer: Arroyo Hills Garden Club. 2. Enter payment date, method (Check) and reference no. (check #). 3. Deposit to: Payments to deposit (it reaches the bank later). 4. Tick invoice 1041 and enter the amount received. 5. Partial payment? Enter only what was paid; the balance stays open. 6. Save; later Match the bank deposit line, never Add it.",
+   "notes": "The payment must be applied to the invoice, or the invoice stays open and A/R is overstated. A partial payment leaves the balance on the invoice. Key point: Never use Receive payment and also Add the deposit in the bank feed.",
+   "qb": true
+  },
+  {
+   "n": 25,
+   "title": "Worked Entry: Payment Received",
+   "text": "Journal entry Dec 18, 2026: Payments to deposit Dr $805.00; Accounts Receivable (A/R) Cr $805.00. Memo: Check #2218 from Arroyo Hills Garden Club · applied to Invoice 1041. No income here: the income was recorded on the invoice. A partial $400 payment would leave $405 open.",
+   "notes": "Receiving payment only swaps one asset for another. Then the bank deposit moves it from Payments to deposit into Checking."
+  },
+  {
+   "n": 26,
+   "title": "Invoice or Sales Receipt?",
+   "text": "Ask one question: did the customer pay at the time of sale?. Invoice: Customer pays later; Catering billed Net 30; Creates Accounts Receivable; Followed by Receive payment. Sales receipt: Paid on the spot; Counter sales, card or cash; No receivable at all; Deposit to Payments to deposit. Café: one daily sales receipt summarizes that day's register sales.",
+   "notes": "A sales receipt is income and payment in one form. For a café, the daily summary is usually one sales receipt per day per payment type, as Marisol sets it up."
+  },
+  {
+   "n": 27,
+   "title": "Deposits & Processor Fees",
+   "text": "Section 5. Gross sales, fees and net deposits that tie to the penny.",
+   "notes": "This section has the arithmetic. Income is the gross sale; the fee is an expense; the bank gets the net."
+  },
+  {
+   "n": 28,
+   "title": "Make a Bank Deposit",
+   "text": "Path: + New → Bank deposit. 1. Account: Checking ...4417; date = the bank's deposit date. 2. Tick the payments in this deposit (and only those). 3. Processor fee? Under Add funds, add a line: Merchant Fees, negative. 4. Check the total equals the bank line to the penny. 5. Attach the processor's batch report, then Save and close. 6. In the bank feed, Match the deposit line to it.",
+   "notes": "One bank line, one deposit in QBO. If the bank shows two checks as one deposit, tick both on one deposit. Key point: Payments to deposit should hold only money not yet in the bank.",
+   "qb": true
+  },
+  {
+   "n": 29,
+   "title": "Processor Batches: Gross, Fee, Net",
+   "text": "From the processor's batch report (example figures). Batch | Gross sales | Processor fee | Net deposit. Nov 30 | $1,846.50 | $55.40 | $1,791.10. Dec 1 | $1,212.75 | $36.38 | $1,176.37. Dec 2 | $2,034.20 | $61.03 | $1,973.17. Total | $5,093.45 | $152.81 | $4,940.64. Gross − fee = net. Income is the gross; the fee is an expense.",
+   "notes": "Check every row: 1,846.50 minus 55.40 is 1,791.10. If you booked only the net as income, sales would be understated and fees would never appear."
+  },
+  {
+   "n": 30,
+   "title": "Worked Entry: Deposit With Fees",
+   "text": "Journal entry Dec 1, 2026: Checking ...4417 Dr $1,791.10; Merchant Fees (expense) Dr $55.40; Payments to deposit Cr $1,846.50. Memo: Processor batch Nov 30: gross $1,846.50 − fee $55.40 = net $1,791.10. The Nov 30 sales receipt already credited Sales $1,846.50. This entry adds no income.",
+   "notes": "Debits $1,791.10 plus $55.40 equal the credit of $1,846.50. The deposit empties Payments to deposit and puts the fee where it belongs."
+  },
+  {
+   "n": 31,
+   "title": "The Deposit Screen",
+   "text": "Path: + New → Bank deposit. Bank deposit · Checking ...4417: Date: 12/01/2026; Selected payment: Sales receipt 11/30 · $1,846.50; Add funds: Received from: Processor (vendor); Add funds: Account: Merchant Fees; Add funds: Amount: -$55.40; Memo: Batch 11/30 per batch report; Total: $1,791.10; Attachment: Batch_2026-11-30.pdf. Total $1,791.10 = the bank line. Now Match it in the feed.",
+   "notes": "Show the negative fee line. If the total does not equal the bank line, stop and find the difference before saving.",
+   "qb": true
+  },
+  {
+   "n": 32,
+   "title": "The Double-Counted Income Trap",
+   "text": "If you Add a processor deposit as Sales when a sales receipt already sits in Payments to deposit, the sale is in the books twice. Symptoms: sales look too high; Payments to deposit never clears. Fix: Categorized tab → Undo the added line. Then build the bank deposit with the fee line and Match. Closed period? Ask Marisol before changing anything.",
+   "notes": "Show the symptom on a report. A Payments to deposit balance that grows every week is a red flag that deposits are being added instead of matched."
+  },
+  {
+   "n": 33,
+   "title": "Recurring Work & Your Routine",
+   "text": "Section 6. Same tasks, same order, every day and every week.",
+   "notes": "Routine prevents backlogs. The Nakamura file in the lab is what six weeks without a routine looks like."
+  },
+  {
+   "n": 34,
+   "title": "Set Up a Recurring Transaction",
+   "text": "Path: ⚙ Settings → Recurring transactions → New. 1. Pick the type: Bill (e.g. monthly kitchen rent). 2. Name it: Rent - Colorado Blvd kitchen. 3. Choose Reminder (safer) or Scheduled (creates it automatically). 4. Interval: Monthly, day 1; start and end dates. 5. Fill in vendor, category and amount as on the lease. 6. Save; review the list whenever an amount changes.",
+   "notes": "Reminder means QBO asks you before creating it, which is safer while you learn the client. Scheduled creates it on its own, so keep the amounts current. Key point: Or open any saved transaction and choose Make recurring.",
+   "qb": true
+  },
+  {
+   "n": 35,
+   "title": "Daily & Weekly Routine",
+   "text": "When | Task | Where in QBO. Daily | Clear For review: match first | Bank transactions. Daily | Record sales; match deposits | + New; bank feed. Daily | Upload and match receipts | Transactions → Receipts. Weekly | Payments to deposit is current | Chart of accounts → Run report. Weekly | A/R aging; Excluded tab check | Reports; bank feed. Weekly | Send questions list to Marisol | Email / client portal. Same order every time. An empty For review tab is the daily finish line.",
+   "notes": "Hand out the checklist. The weekly checks catch the errors the daily work can create, especially deposits added instead of matched."
+  },
+  {
+   "n": 36,
+   "title": "What You Flag, Not Fix",
+   "text": "You record, match and flag. Marisol Vance, CPA, makes the judgment calls. Owner or shareholder transfers and personal charges. Charges you cannot identify or support. Any change to a closed period. Sales tax, 1099 and account-policy questions.",
+   "notes": "Owner activity in an S corporation can be payroll, a distribution or a loan, and the difference matters for tax. That is never the assistant's call."
+  },
+  {
+   "n": 37,
+   "title": "Wrap-Up",
+   "text": "Wrap-Up. What you learned, the words to know, and what comes next.",
+   "notes": "Pull the day together before the lab."
+  },
+  {
+   "n": 38,
+   "title": "Recap",
+   "text": "Lists first: customers, vendors (with W-9), products mapped to income; Bank feed: Match before Add; transfers are not expenses; Rules: narrow, tested, auto-add only for fixed bills; Sales: estimate → invoice → payment → Payments to deposit → deposit; Processor deposits: gross − fee = net, fee to Merchant Fees; Routine: daily feed, weekly checks, questions to Marisol.",
+   "notes": "Ask trainees to say which of these they think is easiest to get wrong. Usually it is match versus add."
+  },
+  {
+   "n": 39,
+   "title": "Key Terms",
+   "text": "Bank feed: Downloaded bank and card lines awaiting review in QBO. Match: Link a bank line to a transaction already in QBO, so it is not recorded twice. Payments to deposit: Holding account for payments received but not yet deposited (was Undeposited Funds). Bank rule: Instructions that categorize bank lines that meet set conditions. Merchant fees: Processor charges deducted from card sales before the net deposit.",
+   "notes": "These five terms carry the day. The full glossary is in the course."
+  },
+  {
+   "n": 40,
+   "title": "What's Next",
+   "text": "Now apply it: The Nakamura File. Practice Lab: a bakery with a six-week bank-feed backlog; Knowledge Check: 20 questions, pass mark 80; Day 3: bills, collections and 1099 contractors; Bring your questions list: every assistant keeps one.",
+   "notes": "Send trainees into the lab. Remind them the arithmetic must tie to the penny."
+  }
+ ],
+ "updates": [],
+ "practiceLab": {
+  "title": "Practice Lab: The Nakamura File",
+  "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "caseFile": {
+   "client": "Kenji and Aiko Nakamura, owners of Sunrise Bakehouse & Café, Inc. (an S corporation), Pasadena, California",
+   "matter": "Six-week bank-feed backlog cleanup, catering invoicing, daily card-processor deposits and a duplicate-income correction in QuickBooks Online",
+   "summary": "Sunrise Bakehouse & Café, Inc. is a 32-seat bakery and café at 1180 E Colorado Blvd, Pasadena, CA, owned equally by Kenji Nakamura (head baker) and Aiko Nakamura (front of house and catering). The company is an S corporation with a calendar tax year. It sells pastries, bread and coffee at the counter, takes every card payment through its processor, TapLine Payments, which deposits each day's card batch into Checking ...4417 net of its fees, and runs a growing office-catering business billed on Net 30 invoices. The company also has Savings ...9035 and a business credit card ...8821, all connected to the bank feed. Aiko kept the books herself until late October, when the café's busiest season and two staff departures left the bank feed untouched: 6 weeks of lines (October 22 to December 2, 2026) now wait in For review. Before she stopped, Aiko created a bank rule, on November 2, that auto-adds every deposit as Sales. The bank connection then lapsed on November 24 and was reconnected this morning, after the rule was switched off, so the lines since November 24 are all in For review. Brightline Bookkeeping Partners took the engagement on December 1. Your supervising accountant is Marisol Vance, CPA (she/her); the books are closed through October 31, 2026 (closing date set, password held by Marisol). Today is Thursday, December 3, 2026. Your job is to triage the bank feed, fix and write bank rules, invoice catering, record processor deposits to the penny and correct any double-counted income. You do not give the Nakamuras tax advice, decide how owner transfers are treated, or change a closed period; those go to Marisol."
+  },
+  "activities": [
+   {
+    "id": "d2a1",
+    "title": "Triaging the Bank Feed",
+    "minutes": 10,
+    "slideRefs": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     36
+    ],
+    "brief": "Start with the oldest lines in Checking ...4417. Below is an excerpt of For review with QBO's suggestions, and Marisol's instructions. Decide what happens to each line before you click anything.",
+    "exhibits": [
+     {
+      "label": "Exhibit 1 - Bank feed, For review (Checking ...4417, excerpt)",
+      "content": "SUNRISE BAKEHOUSE & CAFE, INC. - BANK TRANSACTIONS - FOR REVIEW\nAccount: Checking ...4417          Sorted: oldest first\n\nLine  Date        Bank description                        Amount      QBO suggestion\nL1    10/23/2026  TAPLINE PAYMENTS DEPOSIT BATCH 1022    +1,418.62   Match: Deposit 10/23/2026 $1,418.62\nL2    10/26/2026  ONLINE TRANSFER TO SAV ...9035         -5,000.00   Uncategorized Expense\nL3    10/28/2026  CARD SVCS PAYMENT THANK YOU ...8821    -2,350.00   Uncategorized Expense\nL4    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   Match: Bill payment, Check 2207, 10/27/2026, $1,284.60\nL5    11/02/2026  FOOTHILL GAS CO AUTOPAY                  -312.48   Utilities (no match found)\nL6    11/05/2026  ONLINE TRANSFER TO K NAKAMURA ...3302  -1,200.00   Uncategorized Expense\nL7    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   (imported a second time by a CSV upload on 11/09)\n\nNotes from the file:\n- Savings ...9035 and Business credit card ...8821 are Sunrise accounts connected in QBO.\n- Account ...3302 is Kenji Nakamura's personal checking account. It is not on Sunrise's books.\n- Check 2207 was entered on 10/27 as a bill payment to San Gabriel Flour Mill (flour invoice SG-5530)."
+     },
+     {
+      "label": "Exhibit 2 - Email from Marisol Vance, CPA",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Nakamura - bank feed\n\nWork Checking oldest first. Match before you add anything: Aiko entered some checks and deposits by hand before she stopped. Money moved between Sunrise's own accounts is a transfer. Anything going to Kenji or Aiko personally is my call (it could be payroll, a distribution or a loan repayment for an S corp), so leave those lines in For review and put them on the questions list with the date, amount and account. Exclude only true duplicates or lines that never belong in the books, and note why."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "QBO suggests matching line L4 (Check 2207, $1,284.60) to the bill payment Aiko entered on 10/27. What do you do?",
+      "options": [
+       "Confirm the Match to the 10/27 bill payment, Check 2207, after comparing payee, check number and amount",
+       "Add it as a new expense to Cost of Goods Sold: Ingredients",
+       "Exclude it, because the bill was already paid in QBO",
+       "Record it as a transfer to Accounts Payable"
+      ],
+      "answer": 0,
+      "explanation": "The check is already in QBO as a bill payment, so the bank line is matched to it. Adding it would record the $1,284.60 flour purchase twice; excluding it would leave the existing payment uncleared for reconciliation. Match first, every time.",
+      "slideRef": 11
+     },
+     {
+      "type": "multi",
+      "prompt": "Which of these lines must NOT be added to an expense account? Select ALL that apply.",
+      "options": [
+       "L2 - Online transfer to Savings ...9035, $5,000.00",
+       "L3 - Card payment to ...8821, $2,350.00",
+       "L5 - Foothill Gas Co autopay, $312.48",
+       "L6 - Online transfer to K Nakamura ...3302, $1,200.00",
+       "L7 - Second import of Check 2207, $1,284.60"
+      ],
+      "answer": [
+       0,
+       1,
+       3,
+       4
+      ],
+      "explanation": "L2 is a transfer from Checking to Savings and L3 is a transfer to the credit card (the card's purchases were expensed when they hit the card feed). L6 goes to Kenji personally, so it stays in For review for Marisol. L7 is a duplicate import of a check that L4 already matched, so it is excluded. Only L5, the gas bill paid by autopay with nothing in QBO yet, is added as a Utilities expense.",
+      "slideRef": 13
+     },
+     {
+      "type": "mc",
+      "prompt": "How do you handle line L6, the $1,200.00 transfer to Kenji Nakamura's personal account?",
+      "options": [
+       "Add it as Officer Compensation, since Kenji works in the business",
+       "Exclude it, because personal accounts are not on Sunrise's books",
+       "Leave it in For review and add it to the questions list for Marisol with the date, amount and account",
+       "Record it as a shareholder distribution, the usual S corp treatment"
+      ],
+      "answer": 2,
+      "explanation": "Money paid to an owner of an S corporation could be payroll, a distribution or a loan repayment, and the difference matters for tax. That is Marisol's call, as her email says. Excluding it would make $1,200.00 of real cash disappear from the books. The assistant flags it and does not guess.",
+      "slideRef": 36
+     },
+     {
+      "type": "order",
+      "prompt": "Put the training's steps for reviewing a bank-feed line, such as L5, in order.",
+      "items": [
+       "Choose the Checking ...4417 tile and sort the lines oldest first",
+       "Open the line and read the bank description, date and amount",
+       "Compare any suggested Match on payee, date and amount",
+       "Use Find match to search open bills, checks and deposits",
+       "With nothing to match, set payee, category and memo, attach the receipt and Add"
+      ],
+      "explanation": "The review path is Transactions, then Bank transactions, For review: pick the right account, read the line, check the suggested match, search with Find match, and only then Add with a payee, category, memo and attached receipt. A line you are unsure of stays in For review.",
+      "slideRef": 12
+     }
+    ]
+   },
+   {
+    "id": "d2a2",
+    "title": "Writing a Bank Rule Correctly",
+    "minutes": 10,
+    "slideRefs": [
+     16,
+     17,
+     18
+    ],
+    "brief": "Aiko set up a bank rule in October that is still running. Marisol wants it switched off and a proper rule written for the gas bill. Read the rule, the list of lines that repeat, and Marisol's instructions.",
+    "exhibits": [
+     {
+      "label": "Exhibit 3 - The active bank rule (created by the client)",
+      "content": "RULE: Deposits\nCreated 11/02/2026 by aiko.n (client user)\nApply this to:      Money in\nIn:                 All bank accounts\nConditions:         Bank text contains \"DEPOSIT\"\nSet:                Transaction type Deposit, Category: Sales, Payee: (blank)\nAutomatically confirm: ON\n\nLines this rule auto-added from 11/02/2026 until the bank connection lapsed on 11/24/2026: 14\n  12 x TAPLINE PAYMENTS DEPOSIT (daily card batches)\n   1 x MOBILE CHECK DEPOSIT (customer check)\n   1 x DEPOSIT FROM SAV ...9035 (transfer back from savings)"
+     },
+     {
+      "label": "Exhibit 4 - Repeating lines (10/22 to 12/02) and Marisol's email",
+      "content": "Bank description                    Count  Amounts                 Category history\nFOOTHILL GAS CO AUTOPAY             2      $312.48, $298.15        Always Utilities\nBREADBOX POS SOFTWARE MONTHLY       2      $89.00, $89.00          Always Software Subscriptions\nROSE CITY RESTAURANT SUPPLY         5      $64.20 to $4,180.00     Smallwares and cleaning; 11/12 = new mixer $4,180.00\nTAPLINE PAYMENTS DEPOSIT            30     varies                  Daily card batches, net of fees\nONLINE TRANSFER TO SAV ...9035      2      $5,000.00 each          Transfer to savings\n\nFrom: Marisol Vance, CPA - 12/03/2026 9:30 a.m.\nTurn the Deposits rule off now (do not delete it until we have fixed what it added). Then write a Foothill Gas rule for Checking. Auto-add is only for fixed recurring bills with a single category, and only after you have tested the rule. Rose City needs a person every time: the mixer may be equipment, and that is my call."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "What is the main problem with Aiko's 'Deposits' rule?",
+      "options": [
+       "It should apply to Money out instead of Money in",
+       "Its only problem is the blank payee field",
+       "Rules cannot use the word DEPOSIT as a condition",
+       "It auto-adds deposits as new Sales without review, so card batches already recorded by daily sales receipts in Payments to deposit are counted twice, and it also caught a customer check and a transfer from savings"
+      ],
+      "answer": 3,
+      "explanation": "Deposits must be matched to what is already in Payments to deposit, never auto-added as Sales. With a broad condition ('contains DEPOSIT', all accounts) and auto-add on, the rule double-counted card sales, turned a customer payment into new income and turned a savings transfer into Sales, all without anyone looking.",
+      "slideRef": 18
+     },
+     {
+      "type": "order",
+      "prompt": "Put the steps for creating and testing the Foothill Gas rule in order.",
+      "items": [
+       "Name the rule 'Foothill Gas - Utilities'",
+       "Apply it to Money out in Checking ...4417 only",
+       "Set the condition: Bank text contains FOOTHILL GAS",
+       "Set type Expense, payee Foothill Gas Co and category Utilities",
+       "Leave Automatically confirm off and save",
+       "Check the lines it categorizes for a month, then decide on auto-add"
+      ],
+      "explanation": "A good rule is narrow (one account, one direction, distinctive bank text) and tested with auto-add off before it is trusted. The path is Transactions, then Bank transactions, Rules, New rule.",
+      "slideRef": 16
+     },
+     {
+      "type": "multi",
+      "prompt": "Under Marisol's instructions, which repeating lines could have an auto-add rule once it has been tested? Select ALL that apply.",
+      "options": [
+       "FOOTHILL GAS CO AUTOPAY (always Utilities)",
+       "BREADBOX POS SOFTWARE MONTHLY (always $89.00, Software Subscriptions)",
+       "ROSE CITY RESTAURANT SUPPLY",
+       "TAPLINE PAYMENTS DEPOSIT",
+       "ONLINE TRANSFER TO SAV ...9035"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explanation": "Only fixed recurring bills with a single category qualify: the gas autopay and the POS software subscription. Rose City has mixed categories and a possible equipment purchase (Marisol's call); processor deposits must be matched to Payments to deposit; and transfers are never auto-added.",
+      "slideRef": 18
+     },
+     {
+      "type": "mc",
+      "prompt": "A colleague suggests the condition 'Bank text contains GAS' for the new rule, 'to be safe'. Why is that a poor choice?",
+      "options": [
+       "Bank rules cannot read three-letter words",
+       "It is too broad: any line containing GAS, such as a fuel stop or a vendor with GAS in its name, would be categorized as Utilities",
+       "It is too narrow and would miss the Foothill Gas autopay",
+       "It would make the rule apply to Money in"
+      ],
+      "answer": 1,
+      "explanation": "Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay.",
+      "slideRef": 17
+     }
+    ]
+   },
+   {
+    "id": "d2a3",
+    "title": "Invoicing a Catering Job and a Partial Payment",
+    "minutes": 10,
+    "slideRefs": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "brief": "Aiko catered a breakfast for Mariposa Event Co. on November 20 but never sent the invoice, and the customer has now paid part of it. Invoice the job from the accepted estimate and record the payment.",
+    "exhibits": [
+     {
+      "label": "Exhibit 5 - Estimate E-118 (accepted 11/10/2026)",
+      "content": "SUNRISE BAKEHOUSE & CAFE - ESTIMATE E-118\nCustomer: Mariposa Event Co., Attn: Lena Ortiz, 410 E Union St, Pasadena, CA\nEvent: office breakfast, 60 guests, Friday 11/20/2026\nTerms (from customer record): Net 30\n\nItem                         Qty   Rate      Amount     Income account\nPastry Platter (per guest)   60    $14.50    $870.00    Catering Income\nCoffee Service (per guest)   60    $4.25     $255.00    Catering Income\nDelivery & Setup             1     $95.00    $95.00     Delivery & Setup Income\n                                             ---------\nTotal                                        $1,220.00\n\nTraining note: amounts are shown before sales tax. Sales tax on catering is set up by Marisol (Day 4); ignore it in this activity."
+     },
+     {
+      "label": "Exhibit 6 - Email from Aiko Nakamura",
+      "content": "From: Aiko Nakamura\nTo: Bookkeeping Assistant\nDate: 12/02/2026 4:48 p.m.\nRe: Mariposa invoice!\n\nThe Mariposa breakfast was on Nov 20 and I never invoiced them. Please send it dated Nov 21, as I told Lena. Lena dropped off check #3381 for $600.00 today and said the rest will come by the due date. The check is in the bank bag; I'll deposit it Friday with the cash."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "The invoice is dated November 21, 2026 with Mariposa's Net 30 terms. What due date will QBO show?",
+      "options": [
+       "December 20, 2026",
+       "December 21, 2026",
+       "December 31, 2026",
+       "January 4, 2027"
+      ],
+      "answer": 1,
+      "explanation": "Net 30 means 30 days after the invoice date. November has 30 days, so November 21 plus 30 days is December 21, 2026. QBO sets the due date from the terms.",
+      "slideRef": 22
+     },
+     {
+      "type": "mc",
+      "prompt": "Which entry does QBO record when you save the invoice?",
+      "options": [
+       "Dr Payments to deposit $1,220.00; Cr Catering Income $1,220.00",
+       "Dr Checking $600.00; Cr Accounts Receivable $600.00",
+       "Dr Accounts Receivable $1,220.00; Cr Catering Income $1,125.00; Cr Delivery & Setup Income $95.00",
+       "Dr Accounts Receivable $1,125.00; Cr Catering Income $1,125.00"
+      ],
+      "answer": 2,
+      "explanation": "An invoice debits Accounts Receivable for the total and credits each item's income account: $870.00 + $255.00 = $1,125.00 to Catering Income and $95.00 to Delivery & Setup Income, $1,220.00 in all. Debits equal credits.",
+      "slideRef": 23
+     },
+     {
+      "type": "multi",
+      "prompt": "You record check #3381 with + New, then Receive payment. Which settings are correct? Select ALL that apply.",
+      "options": [
+       "Customer: Mariposa Event Co.",
+       "Amount received $600.00, applied to the Mariposa invoice",
+       "Deposit to: Payments to deposit",
+       "Deposit to: Checking ...4417, because the check will be deposited Friday",
+       "Amount received $1,220.00, so the invoice shows as paid",
+       "After saving, the invoice shows an open balance of $620.00"
+      ],
+      "answer": [
+       0,
+       1,
+       2,
+       5
+      ],
+      "explanation": "Enter only what was paid, $600.00, applied to the invoice, so $1,220.00 - $600.00 = $620.00 stays open. The check has not reached the bank, so it goes to Payments to deposit; Friday's bank deposit will move it to Checking together with the cash, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00.",
+      "slideRef": 24
+     },
+     {
+      "type": "order",
+      "prompt": "Put the Mariposa sales cycle in order.",
+      "items": [
+       "Estimate E-118 accepted by the customer",
+       "Create the invoice from the estimate, dated 11/21/2026, Net 30",
+       "Receive payment of $600.00 into Payments to deposit",
+       "Record Friday's bank deposit that includes check #3381",
+       "Match the deposit line when it arrives in the bank feed"
+      ],
+      "explanation": "Estimate, invoice, receive payment, bank deposit, then match in the bank feed. The income is recorded once, on the invoice; the payment and deposit only move the money from A/R to Payments to deposit to Checking.",
+      "slideRef": 21
+     }
+    ]
+   },
+   {
+    "id": "d2a4",
+    "title": "Recording a Weekend Processor Deposit",
+    "minutes": 10,
+    "slideRefs": [
+     28,
+     29,
+     30,
+     31
+    ],
+    "brief": "TapLine settled the Thanksgiving weekend's three card batches as one deposit on Monday, November 30. The daily sales receipts are already in Payments to deposit. Build the bank deposit so it ties to the bank line to the penny.",
+    "exhibits": [
+     {
+      "label": "Exhibit 7 - TapLine batch report",
+      "content": "TAPLINE PAYMENTS - SETTLEMENT REPORT - SUNRISE BAKEHOUSE & CAFE\nDeposit account: ...4417       Settlement date: 11/30/2026\n\nBatch date        Gross sales    Processor fee    Net\n11/27/2026 Fri    $2,486.40      $74.59           $2,411.81\n11/28/2026 Sat    $3,102.85      $93.09           $3,009.76\n11/29/2026 Sun    $2,215.60      $66.47           $2,149.13\n\nTotal settled 11/30/2026:                         $7,570.70\n\nThe 11/30 batch settles separately on 12/01/2026."
+     },
+     {
+      "label": "Exhibit 8 - QBO: Payments to deposit and the bank feed line",
+      "content": "PAYMENTS TO DEPOSIT - OPEN ITEMS (as of 12/02/2026, excerpt)\nDate        Type            Memo                   Amount\n11/27/2026  Sales receipt   Daily card sales       $2,486.40\n11/28/2026  Sales receipt   Daily card sales       $3,102.85\n11/29/2026  Sales receipt   Daily card sales       $2,215.60\n11/30/2026  Sales receipt   Daily card sales       $1,704.25\n\nBANK FEED - FOR REVIEW - Checking ...4417\n11/30/2026  TAPLINE PAYMENTS DEPOSIT    +7,570.70    QBO suggestion: Add as Sales"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "What is the total processor fee for the three batches settled on November 30?",
+      "options": [
+       "$167.68",
+       "$233.15",
+       "$234.15",
+       "$7,570.70"
+      ],
+      "answer": 2,
+      "explanation": "$74.59 + $93.09 + $66.47 = $234.15. Check: gross $2,486.40 + $3,102.85 + $2,215.60 = $7,804.85, and $7,804.85 - $234.15 = $7,570.70, the bank line.",
+      "slideRef": 29
+     },
+     {
+      "type": "mc",
+      "prompt": "How should you build the bank deposit in QBO (+ New, then Bank deposit)?",
+      "options": [
+       "Select the 11/27, 11/28 and 11/29 sales receipts ($7,804.85), add a Merchant Fees line of -$234.15, check the total is $7,570.70, save, then Match the bank line",
+       "Select all four sales receipts, including 11/30, and add a Merchant Fees line of -$1,938.40",
+       "Skip the deposit and Add the bank line as Sales, as QBO suggests",
+       "Select the three sales receipts and add a Merchant Fees line of +$234.15"
+      ],
+      "answer": 0,
+      "explanation": "Tick only the payments in this deposit (the three weekend receipts), add the fee as a negative line to Merchant Fees, and confirm the total equals the bank line, $7,570.70, before saving. The 11/30 receipt belongs to the 12/01 deposit. Adding the line as Sales would count the weekend's sales twice.",
+      "slideRef": 28
+     },
+     {
+      "type": "mc",
+      "prompt": "Which journal entry does the finished bank deposit record?",
+      "options": [
+       "Dr Checking $7,570.70; Cr Sales $7,570.70",
+       "Dr Checking $7,804.85; Cr Payments to deposit $7,804.85",
+       "Dr Checking $7,570.70; Dr Merchant Fees $234.15; Cr Sales $7,804.85",
+       "Dr Checking $7,570.70; Dr Merchant Fees $234.15; Cr Payments to deposit $7,804.85"
+      ],
+      "answer": 3,
+      "explanation": "The sales receipts already credited Sales $7,804.85 and debited Payments to deposit. The deposit clears Payments to deposit (credit $7,804.85), puts the net in Checking (debit $7,570.70) and records the fee as an expense (debit $234.15). Debits $7,804.85 = credits $7,804.85.",
+      "slideRef": 30
+     },
+     {
+      "type": "multi",
+      "prompt": "After you save the deposit and match the bank line, which statements are true? Select ALL that apply.",
+      "options": [
+       "Sales for the three days stay at the gross $7,804.85",
+       "Merchant Fees increase by $234.15",
+       "The 11/30 sales receipt of $1,704.25 is still in Payments to deposit until its own deposit is recorded",
+       "Sales increase by another $7,570.70 when the bank line is matched",
+       "Checking increases by $7,804.85"
+      ],
+      "answer": [
+       0,
+       1,
+       2
+      ],
+      "explanation": "Income is recorded once, at gross, on the sales receipts; matching adds no income. The fee is an expense of $234.15, and Checking increases by the net, $7,570.70. The 11/30 receipt waits for the 12/01 deposit.",
+      "slideRef": 31
+     }
+    ]
+   },
+   {
+    "id": "d2a5",
+    "title": "Catching Double-Counted Income",
+    "minutes": 10,
+    "slideRefs": [
+     28,
+     30,
+     32,
+     35,
+     36
+    ],
+    "brief": "Running the weekly check of Payments to deposit, you find old items that should have cleared. Compare the Categorized tab with the open items, work out the effect, and fix it the right way.",
+    "exhibits": [
+     {
+      "label": "Exhibit 9 - Bank feed, Categorized tab (Checking ...4417, excerpt)",
+      "content": "Date        Bank description              Amount      Recorded as\n11/09/2026  MOBILE CHECK DEPOSIT          +450.00     Added: Deposit, Sales (rule: Deposits)\n11/23/2026  TAPLINE PAYMENTS DEPOSIT      +1,958.37   Added: Deposit, Sales (rule: Deposits)\n\nTapLine settlement 11/23/2026: batch 11/22, gross $2,019.80, fee $61.43, net $1,958.37\nBooks closed through: 10/31/2026"
+     },
+     {
+      "label": "Exhibit 10 - Payments to deposit, open items (as of 12/02/2026, excerpt)",
+      "content": "Date        Type            Name / memo                                   Amount\n11/06/2026  Payment         Villa Park Book Club, check #1187, Inv. 1049   $450.00\n11/22/2026  Sales receipt   Daily card sales                               $2,019.80\n\nNote: Invoice 1049 shows as paid. The bank shows no other deposit of $450.00 in November."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "By how much is income overstated because of the two added deposits?",
+      "options": [
+       "$2,408.37",
+       "$2,469.80",
+       "$2,019.80",
+       "$61.43"
+      ],
+      "answer": 0,
+      "explanation": "The $450.00 was already income on Invoice 1049, and the $2,019.80 batch was already Sales on the 11/22 sales receipt. Adding the deposits recorded income again: $450.00 + $1,958.37 = $2,408.37. ($2,469.80 is how much Payments to deposit is overstated: $450.00 + $2,019.80.)",
+      "slideRef": 32
+     },
+     {
+      "type": "order",
+      "prompt": "Put the correction steps in order.",
+      "items": [
+       "Confirm the two lines fall after the 10/31/2026 closing date, so no closed period changes",
+       "On the Categorized tab, Undo the two added deposits so the lines return to For review",
+       "Record bank deposits from Payments to deposit: check #1187 for $450.00, and the 11/22 receipt with a Merchant Fees line of -$61.43",
+       "Match each bank line to its new deposit",
+       "Rerun Payments to deposit and the Profit and Loss to confirm the fix"
+      ],
+      "explanation": "Check the closing date first: a change in a closed period needs Marisol's approval. Undo removes the added transactions and returns the lines to For review; then build each deposit from Payments to deposit (with the fee line where the processor took one), match, and confirm the reports.",
+      "slideRef": 32
+     },
+     {
+      "type": "mc",
+      "prompt": "When you rebuild the 11/23 deposit, what amount goes on the Merchant Fees line, and what is the deposit total?",
+      "options": [
+       "+$61.43; total $2,081.23",
+       "-$61.43; total $1,958.37",
+       "No fee line; total $2,019.80",
+       "-$1,958.37; total $61.43"
+      ],
+      "answer": 1,
+      "explanation": "The fee is a negative line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense.",
+      "slideRef": 30
+     },
+     {
+      "type": "multi",
+      "prompt": "Which habits would have prevented this problem? Select ALL that apply.",
+      "options": [
+       "Turning off the 'Deposits' auto-add rule",
+       "Looking for a match before adding any deposit",
+       "Reviewing Payments to deposit every week",
+       "Excluding all processor deposits from the bank feed",
+       "Recording card sales only from the net deposits and dropping the daily sales receipts",
+       "Deleting old items from Payments to deposit so the report clears"
+      ],
+      "answer": [
+       0,
+       1,
+       2
+      ],
+      "explanation": "Match-first discipline, no auto-add for deposits, and a weekly Payments to deposit check catch this early. Excluding deposits would leave real cash out of the books; booking only net deposits understates sales and hides the fees (and is a policy change for Marisol); deleting open items destroys the record of real sales and payments.",
+      "slideRef": 35
+     }
+    ]
+   }
+  ]
+ },
+ "knowledgeCheck": [
+  {
+   "q": "When should a bookkeeping assistant collect a Form W-9 from a new vendor?",
+   "options": [
+    "In January, when 1099s are prepared",
+    "Only if the vendor is a corporation",
+    "Before the first payment to the vendor",
+    "Only after payments pass $2,000"
+   ],
+   "answer": 2,
+   "explanation": "Collect the W-9 before the first payment, so the legal name and taxpayer ID are on file. Whether the vendor gets a 1099 is the CPA's decision.",
+   "slideRef": 6
+  },
+  {
+   "q": "In QBO, what does the Terms field on a customer record control?",
+   "options": [
+    "The default due date on that customer's invoices",
+    "The customer's sales tax rate",
+    "The income account for that customer's sales",
+    "The customer's credit card fee"
+   ],
+   "answer": 0,
+   "explanation": "Terms such as Net 30 set the default due date on every invoice for that customer; QBO counts the days from the invoice date.",
+   "slideRef": 5
+  },
+  {
+   "q": "A bakery sells bags of coffee beans it buys, stocks and counts. Which product/service type fits?",
+   "options": [
+    "Service",
+    "Non-inventory",
+    "Bundle",
+    "Inventory"
+   ],
+   "answer": 3,
+   "explanation": "Inventory items track quantity on hand and cost of goods sold. Service items are work or time, and non-inventory items are goods sold but not counted. Turning on inventory tracking is a CPA decision.",
+   "slideRef": 7
+  },
+  {
+   "q": "A 'Pastry Platter' item was set up with Retail Sales as its income account instead of Catering Income. What is the effect?",
+   "options": [
+    "Nothing, because income accounts are only labels",
+    "Every sale of that item lands in Retail Sales, so catering income is understated on the P&L",
+    "QBO corrects the account automatically at month-end",
+    "Only the customer's balance is affected"
+   ],
+   "answer": 1,
+   "explanation": "The item's income account decides where each sale lands on the Profit and Loss. A wrong mapping mis-states every sale of that item until it is fixed.",
+   "slideRef": 8
+  },
+  {
+   "q": "In the QBO bank feed, where do you go to undo a line that was already added or matched by mistake?",
+   "options": [
+    "The For review tab",
+    "The Categorized tab",
+    "The Excluded tab",
+    "The audit log"
+   ],
+   "answer": 1,
+   "explanation": "Lines already added or matched move to the Categorized tab, where Undo returns them to For review. The Excluded tab holds lines kept out of the books.",
+   "slideRef": 10
+  },
+  {
+   "q": "A bank-feed line shows Check 1418 for $640.00. The check was already entered in QBO as a bill payment. What do you do?",
+   "options": [
+    "Add it as a new expense",
+    "Exclude it",
+    "Record it as a transfer",
+    "Match it to the existing bill payment"
+   ],
+   "answer": 3,
+   "explanation": "When the transaction is already in QBO, match the bank line to it. Adding it would record the payment twice; excluding it would leave the check uncleared.",
+   "slideRef": 11
+  },
+  {
+   "q": "The business pays $2,350.00 from checking toward its business credit card balance. How is the payment recorded?",
+   "options": [
+    "As a transfer from checking to the credit card account, not an expense",
+    "As an expense to the categories on the card statement",
+    "As Bank Service Charges",
+    "As an owner's draw"
+   ],
+   "answer": 0,
+   "explanation": "The card's purchases were expensed when they hit the card feed. Paying the card moves money between the business's own accounts, so it is a transfer; expensing it would count the purchases twice.",
+   "slideRef": 13
+  },
+  {
+   "q": "Which journal entry records a $2,350.00 payment on the business credit card from checking?",
+   "options": [
+    "Dr Office Expense $2,350.00; Cr Checking $2,350.00",
+    "Dr Checking $2,350.00; Cr Credit Card $2,350.00",
+    "Dr Credit Card (liability) $2,350.00; Cr Checking $2,350.00",
+    "Dr Credit Card $2,350.00; Cr Accounts Payable $2,350.00"
+   ],
+   "answer": 2,
+   "explanation": "The amount owed on the card (a liability) goes down, so it is debited, and cash goes down, so Checking is credited. No expense account appears.",
+   "slideRef": 14
+  },
+  {
+   "q": "You create a new QBO bank rule for a monthly utility autopay. How should 'Automatically confirm' (auto-add) be set at first?",
+   "options": [
+    "On, so the backlog clears faster",
+    "On, but only for Money in",
+    "It does not matter for utilities",
+    "Off, until you have checked the lines it categorizes for a while"
+   ],
+   "answer": 3,
+   "explanation": "Test a new rule with auto-add off: it only suggests, and you confirm each line. Switch auto-add on only after the rule has proven reliable, and only for fixed recurring bills with one category.",
+   "slideRef": 16
+  },
+  {
+   "q": "Which kind of bank line should never be auto-added by a bank rule?",
+   "options": [
+    "A same-amount monthly software subscription",
+    "A card-processor deposit that should match sales already in Payments to deposit",
+    "A fixed monthly utility autopay, after testing",
+    "A monthly bank service fee with one category"
+   ],
+   "answer": 1,
+   "explanation": "Processor and customer deposits must be matched to what is already in Payments to deposit. Auto-adding them as sales double-counts income. Transfers, owner activity and mixed-category vendors are also never auto-added.",
+   "slideRef": 18
+  },
+  {
+   "q": "You upload a receipt in Transactions, then Receipts, and the matching charge is already in the bank feed. What do you choose?",
+   "options": [
+    "Match, so the receipt attaches to that transaction without creating a second expense",
+    "Create expense, then exclude the bank line",
+    "Create expense and leave the bank line in For review",
+    "Delete the receipt, because the bank line is enough"
+   ],
+   "answer": 0,
+   "explanation": "Matching a receipt to the existing line attaches the source document and records the expense once. Creating a new expense would duplicate it.",
+   "slideRef": 19
+  },
+  {
+   "q": "What is 'Payments to deposit' in QBO?",
+   "options": [
+    "The accounts receivable report",
+    "A bank account at the processor",
+    "The holding account for payments received but not yet deposited, formerly called Undeposited Funds",
+    "A list of bills waiting to be paid"
+   ],
+   "answer": 2,
+   "explanation": "Receive payment and sales receipts put money into Payments to deposit (formerly Undeposited Funds) until a bank deposit groups the items exactly as the bank shows them.",
+   "slideRef": 21
+  },
+  {
+   "q": "An invoice is dated December 3, 2026 with Net 30 terms. What is its due date?",
+   "options": [
+    "December 31, 2026",
+    "January 2, 2027",
+    "January 3, 2027",
+    "February 1, 2027"
+   ],
+   "answer": 1,
+   "explanation": "Net 30 is 30 days after the invoice date: 28 days remain in December after the 3rd, plus 2 days into January, so the due date is January 2, 2027.",
+   "slideRef": 22
+  },
+  {
+   "q": "Which entry does QBO record when you receive a customer's check against an open invoice and deposit it to Payments to deposit?",
+   "options": [
+    "Dr Checking; Cr Sales",
+    "Dr Accounts Receivable; Cr Payments to deposit",
+    "Dr Payments to deposit; Cr Sales",
+    "Dr Payments to deposit; Cr Accounts Receivable"
+   ],
+   "answer": 3,
+   "explanation": "The income was recorded on the invoice. Receiving payment swaps one asset for another: Payments to deposit goes up and Accounts Receivable goes down.",
+   "slideRef": 25
+  },
+  {
+   "q": "A café customer buys a coffee and a croissant and pays by card at the counter. Which QBO form records the sale?",
+   "options": [
+    "An invoice",
+    "An estimate",
+    "A sales receipt",
+    "A credit memo"
+   ],
+   "answer": 2,
+   "explanation": "A sales receipt is for a sale paid at the time of sale. It records the income and the payment together, with no accounts receivable. A café usually records one daily sales receipt summarizing the day's register sales.",
+   "slideRef": 26
+  },
+  {
+   "q": "A processor batch shows gross sales of $1,212.75 and a fee of $36.38. What should the bank deposit total be?",
+   "options": [
+    "$1,176.37",
+    "$1,249.13",
+    "$1,212.75",
+    "$1,186.37"
+   ],
+   "answer": 0,
+   "explanation": "Gross minus fee equals net: $1,212.75 - $36.38 = $1,176.37. The deposit total must equal the bank line to the penny.",
+   "slideRef": 29
+  },
+  {
+   "q": "On a QBO bank deposit that clears a processor batch, how is the processor's fee recorded?",
+   "options": [
+    "It is ignored, because the bank line already shows the net",
+    "By reducing the sales receipt to the net amount",
+    "As a positive line to Sales",
+    "As a negative line under Add funds, to a Merchant Fees expense account"
+   ],
+   "answer": 3,
+   "explanation": "Select the gross sales receipts, then add the fee as a negative line to Merchant Fees, so the total equals the net bank deposit. Sales stay at gross and the fee is shown as an expense.",
+   "slideRef": 31
+  },
+  {
+   "q": "Which symptom suggests that deposits are being added in the bank feed instead of matched?",
+   "options": [
+    "The A/R aging report is empty",
+    "Sales look too high and the Payments to deposit balance keeps growing",
+    "Merchant fees appear on the P&L",
+    "The bank feed's Excluded tab is empty"
+   ],
+   "answer": 1,
+   "explanation": "When a deposit is added as new income, the original sales receipt or payment stays in Payments to deposit and the income is counted twice. A Payments to deposit balance that grows every week is the warning sign.",
+   "slideRef": 32
+  },
+  {
+   "q": "In QBO's recurring transactions, which type creates nothing until you confirm it?",
+   "options": [
+    "Scheduled",
+    "Unscheduled with auto-send",
+    "Reminder",
+    "Memorized"
+   ],
+   "answer": 2,
+   "explanation": "A Reminder template asks you before it creates the transaction. Scheduled creates it automatically on the set dates; Unscheduled saves a template to use on demand.",
+   "slideRef": 34
+  },
+  {
+   "q": "The bank feed for an S corporation client shows a $1,200.00 transfer to an owner's personal account. What does the assistant do?",
+   "options": [
+    "Leave it in For review and add it to the questions list for the supervising CPA",
+    "Record it as a shareholder distribution",
+    "Record it as officer wages",
+    "Exclude it, because it is personal"
+   ],
+   "answer": 0,
+   "explanation": "Owner activity in an S corporation could be payroll, a distribution or a loan repayment, and the difference matters for tax. The assistant flags it to Marisol Vance, CPA, and does not guess; excluding it would remove real cash from the books.",
+   "slideRef": 36
+  }
+ ],
+ "takeaways": [
+  {
+   "prompt": "After your correction in Activity 5, Kenji emails: 'Our November sales just dropped by about $2,400 in QuickBooks. Did we lose money? And can I just keep moving $1,200 to my personal account each month as my pay?' Write your reply to Kenji and the note you send to Marisol.",
+   "modelAnswer": "To Kenji: No money was lost and no cash moved. Two November deposits, the $450.00 check from Villa Park Book Club on 11/09 and the $1,958.37 card deposit on 11/23, had been recorded as new income even though the same sales were already in the books, on Invoice 1049 and the 11/22 daily sales receipt. That counted $2,408.37 of income twice. I removed the duplicate entries and recorded the deposits properly from Payments to deposit, so November sales now show each sale once, at its gross amount, and the $61.43 processor fee on the 11/22 batch now shows as an expense. Your bank balance is unchanged. As for the $1,200.00 transfers, how owners of an S corporation are paid is a tax and payroll question I cannot advise on; I have passed it to Marisol Vance, CPA, who will get back to you. To Marisol: I undid two added deposits in November (after the 10/31 closing date, so no closed period changed): 11/09 $450.00 (check #1187, Inv. 1049) and 11/23 $1,958.37 (TapLine, rule 'Deposits'). I rebuilt both deposits from Payments to deposit, the second with a Merchant Fees line of -$61.43, and matched the bank lines. Income was overstated by $2,408.37 and Payments to deposit by $2,469.80; both are now corrected. The Deposits rule is off but not deleted. Kenji asks whether he can keep transferring $1,200.00 a month to his personal account ...3302 as pay; the 11/05 transfer is still in For review. Please advise.",
+   "rubric": [
+    "Explains in plain language that income had been counted twice and that no cash was lost or moved",
+    "States the correct figures: $450.00 + $1,958.37 = $2,408.37 overstated, and the $61.43 fee now recorded",
+    "Gives no tax or payroll advice on the owner transfers and routes the question to Marisol",
+    "Sends Marisol a precise record: dates, amounts, the closing-date check, the rule status and the open 11/05 transfer"
+   ],
+   "slideRef": 32
+  },
+  {
+   "prompt": "Write your end-of-day status note to Marisol on the Nakamura bank feed after Activities 1 to 4: what you recorded, what you changed in the rules, what you posted for Mariposa and the weekend deposit, and what is waiting for her decision.",
+   "modelAnswer": "Marisol, here is today's status on Sunrise Bakehouse & Café. Bank feed, Checking ...4417: matched L1 (TapLine $1,418.62) and L4 (Check 2207, $1,284.60) to existing transactions; recorded L2 ($5,000.00 to Savings ...9035) and L3 ($2,350.00 card payment to ...8821) as transfers; added L5 (Foothill Gas $312.48) to Utilities with the bill attached; excluded L7 as a duplicate import of Check 2207 from the 11/09 CSV upload. Rules: the 'Deposits' auto-add rule is turned off, not deleted, until its 14 lines are reviewed. New rule 'Foothill Gas - Utilities' (Money out, Checking only, bank text contains FOOTHILL GAS) is in testing with auto-add off. Sales: Invoice to Mariposa Event Co. dated 11/21/2026, Net 30, due 12/21/2026, $1,220.00 before tax; received check #3381 for $600.00 into Payments to deposit, open balance $620.00. Weekend deposit: bank deposit 11/30 for the 11/27 to 11/29 receipts ($7,804.85) with Merchant Fees of -$234.15, total $7,570.70, matched to the bank line. For your decision: L6, $1,200.00 to Kenji's personal account ...3302 on 11/05, left in For review; sales tax on the Mariposa catering invoice; whether Rose City's $4,180.00 mixer on 11/12 is equipment; and the 12 TapLine deposits the old rule auto-added, which I would like to review with you next.",
+   "rubric": [
+    "Reports each bank-feed decision correctly (match, transfer, add, exclude) with amounts",
+    "Describes the rule changes: old rule off but kept, new rule narrow and tested with auto-add off",
+    "States the Mariposa and weekend-deposit figures exactly ($1,220.00, $600.00, $620.00 due 12/21/2026; $7,804.85, -$234.15, $7,570.70)",
+    "Lists the open items for Marisol's decision (owner transfer, sales tax, equipment question, auto-added deposits) without deciding them"
+   ],
+   "slideRef": 35
+  }
+ ]
+}

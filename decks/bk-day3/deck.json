@@ -1,0 +1,253 @@
+{
+ "title": "Bookkeeping & QuickBooks Training · Day 3",
+ "sections": [
+  [
+   1,
+   3,
+   "Overview"
+  ],
+  [
+   4,
+   9,
+   "The Accounts Payable Workflow"
+  ],
+  [
+   10,
+   15,
+   "Paying Bills, Credits & Discounts"
+  ],
+  [
+   16,
+   19,
+   "AP Controls: Aging, Duplicates & Fraud"
+  ],
+  [
+   20,
+   24,
+   "Invoices & Accounts Receivable"
+  ],
+  [
+   25,
+   30,
+   "Collections, Credits & Write‑Offs"
+  ],
+  [
+   31,
+   36,
+   "1099 Contractors"
+  ],
+  [
+   37,
+   40,
+   "Wrap-Up"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "bk-day3",
+   "n": 1
+  },
+  {
+   "src": "bk-day3",
+   "n": 2
+  },
+  {
+   "src": "bk-day3",
+   "n": 3
+  },
+  {
+   "src": "bk-day3",
+   "n": 4
+  },
+  {
+   "src": "bk-day3",
+   "n": 5
+  },
+  {
+   "src": "bk-day3",
+   "n": 6
+  },
+  {
+   "src": "bk-day3",
+   "n": 7
+  },
+  {
+   "src": "bk-day3",
+   "n": 8
+  },
+  {
+   "src": "bk-day3",
+   "n": 9
+  },
+  {
+   "src": "bk-day3",
+   "n": 10
+  },
+  {
+   "src": "bk-day3",
+   "n": 11
+  },
+  {
+   "src": "bk-day3",
+   "n": 12
+  },
+  {
+   "src": "bk-day3",
+   "n": 13
+  },
+  {
+   "src": "bk-day3",
+   "n": 14
+  },
+  {
+   "src": "bk-day3",
+   "n": 15
+  },
+  {
+   "src": "bk-day3",
+   "n": 16
+  },
+  {
+   "src": "bk-day3",
+   "n": 17
+  },
+  {
+   "src": "bk-day3",
+   "n": 18
+  },
+  {
+   "src": "bk-day3",
+   "n": 19
+  },
+  {
+   "src": "bk-day3",
+   "n": 20
+  },
+  {
+   "src": "bk-day3",
+   "n": 21
+  },
+  {
+   "src": "bk-day3",
+   "n": 22
+  },
+  {
+   "src": "bk-day3",
+   "n": 23
+  },
+  {
+   "src": "bk-day3",
+   "n": 24
+  },
+  {
+   "src": "bk-day3",
+   "n": 25
+  },
+  {
+   "src": "bk-day3",
+   "n": 26
+  },
+  {
+   "src": "bk-day3",
+   "n": 27
+  },
+  {
+   "src": "bk-day3",
+   "n": 28
+  },
+  {
+   "src": "bk-day3",
+   "n": 29
+  },
+  {
+   "src": "bk-day3",
+   "n": 30
+  },
+  {
+   "src": "bk-day3",
+   "n": 31
+  },
+  {
+   "src": "bk-day3",
+   "n": 32
+  },
+  {
+   "src": "bk-day3",
+   "n": 33
+  },
+  {
+   "src": "bk-day3",
+   "n": 34
+  },
+  {
+   "src": "bk-day3",
+   "n": 35
+  },
+  {
+   "src": "bk-day3",
+   "n": 36
+  },
+  {
+   "src": "bk-day3",
+   "n": 37
+  },
+  {
+   "src": "bk-day3",
+   "n": 38
+  },
+  {
+   "src": "bk-day3",
+   "n": 39
+  },
+  {
+   "src": "bk-day3",
+   "n": 40
+  }
+ ],
+ "titles": [
+  "Accounts Payable, Accounts Receivable & 1099 Contractors",
+  "Today's Objective",
+  "Day 3 Agenda",
+  "The Accounts Payable Workflow",
+  "The AP Workflow in Six Steps",
+  "The Three-Way Match",
+  "Bill, Expense or Check?",
+  "Entering a Bill",
+  "Worked Entry: Entering a Bill",
+  "Paying Bills, Credits & Discounts",
+  "Paying Bills in QBO",
+  "Worked Entry: Paying the Bill",
+  "Early-Pay Discount: 2/10 Net 30",
+  "Vendor Credits & Discounts in QBO",
+  "Worked Entry: A Vendor Credit",
+  "AP Controls: Aging, Duplicates & Fraud",
+  "Reading the AP Aging Report",
+  "Avoiding Duplicate Payments",
+  "Red Flag: Bank-Change Emails",
+  "Invoices & Accounts Receivable",
+  "Invoice Terms Customers See",
+  "Creating an Invoice",
+  "Receiving a Customer Payment",
+  "Reading the AR Aging Report",
+  "Collections, Credits & Write‑Offs",
+  "A Polite Collections Sequence",
+  "Credit Memos & Applying Credits",
+  "Delayed Charges vs. Refunds",
+  "Bad Debt: The CPA Decides",
+  "Worked Entry: A Bad-Debt Write-Off",
+  "1099 Contractors",
+  "Before the First Payment",
+  "Who Gets a 1099-NEC for 2026?",
+  "The 2026 Rules to Remember",
+  "Setting Up a 1099 Contractor",
+  "Preparing 1099s in QBO",
+  "Wrap-Up",
+  "Day 3 Recap",
+  "Key Terms",
+  "What's Next"
+ ],
+ "handouts": {
+  "bk-day3": "/handouts/bk-day3.pdf"
+ },
+ "updates": {}
+}

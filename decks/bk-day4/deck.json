@@ -1,0 +1,253 @@
+{
+ "title": "Bookkeeping & QuickBooks Training · Day 4",
+ "sections": [
+  [
+   1,
+   3,
+   "Overview"
+  ],
+  [
+   4,
+   7,
+   "Bank Reconciliation Concepts"
+  ],
+  [
+   8,
+   14,
+   "Reconciling in QuickBooks Online"
+  ],
+  [
+   15,
+   19,
+   "Payroll Basics"
+  ],
+  [
+   20,
+   25,
+   "Payroll in QuickBooks Online"
+  ],
+  [
+   26,
+   31,
+   "Sales Tax"
+  ],
+  [
+   32,
+   37,
+   "The Month-End Close"
+  ],
+  [
+   38,
+   40,
+   "Wrap-Up"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "bk-day4",
+   "n": 1
+  },
+  {
+   "src": "bk-day4",
+   "n": 2
+  },
+  {
+   "src": "bk-day4",
+   "n": 3
+  },
+  {
+   "src": "bk-day4",
+   "n": 4
+  },
+  {
+   "src": "bk-day4",
+   "n": 5
+  },
+  {
+   "src": "bk-day4",
+   "n": 6
+  },
+  {
+   "src": "bk-day4",
+   "n": 7
+  },
+  {
+   "src": "bk-day4",
+   "n": 8
+  },
+  {
+   "src": "bk-day4",
+   "n": 9
+  },
+  {
+   "src": "bk-day4",
+   "n": 10
+  },
+  {
+   "src": "bk-day4",
+   "n": 11
+  },
+  {
+   "src": "bk-day4",
+   "n": 12
+  },
+  {
+   "src": "bk-day4",
+   "n": 13
+  },
+  {
+   "src": "bk-day4",
+   "n": 14
+  },
+  {
+   "src": "bk-day4",
+   "n": 15
+  },
+  {
+   "src": "bk-day4",
+   "n": 16
+  },
+  {
+   "src": "bk-day4",
+   "n": 17
+  },
+  {
+   "src": "bk-day4",
+   "n": 18
+  },
+  {
+   "src": "bk-day4",
+   "n": 19
+  },
+  {
+   "src": "bk-day4",
+   "n": 20
+  },
+  {
+   "src": "bk-day4",
+   "n": 21
+  },
+  {
+   "src": "bk-day4",
+   "n": 22
+  },
+  {
+   "src": "bk-day4",
+   "n": 23
+  },
+  {
+   "src": "bk-day4",
+   "n": 24
+  },
+  {
+   "src": "bk-day4",
+   "n": 25
+  },
+  {
+   "src": "bk-day4",
+   "n": 26
+  },
+  {
+   "src": "bk-day4",
+   "n": 27
+  },
+  {
+   "src": "bk-day4",
+   "n": 28
+  },
+  {
+   "src": "bk-day4",
+   "n": 29
+  },
+  {
+   "src": "bk-day4",
+   "n": 30
+  },
+  {
+   "src": "bk-day4",
+   "n": 31
+  },
+  {
+   "src": "bk-day4",
+   "n": 32
+  },
+  {
+   "src": "bk-day4",
+   "n": 33
+  },
+  {
+   "src": "bk-day4",
+   "n": 34
+  },
+  {
+   "src": "bk-day4",
+   "n": 35
+  },
+  {
+   "src": "bk-day4",
+   "n": 36
+  },
+  {
+   "src": "bk-day4",
+   "n": 37
+  },
+  {
+   "src": "bk-day4",
+   "n": 38
+  },
+  {
+   "src": "bk-day4",
+   "n": 39
+  },
+  {
+   "src": "bk-day4",
+   "n": 40
+  }
+ ],
+ "titles": [
+  "Reconciliations, Payroll, Sales Tax & Month-End Close",
+  "Today's Objective",
+  "Today's Agenda",
+  "Bank Reconciliation Concepts",
+  "Statement Balance vs. Book Balance",
+  "What Adjusts Each Side",
+  "Worked Reconciliation: Oct 31",
+  "Reconciling in QuickBooks Online",
+  "Start a Reconciliation",
+  "Tick Cleared Items to $0.00",
+  "Never Force a Reconciliation",
+  "When the Difference Isn't $0",
+  "Reports and Reconciled Items",
+  "Reconciling a Credit Card",
+  "Payroll Basics",
+  "New Hire Paperwork",
+  "Gross to Net: A Worked Example",
+  "Employer Payroll Taxes",
+  "Payroll Forms and Deadlines",
+  "Payroll in QuickBooks Online",
+  "Add an Employee",
+  "Run Payroll",
+  "Payroll Liability Accounts",
+  "Pay Payroll Liabilities",
+  "Recording a Provider's Payroll",
+  "Sales Tax",
+  "Sales Tax Is a Liability",
+  "Set Up Automated Sales Tax",
+  "Taxable vs. Non-Taxable",
+  "A Mixed Sale, Recorded",
+  "File and Pay the Return",
+  "The Month-End Close",
+  "The Month-End Close Checklist",
+  "Adjusting Entry: Prepaid Insurance",
+  "Adjusting Entry: Accrued Expense",
+  "Review and Send the Package",
+  "Close the Books",
+  "Wrap-Up",
+  "Recap and What's Next",
+  "Key Terms"
+ ],
+ "handouts": {
+  "bk-day4": "/handouts/bk-day4.pdf"
+ },
+ "updates": {}
+}

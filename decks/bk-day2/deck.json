@@ -1,0 +1,253 @@
+{
+ "title": "Bookkeeping & QuickBooks Training · Day 2",
+ "sections": [
+  [
+   1,
+   3,
+   "Overview"
+  ],
+  [
+   4,
+   8,
+   "Customers, Vendors & Products"
+  ],
+  [
+   9,
+   14,
+   "The Bank Feed"
+  ],
+  [
+   15,
+   19,
+   "Bank Rules & Receipts"
+  ],
+  [
+   20,
+   26,
+   "The Sales Cycle"
+  ],
+  [
+   27,
+   32,
+   "Deposits & Processor Fees"
+  ],
+  [
+   33,
+   36,
+   "Recurring Work & Your Routine"
+  ],
+  [
+   37,
+   40,
+   "Wrap-Up"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "bk-day2",
+   "n": 1
+  },
+  {
+   "src": "bk-day2",
+   "n": 2
+  },
+  {
+   "src": "bk-day2",
+   "n": 3
+  },
+  {
+   "src": "bk-day2",
+   "n": 4
+  },
+  {
+   "src": "bk-day2",
+   "n": 5
+  },
+  {
+   "src": "bk-day2",
+   "n": 6
+  },
+  {
+   "src": "bk-day2",
+   "n": 7
+  },
+  {
+   "src": "bk-day2",
+   "n": 8
+  },
+  {
+   "src": "bk-day2",
+   "n": 9
+  },
+  {
+   "src": "bk-day2",
+   "n": 10
+  },
+  {
+   "src": "bk-day2",
+   "n": 11
+  },
+  {
+   "src": "bk-day2",
+   "n": 12
+  },
+  {
+   "src": "bk-day2",
+   "n": 13
+  },
+  {
+   "src": "bk-day2",
+   "n": 14
+  },
+  {
+   "src": "bk-day2",
+   "n": 15
+  },
+  {
+   "src": "bk-day2",
+   "n": 16
+  },
+  {
+   "src": "bk-day2",
+   "n": 17
+  },
+  {
+   "src": "bk-day2",
+   "n": 18
+  },
+  {
+   "src": "bk-day2",
+   "n": 19
+  },
+  {
+   "src": "bk-day2",
+   "n": 20
+  },
+  {
+   "src": "bk-day2",
+   "n": 21
+  },
+  {
+   "src": "bk-day2",
+   "n": 22
+  },
+  {
+   "src": "bk-day2",
+   "n": 23
+  },
+  {
+   "src": "bk-day2",
+   "n": 24
+  },
+  {
+   "src": "bk-day2",
+   "n": 25
+  },
+  {
+   "src": "bk-day2",
+   "n": 26
+  },
+  {
+   "src": "bk-day2",
+   "n": 27
+  },
+  {
+   "src": "bk-day2",
+   "n": 28
+  },
+  {
+   "src": "bk-day2",
+   "n": 29
+  },
+  {
+   "src": "bk-day2",
+   "n": 30
+  },
+  {
+   "src": "bk-day2",
+   "n": 31
+  },
+  {
+   "src": "bk-day2",
+   "n": 32
+  },
+  {
+   "src": "bk-day2",
+   "n": 33
+  },
+  {
+   "src": "bk-day2",
+   "n": 34
+  },
+  {
+   "src": "bk-day2",
+   "n": 35
+  },
+  {
+   "src": "bk-day2",
+   "n": 36
+  },
+  {
+   "src": "bk-day2",
+   "n": 37
+  },
+  {
+   "src": "bk-day2",
+   "n": 38
+  },
+  {
+   "src": "bk-day2",
+   "n": 39
+  },
+  {
+   "src": "bk-day2",
+   "n": 40
+  }
+ ],
+ "titles": [
+  "Daily Transactions, Bank Feeds & Sales in QBO",
+  "Today's Objective",
+  "Today's Agenda",
+  "Customers, Vendors & Products",
+  "Add a Customer",
+  "Add a Vendor",
+  "Three Kinds of Products & Services",
+  "Create a Product or Service",
+  "The Bank Feed",
+  "The Bank Feed's Three Tabs",
+  "Add, Match, Transfer or Exclude?",
+  "Review a Line in the Bank Feed",
+  "Transfers and Card Payments Are Not Expenses",
+  "Worked Entry: Paying the Credit Card",
+  "Bank Rules & Receipts",
+  "Create a Bank Rule",
+  "The Rule, Filled In",
+  "Auto-Add: Yes or No?",
+  "Capture and Attach Receipts",
+  "The Sales Cycle",
+  "The Sales Cycle, Step by Step",
+  "Create an Invoice",
+  "Worked Entry: The Invoice",
+  "Receive a Payment",
+  "Worked Entry: Payment Received",
+  "Invoice or Sales Receipt?",
+  "Deposits & Processor Fees",
+  "Make a Bank Deposit",
+  "Processor Batches: Gross, Fee, Net",
+  "Worked Entry: Deposit With Fees",
+  "The Deposit Screen",
+  "The Double-Counted Income Trap",
+  "Recurring Work & Your Routine",
+  "Set Up a Recurring Transaction",
+  "Daily & Weekly Routine",
+  "What You Flag, Not Fix",
+  "Wrap-Up",
+  "Recap",
+  "Key Terms",
+  "What's Next"
+ ],
+ "handouts": {
+  "bk-day2": "/handouts/bk-day2.pdf"
+ },
+ "updates": {}
+}

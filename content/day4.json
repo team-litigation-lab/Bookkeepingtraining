@@ -1,0 +1,1136 @@
+{
+ "day": 4,
+ "title": "Reconciliations, Payroll, Sales Tax & Month-End Close",
+ "subtitle": "Bank and credit card reconciliations by hand and in QuickBooks Online, troubleshooting a reconciliation that is off, payroll from W-4 and I-9 through gross-to-net pay, employer taxes, Forms 941, 940, W-2 and California's DE 9, payroll liabilities and outside-provider journal entries, sales tax set-up, collection, filing and payment, and the month-end close from adjusting entries to the closing date.",
+ "objective": "The goal is to prove and close a client's month. Participants will reconcile bank and credit card accounts until the adjusted bank and book balances agree, diagnose a reconciliation that is off without forcing it, compute gross-to-net pay and record payroll from QuickBooks Payroll or an outside provider, treat payroll withholdings and sales tax as the liabilities they are, set up and file sales tax in QuickBooks Online, and run the month-end close in order, from clearing the bank feeds to posting adjusting entries, sending the close package to the CPA and setting a closing date once she approves. Throughout, the bookkeeping assistant prepares and flags while the supervising CPA makes every tax, accounting-policy and judgment call.",
+ "learningOutcomes": [
+  "Prepare a bank reconciliation that adjusts the statement balance for outstanding checks and deposits in transit and the book balance for fees, interest and errors",
+  "Reconcile bank and credit card accounts in QuickBooks Online to a $0.00 difference and save the reconciliation report",
+  "Diagnose a reconciliation difference from its clues and escalate, rather than force, an unexplained difference or a change to a reconciled transaction",
+  "Compute gross-to-net pay and the employer's payroll taxes, and name the federal and California payroll forms and their deadlines",
+  "Record payroll in QuickBooks Online or by journal entry from an outside provider's summary, and pay payroll liabilities correctly",
+  "Set up automated sales tax, apply it to a sale with taxable and non-taxable items, and record the sales tax payment so the liability clears",
+  "Run the month-end close checklist in order, post prepaid and accrual adjusting entries, and set a closing date after CPA approval"
+ ],
+ "sections": [
+  {
+   "title": "Overview",
+   "start": 1,
+   "end": 3,
+   "summary": "Prove the cash, pay the people, collect the tax, and close the month cleanly for the CPA.",
+   "keyPoints": []
+  },
+  {
+   "title": "Bank Reconciliation Concepts",
+   "start": 4,
+   "end": 7,
+   "summary": "A bank reconciliation compares the bank statement balance with the book balance in QuickBooks and explains every difference. Timing items (outstanding checks, deposits in transit) adjust the bank side; items the books have not recorded yet (fees, interest, errors) adjust the book side. The two adjusted balances must agree to the penny.",
+   "keyPoints": [
+    "Statement balance is the bank's number; book balance is the QuickBooks number",
+    "Outstanding checks and deposits in transit adjust the bank side",
+    "Bank fees, interest, NSF items and book errors adjust the book side",
+    "The adjusted bank balance must equal the adjusted book balance exactly"
+   ]
+  },
+  {
+   "title": "Reconciling in QuickBooks Online",
+   "start": 8,
+   "end": 14,
+   "summary": "In QuickBooks Online you reconcile from ⚙ → Reconcile: pick the account, enter the statement ending date and balance, add service charges and interest, and tick each cleared item until the difference is $0.00. Never force a reconciliation or let QuickBooks post an adjustment without the CPA's approval. Save the reconciliation report every month, and never un-reconcile or edit a reconciled transaction casually. Credit cards are reconciled the same way, using the card statement's closing date.",
+   "keyPoints": [
+    "⚙ → Reconcile: account, statement ending date and ending balance",
+    "Tick cleared items until the difference is exactly $0.00",
+    "Never force it or accept an adjustment entry without CPA approval",
+    "Save reconciliation reports; don't un-reconcile casually",
+    "Reconcile credit cards to the statement closing date"
+   ]
+  },
+  {
+   "title": "Payroll Basics",
+   "start": 15,
+   "end": 19,
+   "summary": "New employees complete Form W-4 (federal withholding) and Form I-9 (identity and work authorization). Gross pay minus Social Security (6.2%), Medicare (1.45%), income tax withholding and other deductions equals net pay. The employer adds its own matching Social Security and Medicare, FUTA and state unemployment taxes, and files Forms 941, 940, W-2 and, in California, the EDD's DE 9 and DE 9C. Payroll law changes often, so the CPA confirms rates and filings.",
+   "keyPoints": [
+    "W-4 sets federal withholding; I-9 verifies work authorization",
+    "Gross pay − withholdings = net pay",
+    "Employer taxes (SS and Medicare match, FUTA, state UI) are an extra expense",
+    "Form 941 quarterly, Form 940 and W-2 annually, DE 9 / DE 9C quarterly in California"
+   ]
+  },
+  {
+   "title": "Payroll in QuickBooks Online",
+   "start": 20,
+   "end": 25,
+   "summary": "With QuickBooks Payroll you add employees (pay rate, schedule, W-4 and DE 4 details, direct deposit), run payroll after review and written approval, and pay the payroll tax liabilities from Payroll → Payroll tax. Withholdings and employer taxes sit in payroll liability accounts until paid. When a client uses an outside payroll provider, you record each payroll with a journal entry from the provider's summary and match the bank debits to it.",
+   "keyPoints": [
+    "Add employees with pay, schedule, withholding and deposit details",
+    "Preview and get written approval before submitting payroll",
+    "Payroll tax payments reduce payroll liability accounts, not expenses",
+    "Outside provider: one journal entry per payroll, from the provider's summary"
+   ]
+  },
+  {
+   "title": "Sales Tax",
+   "start": 26,
+   "end": 31,
+   "summary": "Sales tax collected from customers is a liability owed to the state, not income. In QuickBooks Online you set it up under Taxes → Sales tax with automated sales tax, which calculates the rate from the customer's address. Products and services are marked taxable or non-taxable; in California, tangible goods are generally taxable and services such as repair labor generally are not. You review the return, the CPA approves, an authorized person files with the CDTFA, and the payment is recorded in QuickBooks so the liability clears.",
+   "keyPoints": [
+    "Sales tax collected is a liability, never income",
+    "Automated sales tax uses the customer's address to set the rate",
+    "Goods are generally taxable in California; services generally are not",
+    "Review the return, get approval, file with the CDTFA, record the payment"
+   ]
+  },
+  {
+   "title": "The Month-End Close",
+   "start": 32,
+   "end": 37,
+   "summary": "The month-end close follows a set order: clear every bank feed, reconcile every bank, card and loan account, review the A/R and A/P aging, post adjusting entries (accruals, prepaid expense amortization, depreciation as provided by the CPA, payroll accruals), review the P&L and balance sheet for oddities, send the close package to the CPA, and set a closing date once she approves.",
+   "keyPoints": [
+    "Clear feeds and reconcile every bank, card and loan account first",
+    "Review A/R and A/P aging",
+    "Adjusting entries: accruals, prepaids, CPA's depreciation, payroll accruals",
+    "Review the P&L, send the close package, close the books with a closing date"
+   ]
+  },
+  {
+   "title": "Wrap-Up",
+   "start": 38,
+   "end": 40,
+   "summary": "Review of Day 4: reconciliations that tie to $0.00, payroll from gross to net and its liabilities, sales tax as a liability, and the month-end close in order, ending with a closing date set only after the CPA approves.",
+   "keyPoints": [
+    "Adjusted bank balance = adjusted book balance, to the penny",
+    "Withholdings and sales tax are liabilities, not income or expense",
+    "Close in order and lock the period only with CPA approval"
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Bank reconciliation",
+   "definition": "A monthly comparison of the bank statement balance with the book balance that explains every difference, so that the adjusted bank balance equals the adjusted book balance to the penny."
+  },
+  {
+   "term": "Statement balance",
+   "definition": "The ending balance the bank or card issuer reports on the statement date. In QuickBooks Online it is entered as the reconciliation's ending balance."
+  },
+  {
+   "term": "Book balance",
+   "definition": "The balance QuickBooks shows for the same account on the same date. It is adjusted for items the bank has recorded but the books have not, such as fees, interest and errors."
+  },
+  {
+   "term": "Outstanding check",
+   "definition": "A check or payment recorded in the books that has not yet cleared the bank. It is subtracted from the statement balance."
+  },
+  {
+   "term": "Deposit in transit",
+   "definition": "A deposit recorded in the books that the bank has not yet posted, usually one made on the last day of the month. It is added to the statement balance."
+  },
+  {
+   "term": "Reconciliation discrepancy adjustment",
+   "definition": "An entry QuickBooks offers to post when a reconciliation is finished with a difference. It hides the real error and is never accepted without the CPA's written approval."
+  },
+  {
+   "term": "Cleared / reconciled status",
+   "definition": "In a QuickBooks register, C marks an item ticked as cleared and R marks one included in a finished reconciliation. Reconciled items are not edited or un-reconciled without the CPA's approval."
+  },
+  {
+   "term": "Form W-4 / Form I-9",
+   "definition": "New-hire forms. The W-4 sets federal income tax withholding (California adds the DE 4); the I-9 verifies identity and authorization to work in the United States."
+  },
+  {
+   "term": "Gross pay / net pay",
+   "definition": "Gross pay is total earnings before deductions. Net pay is gross pay minus Social Security, Medicare, income tax withholding and other deductions: the amount the employee receives."
+  },
+  {
+   "term": "FICA",
+   "definition": "Social Security (6.2% each for employee and employer, up to the 2026 wage base of $184,500) and Medicare (1.45% each, no cap, plus 0.9% Additional Medicare withheld from the employee on wages over $200,000)."
+  },
+  {
+   "term": "FUTA",
+   "definition": "The federal unemployment tax, paid by the employer only: 6.0% on the first $7,000 of each employee's wages, usually 0.6% after the state credit. Reported annually on Form 940."
+  },
+  {
+   "term": "Form 941 / Form 940 / Form W-2",
+   "definition": "Form 941 is the quarterly federal payroll return (due Apr 30, Jul 31, Oct 31, Jan 31); Form 940 reports FUTA annually by Jan 31; W-2s go to employees and the SSA by Jan 31."
+  },
+  {
+   "term": "DE 9 / DE 9C",
+   "definition": "California's quarterly payroll reports to the Employment Development Department (EDD): the DE 9 reports state payroll taxes and the DE 9C lists each employee's wages and withholding."
+  },
+  {
+   "term": "Payroll liabilities",
+   "definition": "Other current liability accounts that hold taxes withheld from employees and employer taxes owed until they are paid. Payroll tax payments debit these accounts, not an expense."
+  },
+  {
+   "term": "Sales Tax Payable",
+   "definition": "The liability for sales tax collected from customers and owed to the state (in California, the CDTFA). Sales tax collected is never income."
+  },
+  {
+   "term": "Automated sales tax",
+   "definition": "The QuickBooks Online feature (Taxes → Sales tax) that calculates the sales tax rate from the customer's or store's address, once each product or service is marked taxable or non-taxable."
+  },
+  {
+   "term": "Adjusting entry",
+   "definition": "A journal entry made at month-end so that income and expenses land in the right period, such as an accrual, the amortization of a prepaid expense, depreciation provided by the CPA or a payroll accrual."
+  },
+  {
+   "term": "Prepaid expense",
+   "definition": "A cost paid in advance for future months, such as a 12-month insurance policy. It is recorded as an asset and moved to expense one month's share at a time."
+  },
+  {
+   "term": "Accrued expense",
+   "definition": "An expense incurred in the month but not yet billed or paid, recorded with a debit to expense and a credit to Accrued Liabilities, and reversed when the bill is entered."
+  },
+  {
+   "term": "Closing date",
+   "definition": "The date set under ⚙ → Account and settings → Advanced → Accounting → Close the books, with a password, that protects a finished period from changes. Set only after the CPA approves the close."
+  }
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "title": "Reconciliations, Payroll, Sales Tax & Month-End Close",
+   "text": "Prove the cash, pay the people, collect the tax, and close the month cleanly for the CPA.",
+   "notes": "Welcome to Day 4. Today we take everything you have recorded so far and prove it: we reconcile, we record payroll and sales tax correctly, and we close the month so Marisol can rely on the numbers."
+  },
+  {
+   "n": 2,
+   "title": "Today's Objective",
+   "text": "By the end of today you can:. Reconcile a bank or card account until the difference is $0.00; Diagnose a reconciliation that is off, without forcing it; Compute gross to net pay and record a provider's payroll; Set up, collect, file and pay sales tax in QuickBooks Online; Run the month-end close and hand a clean package to the CPA. You prepare and flag. Marisol Vance, CPA, makes every tax and accounting call.",
+   "notes": "These five skills are the heart of monthly bookkeeping work. Notice the note at the bottom: you do the preparation, and the CPA makes the judgment calls."
+  },
+  {
+   "n": 3,
+   "title": "Today's Agenda",
+   "text": "Bank reconciliation concepts; Reconciling in QuickBooks Online; Payroll basics; Payroll in QuickBooks Online; Sales tax; The month-end close; Wrap-up and key terms; Practice Lab: The Brennan File.",
+   "notes": "Six teaching sections, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale."
+  },
+  {
+   "n": 4,
+   "title": "Bank Reconciliation Concepts",
+   "text": "Section 1. Two balances, one truth: make the bank and the books agree.",
+   "notes": "Before we touch QuickBooks, let's understand what a reconciliation actually proves."
+  },
+  {
+   "n": 5,
+   "title": "Statement Balance vs. Book Balance",
+   "text": "Statement balance: what the bank says on the statement date; Book balance: what QuickBooks says for the same date; They rarely match: timing and unrecorded items differ; A reconciliation explains every difference, item by item; Reconcile every bank, card and loan account, every month. A reconciled account proves the books are complete and the cash is real.",
+   "notes": "The two balances almost never match on their own. Our job is not to make them match by force; it is to explain each difference with a real item."
+  },
+  {
+   "n": 6,
+   "title": "What Adjusts Each Side",
+   "text": "Ask: who doesn't know about this item yet?. Bank side: + Deposits in transit (recorded, not yet posted); − Outstanding checks (written, not yet cleared); ± Bank errors (bank must correct them). Book side: − Bank service fees; + Interest earned; − NSF (bounced) customer checks; ± Errors in QuickBooks entries. If the bank doesn't know yet, adjust the bank. If the books don't know yet, record it in the books.",
+   "notes": "A deposit in transit is something the books know about but the bank doesn't yet, so it adjusts the bank side. A service fee is something the bank knows about but the books don't, so we record it in QuickBooks."
+  },
+  {
+   "n": 7,
+   "title": "Worked Reconciliation: Oct 31",
+   "text": "Bank side | Amount | Book side | Amount. Statement balance | $18,450.00 | Book balance | $18,958.00. + Deposit in transit | $2,300.00 | − Service fee | ($25.00). − Check #1042 | ($640.00) | + Interest earned | $12.00. − Check #1045 | ($1,210.00) | − Check #1040 error | ($45.00). Adjusted bank | $18,900.00 | Adjusted book | $18,900.00. Check #1040 was entered as $460.00; the bank paid the correct $505.00. Both sides: $18,900.00.",
+   "notes": "Walk the bank side: 18,450 plus 2,300 minus 640 minus 1,210 is 18,900. Now the book side: 18,958 minus 25, plus 12, minus the 45 dollar entry error, is also 18,900. They agree, so the reconciliation is done."
+  },
+  {
+   "n": 8,
+   "title": "Reconciling in QuickBooks Online",
+   "text": "Section 2. Tick, compare, reach $0.00, save the report.",
+   "notes": "Now we do it in QuickBooks Online. Remember: menu names can vary by version, and the search bar finds any screen."
+  },
+  {
+   "n": 9,
+   "title": "Start a Reconciliation",
+   "text": "Path: ⚙ Settings → Reconcile. Reconcile an account: Account: Checking ...4417; Beginning balance (from QBO): $21,530.00; Ending date: 10/31/2026; Ending balance: $18,450.00; Service charge: $25.00; Expense account: Bank Service Charges; Interest earned: $12.00; Income account: Interest Earned. Copy the ending date and balance from the statement exactly. Then click Start reconciling.",
+   "notes": "Pick the account, then type the statement's ending date and ending balance. The beginning balance comes from last month's reconciliation; if it doesn't match the statement's opening balance, stop and investigate. Fees and interest can be entered right here.",
+   "qb": true
+  },
+  {
+   "n": 10,
+   "title": "Tick Cleared Items to $0.00",
+   "text": "Path: Reconcile → Start reconciling. 1. Confirm the beginning balance equals the statement's opening balance. 2. Tick each payment and deposit that appears on the statement. 3. Match amounts exactly; leave outstanding checks and deposits in transit unticked. 4. Watch the Difference box: it must reach $0.00. 5. Click Finish now, then view and save the reconciliation report. 6. Stuck? Save for later and investigate. Never force it.",
+   "notes": "Work down the statement, not down QuickBooks. Tick only what the bank shows. When the difference is exactly zero, finish and save the report to the client's close folder.",
+   "qb": true
+  },
+  {
+   "n": 11,
+   "title": "Never Force a Reconciliation",
+   "text": "If the difference isn't $0.00, don't let QuickBooks post an adjustment entry, and don't change the ending balance to fit. A forced adjustment hides an error in Reconciliation Discrepancies. Only Marisol may approve an adjustment, in writing. Don't un-reconcile past months to make this one work.",
+   "notes": "QuickBooks will offer to add an adjustment when you click Finish with a difference. Say no. That entry buries the real problem, and the CPA has to dig it out at year-end.",
+   "qb": true
+  },
+  {
+   "n": 12,
+   "title": "When the Difference Isn't $0",
+   "text": "Clue | Likely cause | Check. Equals one item | Item missed or ticked twice | Statement line by line. Twice one item | Entered with wrong sign | Deposits vs. payments. Divisible by 9 | Transposed digits (45 vs. 54) | Amounts of ticked items. Beginning balance off | A reconciled item changed | History / change report. Fee or interest size | Not entered yet | Statement charges. Find the cause, fix the real transaction, and the difference closes on its own.",
+   "notes": "These clues solve most reconciliations. A difference divisible by nine usually means two digits were swapped. A difference equal to twice an item usually means it was entered as a deposit instead of a payment.",
+   "qb": true
+  },
+  {
+   "n": 13,
+   "title": "Reports and Reconciled Items",
+   "text": "Path: ⚙ Settings → Reconcile → History by account. 1. Pick the account and period; open each month's reconciliation report. 2. Save the report as a PDF in the client's close folder. 3. In the register: R = reconciled, C = cleared, blank = not yet cleared. 4. Found an error in a reconciled item? Don't edit, delete or un-reconcile it. 5. Document it and ask Marisol; she decides the fix, often an entry in the open month.",
+   "notes": "The reconciliation report is evidence: it lists what cleared and what was outstanding. If you discover that a reconciled transaction is wrong, editing it changes a prior month's proven balance, so document it and take it to Marisol.",
+   "qb": true
+  },
+  {
+   "n": 14,
+   "title": "Reconciling a Credit Card",
+   "text": "Path: ⚙ Settings → Reconcile → choose the card. 1. Use the card statement's closing date, not the calendar month-end. 2. Enter the statement's new balance as the ending balance. 3. Tick charges, refunds and payments shown on the statement. 4. Card payments are transfers from checking, not expenses. 5. Difference $0.00 → Finish now; save the report.",
+   "notes": "A credit card reconciles just like a bank account, but on the card's closing date, which might be the 25th. A payment to the card is a transfer between two balance sheet accounts, never an expense.",
+   "qb": true
+  },
+  {
+   "n": 15,
+   "title": "Payroll Basics",
+   "text": "Section 3. From gross pay to net pay, and every form in between.",
+   "notes": "Payroll is where mistakes cost real money in penalties, so we learn the logic carefully. Rates and forms change: Marisol always confirms."
+  },
+  {
+   "n": 16,
+   "title": "New Hire Paperwork",
+   "text": "Collect both before the first payroll. Form W-4: Employee's federal withholding choices; Drives federal income tax withheld; California adds its own DE 4; Kept by the employer, not sent to IRS. Form I-9: Verifies identity and work authorization; Section 1: employee, by day one; Section 2: employer, within 3 business days; Kept on file; never in QuickBooks. These hold Social Security numbers: store them securely, never in email.",
+   "notes": "The W-4 tells payroll how much federal income tax to withhold. The I-9 proves the employee may legally work in the US. Both contain sensitive data, so they go into the client's secure storage, not your inbox."
+  },
+  {
+   "n": 17,
+   "title": "Gross to Net: A Worked Example",
+   "text": "Biweekly paycheck: 80 hours × $25.00. Line | Rate | Amount. Gross pay | — | $2,000.00. Social Security | 6.2% | ($124.00). Medicare | 1.45% | ($29.00). Federal income tax (example) | Per W-4 | ($160.00). State withholding (example) | Per DE 4 | ($55.00). Net pay | — | $1,632.00.",
+   "notes": "Gross pay is 2,000. Social Security is 6.2 percent, 124 dollars; Medicare is 1.45 percent, 29 dollars. Income tax withholding comes from the W-4 and the payroll tables; here we use example figures. Net pay is 1,632 dollars."
+  },
+  {
+   "n": 18,
+   "title": "Employer Payroll Taxes",
+   "text": "Paid by the employer on top of gross pay (2026):. Tax | Rate | Wage base. Social Security match | 6.2% | First $184,500. Medicare match | 1.45% | No cap. FUTA | 6.0% (0.6% net) | First $7,000. CA UI and ETT | Set by EDD | First $7,000. Addl. Medicare (employee) | 0.9% | Over $200,000. On the $2,000 check: $124.00 + $29.00 + $12.00 FUTA, plus CA UI and ETT.",
+   "notes": "The employer matches Social Security and Medicare, and alone pays FUTA and state unemployment. FUTA is 6 percent on the first 7,000 dollars, usually 0.6 percent after the state credit. Additional Medicare is withheld from the employee only, on wages over 200,000."
+  },
+  {
+   "n": 19,
+   "title": "Payroll Forms and Deadlines",
+   "text": "Form | What it reports | Due. Form 941 | Federal withholding, SS, Medicare | Apr 30, Jul 31, Oct 31, Jan 31. Form 940 | Annual FUTA | Jan 31. Form W-2 / W-3 | Wages to employee and SSA | Jan 31. DE 9 and DE 9C (CA) | State payroll taxes and wages | Month after quarter end. Tax deposits run on their own schedule. Keep employment tax records at least 4 years.",
+   "notes": "Form 941 is due the last day of the month after each quarter. Form 940 and the W-2s are due January 31. In California the EDD gets the DE 9 and DE 9C each quarter. Marisol confirms every deadline."
+  },
+  {
+   "n": 20,
+   "title": "Payroll in QuickBooks Online",
+   "text": "Section 4. Add employees, run payroll, pay the liabilities, or record an outside provider.",
+   "notes": "Some clients run payroll inside QuickBooks; others use an outside provider. You need both workflows."
+  },
+  {
+   "n": 21,
+   "title": "Add an Employee",
+   "text": "Path: Payroll → Employees → Add an employee. New employee: Name: Dana Whitfield; Hire date: 11/02/2026; Pay type: Hourly · $25.00/hr; Pay schedule: Every other Friday; Federal W-4: Single · no adjustments; California DE 4: Single · 1 allowance; Payment method: Direct deposit ...7731; Work location: Glendale, CA. Enter withholding exactly as the signed W-4 and DE 4 say. Never guess.",
+   "notes": "Every field here comes from a signed document: the offer letter, the W-4, the DE 4 and the direct deposit form. If something is missing, ask the client for the form rather than guessing.",
+   "qb": true
+  },
+  {
+   "n": 22,
+   "title": "Run Payroll",
+   "text": "Path: Payroll → Employees → Run payroll. 1. Choose the bank account, pay period and pay date. 2. Enter hours for hourly staff; check salaried amounts. 3. Preview payroll: review gross, taxes and net for each person. 4. Get the client's written approval before you submit. 5. Submit; save the payroll summary for the file.",
+   "notes": "Running payroll moves money, so you never submit without written approval. Preview carefully: a wrong hourly entry becomes a wrong paycheck.",
+   "qb": true
+  },
+  {
+   "n": 23,
+   "title": "Payroll Liability Accounts",
+   "text": "Money withheld or owed, held until it is paid:. Account | Type | Holds. Federal Taxes (941) | Liability | FIT, SS, Medicare (both shares). Federal Unemployment (940) | Liability | FUTA owed. CA PIT / SDI | Liability | State tax withheld from pay. CA UI / ETT | Liability | Employer state unemployment. Payroll Expenses: Wages | Expense | Gross pay. Payroll Expenses: Taxes | Expense | Employer taxes only.",
+   "notes": "Withholdings are not the business's money; they are owed to the government, so they sit in liability accounts. Only the employer's share of taxes is an expense, along with gross wages."
+  },
+  {
+   "n": 24,
+   "title": "Pay Payroll Liabilities",
+   "text": "Path: Payroll → Payroll tax (or Taxes → Payroll tax). 1. Review the upcoming tax payments and their due dates. 2. Tie each amount to its payroll liability balance. 3. With written approval, create or record the payment. 4. Payments debit the liability, never an expense account. 5. Filings (941, DE 9): QuickBooks files if set up; otherwise Marisol.",
+   "notes": "Paying a liability clears the balance that payroll built up. If you categorize a tax payment to an expense, you double count the expense and the liability never clears.",
+   "qb": true
+  },
+  {
+   "n": 25,
+   "title": "Recording a Provider's Payroll",
+   "text": "Journal entry 10/31/2026: Payroll Expenses: Wages Dr $8,000.00; Payroll Expenses: Taxes Dr $700.00; Checking (net pay) Cr $6,428.00; Payroll Liabilities Cr $2,272.00. Memo: Provider summary: gross $8,000; withheld $1,572; employer taxes $700; net $6,428. Match the bank's tax debit to Payroll Liabilities, not to expense.",
+   "notes": "From the provider's summary: wages expense is the gross, 8,000. Payroll tax expense is the employer share, 700. Net pay comes out of checking. The withholdings of 1,572 plus the employer's 700 equal the 2,272 liability, which clears when the provider pulls the tax payment."
+  },
+  {
+   "n": 26,
+   "title": "Sales Tax",
+   "text": "Section 5. Collect it, hold it, file it, pay it. It was never income.",
+   "notes": "Sales tax trips up many small businesses because the cash lands in their bank account. It belongs to the state from the moment it is collected."
+  },
+  {
+   "n": 27,
+   "title": "Sales Tax Is a Liability",
+   "text": "Sales tax you collect belongs to the state. It goes to Sales Tax Payable, never to income. CA base rate 7.25%; local district taxes add to it. Always check the current rate in the CDTFA lookup. Rates in this course are examples only.",
+   "notes": "California's statewide base rate is 7.25 percent, and local districts add more depending on the delivery address. Never quote a city's rate from memory; check the CDTFA lookup, and treat every rate in our examples as an example."
+  },
+  {
+   "n": 28,
+   "title": "Set Up Automated Sales Tax",
+   "text": "Path: Taxes → Sales tax → Set up sales tax. 1. Confirm the business address QuickBooks uses. 2. Add the agency (California CDTFA) and the filing frequency on the permit. 3. Turn on automated sales tax: rates come from the customer's address. 4. Mark each product and service taxable or non-taxable. 5. Exempt customers (resale certificate on file): only as Marisol directs.",
+   "notes": "Automated sales tax looks up the rate from the customer's ship-to or the store address, so the addresses must be right. Your main job is making sure each item's taxable setting is correct.",
+   "qb": true
+  },
+  {
+   "n": 29,
+   "title": "Taxable vs. Non-Taxable",
+   "text": "California, general rule (the CPA confirms edge cases):. Item | Generally | Why. Merchandise sold | Taxable | Tangible goods. Parts used in a repair | Taxable | Goods transferred. Repair labor, separately stated | Non-taxable | A service. Sale for resale (certificate) | Exempt | Buyer collects later. Shipping | It depends | Ask Marisol. Example: $300.00 goods + $80.00 labor at a 9.5% example rate = $28.50 tax.",
+   "notes": "Goods are taxable, including the parts used in a repair. Labor is generally not taxable when it is separately stated on the invoice. Anything unusual, like shipping or exempt customers, goes to Marisol."
+  },
+  {
+   "n": 30,
+   "title": "A Mixed Sale, Recorded",
+   "text": "Journal entry 10/14/2026: Payments to deposit Dr $408.50; Sales: Merchandise Cr $300.00; Repair Labor Income Cr $80.00; Sales Tax Payable Cr $28.50. Memo: Sales receipt: goods $300 taxable; labor $80 non-taxable; 9.5% example rate. Tax is charged only on the taxable $300.00: $300.00 × 9.5% = $28.50.",
+   "notes": "QuickBooks builds this entry for you from the sales receipt. Income is 380 dollars. The 28.50 of tax is a liability. Payments to deposit is QuickBooks' new name for Undeposited Funds."
+  },
+  {
+   "n": 31,
+   "title": "File and Pay the Return",
+   "text": "Path: Taxes → Sales tax → View return. 1. Open the return due; check the period dates. 2. Tie the return to the Sales Tax Payable balance and liability report. 3. Send it to Marisol; adjustments only with her approval. 4. An authorized person files with the CDTFA; you never file. 5. Record payment in QuickBooks from the right bank account.",
+   "notes": "Use Record payment on the sales tax screen so the liability clears. If someone pays the tax through an expense or a check to a random account, the liability stays on the books and the expense is overstated.",
+   "qb": true
+  },
+  {
+   "n": 32,
+   "title": "The Month-End Close",
+   "text": "Section 6. Clear, reconcile, adjust, review, hand off, lock.",
+   "notes": "Everything today comes together in the close. Order matters: you can't review a P&L built on unreconciled cash."
+  },
+  {
+   "n": 33,
+   "title": "The Month-End Close Checklist",
+   "text": "1. Clear every bank feed: For review = 0. 2. Reconcile every bank, credit card and loan account. 3. Review A/R and A/P aging; flag old or odd items. 4. Post adjusting entries: accruals, prepaids, payroll accruals, CPA's depreciation. 5. Review the P&L and balance sheet for oddities. 6. Send the close package to Marisol; close the books after she approves.",
+   "notes": "Follow this order every month. Depreciation is a number Marisol gives you; you post it, you don't compute it. Closing the books is always the last step."
+  },
+  {
+   "n": 34,
+   "title": "Adjusting Entry: Prepaid Insurance",
+   "text": "Journal entry 10/31/2026: Insurance Expense Dr $200.00; Prepaid Insurance Cr $200.00. Memo: 12-month policy paid 1/1/2026 for $2,400 → $200 per month. Prepaid is an asset; each month moves one month's share to expense.",
+   "notes": "When the client paid 2,400 dollars up front, it went to Prepaid Insurance, an asset. Each month we expense one twelfth, 200 dollars, so the cost lands in the months that benefit. A recurring journal entry can handle this."
+  },
+  {
+   "n": 35,
+   "title": "Adjusting Entry: Accrued Expense",
+   "text": "Journal entry 10/31/2026: Utilities Expense Dr $380.00; Accrued Liabilities Cr $380.00. Memo: October electric service; bill arrives Nov 8. Reverse on 11/1. Accrual basis: the expense belongs to the month the service was used.",
+   "notes": "October's electricity was used in October, but the bill comes in November. On the accrual basis, we record the expense in October with a liability, and reverse it when the bill is entered. Marisol decides which accruals a client needs."
+  },
+  {
+   "n": 36,
+   "title": "Review and Send the Package",
+   "text": "Path: Reports → search the report name. 1. A/R aging summary: flag invoices over 60 days. 2. A/P aging summary: confirm each open bill is real and due. 3. P&L by month: look for spikes, negatives, missing months. 4. Uncategorized income, expense and asset accounts: $0.00. 5. Save the reports and reconciliation reports as PDFs. 6. Email the package to Marisol with your open questions.",
+   "notes": "The close package is your proof of work: reconciliation reports, aging reports, the P&L and balance sheet, and a short list of questions. Marisol reviews it before the period is locked.",
+   "qb": true
+  },
+  {
+   "n": 37,
+   "title": "Close the Books",
+   "text": "Path: ⚙ → Account and settings → Advanced → Accounting. 1. Only after Marisol approves the close. 2. Turn on Close the books; closing date 10/31/2026. 3. Choose: allow changes only after a warning and password. 4. Marisol holds the password. 5. The Audit log shows any later change to a closed period.",
+   "notes": "The closing date protects reported numbers. Never change a closed period without Marisol's approval, even if the client asks.",
+   "qb": true
+  },
+  {
+   "n": 38,
+   "title": "Wrap-Up",
+   "text": "Wrap-Up. Prove it, record it, close it.",
+   "notes": "Let's pull the day together before the Practice Lab."
+  },
+  {
+   "n": 39,
+   "title": "Recap and What's Next",
+   "text": "Today: Reconcile to $0.00, never force; Gross − withholdings = net pay; Taxes withheld are liabilities; Sales tax collected is a liability; Close in order; lock with approval. Next: Day 5: Reconciliation, applied to trust money; Law-firm client trust accounts (IOLTA); The three-way reconciliation; Practice Lab now: The Brennan File.",
+   "notes": "Today's reconciliation skills carry straight into Day 5, where we apply them to law-firm trust accounts. First, the Brennan File."
+  },
+  {
+   "n": 40,
+   "title": "Key Terms",
+   "text": "Outstanding check: A check recorded in the books that has not yet cleared the bank. Deposit in transit: A deposit recorded in the books that the bank has not yet posted. Net pay: Gross pay minus taxes withheld and other deductions. Sales Tax Payable: The liability for sales tax collected and owed to the state. Closing date: The date through which QuickBooks locks the books against changes.",
+   "notes": "Five terms to own today. The full glossary is in your course materials."
+  }
+ ],
+ "updates": [],
+ "practiceLab": {
+  "title": "Practice Lab: The Brennan File",
+  "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "caseFile": {
+   "client": "Owen Brennan, owner of Brennan Trail Outfitters, Inc. (an S corporation), Glendale, California",
+   "matter": "November 2026 month-end close: bank and credit card reconciliations, payroll from an outside provider, sales tax and the close package for Marisol Vance, CPA",
+   "summary": "Brennan Trail Outfitters, Inc. is an outdoor gear shop at 1418 Verdugo Canyon Road, Glendale, CA 91208, owned by Owen Brennan, 46, who formed the business as an S corporation in 2019. The shop sells tents, packs, footwear and camping gear (taxable retail sales) and runs a small repair bench that fixes tents, stoves and packs; repair labor is billed separately and is not taxable, but the parts used in a repair are. Brennan has 4 employees on a semi-monthly payroll run by an outside provider, Pinecrest Payroll Services, which debits the business checking account for net pay, for a tax impound and for its fee. The books are kept in QuickBooks Online on the accrual basis, with automated sales tax turned on and a CDTFA seller's permit filed quarterly. The bank is Verdugo Community Bank (business checking ending 2281, and a business Visa card ending 6630 that closes on the 25th). Owen is busy with the holiday season, answers texts at (818) 555-0163 and owen@brennantrail.example.com, and tends to want things 'just done.' Brightline Bookkeeping Partners keeps his books each month; the supervising accountant is Marisol Vance, CPA (she/her). Today is Thursday, December 3, 2026, and you are closing November 2026. You prepare the reconciliations, entries and reports and flag questions; Marisol makes every tax, accounting-policy and judgment call. You never give Owen tax advice, never file a return, never move money without written approval and never change a closed period without Marisol's approval."
+  },
+  "activities": [
+   {
+    "id": "d4a1",
+    "title": "Reconciling November Checking",
+    "minutes": 10,
+    "slideRefs": [
+     5,
+     6,
+     7,
+     9,
+     10
+    ],
+    "brief": "Marisol wants the November reconciliation of business checking (ending 2281) done first. Compare the bank statement with the QuickBooks register, sort the reconciling items onto the right side, and confirm the adjusted balances agree before you reconcile in QuickBooks Online.",
+    "exhibits": [
+     {
+      "label": "Exhibit 1 - Bank statement summary",
+      "content": "VERDUGO COMMUNITY BANK - BUSINESS CHECKING ...2281\nBrennan Trail Outfitters, Inc.\nStatement period: 11/01/2026 - 11/30/2026\n\nBeginning balance 10/31/2026 ............ $38,402.65\nDeposits and other credits ............... $61,240.30\nChecks and other debits .................. $56,826.55\nEnding balance 11/30/2026 ................ $42,816.40\n\nSelected items:\n11/09 Check #2207 ........................ $912.40\n11/17 Check #2209 ........................ $1,118.00\n11/24 Check #2210 ........................ $640.00\n11/30 Interest earned .................... $4.10\n11/30 Monthly service fee ................ $30.00\n\n(Deposits and other credits include the $4.10 interest; checks and other debits include the $30.00 fee.)"
+     },
+     {
+      "label": "Exhibit 2 - QuickBooks register: items not on the statement",
+      "content": "QUICKBOOKS ONLINE - Checking ...2281 - register as of 11/30/2026\nLast reconciled: 10/31/2026 (ending balance $38,402.65)\n\nItems recorded in QuickBooks that do NOT appear on the November statement:\n11/20 Check #2208  Sierra Pack Supply (inventory) ....... $1,450.00\n11/27 Check #2211  Foothill Print & Sign (flyers) ....... $386.20\n11/28 Check #2212  Verdugo Plaza Properties (Dec rent) .. $2,075.00\n11/30 Deposit      Store cash and checks, night drop .... $3,184.75\n\nNot yet recorded in QuickBooks: the 11/30 interest ($4.10) and the 11/30 service fee ($30.00).\n\nQuickBooks book balance 11/30/2026: $42,115.85\nAll other November items match the statement exactly."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "multi",
+      "prompt": "Which of these items adjust the BANK side of the November reconciliation? Select ALL that apply.",
+      "options": [
+       "The $3,184.75 night-drop deposit of 11/30",
+       "Check #2208 for $1,450.00",
+       "The $30.00 monthly service fee",
+       "The $4.10 interest earned",
+       "Check #2211 for $386.20",
+       "Check #2207 for $912.40"
+      ],
+      "answer": [
+       0,
+       1,
+       4
+      ],
+      "explanation": "Items the books know about but the bank does not yet adjust the bank side: the deposit in transit ($3,184.75) is added, and outstanding checks #2208 and #2211 (and #2212) are subtracted. The fee and interest are known to the bank but not yet to the books, so they adjust the book side. Check #2207 cleared the bank in November, so it is not a reconciling item.",
+      "slideRef": 6
+     },
+     {
+      "type": "mc",
+      "prompt": "What is the adjusted bank balance at November 30, 2026?",
+      "options": [
+       "$49,912.35",
+       "$42,089.95",
+       "$43,542.85",
+       "$42,064.05"
+      ],
+      "answer": 1,
+      "explanation": "Statement balance $42,816.40 + deposit in transit $3,184.75 = $46,001.15, minus outstanding checks $1,450.00 + $386.20 + $2,075.00 = $3,911.20, gives $42,089.95. The fee and interest are book-side items and do not belong in this calculation.",
+      "slideRef": 7
+     },
+     {
+      "type": "mc",
+      "prompt": "What is the adjusted book balance, and how do you handle the $30.00 fee and $4.10 interest?",
+      "options": [
+       "$42,141.75: add the fee and subtract the interest in QuickBooks",
+       "$42,115.85: the fee and interest belong on the bank side, so the book balance does not change",
+       "$42,089.95: enter the $30.00 service charge and $4.10 interest earned on the Reconcile screen (or record them), so the books match the adjusted bank balance",
+       "$42,081.75: subtract both the fee and the interest from the book balance"
+      ],
+      "answer": 2,
+      "explanation": "Book balance $42,115.85 − $30.00 service fee + $4.10 interest = $42,089.95, which agrees with the adjusted bank balance. In QuickBooks Online you can enter the service charge and interest earned on the Reconcile screen, with their expense and income accounts.",
+      "slideRef": 9
+     },
+     {
+      "type": "order",
+      "prompt": "Put the steps for reconciling checking ...2281 in QuickBooks Online in the correct order.",
+      "items": [
+       "Open ⚙ Settings → Reconcile and choose Checking ...2281",
+       "Enter the ending date 11/30/2026 and the ending balance $42,816.40 from the statement",
+       "Enter the $30.00 service charge and the $4.10 interest earned, then click Start reconciling",
+       "Tick each item that appears on the statement, leaving checks #2208, #2211, #2212 and the 11/30 deposit unticked",
+       "Confirm the Difference is $0.00, click Finish now and save the reconciliation report to the close folder"
+      ],
+      "explanation": "Start from ⚙ → Reconcile, copy the statement's ending date and balance exactly, add fees and interest, tick only what cleared, and finish only when the difference is exactly $0.00, saving the report as evidence for the close package.",
+      "slideRef": 10
+     }
+    ]
+   },
+   {
+    "id": "d4a2",
+    "title": "The Card Reconciliation That Won't Tie",
+    "minutes": 10,
+    "slideRefs": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "brief": "Owen started the Visa ...6630 reconciliation himself last night and stopped with a difference. Diagnose it from the clues, fix the real error, and answer Owen. Remember that reconciled periods and adjustment entries are Marisol's call.",
+    "exhibits": [
+     {
+      "label": "Exhibit 3 - Reconcile screen (saved for later)",
+      "content": "QUICKBOOKS ONLINE - Reconcile: Business Visa ...6630\nStatement ending date: 11/25/2026\nStatement ending balance: $4,286.90\nBeginning balance: $3,912.55 (matches the statement's previous balance)\n\nCleared balance: $4,349.90\nDifference: -$63.00\n\nSaved for later by Owen Brennan, 12/02/2026 10:41 p.m."
+     },
+     {
+      "label": "Exhibit 4 - Statement lines vs. ticked QuickBooks items (selected)",
+      "content": "STATEMENT (Visa ...6630)               QUICKBOOKS (ticked)\n11/03 Trailhead Fuel Stop   $47.15     11/03 Trailhead Fuel Stop   $47.15\n11/09 Canyon Shipping Co.   $214.00    11/09 Canyon Shipping Co.   $214.00\n11/14 Glendale Hardware     $18.40     11/14 Glendale Hardware     $81.40\n11/18 Summit Web Hosting    $36.00     11/18 Summit Web Hosting    $36.00\n11/20 Payment - thank you  ($1,500.00) 11/20 Transfer from checking ($1,500.00)\n\nReceipt on file, Glendale Hardware, 11/14/2026: tent stakes and cord for repair bench, total $18.40.\n\nAlso noticed: an October charge, 10/19 Mesa Camp Supply, $129.00, is marked R (reconciled in October). The October statement shows it as $192.00."
+     },
+     {
+      "label": "Exhibit 5 - Text from Owen",
+      "content": "From: Owen Brennan, (818) 555-0163\n12/03/2026 7:52 a.m.\n\n\"Card rec is off by 63 bucks. Just hit Finish and let QuickBooks add the adjustment, it's only $63. And while you're in there, un-reconcile October and fix that Mesa Camp thing too, thanks!\""
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "The difference is $63.00. What does that amount suggest you look for first?",
+      "options": [
+       "A transposition: $63.00 is divisible by 9, so look for a ticked item with two digits swapped",
+       "A missing annual card fee, because card differences are usually fees",
+       "A payment entered with the wrong sign, because $63.00 is twice an item",
+       "A changed reconciled item, because the beginning balance is off"
+      ],
+      "answer": 0,
+      "explanation": "A difference divisible by 9 usually means transposed digits. The beginning balance matches the statement, so a changed reconciled item is not the cause of this difference, and no $31.50 item exists to suggest a wrong sign.",
+      "slideRef": 12
+     },
+     {
+      "type": "mc",
+      "prompt": "Which ticked item causes the -$63.00 difference?",
+      "options": [
+       "11/09 Canyon Shipping Co., $214.00",
+       "11/20 Transfer from checking, $1,500.00",
+       "11/18 Summit Web Hosting, $36.00",
+       "11/14 Glendale Hardware, entered as $81.40 instead of $18.40"
+      ],
+      "answer": 3,
+      "explanation": "QuickBooks has $81.40 where the statement and the receipt show $18.40: $81.40 − $18.40 = $63.00, so the cleared balance ($4,349.90) is $63.00 higher than the statement ($4,286.90). Correcting the November transaction to $18.40 brings the difference to $0.00.",
+      "slideRef": 12
+     },
+     {
+      "type": "multi",
+      "prompt": "Which actions are appropriate for finishing the November card reconciliation? Select ALL that apply.",
+      "options": [
+       "Correct the 11/14 Glendale Hardware charge to $18.40, supported by the receipt",
+       "Confirm the difference is exactly $0.00 before clicking Finish now",
+       "Click Finish now and let QuickBooks post a $63.00 adjustment, as Owen asked",
+       "Change the statement ending balance to $4,349.90 so it matches",
+       "Save the reconciliation report to the November close folder",
+       "Un-reconcile October so everything can be redone at once"
+      ],
+      "answer": [
+       0,
+       1,
+       4
+      ],
+      "explanation": "Fix the real transaction (an open November item, supported by the receipt), finish only at $0.00 and save the report. A forced adjustment entry hides the error, changing the statement balance falsifies the reconciliation, and un-reconciling a prior month is never done casually or without Marisol.",
+      "slideRef": 11
+     },
+     {
+      "type": "mc",
+      "prompt": "What do you do about the October Mesa Camp Supply charge ($129.00 in QuickBooks, $192.00 on the October statement), which is marked R?",
+      "options": [
+       "Un-reconcile October and edit the charge to $192.00, as Owen asked",
+       "Delete the October charge and re-enter it in November",
+       "Leave it alone and say nothing, since October is already reconciled",
+       "Don't edit or un-reconcile it; document it and ask Marisol how to correct it, often with an entry in the open month"
+      ],
+      "answer": 3,
+      "explanation": "Editing a reconciled transaction changes a prior month's proven balance and breaks the next beginning balance. You document the error (it is also a $63 transposition) and take it to Marisol, who decides the fix. The client's request does not authorize changing a reconciled or closed period.",
+      "slideRef": 13
+     }
+    ]
+   },
+   {
+    "id": "d4a3",
+    "title": "Payroll from Pinecrest",
+    "minutes": 10,
+    "slideRefs": [
+     17,
+     18,
+     23,
+     25
+    ],
+    "brief": "Pinecrest Payroll Services ran the 11/30 payroll. Check one employee's gross-to-net, then record the payroll in QuickBooks with a journal entry from the provider's summary and decide how to categorize the bank feed lines.",
+    "exhibits": [
+     {
+      "label": "Exhibit 6 - Pay stub detail (Pinecrest)",
+      "content": "PINECREST PAYROLL SERVICES - EARNINGS STATEMENT\nEmployer: Brennan Trail Outfitters, Inc.\nEmployee: Maya Ortiz, store lead\nPay period: 11/16/2026 - 11/30/2026   Pay date: 11/30/2026\n\nHours: 80.00 x $24.00\nSocial Security: 6.2%\nMedicare: 1.45%\nFederal income tax withheld (per W-4): $142.00\nCA income tax withheld (per DE 4): $36.00\nCA SDI withheld: $24.96\nNo other deductions."
+     },
+     {
+      "label": "Exhibit 7 - Payroll summary and bank feed",
+      "content": "PINECREST PAYROLL SERVICES - PAYROLL SUMMARY, PAY DATE 11/30/2026 (4 employees)\n\nGross wages ................................ $10,000.00\nEmployee withholdings:\n  Social Security (6.2%) ................... $620.00\n  Medicare (1.45%) ......................... $145.00\n  Federal income tax ....................... $980.00\n  CA income tax ............................ $310.00\n  CA SDI ................................... $130.00\nNet pay (direct deposit) ................... $7,815.00\n\nEmployer taxes:\n  Social Security (6.2%) ................... $620.00\n  Medicare (1.45%) ......................... $145.00\n  FUTA (one employee still under $7,000) .... $12.00\n  CA UI and ETT ............................ $70.00\n\nBANK FEED - Checking ...2281, 12/01/2026\n11/30 PINECREST PAYROLL NET PAY ........ -$7,815.00\n11/30 PINECREST PAYROLL TAX IMPOUND .... -$3,032.00\n11/30 PINECREST PAYROLL FEE ............ -$65.00"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "What is Maya Ortiz's net pay for the 11/30 paycheck?",
+      "options": [
+       "$1,717.04",
+       "$1,773.12",
+       "$1,570.16",
+       "$1,423.28"
+      ],
+      "answer": 2,
+      "explanation": "Gross pay 80 × $24.00 = $1,920.00. Social Security 6.2% = $119.04; Medicare 1.45% = $27.84; federal $142.00; CA income tax $36.00; CA SDI $24.96. Total withholdings $349.84, so net pay = $1,920.00 − $349.84 = $1,570.16.",
+      "slideRef": 17
+     },
+     {
+      "type": "mc",
+      "prompt": "What is the employer's payroll tax expense for the 11/30 payroll?",
+      "options": [
+       "$847.00",
+       "$765.00",
+       "$3,032.00",
+       "$1,612.00"
+      ],
+      "answer": 0,
+      "explanation": "Employer taxes are the employer's own Social Security ($620.00), Medicare ($145.00), FUTA ($12.00) and CA UI and ETT ($70.00) = $847.00. The employee withholdings are not an employer expense; they are part of gross wages held as a liability.",
+      "slideRef": 18
+     },
+     {
+      "type": "multi",
+      "prompt": "Which lines belong in the journal entry recording the 11/30 Pinecrest payroll? Select ALL that apply.",
+      "options": [
+       "Debit Payroll Expenses: Wages $10,000.00",
+       "Debit Payroll Expenses: Taxes $847.00",
+       "Credit Checking ...2281 (net pay) $7,815.00",
+       "Credit Payroll Liabilities $3,032.00",
+       "Credit Payroll Expenses: Wages $2,185.00",
+       "Debit Payroll Liabilities $7,815.00"
+      ],
+      "answer": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "explanation": "Debits: wages $10,000.00 + employer taxes $847.00 = $10,847.00. Credits: net pay from checking $7,815.00 + payroll liabilities $3,032.00 (withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. Debits equal credits.",
+      "slideRef": 25
+     },
+     {
+      "type": "mc",
+      "prompt": "How should you handle the $3,032.00 PINECREST PAYROLL TAX IMPOUND line in the bank feed?",
+      "options": [
+       "Categorize it to Payroll Expenses: Taxes",
+       "Categorize it to Payroll Liabilities, clearing the liability the journal entry created",
+       "Exclude it, because the journal entry already recorded the payroll",
+       "Categorize it to Owner's draw until Owen explains it"
+      ],
+      "answer": 1,
+      "explanation": "The journal entry credited Payroll Liabilities $3,032.00. When Pinecrest pulls the taxes, the payment debits that liability, bringing it to zero. Categorizing it to expense would double count the taxes, and excluding it would leave the bank balance wrong. The $7,815.00 line is matched to the journal entry, and the $65.00 fee goes to a payroll service fee expense.",
+      "slideRef": 23
+     }
+    ]
+   },
+   {
+    "id": "d4a4",
+    "title": "Sales Tax on a Repair-Bench Sale",
+    "minutes": 10,
+    "slideRefs": [
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "brief": "A customer picked up a repaired tent and bought a sleeping pad. Check the sales receipt QuickBooks prepared, confirm what is taxable, and get ready for the quarterly return. The rate in this lab is an example only.",
+    "exhibits": [
+     {
+      "label": "Exhibit 8 - Draft sales receipt",
+      "content": "BRENNAN TRAIL OUTFITTERS - SALES RECEIPT #11-0482 (draft)\nDate: 11/21/2026   Customer: Priya Castellanos (walk-in, Glendale store)\nPaid by: debit card -> Payments to deposit\n\nSleeping pad, insulated ............ $129.00  Taxable\nReplacement tent poles (parts) ..... $71.00   Taxable\nTent repair labor (2 hrs) .......... $60.00   Non-taxable\n\nSales tax rate (EXAMPLE RATE FOR THIS LAB ONLY: 10.25%; the real rate comes from QuickBooks automated sales tax and the CDTFA lookup)"
+     },
+     {
+      "label": "Exhibit 9 - Email from Owen",
+      "content": "From: Owen Brennan\nTo: Bookkeeping Assistant\nDate: 12/02/2026\nRe: sales tax\n\nHey - two things. My accountant buddy says I should charge tax on repair labor too, so can you just flip the labor item to taxable? And the sales tax we collected is sitting in the bank, so that's our money until the return is due, right? Q4 return is due in January. Can you file it for me when it's ready?"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Using the example rate of 10.25%, how much sales tax belongs on receipt #11-0482?",
+      "options": [
+       "$26.65",
+       "$20.50",
+       "$20.00",
+       "$14.50"
+      ],
+      "answer": 1,
+      "explanation": "Only the taxable items are taxed: $129.00 + $71.00 = $200.00 × 10.25% = $20.50. The $60.00 of separately stated repair labor is not taxed ($26.65 would tax all $260.00; $14.50 uses only the 7.25% state base rate).",
+      "slideRef": 29
+     },
+     {
+      "type": "mc",
+      "prompt": "What is the total the customer pays, and how is the tax recorded?",
+      "options": [
+       "$280.50, with $20.50 credited to Sales Tax Payable",
+       "$280.50, with $20.50 credited to Sales: Merchandise",
+       "$260.00, because tax is recorded only when the return is filed",
+       "$286.65, with $26.65 credited to Sales Tax Payable"
+      ],
+      "answer": 0,
+      "explanation": "$200.00 goods + $60.00 labor + $20.50 tax = $280.50. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected is a liability, never income.",
+      "slideRef": 30
+     },
+     {
+      "type": "multi",
+      "prompt": "Which statements are correct responses to Owen's email? Select ALL that apply.",
+      "options": [
+       "The sales tax collected belongs to the state and stays in Sales Tax Payable until it is paid",
+       "You will switch the labor item to taxable today because Owen asked",
+       "Whether repair labor is taxable is a tax question for Marisol; in California separately stated repair labor is generally not taxable",
+       "You will file the Q4 return with the CDTFA yourself once it balances",
+       "You will prepare and review the return in QuickBooks and send it to Marisol; an authorized person files it",
+       "The tax collected can be counted as income until January"
+      ],
+      "answer": [
+       0,
+       2,
+       4
+      ],
+      "explanation": "Sales tax collected is a liability. Changing an item's taxable setting is a tax judgment that goes to Marisol (and the general California rule is that separately stated labor is not taxable while parts are). You prepare the return; you never file it for the client.",
+      "slideRef": 27
+     },
+     {
+      "type": "order",
+      "prompt": "Put the steps for the Q4 sales tax return in QuickBooks Online in the correct order.",
+      "items": [
+       "Taxes → Sales tax → open the Q4 2026 return and check the period dates",
+       "Tie the return to the Sales Tax Payable balance and the sales tax liability report",
+       "Send the return to Marisol for review; make adjustments only with her approval",
+       "An authorized person files the return and pays the CDTFA",
+       "Use Record payment in QuickBooks from checking ...2281 so the liability clears"
+      ],
+      "explanation": "Review and tie out the return, get the CPA's approval, let an authorized person file with the CDTFA, then record the payment through the sales tax screen so Sales Tax Payable is reduced rather than an expense being overstated.",
+      "slideRef": 31
+     }
+    ]
+   },
+   {
+    "id": "d4a5",
+    "title": "Closing November",
+    "minutes": 10,
+    "slideRefs": [
+     33,
+     34,
+     35,
+     36,
+     37
+    ],
+    "brief": "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date.",
+    "exhibits": [
+     {
+      "label": "Exhibit 10 - Email from Marisol Vance, CPA",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:30 a.m.\nRe: Brennan - November close\n\nPlease post the November adjusting entries (Brennan is on the accrual basis):\n1. Insurance: the general liability policy was paid 9/1/2026, $3,600.00 for 12 months (9/1/2026 - 8/31/2027), recorded to Prepaid Insurance.\n2. Electricity: the November bill from Glendale's utility, $412.60 for service 10/29 - 11/28, won't arrive until about 12/10. Accrue it for November and reverse 12/1.\n3. Depreciation: I'll send November's figure tomorrow. Don't calculate it.\n\nThen send me the close package. Don't close the books until I've reviewed it."
+     },
+     {
+      "label": "Exhibit 11 - Text from Owen and the to-do list",
+      "content": "From: Owen Brennan, 12/03/2026 9:05 a.m.\n\"Can you lock November today so nobody messes with it? I'll give you the password.\"\n\nYour November to-do list (unsorted):\n- Review A/R and A/P aging\n- Set the closing date to 11/30/2026\n- Post adjusting entries (insurance, electricity, depreciation from Marisol)\n- Clear the bank feed (12 items still in For review)\n- Review the P&L and balance sheet for oddities\n- Reconcile checking ...2281 and Visa ...6630"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "order",
+      "prompt": "Put Brennan's November close in the correct order.",
+      "items": [
+       "Clear the bank feed until For review shows 0",
+       "Reconcile checking ...2281 and Visa ...6630",
+       "Review A/R and A/P aging",
+       "Post adjusting entries (insurance, electricity, depreciation from Marisol)",
+       "Review the P&L and balance sheet for oddities and send the close package to Marisol",
+       "Set the closing date to 11/30/2026 after Marisol approves"
+      ],
+      "explanation": "The close runs: clear feeds, reconcile every account, review aging, post adjusting entries, review the statements and send the package, and only then lock the period with a closing date once the CPA approves.",
+      "slideRef": 33
+     },
+     {
+      "type": "mc",
+      "prompt": "What is the November adjusting entry for the insurance policy?",
+      "options": [
+       "Debit Prepaid Insurance $300.00; credit Insurance Expense $300.00",
+       "Debit Insurance Expense $3,600.00; credit Prepaid Insurance $3,600.00",
+       "Debit Insurance Expense $900.00; credit Prepaid Insurance $900.00",
+       "Debit Insurance Expense $300.00; credit Prepaid Insurance $300.00"
+      ],
+      "answer": 3,
+      "explanation": "$3,600.00 ÷ 12 months = $300.00 per month. Each month one share moves from the Prepaid Insurance asset to Insurance Expense. September and October should already have been amortized; November gets its own $300.00.",
+      "slideRef": 34
+     },
+     {
+      "type": "mc",
+      "prompt": "What is the November accrual for electricity?",
+      "options": [
+       "No entry: record the bill when it arrives on 12/10",
+       "Debit Utilities Expense $412.60; credit Accrued Liabilities $412.60, dated 11/30/2026",
+       "Debit Accrued Liabilities $412.60; credit Utilities Expense $412.60, dated 11/30/2026",
+       "Debit Utilities Expense $412.60; credit Checking $412.60, dated 11/30/2026"
+      ],
+      "answer": 1,
+      "explanation": "On the accrual basis the expense belongs to November, when the service was used, so it is recorded with a liability (no cash has moved). The entry reverses on 12/1, and the bill entered in December offsets the reversal.",
+      "slideRef": 35
+     },
+     {
+      "type": "mc",
+      "prompt": "How do you answer Owen's request to lock November today?",
+      "options": [
+       "Thank him and explain that the closing date is set after Marisol reviews and approves the close package; she will hold the password",
+       "Set the closing date now with Owen's password, since he owns the company",
+       "Set the closing date now without a password so it is easy to fix later",
+       "Tell him closing dates are not used for small businesses"
+      ],
+      "answer": 0,
+      "explanation": "Closing the books is the last step of the close and is done only after the CPA approves. Marisol's email says so explicitly, and she holds the password so later changes require her involvement; the Audit log records any change after the closing date.",
+      "slideRef": 37
+     }
+    ]
+   }
+  ]
+ },
+ "knowledgeCheck": [
+  {
+   "q": "A business records a $2,450.00 deposit on November 30, but the bank posts it on December 1. On the November reconciliation, this is:",
+   "options": [
+    "A deposit in transit, added to the bank statement balance",
+    "An outstanding check, subtracted from the book balance",
+    "A book error, corrected with a journal entry",
+    "Interest earned, added to the book balance"
+   ],
+   "answer": 0,
+   "explanation": "A deposit recorded in the books but not yet posted by the bank is a deposit in transit. The books already know about it, so it adjusts the bank side: it is added to the statement balance.",
+   "slideRef": 6
+  },
+  {
+   "q": "The bank statement shows a $35.00 monthly service fee that is not in QuickBooks. Where does it go on the reconciliation?",
+   "options": [
+    "Add it to the bank statement balance",
+    "Subtract it from the bank statement balance",
+    "Ignore it until next month",
+    "Subtract it from the book balance and record it in QuickBooks"
+   ],
+   "answer": 3,
+   "explanation": "The bank knows about the fee but the books don't, so it adjusts the book side. It is recorded in QuickBooks (often as a service charge on the Reconcile screen) to Bank Service Charges.",
+   "slideRef": 6
+  },
+  {
+   "q": "Statement balance $9,200.00, deposit in transit $800.00, outstanding checks totaling $1,150.00. What is the adjusted bank balance?",
+   "options": [
+    "$10,350.00",
+    "$8,850.00",
+    "$9,550.00",
+    "$7,250.00"
+   ],
+   "answer": 1,
+   "explanation": "$9,200.00 + $800.00 − $1,150.00 = $8,850.00. The adjusted book balance must equal this amount exactly.",
+   "slideRef": 7
+  },
+  {
+   "q": "In QuickBooks Online, where do you start a bank reconciliation?",
+   "options": [
+    "+ New → Bank deposit",
+    "Reports → Balance sheet",
+    "⚙ Settings → Reconcile",
+    "Transactions → Bank transactions → Excluded"
+   ],
+   "answer": 2,
+   "explanation": "Reconcile is under the ⚙ gear menu. Choose the account, then enter the statement's ending date and ending balance. Menu names can vary by version; the search bar finds any screen.",
+   "slideRef": 9
+  },
+  {
+   "q": "You have ticked every cleared item in QuickBooks Online. When may you click Finish now?",
+   "options": [
+    "Only when the Difference shows exactly $0.00",
+    "When the difference is under $10.00",
+    "Whenever the client asks you to",
+    "When the beginning balance matches, whatever the difference"
+   ],
+   "answer": 0,
+   "explanation": "A reconciliation is complete only when the difference is exactly $0.00. If it isn't, Save for later and investigate.",
+   "slideRef": 10
+  },
+  {
+   "q": "The reconciliation is off by $41.17 and QuickBooks offers to post an adjustment when you click Finish. What should you do?",
+   "options": [
+    "Accept it, because the amount is small",
+    "Change the statement ending balance so the difference is zero",
+    "Un-reconcile last month and start again",
+    "Decline it, save for later, investigate, and involve Marisol; an adjustment needs her written approval"
+   ],
+   "answer": 3,
+   "explanation": "A forced adjustment hides the real error in a reconciliation discrepancy account. Never force a reconciliation or let QuickBooks post an adjustment without the CPA's approval.",
+   "slideRef": 11
+  },
+  {
+   "q": "A reconciliation difference is $27.00, and no single item equals $27.00 or $13.50. What is the most likely cause?",
+   "options": [
+    "A missed deposit",
+    "Two digits transposed in an amount, such as $63.00 entered as $36.00",
+    "An item entered with the wrong sign",
+    "A bank error"
+   ],
+   "answer": 1,
+   "explanation": "A difference divisible by 9 usually means transposed digits (for example $63.00 entered as $36.00). A difference equal to one item suggests a missed or doubled item; twice an item suggests a wrong sign.",
+   "slideRef": 12
+  },
+  {
+   "q": "In a QuickBooks Online register, what does R in the reconcile status column mean?",
+   "options": [
+    "The transaction was refunded",
+    "The transaction is recurring",
+    "The transaction is included in a finished reconciliation",
+    "The transaction is ready for review in the bank feed"
+   ],
+   "answer": 2,
+   "explanation": "R means reconciled; C means cleared (ticked, but the reconciliation is not finished); blank means not yet cleared. Reconciled items are not edited or un-reconciled without the CPA's approval.",
+   "slideRef": 13
+  },
+  {
+   "q": "A business credit card's statement closes on the 25th of each month. What ending date do you use to reconcile it?",
+   "options": [
+    "The statement's closing date, the 25th",
+    "The last day of the calendar month",
+    "The date the card payment is due",
+    "The date you do the reconciliation"
+   ],
+   "answer": 0,
+   "explanation": "Reconcile a credit card to the statement's closing date and new balance, just as a bank account is reconciled to its statement date.",
+   "slideRef": 14
+  },
+  {
+   "q": "What is the purpose of Form I-9?",
+   "options": [
+    "To set federal income tax withholding",
+    "To report wages to the Social Security Administration",
+    "To report quarterly federal payroll taxes",
+    "To verify a new employee's identity and authorization to work in the United States"
+   ],
+   "answer": 3,
+   "explanation": "The I-9 verifies identity and work authorization; the employee completes Section 1 by the first day of work and the employer completes Section 2 within 3 business days. The W-4 sets federal withholding.",
+   "slideRef": 16
+  },
+  {
+   "q": "An employee earns $3,000.00 gross for the period. How much is withheld for Social Security and Medicare combined?",
+   "options": [
+    "$186.00",
+    "$229.50",
+    "$459.00",
+    "$43.50"
+   ],
+   "answer": 1,
+   "explanation": "Social Security 6.2% × $3,000.00 = $186.00; Medicare 1.45% × $3,000.00 = $43.50; together $229.50. The employer pays a matching $229.50 on top.",
+   "slideRef": 17
+  },
+  {
+   "q": "After the usual state credit, what is the most FUTA an employer pays for one employee in a year?",
+   "options": [
+    "$420.00",
+    "$7,000.00",
+    "$42.00",
+    "$11,438.00"
+   ],
+   "answer": 2,
+   "explanation": "FUTA is 6.0% on the first $7,000 of wages, usually 0.6% after the state credit: 0.6% × $7,000 = $42.00 per employee. It is paid by the employer only.",
+   "slideRef": 18
+  },
+  {
+   "q": "When is Form 941 for the third quarter (July to September) due?",
+   "options": [
+    "October 31",
+    "September 30",
+    "January 31",
+    "April 15"
+   ],
+   "answer": 0,
+   "explanation": "Form 941 is due the last day of the month after the quarter ends: April 30, July 31, October 31 and January 31.",
+   "slideRef": 19
+  },
+  {
+   "q": "A California employer files which quarterly payroll reports with the state's EDD?",
+   "options": [
+    "Form 940 and Form W-3",
+    "Form 1099-NEC",
+    "Form 941 only",
+    "DE 9 and DE 9C"
+   ],
+   "answer": 3,
+   "explanation": "California employers report state payroll taxes and employee wage detail to the EDD each quarter on the DE 9 and DE 9C, in addition to the federal filings.",
+   "slideRef": 19
+  },
+  {
+   "q": "A client's outside payroll provider sends its payroll summary. In your journal entry, which account is debited for the employer's share of Social Security, Medicare and unemployment taxes?",
+   "options": [
+    "Payroll Liabilities",
+    "Payroll Expenses: Taxes",
+    "Checking",
+    "Payroll Expenses: Wages"
+   ],
+   "answer": 1,
+   "explanation": "The employer's taxes are an expense (Payroll Expenses: Taxes). Gross wages go to Payroll Expenses: Wages; net pay is credited to checking; withholdings plus employer taxes are credited to Payroll Liabilities until paid.",
+   "slideRef": 25
+  },
+  {
+   "q": "You pay last month's federal payroll taxes in QuickBooks Online. Which account does the payment debit?",
+   "options": [
+    "Payroll Expenses: Taxes",
+    "Owner's draw",
+    "The Payroll Liabilities account that holds the tax",
+    "Sales Tax Payable"
+   ],
+   "answer": 2,
+   "explanation": "Paying payroll taxes clears the liability built up when payroll ran. Debiting an expense would double count the expense and leave the liability on the books.",
+   "slideRef": 24
+  },
+  {
+   "q": "How is sales tax collected from customers classified?",
+   "options": [
+    "As a liability, Sales Tax Payable, owed to the state",
+    "As income, until the return is filed",
+    "As an expense, when the return is paid",
+    "As owner's equity"
+   ],
+   "answer": 0,
+   "explanation": "Sales tax collected belongs to the state from the moment it is collected. It is a liability, never income.",
+   "slideRef": 27
+  },
+  {
+   "q": "With automated sales tax turned on in QuickBooks Online, what determines the rate charged on an invoice?",
+   "options": [
+    "A single rate you type in once for all customers",
+    "The rate the client prefers",
+    "The previous quarter's average rate",
+    "The customer's (or store's) address, together with each item's taxable setting"
+   ],
+   "answer": 3,
+   "explanation": "Automated sales tax calculates from the delivery address, which is why addresses and each product's taxable or non-taxable setting must be right. Rates should be checked in the CDTFA lookup, not quoted from memory.",
+   "slideRef": 28
+  },
+  {
+   "q": "A client paid $4,800.00 on January 1 for a 12-month insurance policy, recorded to Prepaid Insurance. What is each month-end adjusting entry?",
+   "options": [
+    "Debit Prepaid Insurance $400.00; credit Insurance Expense $400.00",
+    "Debit Insurance Expense $400.00; credit Prepaid Insurance $400.00",
+    "Debit Insurance Expense $4,800.00; credit Checking $4,800.00",
+    "No entry until the policy ends"
+   ],
+   "answer": 1,
+   "explanation": "$4,800.00 ÷ 12 = $400.00 per month moves from the Prepaid Insurance asset to Insurance Expense, so each month carries its share of the cost.",
+   "slideRef": 34
+  },
+  {
+   "q": "In QuickBooks Online, how and when is a closing date set?",
+   "options": [
+    "Reports → Close the books, at any time the client asks",
+    "+ New → Journal entry, dated the last day of the month",
+    "⚙ → Account and settings → Advanced → Accounting → Close the books, with a password, after the CPA approves the close",
+    "Taxes → Sales tax → Close period, before the reconciliations are done"
+   ],
+   "answer": 2,
+   "explanation": "The closing date protects a finished period. It is the last step of the close, set only after Marisol approves the close package; she holds the password and the Audit log records later changes.",
+   "slideRef": 37
+  }
+ ],
+ "takeaways": [
+  {
+   "prompt": "Write the short cover email that goes to Marisol Vance with Brennan Trail Outfitters' November close package. Summarize the checking and Visa reconciliations (with their outstanding items and the issue you found), the payroll and adjusting entries you posted, what is still open, and what you need from her.",
+   "modelAnswer": "To: Marisol Vance, CPA. Re: Brennan Trail Outfitters - November 2026 close package. Marisol, the November package is attached: reconciliation reports, A/R and A/P aging, the P&L and balance sheet. Checking ...2281 is reconciled to the 11/30 statement balance of $42,816.40. Outstanding at month-end are checks #2208 ($1,450.00), #2211 ($386.20) and #2212 ($2,075.00) and the 11/30 night-drop deposit of $3,184.75, so the adjusted bank and book balances agree at $42,089.95 after I entered the $30.00 service fee and $4.10 interest. Visa ...6630 is reconciled to the 11/25 statement balance of $4,286.90; the $63.00 difference Owen saw was the 11/14 Glendale Hardware charge entered as $81.40 instead of $18.40, which I corrected from the receipt. No adjustment entry was posted. I also found an October Mesa Camp Supply charge reconciled at $129.00 that the statement shows as $192.00. I have not changed October; please tell me how you want it corrected. I recorded the 11/30 Pinecrest payroll by journal entry (wages $10,000.00, employer taxes $847.00, net pay $7,815.00, liabilities $3,032.00, cleared by the tax impound), the $300.00 November insurance amortization, and the $412.60 electricity accrual, reversing 12/1. Still open: November depreciation (waiting for your figure), the October correction, and Owen's question about taxing repair labor. I have not set the closing date; Owen asked me to lock November today and I told him it happens after your review. Thank you.",
+   "rubric": [
+    "States both reconciliations tie to the statement balances and lists the outstanding items and the agreeing adjusted balance ($42,089.95)",
+    "Explains the $63.00 card difference and its fix, and confirms no forced adjustment was posted",
+    "Reports the reconciled October error without having changed it and asks Marisol how to correct it",
+    "Lists the payroll and adjusting entries posted, the open items (depreciation, sales tax question) and that the closing date waits for her approval"
+   ],
+   "slideRef": 36
+  },
+  {
+   "prompt": "Reply to Owen's 7:52 a.m. text (Exhibit 5), in which he asks you to 'just hit Finish' on the card reconciliation and let QuickBooks add the $63 adjustment, and to un-reconcile October to fix the Mesa Camp charge. Explain what you will do instead and why, in plain language a busy owner will accept.",
+   "modelAnswer": "Hi Owen, thanks for starting the card reconciliation. I found the $63: the 11/14 Glendale Hardware charge was entered as $81.40, but your receipt and the statement both say $18.40. I corrected it from the receipt, and November now ties to the statement exactly, so no adjustment was needed. I don't let QuickBooks post adjustments for differences, even small ones, because an adjustment hides the real mistake and Marisol would have to dig it out at year-end; it also needs her written approval. On the October Mesa Camp charge: October is already reconciled, and un-reconciling or editing it would change a month that has been proven against the bank and would throw off the starting balances. So I've documented it and sent it to Marisol, who will decide the right correction, usually an entry in the current month. Nothing for you to do; I'll let you know once she signs off on November.",
+   "rubric": [
+    "Declines to force the reconciliation or accept QuickBooks' adjustment, explaining that it hides the error and needs the CPA's approval",
+    "Identifies the real cause ($81.40 entered instead of $18.40, a $63.00 transposition) and the fix supported by the receipt",
+    "Declines to un-reconcile or edit the reconciled October transaction and routes it to Marisol",
+    "Uses a courteous, plain-language tone suited to the client and gives no tax or accounting advice beyond the procedure"
+   ],
+   "slideRef": 11
+  }
+ ]
+}

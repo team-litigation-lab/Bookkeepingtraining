@@ -1,0 +1,811 @@
+{
+ "day": 3,
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Accounts Payable, Accounts Receivable & 1099 Contractors",
+   "subtitle": "Pay vendors on time and safely, get paid by customers, and get 2026 1099s right in QuickBooks Online",
+   "notes": "Welcome to Day 3. Yesterday you learned to record and categorize transactions; today you manage the money a client owes and the money owed to the client, and you prepare the year-end 1099 review."
+  },
+  {
+   "layout": "bullets",
+   "title": "Today's Objective",
+   "lead": "By the end of Day 3 you can:",
+   "bullets": [
+    "Run the **AP workflow** from bill to payment",
+    "Choose **bill, expense or check** in QBO",
+    "Spot **duplicate bills** and **bank-change fraud**",
+    "Invoice, collect and read the **AR aging**",
+    "Apply **credit memos**; route write-offs to the CPA",
+    "Track **1099 contractors** for 2026 filing"
+   ],
+   "notes": "These six skills are what a client notices first: bills paid on time, never twice, customers chased politely, and clean 1099s in January. Every one of them ends with the CPA or the owner approving anything that moves money or involves judgment."
+  },
+  {
+   "layout": "agenda",
+   "title": "Day 3 Agenda",
+   "items": [
+    "The accounts payable workflow",
+    "Paying bills, credits & discounts",
+    "AP controls: aging, duplicates, fraud",
+    "Invoices & accounts receivable",
+    "Collections, credits & write-offs",
+    "1099 contractors",
+    "Practice Lab: The Delacroix File",
+    "Knowledge Check & takeaways"
+   ],
+   "notes": "Six teaching sections, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 1",
+   "title": "The Accounts Payable Workflow",
+   "subtitle": "From the vendor's invoice to a bill you can trust",
+   "summary": "Accounts payable (AP) is what the business owes its vendors. A reliable AP workflow receives every bill in one place, verifies it with a three-way match, gets approval, enters it in QuickBooks Online as a bill, schedules payment and pays it only with approval. Choosing the right QBO form (bill, expense or check) keeps AP accurate.",
+   "keyPoints": [
+    "The six AP steps: receive, verify, approve, enter, schedule, pay",
+    "The three-way match: purchase order, receiving slip and vendor invoice must agree",
+    "Bill for pay-later, expense for already paid by card or ACH, check for a paper check paid now",
+    "Entering a bill debits the expense or cost account and credits Accounts Payable"
+   ],
+   "notes": "Accounts payable is the client's list of IOUs to vendors. This section is about getting each bill right before anyone pays it."
+  },
+  {
+   "layout": "steps",
+   "title": "The AP Workflow in Six Steps",
+   "steps": [
+    "**Receive** the bill: one inbox or tray, logged the day it arrives",
+    "**Verify**: match the PO, the receiving slip and the invoice",
+    "**Approve**: the owner or approver OKs it in writing",
+    "**Enter** the bill in QBO with the vendor's terms and due date",
+    "**Schedule** payment: the due date, or the discount date",
+    "**Pay** with approval, then attach the proof and file the bill"
+   ],
+   "note": "You record and schedule. You never move money without written approval.",
+   "notes": "Walk through the six steps in order. Stress that steps 3 and 6 belong to the owner: the VA prepares everything so approval is quick, but never pays on their own say-so."
+  },
+  {
+   "layout": "table",
+   "title": "The Three-Way Match",
+   "lead": "Three documents must agree before a bill is approved.",
+   "head": [
+    "Document",
+    "Who creates it",
+    "What it proves"
+   ],
+   "rows": [
+    [
+     "Purchase order (PO)",
+     "The client",
+     "What was ordered, at what price"
+    ],
+    [
+     "Receiving slip",
+     "The client's crew",
+     "What actually arrived"
+    ],
+    [
+     "Vendor invoice",
+     "The vendor",
+     "What the vendor is charging"
+    ],
+    [
+     "All three agree?",
+     "You check",
+     "Enter the bill; route for approval"
+    ]
+   ],
+   "note": "Short shipment or price mismatch? Hold the bill, flag it, and ask the vendor for a credit.",
+   "notes": "Small clients may not issue formal POs: an email order or a quote can serve as the PO. The point is to compare what was ordered, what arrived and what is billed, quantity by quantity and price by price."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "Bill, Expense or Check?",
+   "head": [
+    "QBO form",
+    "Use it when",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "**Bill**",
+     "You will pay later (Net 30)",
+     "Raises Accounts Payable"
+    ],
+    [
+     "**Expense**",
+     "Already paid by card, debit or ACH",
+     "Lowers bank or raises card now"
+    ],
+    [
+     "**Check**",
+     "Paid now with a paper check",
+     "Lowers bank now; check no."
+    ],
+    [
+     "**Pay bills**",
+     "Paying a bill already entered",
+     "Clears AP; lowers bank"
+    ]
+   ],
+   "note": "Never write a check or expense for a bill already in AP: the books would pay it twice.",
+   "notes": "All four live under + New. The test is simple: has the money left yet? If not, it is a bill. If it has, use expense or check. If a bill is already in AP, the only way to pay it is Pay bills (or Make payment from the bill), so the payment links to the bill."
+  },
+  {
+   "layout": "form",
+   "qb": true,
+   "title": "Entering a Bill",
+   "path": "+ New → Bill",
+   "screen": "Bill",
+   "fields": [
+    [
+     "Vendor",
+     "Pacific Stone & Paver Supply"
+    ],
+    [
+     "Terms",
+     "Net 30"
+    ],
+    [
+     "Bill date",
+     "12/01/2026"
+    ],
+    [
+     "Due date",
+     "12/31/2026"
+    ],
+    [
+     "Bill no.",
+     "PS-30418"
+    ],
+    [
+     "Category",
+     "Job Materials (COGS)"
+    ],
+    [
+     "Amount",
+     "$3,250.00"
+    ],
+    [
+     "Attachments",
+     "PS-30418.pdf + PO 1037"
+    ]
+   ],
+   "note": "Bill no. is the vendor's invoice number; QBO's duplicate-number warning catches repeats.",
+   "notes": "Use the vendor's invoice date as the bill date and let the terms set the due date. Attach the invoice and the PO so anyone can audit it later. Turn on the duplicate bill number warning under Settings, Account and settings, Advanced; menu names can vary by version, and the search bar finds any screen."
+  },
+  {
+   "layout": "journal",
+   "title": "Worked Entry: Entering a Bill",
+   "date": "12/01/2026",
+   "lines": [
+    {
+     "account": "Job Materials (COGS)",
+     "debit": "$3,250.00"
+    },
+    {
+     "account": "Accounts Payable",
+     "credit": "$3,250.00"
+    }
+   ],
+   "memo": "Pacific Stone & Paver Supply, bill PS-30418, terms Net 30.",
+   "note": "The cost is recorded now; the cash leaves later. AP is the vendor's IOU.",
+   "notes": "Under accrual accounting the cost belongs to December, when the materials arrived, even though the payment happens later. QBO writes this entry for you when you save the bill."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 2",
+   "title": "Paying Bills, Credits & Discounts",
+   "subtitle": "Pay the right bill, once, on time",
+   "summary": "Bills already in AP are paid through Pay bills so each payment clears the bill it pays. Vendor credits for returns or allowances reduce what is owed and are applied in Pay bills. Early-payment terms such as 2/10 net 30 offer a discount worth taking when cash allows, and the VA computes the discount and the deadline exactly.",
+   "keyPoints": [
+    "Pay bills links each payment to its bill and debits Accounts Payable",
+    "2/10 net 30 means 2% off if paid within 10 days, otherwise the full amount within 30",
+    "A vendor credit debits Accounts Payable and credits the cost account",
+    "Apply vendor credits in Pay bills so AP is not overstated"
+   ],
+   "notes": "Now the money side of AP. Everything here assumes the owner has approved the payment run in writing."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Paying Bills in QBO",
+   "path": "+ New → Pay bills",
+   "steps": [
+    "Pick the **payment account** (checking) and the date",
+    "Filter by vendor or due date; tick **only** approved bills",
+    "Apply any open **vendor credits** to those bills",
+    "Enter the check no., or mark it an online/ACH payment",
+    "**Save and close**; attach approval and confirmation"
+   ],
+   "note": "Pay bills links payment to bill. A separate check or expense leaves the bill open.",
+   "notes": "Work from the approved payment list, not from memory. If you pay a bill outside Pay bills, the bill stays open in AP and someone will pay it again next week."
+  },
+  {
+   "layout": "journal",
+   "title": "Worked Entry: Paying the Bill",
+   "date": "12/29/2026",
+   "lines": [
+    {
+     "account": "Accounts Payable",
+     "debit": "$3,250.00"
+    },
+    {
+     "account": "Checking",
+     "credit": "$3,250.00"
+    }
+   ],
+   "memo": "Pay bills: PS-30418 paid by ACH, approved by the owner in writing 12/28/2026.",
+   "note": "No expense here: the cost was recorded when the bill was entered.",
+   "notes": "The payment simply swaps one balance for another: the IOU goes away and cash goes down. If the expense showed up again here, you would know the bill was paid with the wrong form."
+  },
+  {
+   "layout": "table",
+   "title": "Early-Pay Discount: 2/10 Net 30",
+   "lead": "2% off if paid within 10 days; otherwise the full amount within 30.",
+   "head": [
+    "Item",
+    "Calculation",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Invoice dated 11/20/2026",
+     "Terms 2/10 net 30",
+     "$4,800.00"
+    ],
+    [
+     "Discount",
+     "$4,800.00 × 2%",
+     "$96.00"
+    ],
+    [
+     "Pay by 11/30/2026",
+     "$4,800.00 − $96.00",
+     "$4,704.00"
+    ],
+    [
+     "Pay 12/01 to 12/20/2026",
+     "No discount",
+     "$4,800.00"
+    ]
+   ],
+   "note": "Count days from the invoice date. Passing on 2% to wait 20 days costs about 37% a year.",
+   "notes": "Day 10 after November 20 is November 30; day 30 is December 20. If the vendor issued a credit first, the discount applies to the balance after the credit unless the vendor says otherwise. Whether to take the discount is the owner's cash decision; your job is to flag it in time."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Vendor Credits & Discounts in QBO",
+   "path": "+ New → Vendor credit",
+   "steps": [
+    "Pick the vendor; enter the date and the vendor's credit memo no.",
+    "Category: the same account the bill used (e.g., Job Materials)",
+    "Early-pay discount? Use the discount account the CPA chose",
+    "Enter the amount, attach the vendor's credit memo, save",
+    "In **Pay bills**, apply the credit to the open bill"
+   ],
+   "note": "A credit that sits unapplied makes AP look bigger than it is.",
+   "notes": "Vendor credits cover returns, damaged goods, price corrections and early-payment discounts. Which account a discount goes to is an accounting-policy choice, so ask Marisol once and use it consistently."
+  },
+  {
+   "layout": "journal",
+   "title": "Worked Entry: A Vendor Credit",
+   "date": "12/08/2026",
+   "lines": [
+    {
+     "account": "Accounts Payable",
+     "debit": "$420.00"
+    },
+    {
+     "account": "Job Materials (COGS)",
+     "credit": "$420.00"
+    }
+   ],
+   "memo": "Vendor credit VC-2207: six defective valves returned to Coastline Irrigation Supply.",
+   "note": "Apply it in Pay bills against the next Coastline bill.",
+   "notes": "A vendor credit is a bill in reverse: it lowers what the client owes and lowers the cost that was recorded. Applying it in Pay bills is what makes the open balance correct."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 3",
+   "title": "AP Controls: Aging, Duplicates & Fraud",
+   "subtitle": "The habits that protect your client's cash",
+   "summary": "The AP aging report shows what is owed to each vendor by how many days past due, so bills are paid on time and problems stand out. Duplicate payments are prevented with one intake channel, duplicate bill number warnings and paying only through Pay bills. Vendor bank-change emails are a common fraud: verify every change by phone using the number already on file and change nothing without written approval.",
+   "keyPoints": [
+    "Read the AP aging summary: Current, 1-30, 31-60, 61-90 and 91+ days past due",
+    "Prevent duplicates: one intake log, bill number warnings, compare vendor statements",
+    "Verify bank-change requests by calling a known number, never one in the email",
+    "Red flags: urgency, look-alike domains, 'reply by email only'"
+   ],
+   "notes": "This is where bookkeepers save clients real money. Fraud and duplicate payments are far more common than people think."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "Reading the AP Aging Report",
+   "lead": "Reports → A/P aging summary, as of today: days past due.",
+   "head": [
+    "Vendor",
+    "Current",
+    "1–30 days",
+    "31–60 days"
+   ],
+   "rows": [
+    [
+     "Coastline Irrigation",
+     "$1,280.00",
+     "—",
+     "—"
+    ],
+    [
+     "Pacific Stone & Paver",
+     "$3,250.00",
+     "—",
+     "—"
+    ],
+    [
+     "Valley Fleet Fuel",
+     "—",
+     "$612.50",
+     "—"
+    ],
+    [
+     "Sunset Mulch Co.",
+     "—",
+     "$1,120.00",
+     "$1,120.00"
+    ],
+    [
+     "Total",
+     "$4,530.00",
+     "$1,732.50",
+     "$1,120.00"
+    ]
+   ],
+   "note": "Past-due columns first. Same amount twice for one vendor? Check for a duplicate.",
+   "notes": "The full report also has 61-90 and 91-plus columns. Anything past due needs a reason: a dispute, a missing approval, or a bill nobody saw. Open the A/P aging detail to see each bill behind a number."
+  },
+  {
+   "layout": "bullets",
+   "title": "Avoiding Duplicate Payments",
+   "bullets": [
+    "One intake channel: log every bill the day it arrives",
+    "Turn on the **duplicate bill number** warning in QBO",
+    "Search by vendor and amount before entering a bill",
+    "Pay only through **Pay bills**, never a second check",
+    "Mark paper bills **PAID** with the date and method",
+    "Compare to the vendor's **statement** every month"
+   ],
+   "note": "Found a duplicate? Flag it; delete or void only with approval.",
+   "notes": "Duplicates usually come from the same invoice arriving twice, once by mail and once by email. The vendor statement is the tie-breaker: it lists what the vendor thinks is open."
+  },
+  {
+   "layout": "callout",
+   "tone": "warn",
+   "title": "Red Flag: Bank-Change Emails",
+   "text": "A vendor emails new bank details? **Verify by phone** using the number already on file, never the one in the email.",
+   "bullets": [
+    "Urgency, threats, or 'our phones are down'",
+    "A look-alike email domain or a new contact",
+    "Change only after verification + written approval"
+   ],
+   "notes": "Criminals take over or imitate a vendor's mailbox, then ask for payment to a new account, often citing a real invoice. Once the money is sent it is usually gone. Do not reply, click or open attachments; call the known number and report to Marisol."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 4",
+   "title": "Invoices & Accounts Receivable",
+   "subtitle": "Bill clearly, track what's owed, get paid",
+   "summary": "Accounts receivable (AR) is what customers owe the business. Clear invoices with the right terms set the due date, payments are received against the invoices they pay and deposited through Payments to deposit, and the AR aging report shows which customers are past due and by how much.",
+   "keyPoints": [
+    "Invoice terms (Due on receipt, Net 15, Net 30, 2/10 net 30) set the due date",
+    "Saving an invoice debits Accounts Receivable and credits income",
+    "Receive payment applies cash to specific invoices; Payments to deposit holds it until the bank deposit",
+    "AR aging buckets: Current, 1-30, 31-60, 61-90, 91+ days past due"
+   ],
+   "notes": "Now we switch sides: money owed to the client. The same discipline applies: every payment matched to the invoice it pays."
+  },
+  {
+   "layout": "table",
+   "title": "Invoice Terms Customers See",
+   "head": [
+    "Terms",
+    "Due",
+    "Invoice dated 12/01/2026"
+   ],
+   "rows": [
+    [
+     "Due on receipt",
+     "Immediately",
+     "Due 12/01/2026"
+    ],
+    [
+     "Net 15",
+     "15 days after invoice date",
+     "Due 12/16/2026"
+    ],
+    [
+     "Net 30",
+     "30 days after invoice date",
+     "Due 12/31/2026"
+    ],
+    [
+     "2/10 net 30",
+     "2% off within 10 days",
+     "2% off by 12/11/2026"
+    ]
+   ],
+   "note": "Terms set the due date, and the due date drives the AR aging.",
+   "notes": "The owner chooses the terms; you set them as the customer default in QBO so every invoice gets them automatically. Days past due are counted from the due date, not the invoice date."
+  },
+  {
+   "layout": "form",
+   "qb": true,
+   "title": "Creating an Invoice",
+   "path": "+ New → Invoice",
+   "screen": "Invoice",
+   "fields": [
+    [
+     "Customer",
+     "Harborview Property Mgmt"
+    ],
+    [
+     "Terms",
+     "Net 30"
+    ],
+    [
+     "Invoice date",
+     "12/01/2026"
+    ],
+    [
+     "Due date",
+     "12/31/2026"
+    ],
+    [
+     "Product/service",
+     "Monthly landscape maintenance"
+    ],
+    [
+     "Amount",
+     "$1,850.00"
+    ],
+    [
+     "Invoice no.",
+     "1042"
+    ],
+    [
+     "Send",
+     "Email with pay-online link"
+    ]
+   ],
+   "note": "Saving the invoice debits AR and credits income, before any cash arrives.",
+   "notes": "Use products and services so income lands in the right account. Check the customer's email address and billing address before sending; a wrong address is the most common reason an invoice goes unpaid."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Receiving a Customer Payment",
+   "path": "+ New → Receive payment",
+   "steps": [
+    "Choose the customer; QBO lists the open invoices",
+    "Enter the payment date, method and reference (check no.)",
+    "Tick the invoice(s) the payment pays; apply open credits",
+    "Deposit to **Payments to deposit**, or the bank if deposited alone",
+    "Group checks in **+ New → Bank deposit** to match the bank line"
+   ],
+   "note": "Payments to deposit is QBO's new name for Undeposited Funds.",
+   "notes": "Never record a customer payment as a new sales receipt or income deposit when an invoice is open: the invoice would stay open and income would be counted twice. When the bank feed shows the deposit, match it to the payment instead of adding it."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "Reading the AR Aging Report",
+   "lead": "Reports → A/R aging summary: what customers owe, by days past due.",
+   "head": [
+    "Bucket",
+    "Meaning",
+    "Action"
+   ],
+   "rows": [
+    [
+     "Current",
+     "Not yet due",
+     "Nothing yet"
+    ],
+    [
+     "1–30 days",
+     "Just past due",
+     "Friendly reminder"
+    ],
+    [
+     "31–60 days",
+     "Slipping",
+     "Statement + phone call"
+    ],
+    [
+     "61–90 days",
+     "Serious",
+     "Final notice (approved)"
+    ],
+    [
+     "91+ days",
+     "At risk",
+     "Escalate to owner + CPA"
+    ]
+   ],
+   "note": "Send a customer statement (+ New → Statement) to list every open invoice.",
+   "notes": "Run the AR aging every week. The older a balance gets, the less likely it is to be collected, so the action column escalates. A customer statement shows all open invoices, payments and credits on one page."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 5",
+   "title": "Collections, Credits & Write‑Offs",
+   "subtitle": "Firm, polite, documented",
+   "summary": "Collections follow a polite, escalating, logged sequence from a friendly reminder to an owner-approved final notice. Credit memos reduce what a customer owes and are applied to invoices; refunds pay money back. Delayed charges hold billable work for a later invoice without touching the books. Uncollectible invoices are written off only with the CPA's written approval, using a credit memo with a Bad debt item.",
+   "keyPoints": [
+    "Collections: reminder, statement, phone call, approved final notice, then owner and CPA decide",
+    "A credit memo is an invoice in reverse: debit income, credit AR",
+    "Delayed charges and delayed credits do not post until added to an invoice",
+    "Bad-debt write-offs need the CPA's written approval"
+   ],
+   "notes": "Collections is a relationship task: courteous, persistent and written down. The money decisions stay with the owner and the CPA."
+  },
+  {
+   "layout": "steps",
+   "title": "A Polite Collections Sequence",
+   "steps": [
+    "**Before due**: a clear invoice with terms and a pay link",
+    "**1–7 days late**: friendly email reminder + invoice copy",
+    "**About 30 days**: customer statement + second reminder",
+    "**31–60 days**: phone call; log any promise to pay",
+    "**60+ days**: a final notice the owner approves",
+    "**90+ days**: the owner and the CPA decide next steps"
+   ],
+   "note": "Always courteous. Never threaten, never argue, and log every contact.",
+   "notes": "Use the client's approved templates. You never threaten legal action or collections; if the owner wants that, the wording goes through Marisol. Keep a dated log of every email and call: it supports any later write-off."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Credit Memos & Applying Credits",
+   "path": "+ New → Credit memo",
+   "steps": [
+    "Choose the customer; enter the date and the approved reason",
+    "Add the product/service and the credit amount",
+    "Save: QBO lowers the customer's AR balance",
+    "In **Receive payment**, tick the invoice and the credit to apply it",
+    "Owe the customer money back? Use **Refund receipt**"
+   ],
+   "note": "A credit memo is an invoice in reverse: debit income, credit AR.",
+   "notes": "Use a credit memo instead of deleting or editing an invoice that was already sent: it leaves an audit trail. Attach the owner's written approval. QBO may apply credits automatically if that setting is on; check the invoice balance afterwards."
+  },
+  {
+   "layout": "two",
+   "qb": true,
+   "title": "Delayed Charges vs. Refunds",
+   "lead": "Some forms don't touch the books until they are used.",
+   "left": {
+    "h": "Delayed charge",
+    "bullets": [
+     "Holds billable work to invoice later",
+     "**No** effect on AR or income yet",
+     "Pulls into that customer's next invoice",
+     "+ New → Delayed charge (or credit)"
+    ]
+   },
+   "right": {
+    "h": "Refund receipt",
+    "bullets": [
+     "Money actually paid back to a customer",
+     "Lowers income and the bank account",
+     "For a paid sale, or after a credit memo",
+     "+ New → Refund receipt"
+    ]
+   },
+   "note": "Every refund and credit needs the owner's written approval first.",
+   "notes": "Delayed charges and delayed credits are non-posting: they are reminders that QBO offers when you create the customer's next invoice. A refund receipt moves real money, so it follows the same approval rule as paying a bill."
+  },
+  {
+   "layout": "callout",
+   "tone": "rule",
+   "title": "Bad Debt: The CPA Decides",
+   "text": "Write off an uncollectible invoice **only with the CPA's written approval**. Then record it with a credit memo that uses a **Bad debt** item.",
+   "bullets": [
+    "Bad debt item → maps to Bad Debt Expense",
+    "Apply the credit memo to the old invoice",
+    "Keep the collection history in the file"
+   ],
+   "notes": "Writing off a receivable has tax and accounting consequences, so the owner's frustration is not enough. Send Marisol the invoice, the collection log and the request; record nothing until she approves in writing."
+  },
+  {
+   "layout": "journal",
+   "title": "Worked Entry: A Bad-Debt Write-Off",
+   "date": "12/15/2026",
+   "lines": [
+    {
+     "account": "Bad Debt Expense",
+     "debit": "$640.00"
+    },
+    {
+     "account": "Accounts Receivable",
+     "credit": "$640.00"
+    }
+   ],
+   "memo": "Credit memo CM-58, Bad debt item, applied to invoice 977. Approved by Marisol Vance, CPA, 12/14/2026.",
+   "note": "If the customer pays later, the CPA tells you how to record it.",
+   "notes": "The receivable disappears and the loss is recorded as an expense. Invoice 977 now shows paid by credit, and the customer's balance is zero."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 6",
+   "title": "1099 Contractors",
+   "subtitle": "Who gets a 1099-NEC for 2026, and how QBO tracks it",
+   "summary": "Businesses report payments to non-employee service providers on Form 1099-NEC. Worker classification is the CPA's call. Collect a Form W-9 with the payee's TIN before the first payment. For payments made in 2026, the threshold is $2,000 (One Big Beautiful Bill Act), and forms are due to contractors and the IRS by January 31, 2027. Card and processor payments are excluded (the processor reports on 1099-K), and corporations are generally excluded except attorneys. QBO tracks contractors, maps accounts to 1099 boxes and produces a review report.",
+   "keyPoints": [
+    "Classification (employee or contractor) is the CPA's decision",
+    "W-9 before the first payment; no TIN means 24% backup withholding may apply",
+    "2026 payments: $2,000 threshold, 1099-NEC due January 31, 2027",
+    "Exclusions: card/processor payments (1099-K), corporations except attorneys, goods, employees and partners"
+   ],
+   "notes": "Year-end 1099s are the bookkeeper's busiest January task. The work is done well in December, by checking W-9s and payment records now."
+  },
+  {
+   "layout": "bullets",
+   "title": "Before the First Payment",
+   "bullets": [
+    "Employee or contractor? **The CPA decides**",
+    "Get a **Form W-9** before the first payment",
+    "The W-9 gives the legal name, entity type and **TIN**",
+    "TIN = SSN or EIN; show only the last 4 digits",
+    "No TIN? **Backup withholding** (24%) may apply"
+   ],
+   "note": "Store W-9s securely and attach them to the vendor record.",
+   "notes": "If a 'contractor' works set hours, uses the client's tools and takes daily direction, flag it to Marisol: classification is a legal and tax judgment. The W-9 tells you the entity type, which decides whether a 1099 is needed."
+  },
+  {
+   "layout": "table",
+   "title": "Who Gets a 1099-NEC for 2026?",
+   "head": [
+    "Payee and payment",
+    "1099-NEC?"
+   ],
+   "rows": [
+    [
+     "Individual, sole prop or partnership: services, $2,000+ by check or ACH",
+     "**Yes**"
+    ],
+    [
+     "Paid by credit card or a PayPal-type processor",
+     "No: the processor's 1099-K"
+    ],
+    [
+     "Corporation (C or S, incl. an LLC taxed as one)",
+     "No, **except attorneys**"
+    ],
+    [
+     "Attorney's legal fees, any entity type",
+     "**Yes**"
+    ],
+    [
+     "Goods or merchandise only",
+     "No"
+    ],
+    [
+     "Employee or partner",
+     "No: W-2 or K-1"
+    ]
+   ],
+   "note": "Add up all 2026 check and ACH payments per payee before applying the threshold.",
+   "notes": "Go payee by payee: what kind of entity, what was paid for, how it was paid, and the total by check or ACH. A partner's guaranteed payments are reported on the partnership's K-1, not a 1099. Marisol confirms the final list."
+  },
+  {
+   "layout": "callout",
+   "tone": "rule",
+   "title": "The 2026 Rules to Remember",
+   "text": "For payments made in 2026, file a 1099-NEC when a contractor is paid **$2,000 or more** in the year.",
+   "bullets": [
+    "Due to the contractor **and** the IRS by **Jan 31, 2027**",
+    "The threshold was $600 through 2025 (OBBBA change)",
+    "No TIN: 24% **backup withholding** (CPA confirms)"
+   ],
+   "notes": "The One Big Beautiful Bill Act raised the threshold to $2,000 for payments made after December 31, 2025, indexed for inflation after 2026. Many clients still think it is $600, so expect questions and send them to Marisol."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Setting Up a 1099 Contractor",
+   "path": "Expenses → Vendors (or Payroll → Contractors)",
+   "steps": [
+    "Open the vendor → **Edit** → tick **Track payments for 1099**",
+    "Enter the legal name, address and TIN from the W-9",
+    "Attach the W-9 to the vendor record",
+    "Record payments with bills, checks or expenses as usual",
+    "Map the accounts they are paid from (e.g., Contract Labor)"
+   ],
+   "note": "Menu names vary by version; the search bar finds any screen.",
+   "notes": "Set this up when the W-9 arrives, not in January. Only vendors marked for 1099 tracking appear in the 1099 workflow."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Preparing 1099s in QBO",
+   "path": "Payroll → Contractors → Prepare 1099s",
+   "steps": [
+    "Review company info: legal name, address, EIN",
+    "**Map accounts** to boxes: Contract Labor → 1099-NEC box 1",
+    "Review contractors: W-9 on file, TIN, address",
+    "Check payments: card and processor payments are excluded",
+    "Run the **1099 transaction detail** report; flag gaps",
+    "Send the review to the CPA; e-file only with approval"
+   ],
+   "notes": "QBO totals the payments from the mapped accounts and leaves out card payments, but it only knows what you told it. Compare the list with the W-9 file and the payment detail, then hand the review to Marisol; she approves before anything is filed."
+  },
+  {
+   "layout": "section",
+   "kicker": "Wrap-Up",
+   "title": "Wrap-Up",
+   "subtitle": "What you can do now, and what's next",
+   "summary": "Day 3 covered the full accounts payable workflow, AP controls against duplicates and fraud, invoicing and accounts receivable, collections, credits and write-offs, and 1099 contractor tracking and review for 2026.",
+   "keyPoints": [
+    "Bills are matched, approved, entered and paid through Pay bills",
+    "Bank changes are verified by phone on a known number",
+    "AR is worked from the aging with a polite, logged collections sequence",
+    "1099-NEC for 2026: $2,000 threshold, due January 31, 2027, CPA approves"
+   ],
+   "notes": "Let's pull the day together before the Practice Lab."
+  },
+  {
+   "layout": "bullets",
+   "title": "Day 3 Recap",
+   "bullets": [
+    "Match PO, receipt and invoice; pay with **Pay bills**",
+    "Take **2/10 net 30** discounts when cash allows",
+    "Verify bank changes **by phone** on a known number",
+    "Work the **AR aging** with polite, logged collections",
+    "Credit memos and write-offs need **approval**",
+    "1099-NEC: **$2,000+** in 2026, due **Jan 31, 2027**"
+   ],
+   "notes": "If you remember one thing per section, make it these six lines."
+  },
+  {
+   "layout": "terms",
+   "title": "Key Terms",
+   "items": [
+    {
+     "term": "Three-way match",
+     "def": "PO, receiving slip and vendor invoice agree before a bill is approved"
+    },
+    {
+     "term": "2/10 net 30",
+     "def": "2% discount if paid within 10 days; full amount due in 30 days"
+    },
+    {
+     "term": "Credit memo",
+     "def": "Reduces what a customer owes: an invoice in reverse"
+    },
+    {
+     "term": "AR aging",
+     "def": "Report of customer balances by days past due"
+    },
+    {
+     "term": "Form W-9",
+     "def": "The payee's legal name, entity type and TIN, collected before paying"
+    }
+   ],
+   "notes": "The full glossary is in the course materials; these five come up in almost every lab task."
+  },
+  {
+   "layout": "bullets",
+   "title": "What's Next",
+   "bullets": [
+    "**Practice Lab**: The Delacroix File, five activities",
+    "**Knowledge Check**: 20 questions",
+    "**Takeaways**: two short written responses",
+    "**Day 4**: reconciliations, payroll, sales tax and the month-end close"
+   ],
+   "notes": "Open the Practice Lab next. Delacroix Landscape Design Co. has a messy AP pile, overdue customers and a year-end 1099 review waiting for you."
+  }
+ ]
+}

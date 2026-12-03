@@ -1,0 +1,909 @@
+{
+ "day": 1,
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Bookkeeping Foundations & Setting Up QuickBooks Online",
+   "subtitle": "Your role, the accounting equation, debits and credits, the chart of accounts, and a new QuickBooks Online company",
+   "notes": "Welcome to Day 1. Today we build the foundation every other day rests on: what a bookkeeper does, how double-entry works, and how to set up a QuickBooks Online company the right way."
+  },
+  {
+   "layout": "bullets",
+   "title": "Today's Objective",
+   "lead": "By the end of today you can:",
+   "bullets": [
+    "Explain what a bookkeeping assistant does, and what goes to the CPA",
+    "Keep client data secure: MFA, your own login, no shared passwords",
+    "Use **Assets = Liabilities + Equity** and record balanced entries",
+    "Apply debits, credits and normal balances to the five account types",
+    "Set up a QBO company: settings, users, chart of accounts, items",
+    "Enter opening balances through **Opening Balance Equity**"
+   ],
+   "notes": "Read the six outcomes aloud. Point out that the last three are hands-on QuickBooks Online skills you will practice in the Calloway lab."
+  },
+  {
+   "layout": "agenda",
+   "title": "Today's Agenda",
+   "items": [
+    "The bookkeeper's role and limits",
+    "Entity types and owner pay",
+    "The equation, debits and credits",
+    "Chart of accounts and basis",
+    "QBO tour, settings and users",
+    "QBO chart, items, feeds, balances",
+    "Wrap-up and key terms",
+    "Practice Lab: The Calloway File"
+   ],
+   "notes": "Six teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 1",
+   "title": "The Bookkeeper's Role and Limits",
+   "subtitle": "What you do, what you route to the CPA, and how you protect client data",
+   "summary": "A bookkeeping assistant records, categorizes, reconciles, prepares and flags. The supervising CPA, Marisol Vance, makes every tax, accounting-policy and judgment call. Client financial data is confidential and must be protected with MFA, individual logins and secure file sharing.",
+   "keyPoints": [
+    "Bookkeeper vs. accountant/CPA vs. tax preparer: different jobs and different authority",
+    "The VA records and flags; Marisol Vance decides tax, policy and judgment questions",
+    "Never give tax advice, sign or file for a client, move money without written approval, or change a closed period",
+    "Confidentiality and data security: MFA, your own login, never share or ask for passwords"
+   ],
+   "notes": "This section sets the boundaries for the whole course. Every later skill sits inside these limits."
+  },
+  {
+   "layout": "table",
+   "title": "Who Does What",
+   "lead": "Three roles, three levels of authority:",
+   "head": [
+    "Role",
+    "Does",
+    "Does not"
+   ],
+   "rows": [
+    [
+     "Bookkeeper (you)",
+     "Records, categorizes, reconciles, flags",
+     "Give tax advice or sign returns"
+    ],
+    [
+     "Accountant / CPA",
+     "Judgment calls, adjustments, statements",
+     "Hand judgment calls to the VA"
+    ],
+    [
+     "Tax preparer",
+     "Prepares and signs tax returns",
+     "Keep the day-to-day books"
+    ],
+    [
+     "Client (owner)",
+     "Runs the business, approves payments",
+     "Share their login with you"
+    ]
+   ],
+   "note": "At Brightline, **Marisol Vance, CPA** makes every tax, policy and judgment call.",
+   "notes": "A bookkeeper keeps accurate daily records. A CPA is licensed to give accounting and tax advice and to review or issue financial statements. A paid tax preparer prepares and signs returns. Know which hat you wear."
+  },
+  {
+   "layout": "two",
+   "title": "Your Lane vs. Marisol's Calls",
+   "left": {
+    "h": "In your lane",
+    "bullets": [
+     "Record and categorize transactions",
+     "Reconcile bank and card accounts",
+     "Set up and tidy the QBO company",
+     "Collect source documents",
+     "Flag anything unusual, in writing"
+    ]
+   },
+   "right": {
+    "h": "Route to Marisol",
+    "bullets": [
+     "Any tax question or tax advice",
+     "Entity, tax form or S corp questions",
+     "Asset values and depreciation",
+     "Adjusting entries, closed periods",
+     "Moving money (written approval only)"
+    ]
+   },
+   "note": "When you are unsure, it goes to Marisol. Log the question and tell the client she will answer.",
+   "notes": "The right column is not a list of things you are too junior for; it is the CPA's legal and professional territory. You never give tax advice, never sign or file for a client, never move money without written approval and never change a closed period without approval."
+  },
+  {
+   "layout": "callout",
+   "tone": "warn",
+   "title": "Protect Client Data",
+   "text": "Financial data is confidential. Your login is yours alone: never share it, and never ask for or accept a client's password.",
+   "bullets": [
+    "Turn on **MFA** for QBO, email and the firm portal",
+    "Get access by **invitation**, never by a client's login",
+    "Send files by secure portal, not plain email or text",
+    "Report a lost device or suspected breach to Marisol at once"
+   ],
+   "notes": "If a client texts you a password, do not use it: ask them to change it and to invite you instead. Ethics for a bookkeeper means confidentiality, accuracy, honesty and staying inside your scope."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 2",
+   "title": "Entity Types and the Books",
+   "subtitle": "Just enough about sole props, partnerships, LLCs and corporations to book owner pay correctly",
+   "summary": "The type of entity decides which tax return the CPA files and how the owner takes money out. Sole proprietors and single-member LLC owners take owner's draws; partners take draws from capital accounts; corporation owners who work in the business are paid through payroll, and S corporations pay profits out as distributions.",
+   "keyPoints": [
+    "Sole prop and single-member LLC (disregarded by default): Schedule C, owner's draws",
+    "Partnership or multi-member LLC: Form 1065, partner capital accounts and draws",
+    "S corp: Form 1120-S, owner wages through payroll plus distributions; C corp: Form 1120, wages and dividends",
+    "Draws, distributions and dividends are not expenses; entity and tax elections are the CPA's call"
+   ],
+   "notes": "You do not choose entities or tax elections. You need to know them only so the owner's money lands in the right account."
+  },
+  {
+   "layout": "table",
+   "title": "Entity Types at a Glance",
+   "lead": "The entity decides the return and how the owner is paid:",
+   "head": [
+    "Entity",
+    "Federal return",
+    "Owner takes money as",
+    "Equity accounts"
+   ],
+   "rows": [
+    [
+     "Sole proprietor",
+     "Schedule C (1040)",
+     "Owner's draw",
+     "Investment, draw"
+    ],
+    [
+     "Single-member LLC",
+     "Schedule C (default)",
+     "Owner's draw",
+     "Investment, draw"
+    ],
+    [
+     "Partnership / LLC",
+     "Form 1065",
+     "Partner draws",
+     "Partner capital"
+    ],
+    [
+     "S corporation",
+     "Form 1120-S",
+     "Wages + distributions",
+     "Stock, retained earnings"
+    ],
+    [
+     "C corporation",
+     "Form 1120",
+     "Wages + dividends",
+     "Stock, retained earnings"
+    ]
+   ],
+   "note": "A multi-member LLC is taxed as a partnership by default; any LLC can elect otherwise. The CPA decides.",
+   "notes": "A single-member LLC is a disregarded entity by default, so for income tax it looks like a sole proprietorship. An LLC can elect to be taxed as an S or C corporation; that election changes how the owner is paid."
+  },
+  {
+   "layout": "two",
+   "title": "How Owners Get Paid",
+   "left": {
+    "h": "Sole prop and LLC owners",
+    "bullets": [
+     "Take an **owner's draw**",
+     "A draw is not an expense",
+     "No paycheck, no withholding",
+     "Draws reduce the owner's equity"
+    ]
+   },
+   "right": {
+    "h": "Corporation owners",
+    "bullets": [
+     "Working owners are paid **payroll**",
+     "Wages are an expense, with taxes",
+     "S corp profit: **distributions**",
+     "C corp profit: dividends"
+    ]
+   },
+   "note": "Personal spending from the business account is an owner's draw (or a distribution), never a business expense.",
+   "notes": "Owner's draw versus distribution versus payroll is about entity type. If a sole proprietor wants to be paid through payroll, that is a tax question for Marisol, not a booking choice."
+  },
+  {
+   "layout": "callout",
+   "tone": "tip",
+   "title": "Example: A New Single-Member LLC",
+   "text": "A single-member LLC is disregarded by default: the owner takes **owner's draws**, not a paycheck, unless the CPA sets up an election.",
+   "bullets": [
+    "New EIN and a separate business bank account",
+    "The new books start on a clean start date",
+    "Personal spending is recorded as a draw",
+    "Questions about an S corp election go to Marisol"
+   ],
+   "notes": "This is exactly the Calloway situation in today's lab: a sole proprietor who became a single-member LLC. Keeping business and personal money separate is the bookkeeper's first habit."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 3",
+   "title": "The Equation, Debits and Credits",
+   "subtitle": "Double-entry, normal balances and worked journal entries",
+   "summary": "Every transaction keeps Assets = Liabilities + Equity in balance, so every entry has at least one debit and one credit and total debits equal total credits. Debits increase assets, expenses and draws; credits increase liabilities, equity and income. Each account's normal balance is the side that increases it.",
+   "keyPoints": [
+    "Assets = Liabilities + Equity, always",
+    "Double-entry: every entry has equal debits and credits",
+    "Debits increase assets, expenses and draws; credits increase liabilities, equity and income",
+    "Worked entries: owner contribution, expense on a card, revenue, owner's draw"
+   ],
+   "notes": "This is the grammar of bookkeeping. QBO writes the debits and credits for you, but you must know what it wrote."
+  },
+  {
+   "layout": "callout",
+   "tone": "rule",
+   "title": "The Accounting Equation",
+   "text": "**Assets = Liabilities + Equity.** Every transaction keeps both sides equal, so every entry has equal debits and credits.",
+   "bullets": [
+    "**Assets:** what the business owns",
+    "**Liabilities:** what the business owes",
+    "**Equity:** the owner's stake in what is left",
+    "Equity grows with investment and profit, shrinks with draws"
+   ],
+   "notes": "Example: the owner puts in $5,000 cash. Assets rise $5,000 and equity rises $5,000, so the equation still balances. Borrow $10,000: assets and liabilities both rise $10,000."
+  },
+  {
+   "layout": "table",
+   "title": "Debits, Credits, Normal Balances",
+   "lead": "Debit = left side. Credit = right side.",
+   "head": [
+    "Account type",
+    "Increase with",
+    "Decrease with",
+    "Normal balance"
+   ],
+   "rows": [
+    [
+     "Asset",
+     "Debit",
+     "Credit",
+     "Debit"
+    ],
+    [
+     "Expense",
+     "Debit",
+     "Credit",
+     "Debit"
+    ],
+    [
+     "Owner's draw",
+     "Debit",
+     "Credit",
+     "Debit"
+    ],
+    [
+     "Liability",
+     "Credit",
+     "Debit",
+     "Credit"
+    ],
+    [
+     "Equity",
+     "Credit",
+     "Debit",
+     "Credit"
+    ],
+    [
+     "Income",
+     "Credit",
+     "Debit",
+     "Credit"
+    ]
+   ],
+   "note": "**DEAD:** Debits increase Draws, Expenses, Assets. Everything else increases with credits.",
+   "notes": "The normal balance is the side that increases the account. An account showing the opposite balance, such as a negative bank balance or a debit balance in a loan, is a flag to investigate."
+  },
+  {
+   "layout": "journal",
+   "title": "Owner Contributes Cash and Gear",
+   "date": "Dec 1, 2026",
+   "lines": [
+    {
+     "account": "Business Checking",
+     "debit": "$5,000.00"
+    },
+    {
+     "account": "Equipment",
+     "debit": "$2,400.00"
+    },
+    {
+     "account": "Owner's Investment",
+     "credit": "$7,400.00"
+    }
+   ],
+   "memo": "Example: owner deposits $5,000 and contributes equipment worth $2,400",
+   "note": "Assets up $7,400, equity up $7,400: the equation still balances.",
+   "notes": "Two assets increase, so two debits. The owner's stake increases, so one credit to equity. The value placed on contributed equipment is Marisol's call."
+  },
+  {
+   "layout": "journal",
+   "title": "An Expense on the Business Card",
+   "date": "Dec 2, 2026",
+   "lines": [
+    {
+     "account": "Supplies Expense",
+     "debit": "$186.40"
+    },
+    {
+     "account": "Business Credit Card",
+     "credit": "$186.40"
+    }
+   ],
+   "memo": "Example: grooming shampoo and towels charged to the business card",
+   "note": "Expense up (debit). The card balance owed is a liability, so it goes up with a credit.",
+   "notes": "A credit card is a liability, not an asset. Charging it increases what the business owes. When the card is paid, the card is debited and checking is credited."
+  },
+  {
+   "layout": "journal",
+   "title": "Earning Revenue",
+   "date": "Dec 2, 2026",
+   "lines": [
+    {
+     "account": "Business Checking",
+     "debit": "$1,250.00"
+    },
+    {
+     "account": "Service Income",
+     "credit": "$1,250.00"
+    }
+   ],
+   "memo": "Example: payment received for services completed today",
+   "note": "Income increases with a credit. Profit flows into equity at year-end.",
+   "notes": "Revenue raises assets and, through profit, raises equity. Point out that a customer's payment is income, but an owner's deposit of personal money is not."
+  },
+  {
+   "layout": "journal",
+   "title": "Recording an Owner's Draw",
+   "date": "Dec 3, 2026",
+   "lines": [
+    {
+     "account": "Owner's Draw",
+     "debit": "$95.00"
+    },
+    {
+     "account": "Business Checking",
+     "credit": "$95.00"
+    }
+   ],
+   "memo": "Example: owner's personal phone bill paid from the business account",
+   "note": "Personal spending is a **draw**, never an expense. Draws reduce equity, not profit.",
+   "notes": "If a personal bill is booked as a business expense, profit is understated and the tax return is wrong. Flag repeated personal spending to Marisol so she can talk to the client."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 4",
+   "title": "Chart of Accounts, Basis and the Cycle",
+   "subtitle": "The five account types, cash vs. accrual, source documents and record retention",
+   "summary": "The chart of accounts lists every account in the books, grouped into the five types (assets, liabilities, equity, income, expenses) and their sub-types, usually numbered by type. Cash basis records income and expenses when money moves; accrual basis records them when earned or incurred. Every entry starts from a source document, follows the accounting cycle, and is kept for the required retention period.",
+   "keyPoints": [
+    "Five account types, sub-types and a numbering pattern (1000s assets to 6000s expenses)",
+    "Cash vs. accrual basis: the CPA chooses the method",
+    "Source documents support every entry; the accounting cycle runs from documents to closing",
+    "Keep records generally 3 years from filing; 4 years for employment tax; longer in some cases"
+   ],
+   "notes": "A clean chart of accounts is the single biggest factor in useful reports. A messy one makes every later step harder."
+  },
+  {
+   "layout": "table",
+   "title": "The Five Account Types",
+   "head": [
+    "Type",
+    "Normal",
+    "Examples",
+    "Numbers"
+   ],
+   "rows": [
+    [
+     "Assets",
+     "Debit",
+     "Checking, equipment, vehicles",
+     "1000s"
+    ],
+    [
+     "Liabilities",
+     "Credit",
+     "Credit card, loans payable",
+     "2000s"
+    ],
+    [
+     "Equity",
+     "Credit",
+     "Owner's investment, draw",
+     "3000s"
+    ],
+    [
+     "Income",
+     "Credit",
+     "Service income, sales",
+     "4000s"
+    ],
+    [
+     "Expenses",
+     "Debit",
+     "Supplies, fuel, insurance",
+     "5000s-6000s"
+    ]
+   ],
+   "note": "QBO splits these into sub-types (Bank, Fixed assets, Cost of goods sold ...) and detail types.",
+   "notes": "Assets, liabilities and equity are balance sheet accounts. Income and expenses are profit and loss accounts. Owner's draw is an equity account with a debit balance."
+  },
+  {
+   "layout": "two",
+   "title": "Cash vs. Accrual Basis",
+   "lead": "When does a sale or a bill hit the books?",
+   "left": {
+    "h": "Cash basis",
+    "bullets": [
+     "Income when money is received",
+     "Expenses when money is paid",
+     "Simple; common for small firms",
+     "No receivables or payables shown"
+    ]
+   },
+   "right": {
+    "h": "Accrual basis",
+    "bullets": [
+     "Income when it is earned",
+     "Expenses when they are incurred",
+     "Matches income and costs by period",
+     "Shows receivables and payables"
+    ]
+   },
+   "note": "The CPA chooses the method. QBO can run most reports either way.",
+   "notes": "Example: a groom done December 30 and paid January 4 is December income on accrual, January income on cash. You record transactions the same way in QBO; the setting and report basis change the view."
+  },
+  {
+   "layout": "steps",
+   "title": "The Accounting Cycle",
+   "steps": [
+    "**Collect** source documents: receipts, invoices, statements",
+    "**Analyze and record** each transaction (journalize)",
+    "**Post** to the ledger: QBO posts automatically",
+    "**Reconcile** bank and card accounts; review the trial balance",
+    "**Adjust:** entries proposed to and approved by the CPA",
+    "**Report and close:** financial statements, then close the period"
+   ],
+   "note": "Every entry starts from a source document. No document, no entry: ask for it.",
+   "notes": "The cycle repeats every month. Your work is concentrated in steps 1 to 4; adjusting entries and closing are done with Marisol's approval."
+  },
+  {
+   "layout": "table",
+   "title": "Source Documents and Retention",
+   "lead": "Keep the proof behind every entry:",
+   "head": [
+    "Record",
+    "Examples",
+    "Keep at least"
+   ],
+   "rows": [
+    [
+     "Sales and expenses",
+     "Invoices, receipts, bills",
+     "3 years after filing"
+    ],
+    [
+     "Bank and card",
+     "Monthly statements",
+     "3 years after filing"
+    ],
+    [
+     "Employment tax",
+     "Payroll records, W-4s",
+     "4 years"
+    ],
+    [
+     "Big understatement",
+     "Unreported income > 25%",
+     "6 years"
+    ],
+    [
+     "Bad-debt deduction",
+     "Write-off support",
+     "7 years"
+    ],
+    [
+     "Assets",
+     "Bill of sale, title",
+     "3 years after sale"
+    ]
+   ],
+   "note": "Never destroy client records without Marisol's approval.",
+   "notes": "The general IRS rule is 3 years from filing the return. Asset records are kept until the limitation period runs for the year the asset is sold or disposed of. Firm policy may be longer."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 5",
+   "title": "QuickBooks Online: Tour and Set-Up",
+   "subtitle": "The dashboard, company settings, accounting settings and users",
+   "summary": "QBO has a few stable entry points: + New creates any transaction, the gear (Settings) opens Account and settings, Chart of accounts, Products and services and more, the left navigation groups the work areas, and the search bar finds any screen. Company and accounting settings, set once with the CPA, include company info, tax form, accounting method and fiscal year. Users are invited with the least access they need, and the accountant is invited separately.",
+   "keyPoints": [
+    "Stable entry points: + New, ⚙ Settings, the left navigation and search; menu names can vary by version",
+    "⚙ → Account and settings: company info, tax form, accounting method, fiscal year",
+    "Close the books: Advanced → Accounting → Close the books (closing date and password), set by the CPA",
+    "⚙ → Manage users: invite the accountant; give other users limited roles; no shared logins"
+   ],
+   "notes": "Menu names change often in QBO. Teach yourself the entry points, and when you are lost, use the search bar."
+  },
+  {
+   "layout": "two",
+   "qb": true,
+   "title": "Finding Your Way in QBO",
+   "left": {
+    "h": "+ New and ⚙ Settings",
+    "bullets": [
+     "**+ New:** invoice, expense, check",
+     "Also deposit, journal entry, transfer",
+     "**⚙:** Account and settings",
+     "⚙: Chart of accounts, Products",
+     "⚙: Audit log, Reconcile"
+    ]
+   },
+   "right": {
+    "h": "Left nav and search",
+    "bullets": [
+     "Transactions → Bank transactions",
+     "Sales → Invoices, Customers",
+     "Expenses → Vendors, Bills",
+     "Reports; Taxes; Payroll",
+     "**Search** finds any screen"
+    ]
+   },
+   "note": "Menu names can vary by version; the search bar finds any screen.",
+   "notes": "Open the dashboard and point to + New at the top left, the gear at the top right, and the left navigation. The deposit holding account formerly called Undeposited Funds is now called Payments to deposit."
+  },
+  {
+   "layout": "form",
+   "qb": true,
+   "title": "Company Settings",
+   "path": "⚙ Settings → Account and settings → Company",
+   "screen": "Account and settings · Company",
+   "fields": [
+    [
+     "Company name",
+     "Calloway Mobile Grooming"
+    ],
+    [
+     "Legal name",
+     "Calloway Mobile Grooming LLC"
+    ],
+    [
+     "EIN",
+     "XX-XXX4821"
+    ],
+    [
+     "Tax form",
+     "Sole proprietor (Form 1040)"
+    ],
+    [
+     "Company email",
+     "renee.calloway@example.com"
+    ],
+    [
+     "Company phone",
+     "(818) 555-0164"
+    ],
+    [
+     "Address",
+     "Van Nuys, CA 91405"
+    ]
+   ],
+   "note": "The **tax form** follows the entity's tax status: Marisol confirms it.",
+   "notes": "The legal name must match the LLC's filing. A single-member LLC is disregarded by default, so its tax form is the owner's Form 1040; only Marisol changes that."
+  },
+  {
+   "layout": "form",
+   "qb": true,
+   "title": "Accounting Settings",
+   "path": "⚙ Settings → Account and settings → Advanced",
+   "screen": "Account and settings · Advanced · Accounting",
+   "fields": [
+    [
+     "First month of fiscal year",
+     "January"
+    ],
+    [
+     "First month of income tax year",
+     "Same as fiscal year"
+    ],
+    [
+     "Accounting method",
+     "Cash (set by Marisol)"
+    ],
+    [
+     "Close the books",
+     "Off for now"
+    ],
+    [
+     "Closing date",
+     "Set by Marisol at month-end"
+    ],
+    [
+     "Closing password",
+     "Held by Marisol"
+    ]
+   ],
+   "note": "**Close the books** locks a period with a closing date and password. Never work past it.",
+   "notes": "Advanced, Accounting holds the fiscal year, the accounting method and Close the books. Marisol sets the closing date and password; you never change a closed period without her approval."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Inviting the Accountant and Users",
+   "path": "⚙ Settings → Manage users",
+   "steps": [
+    "The owner (primary admin) opens **⚙ → Manage users**",
+    "**Accounting firms** tab → Invite: enter Marisol's name and email",
+    "**Users** tab → Add user: pick the role Marisol approved",
+    "Each invitee accepts by email and creates their own login",
+    "Each person turns on **MFA**; confirm access, note it in the file"
+   ],
+   "note": "No shared logins: every person gets their own invite, so the audit log shows who did what.",
+   "notes": "The audit log only works if every person has their own login. If a client offers you their password, decline and walk them through the invitation instead."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "User Roles: Least Access",
+   "lead": "Give each person only the access the job needs:",
+   "head": [
+    "Role",
+    "Typical person",
+    "Access"
+   ],
+   "rows": [
+    [
+     "Primary admin",
+     "The owner",
+     "Everything; stays with owner"
+    ],
+    [
+     "Accountant",
+     "Marisol (firm)",
+     "Books, adjustments, close"
+    ],
+    [
+     "Standard, limited",
+     "Office helper",
+     "Chosen areas only"
+    ],
+    [
+     "Reports only",
+     "Investor, lender",
+     "View reports, no edits"
+    ],
+    [
+     "Time tracking",
+     "Staff, contractors",
+     "Enter their own time"
+    ]
+   ],
+   "note": "Role names and user limits vary by plan and version.",
+   "notes": "The primary admin role stays with the business owner. The bookkeeper never asks to be primary admin, and limited roles keep payroll and banking out of reach of people who do not need them."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 6",
+   "title": "QuickBooks Online: Building the Books",
+   "subtitle": "Chart of accounts, products and services, bank feeds and opening balances",
+   "summary": "Customize the chart of accounts by adding accounts with the right type and detail type, editing names, making unused accounts inactive, and merging duplicates only with the CPA's approval because a merge cannot be undone. Set up products and services with the right income account. Connect bank and card feeds with the client signing in. Enter opening balances through the bank account's opening balance and a journal entry to Opening Balance Equity, which the CPA reviews and clears.",
+   "keyPoints": [
+    "⚙ → Chart of accounts → New: account type, detail type, name, number, sub-account",
+    "Make unused accounts inactive; merging is permanent and needs Marisol's approval",
+    "⚙ → Products and services: each item points to an income account",
+    "Opening balances: the bank statement balance and a journal entry, both offset to Opening Balance Equity"
+   ],
+   "notes": "This is the build. Everything you set up here shapes every report the client will ever see."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Adding to the Chart of Accounts",
+   "path": "⚙ Settings → Chart of accounts → New",
+   "steps": [
+    "Choose the **account type**, such as Expenses",
+    "Choose the **detail type**, such as Supplies & materials",
+    "Name it clearly: **Grooming Supplies**; add a number (6100)",
+    "Tick **Make this a subaccount** to nest it under a parent",
+    "Save, then check where it sits in the list"
+   ],
+   "note": "Account numbers: ⚙ → Account and settings → Advanced → Chart of accounts.",
+   "notes": "The account type decides which report the account lands on. Choose it first and carefully; the detail type refines it."
+  },
+  {
+   "layout": "callout",
+   "qb": true,
+   "tone": "warn",
+   "title": "Inactive, Edit, Merge: Carefully",
+   "text": "Never delete history. Make unused accounts **inactive**. A **merge** cannot be undone: only with Marisol's approval.",
+   "bullets": [
+    "Edit: fix a name or number with the pencil (Edit) action",
+    "Inactive: hides the account, keeps its history",
+    "Merge: rename one to match another exactly",
+    "Both need the same account type and detail type"
+   ],
+   "notes": "In QBO, making an account inactive is the closest thing to deleting it, and it keeps past transactions intact. A merge moves every transaction from one account into another permanently, so it is Marisol's decision."
+  },
+  {
+   "layout": "form",
+   "qb": true,
+   "title": "Setting Up a Service Item",
+   "path": "⚙ Settings → Products and services → New",
+   "screen": "Product/service information · Service",
+   "fields": [
+    [
+     "Type",
+     "Service"
+    ],
+    [
+     "Name",
+     "Full Groom - Large Dog"
+    ],
+    [
+     "Category",
+     "Grooming"
+    ],
+    [
+     "Description",
+     "Bath, cut, nails, ears"
+    ],
+    [
+     "Sales price/rate",
+     "$95.00 (example rate)"
+    ],
+    [
+     "Income account",
+     "Grooming Services Income"
+    ],
+    [
+     "Sales tax",
+     "Nontaxable (Marisol confirms)"
+    ]
+   ],
+   "note": "Every item points to an **income account**: that is how sales reach the P&L.",
+   "notes": "Items save typing and keep income in the right account. Services are generally not taxable in California while tangible goods are, but the sales tax setting is confirmed by Marisol."
+  },
+  {
+   "layout": "steps",
+   "qb": true,
+   "title": "Connecting Bank and Card Feeds",
+   "path": "Transactions → Bank transactions → Connect account",
+   "steps": [
+    "Search for the client's bank by name",
+    "The **client** signs in on the bank's secure screen, not you",
+    "Pick each account (checking 4417, card 2290) and link it to QBO",
+    "Choose the start date: the books' start date",
+    "Downloads land in **For review**: Day 2 covers the rest"
+   ],
+   "note": "You never ask for, hold or type a client's bank password.",
+   "notes": "Connecting a feed is an overview today; on Day 2 we work the For review, Categorized and Excluded tabs and bank rules. If the start date is set too early, transactions already in the opening balance are double counted."
+  },
+  {
+   "layout": "form",
+   "qb": true,
+   "title": "Entering a Bank Opening Balance",
+   "path": "⚙ Settings → Chart of accounts → New",
+   "screen": "New account · Bank",
+   "fields": [
+    [
+     "Account type",
+     "Bank"
+    ],
+    [
+     "Detail type",
+     "Checking"
+    ],
+    [
+     "Account name",
+     "Business Checking (4417)"
+    ],
+    [
+     "Opening balance",
+     "$12,000.00"
+    ],
+    [
+     "As of",
+     "11/30/2026"
+    ],
+    [
+     "Source",
+     "Nov 30 bank statement"
+    ]
+   ],
+   "note": "Use the **statement ending balance** the day before the start date. QBO offsets it to Opening Balance Equity.",
+   "notes": "The opening balance must match a real statement. Then download transactions only from the start date onward, so nothing is counted twice."
+  },
+  {
+   "layout": "journal",
+   "qb": true,
+   "title": "Other Opening Balances by JE",
+   "date": "Dec 1, 2026",
+   "lines": [
+    {
+     "account": "Equipment",
+     "debit": "$6,500.00"
+    },
+    {
+     "account": "Equipment Loan Payable",
+     "credit": "$4,000.00"
+    },
+    {
+     "account": "Opening Balance Equity",
+     "credit": "$2,500.00"
+    }
+   ],
+   "memo": "Example: + New → Journal entry for assets and loans at the start date",
+   "note": "Marisol reviews **Opening Balance Equity** and reclassifies it. It should end at zero.",
+   "notes": "Opening Balance Equity is a temporary holding account. You post opening balances to it and flag it; the CPA reviews it and moves the balance to the proper equity accounts. Do not leave it unexplained and do not reclassify it yourself."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 7",
+   "title": "Wrap-Up",
+   "subtitle": "Recap, key terms and what comes next",
+   "summary": "Day 1 set the foundation: the bookkeeper's limits and data security, entity types and owner pay, the accounting equation, debits and credits, the chart of accounts, cash vs. accrual, source documents and retention, and setting up a QuickBooks Online company with users, accounts, items, feeds and opening balances.",
+   "keyPoints": [
+    "Record and flag; Marisol decides",
+    "Assets = Liabilities + Equity; debits equal credits",
+    "A clean chart of accounts and correct settings from day one",
+    "Opening balances go through Opening Balance Equity for CPA review"
+   ],
+   "notes": "Pull the day together before the lab."
+  },
+  {
+   "layout": "bullets",
+   "title": "Day 1 Recap",
+   "bullets": [
+    "You record and flag; **Marisol** makes the judgment calls",
+    "Own login, MFA, invitations: never a shared password",
+    "Draws for sole props and LLCs; payroll for corporate owners",
+    "**Assets = Liabilities + Equity**; debits always equal credits",
+    "Five account types, a clean chart, the CPA's chosen basis",
+    "Opening balances post to **Opening Balance Equity** for review"
+   ],
+   "notes": "Ask trainees which of the six they feel least sure about, and revisit that slide before the lab."
+  },
+  {
+   "layout": "terms",
+   "title": "Key Terms",
+   "items": [
+    {
+     "term": "Double-entry",
+     "def": "Every transaction has equal debits and credits, so the equation stays in balance."
+    },
+    {
+     "term": "Normal balance",
+     "def": "The side that increases an account: debit for assets, expenses, draws."
+    },
+    {
+     "term": "Owner's draw",
+     "def": "Money a sole proprietor or LLC owner takes out. It reduces equity; it is not an expense."
+    },
+    {
+     "term": "Opening Balance Equity",
+     "def": "QBO's holding account for opening balances; the CPA reviews and clears it."
+    },
+    {
+     "term": "Accrual basis",
+     "def": "Income when earned and expenses when incurred, no matter when the cash moves."
+    }
+   ],
+   "notes": "The full glossary is in the day's handout."
+  },
+  {
+   "layout": "callout",
+   "tone": "tip",
+   "title": "What's Next: Day 2",
+   "text": "Day 2 works the bank feed in depth and records the daily transactions: sales, expenses and deposits in QBO.",
+   "bullets": [
+    "Finish the Practice Lab: The Calloway File",
+    "Take the Day 1 Knowledge Check (pass mark 80)",
+    "Review the debit and credit table once more"
+   ],
+   "notes": "Close by reminding trainees that tomorrow builds directly on today's chart of accounts and bank connections."
+  }
+ ]
+}
