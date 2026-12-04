@@ -437,6 +437,7 @@
  "practiceLab": {
   "title": "Practice Lab: The Calloway File",
   "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "company": "Calloway Mobile Grooming LLC",
   "caseFile": {
    "client": "Renee Calloway, owner of Calloway Mobile Grooming LLC, a single-member LLC providing mobile pet grooming in the San Fernando Valley, California",
    "matter": "New bookkeeping engagement: moving from spreadsheets to a new QuickBooks Online company after converting from a sole proprietorship to a single-member LLC, with secure access, chart of accounts and opening balances",
@@ -451,6 +452,7 @@
      5,
      6,
      7,
+     26,
      28,
      29
     ],
@@ -458,7 +460,7 @@
     "exhibits": [
      {
       "label": "Exhibit 1 - Email from Marisol Vance, CPA",
-      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:40 a.m.\nRe: Calloway Mobile Grooming LLC - new QBO set-up\n\nRenee signed our engagement letter yesterday. Your scope:\n- Set up the new QBO company (start date 12/1/2026), cash basis, January fiscal year\n- Build and clean the chart of accounts\n- Set up her service items from her price sheet\n- Connect the feeds for checking 4417 and Visa 2290 (Renee signs in to the bank herself)\n- Enter the opening balances per my instructions, which will follow\n\nAccess: Renee stays primary admin. She will invite our firm on the Accounting firms tab and add you as a user with the Standard limited role (banking, expenses, sales, chart of accounts; no payroll).\n\nOut of scope for you: any tax question, the S corp question she keeps raising, the van's value, and paying any bill. Send all of those to me."
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:40 a.m.\nRe: Calloway Mobile Grooming LLC - new QBO set-up\n\nRenee signed our engagement letter yesterday. Your scope:\n- Set up the new QBO company (start date 12/1/2026), cash basis, January fiscal year\n- Build and clean the chart of accounts\n- Set up her service items from her price sheet\n- Connect the feeds for checking 4417 and Visa 2290 (Renee signs in to the bank herself)\n- Enter the opening balances per my instructions, which will follow\n\nAccess: Renee stays primary admin. She will invite our firm on the Accounting firms tab and add you as a user with the Standard limited role (banking, expenses, sales, chart of accounts; no payroll).\n\nCompany settings (from her LLC filing and EIN letter):\n- Company name: Calloway Mobile Grooming\n- Legal name: Calloway Mobile Grooming LLC\n- EIN ending 4821\n- Tax form: Sole proprietor (Form 1040). The LLC is a disregarded entity for now; do not change this.\n- Company email: renee.calloway@example.com\n\nOut of scope for you: any tax question, the S corp question she keeps raising, the van's value, and paying any bill. Send all of those to me."
      },
      {
       "label": "Exhibit 2 - Text messages from Renee Calloway",
@@ -468,16 +470,83 @@
     "tasks": [
      {
       "type": "mc",
-      "prompt": "Renee has texted you her QBO and bank password (Exhibit 2). What is the right response?",
+      "prompt": "Hi!! Easier if you just log in as me. QBO is renee.calloway@example.com, password Groom!ng2026. My bank password is the same.",
       "options": [
-       "Log in with her password once to get set up quickly, then remind her to change it",
-       "Save the password in the client file so anyone on the team can help her",
-       "Use it only for the bank feed connection, since that needs her bank login anyway",
-       "Do not use it; ask her to change both passwords now and to invite you through ⚙ → Manage users so you get your own login with MFA"
+       "Thanks! I'll log in as you once to get set up, and then you can change it.",
+       "Got it. I'll save it in your client file so anyone on our team can help you.",
+       "Thanks, I'll use it only to connect the bank feed, since that needs your bank login anyway.",
+       "Please don't send passwords: change both now, since they went by text. Then invite me from ⚙ → Manage users so I get my own login with MFA."
       ],
       "answer": 3,
       "explanation": "Your login is yours alone and you never use or keep a client's password, even once. Renee should change both passwords because they were sent by text, and give you access by invitation, so you have your own login protected by MFA and the audit log shows who did what. For the bank feed, Renee signs in on the bank's secure screen herself.",
-      "slideRef": 7
+      "slideRef": 7,
+      "from": "Renee Calloway (client)"
+     },
+     {
+      "type": "order",
+      "prompt": "Put the steps for setting up your access to the Calloway QBO company in the correct order.",
+      "items": [
+       "Renee, as primary admin, opens ⚙ → Manage users",
+       "On the Accounting firms tab, Renee invites Marisol by name and email",
+       "On the Users tab, Renee adds you with the Standard limited role Marisol specified",
+       "You accept the invitation from your own email and create your own login",
+       "You turn on MFA, confirm your access works and note it in the client file"
+      ],
+      "explanation": "The owner, as primary admin, sends every invitation from ⚙ → Manage users: the accountant on the Accounting firms tab and other users on the Users tab with the role approved. Each person accepts from their own email, creates their own login and turns on MFA, and you confirm access and note it in the file.",
+      "slideRef": 28
+     },
+     {
+      "type": "form",
+      "prompt": "Your invitation is accepted and MFA is on. Fill in the new company's Company settings from Marisol's email (Exhibit 1).",
+      "screen": "Account and settings · Company",
+      "path": "⚙ Settings → Account and settings → Company",
+      "fields": [
+       {
+        "label": "Company name",
+        "kind": "select",
+        "options": [
+         "Calloway Mobile Grooming",
+         "Renee Calloway",
+         "Calloway Grooming Sole Prop",
+         "Brightline Bookkeeping Partners"
+        ],
+        "answer": "Calloway Mobile Grooming"
+       },
+       {
+        "label": "Legal name",
+        "kind": "select",
+        "options": [
+         "Calloway Mobile Grooming LLC",
+         "Calloway Mobile Grooming",
+         "Renee Calloway",
+         "Renee Calloway DBA Calloway Grooming"
+        ],
+        "answer": "Calloway Mobile Grooming LLC"
+       },
+       {
+        "label": "EIN (last 4 digits)",
+        "kind": "text",
+        "answer": "4821"
+       },
+       {
+        "label": "Tax form",
+        "kind": "select",
+        "options": [
+         "Sole proprietor (Form 1040)",
+         "Partnership or multi-member LLC (Form 1065)",
+         "S corporation (Form 1120-S)",
+         "Corporation (Form 1120)"
+        ],
+        "answer": "Sole proprietor (Form 1040)"
+       },
+       {
+        "label": "Company email",
+        "kind": "text",
+        "answer": "renee.calloway@example.com"
+       }
+      ],
+      "explanation": "The company name is the name customers see; the legal name must match the LLC's filing, Calloway Mobile Grooming LLC. Enter the EIN ending 4821, never Renee's Social Security number. A single-member LLC is disregarded by default, so its tax form is the owner's Form 1040; choosing S corporation would answer Renee's S corp question for her, and only Marisol changes the tax form.",
+      "slideRef": 26
      },
      {
       "type": "multi",
@@ -500,30 +569,18 @@
       "slideRef": 6
      },
      {
-      "type": "order",
-      "prompt": "Put the steps for setting up your access to the Calloway QBO company in the correct order.",
-      "items": [
-       "Renee, as primary admin, opens ⚙ → Manage users",
-       "On the Accounting firms tab, Renee invites Marisol by name and email",
-       "On the Users tab, Renee adds you with the Standard limited role Marisol specified",
-       "You accept the invitation from your own email and create your own login",
-       "You turn on MFA, confirm your access works and note it in the client file"
-      ],
-      "explanation": "The owner, as primary admin, sends every invitation from ⚙ → Manage users: the accountant on the Accounting firms tab and other users on the Users tab with the role approved. Each person accepts from their own email, creates their own login and turns on MFA, and you confirm access and note it in the file.",
-      "slideRef": 28
-     },
-     {
       "type": "mc",
-      "prompt": "Renee offers to make you the primary admin 'so you can do everything'. What do you do?",
+      "prompt": "Or I can just make you the primary admin so you can do everything. Whatever's easiest!",
       "options": [
-       "Accept, because admin access will make the set-up faster",
-       "Thank her and decline: the primary admin stays with the owner, and you keep the Standard limited role Marisol specified",
-       "Accept, but only until the opening balances are entered",
-       "Ask her to give you the Reports only role instead, so you can see everything"
+       "Sure, admin access will make the set-up faster. Thank you!",
+       "Thank you, but the primary admin should stay with you. Please add me on the Users tab with the Standard limited role Marisol specified.",
+       "Yes please, but only until the opening balances are in; then switch it back.",
+       "Could you give me the Reports only role instead? Then I can see everything."
       ],
       "answer": 1,
       "explanation": "The primary admin role stays with the business owner. Users get the least access the job needs, and Marisol has specified Standard limited for you. Reports only would not let you do the set-up work at all.",
-      "slideRef": 29
+      "slideRef": 29,
+      "from": "Renee Calloway (client)"
      }
     ]
    },
@@ -541,7 +598,7 @@
     "exhibits": [
      {
       "label": "Exhibit 3 - Bank activity, Sunmark checking ending 4417, 12/01-12/03/2026",
-      "content": "DATE    DESCRIPTION                                          AMOUNT\n12/01   Card processor deposit - grooming sales             +485.00\n12/01   Pawsitive Supply Co. - shampoo, conditioner         -142.36\n12/02   Westside Fitness - monthly membership                -59.00\n12/02   Valley Fuel Stop #22 - van fuel                      -78.40\n12/02   Online transfer to R. Calloway savings ...7730     -1,000.00\n12/03   Greenleaf Grocery                                   -126.18\n12/03   Mobile check deposit - customer K. Ibarra           +190.00"
+      "content": "DATE    DESCRIPTION                                          AMOUNT\n12/01   Card processor deposit - grooming sales             +485.00\n12/01   Pawsitive Supply Co. - shampoo, conditioner         -142.36\n12/02   Westside Fitness - monthly membership                -59.00\n12/02   Valley Fuel Stop #22 - van fuel                      -78.40\n12/02   Online transfer to R. Calloway savings ...7730     -1,000.00\n12/03   Greenleaf Grocery                                   -126.18\n12/03   Mobile check deposit - customer K. Ibarra           +190.00  (pending: not yet in the feed)"
      },
      {
       "label": "Exhibit 4 - Renee's notes on the activity",
@@ -582,6 +639,76 @@
       "slideRef": 18
      },
      {
+      "type": "feed",
+      "prompt": "Six of the lines in Exhibit 3 have downloaded to For review. Using Renee's notes (Exhibit 4), add each one to the right account.",
+      "bank": "Checking ...4417",
+      "categories": [
+       "Grooming Revenue",
+       "Supplies",
+       "Fuel",
+       "Owner's Draw",
+       "Owner's Investment",
+       "Wages Expense",
+       "Dues & Subscriptions"
+      ],
+      "transferTo": [
+       "Visa ...2290"
+      ],
+      "matches": [],
+      "rows": [
+       {
+        "date": "12/01/2026",
+        "desc": "CARD PROCESSOR DEPOSIT - GROOMING SALES",
+        "amount": 485.0,
+        "action": "Add",
+        "category": "Grooming Revenue",
+        "why": "Customers' card payments for grooming: income, money in."
+       },
+       {
+        "date": "12/01/2026",
+        "desc": "PAWSITIVE SUPPLY CO.",
+        "amount": -142.36,
+        "action": "Add",
+        "category": "Supplies",
+        "why": "Shampoo and conditioner for the van: a business expense (Exhibit 4)."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "WESTSIDE FITNESS MEMBERSHIP",
+        "amount": -59.0,
+        "action": "Add",
+        "category": "Owner's Draw",
+        "why": "Renee says the gym is personal, so it is a draw, not Dues & Subscriptions."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "VALLEY FUEL STOP #22",
+        "amount": -78.4,
+        "action": "Add",
+        "category": "Fuel",
+        "why": "Fuel for the grooming van: a business expense."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "ONLINE TRANSFER TO SAVINGS ...7730",
+        "amount": -1000.0,
+        "action": "Add",
+        "category": "Owner's Draw",
+        "why": "Renee's personal savings is not an account in the LLC's books, so this is not a Transfer and not wages: it is money she took for herself, a draw."
+       },
+       {
+        "date": "12/03/2026",
+        "desc": "GREENLEAF GROCERY",
+        "amount": -126.18,
+        "action": "Add",
+        "category": "Owner's Draw",
+        "why": "Groceries for home paid with the business card: personal, so a draw."
+       }
+      ],
+      "explanation": "Business costs go to expense accounts (Supplies $142.36, Fuel $78.40), the card deposit is Grooming Revenue ($485.00), and Renee's personal spending and the transfer to her own savings are Owner's Draw: $59.00 + $1,000.00 + $126.18 = $1,185.18. A Transfer is only for moving money between two accounts that are both in these books, and a single-member LLC owner is not on payroll by default. The K. Ibarra check is still pending, so it is not in the feed yet.",
+      "slideRef": 18
+     },
+     {
       "type": "mc",
       "prompt": "Which journal entry records the $1,000 transfer to Renee's personal savings?",
       "options": [
@@ -596,16 +723,17 @@
      },
      {
       "type": "mc",
-      "prompt": "How do you handle Renee's question about running herself through payroll like her friend's S corp?",
+      "prompt": "My friend has an S corp and runs herself through payroll every two weeks. Can we just do that for me too?",
       "options": [
-       "Tell her yes and set her up as an employee in Payroll → Employees",
-       "Tell her no, because LLC owners can never be paid through payroll",
-       "Record the $1,000 transfer as wages so she can start payroll from December",
-       "Explain that for now the LLC is a disregarded entity and she takes owner's draws, and that Marisol will answer the payroll and S corp question; log it and send it to Marisol"
+       "Sure! I'll set you up as an employee in Payroll → Employees today.",
+       "No, LLC owners can never be paid through payroll.",
+       "I'll record your $1,000 transfer as wages so your payroll can start in December.",
+       "For now your LLC is a disregarded entity, so you take owner's draws. Whether payroll or an S corp makes sense is Marisol's call, so I've sent her your question."
       ],
       "answer": 3,
       "explanation": "A single-member LLC is disregarded by default, so the owner takes owner's draws, not a paycheck. An LLC can elect S corporation treatment, which changes how the owner is paid, so 'never' is wrong too, but whether to do that is a tax decision for Marisol.",
-      "slideRef": 11
+      "slideRef": 11,
+      "from": "Renee Calloway (client)"
      }
     ]
    },
@@ -616,13 +744,14 @@
     "slideRefs": [
      13,
      14,
-     20
+     20,
+     31
     ],
     "brief": "Renee's spreadsheet used a mix of categories. Before you build the QBO chart of accounts, sort each one into the five account types and check its normal balance.",
     "exhibits": [
      {
       "label": "Exhibit 5 - Category list from Renee's spreadsheet",
-      "content": "CALLOWAY GROOMING - CATEGORIES (from 'Money 2026.xlsx')\n1.  Business checking (Sunmark ...4417)\n2.  Visa card ...2290\n3.  2021 grooming van\n4.  Van loan - Valley Crest Auto Finance\n5.  Clippers, dryers & tub (equipment)\n6.  Owner's investment\n7.  Owner's draw\n8.  Grooming revenue\n9.  Shampoo & supplies\n10. Fuel\n11. Van insurance"
+      "content": "CALLOWAY GROOMING - CATEGORIES (from 'Money 2026.xlsx')\n1.  Business checking (Sunmark ...4417)\n2.  Visa card ...2290\n3.  2021 grooming van\n4.  Van loan - Valley Crest Auto Finance\n5.  Clippers, dryers & tub (equipment)\n6.  Owner's investment\n7.  Owner's draw\n8.  Grooming revenue\n9.  Shampoo & supplies\n10. Fuel\n11. Van insurance\n\nMarisol's note: in QBO, set up category 3 as account number 1500, named 'Vehicles' (that is the name my opening-balance entry will use). Choose the account type and detail type that fit it."
      }
     ],
     "tasks": [
@@ -657,6 +786,49 @@
       ],
       "explanation": "Assets are what the business owns: cash in checking, the van and the equipment. The Visa card balance is owed (a liability), shampoo and supplies used up in grooming are an expense, and owner's investment is equity.",
       "slideRef": 20
+     },
+     {
+      "type": "form",
+      "prompt": "Create the account for the 2021 grooming van as Marisol's note asks (Exhibit 5).",
+      "screen": "New account",
+      "path": "⚙ Settings → Chart of accounts → New",
+      "fields": [
+       {
+        "label": "Account type",
+        "kind": "select",
+        "options": [
+         "Fixed Assets",
+         "Other Current Assets",
+         "Long Term Liabilities",
+         "Expenses",
+         "Equity"
+        ],
+        "answer": "Fixed Assets"
+       },
+       {
+        "label": "Detail type",
+        "kind": "select",
+        "options": [
+         "Vehicles",
+         "Machinery & Equipment",
+         "Auto",
+         "Accumulated Depreciation"
+        ],
+        "answer": "Vehicles"
+       },
+       {
+        "label": "Account name",
+        "kind": "text",
+        "answer": "Vehicles"
+       },
+       {
+        "label": "Account number",
+        "kind": "text",
+        "answer": "1500"
+       }
+      ],
+      "explanation": "The van is something the business owns and will use for years, so it is an asset of type Fixed Assets with detail type Vehicles, numbered in the 1000s (1500). 'Auto' is an expense detail type for running costs like fuel, and the loan on the van is a separate liability account.",
+      "slideRef": 31
      },
      {
       "type": "mc",
@@ -712,29 +884,87 @@
     ],
     "tasks": [
      {
-      "type": "mc",
-      "prompt": "What opening balance do you enter for checking 4417, and as of what date?",
-      "options": [
-       "$12,000.00 as of 11/30/2026, the Nov 30 statement ending balance",
-       "$0.00 as of 12/1/2026, because the LLC starts on December 1",
-       "$12,485.00 as of 12/1/2026, including the first grooming deposit",
-       "$12,000.00 as of 11/24/2026, and download the feed from 11/24 as well"
+      "type": "form",
+      "prompt": "Create checking 4417 in the chart of accounts with its opening balance, as Marisol's item 1 says (Exhibits 6 and 7).",
+      "screen": "New account · Bank",
+      "path": "⚙ Settings → Chart of accounts → New",
+      "fields": [
+       {
+        "label": "Account type",
+        "kind": "select",
+        "options": [
+         "Bank",
+         "Credit Card",
+         "Other Current Assets",
+         "Equity"
+        ],
+        "answer": "Bank"
+       },
+       {
+        "label": "Detail type",
+        "kind": "select",
+        "options": [
+         "Checking",
+         "Savings",
+         "Money Market",
+         "Cash on hand"
+        ],
+        "answer": "Checking"
+       },
+       {
+        "label": "Account name",
+        "kind": "select",
+        "options": [
+         "Business Checking (4417)",
+         "Visa (2290)",
+         "R. Calloway Savings (7730)"
+        ],
+        "answer": "Business Checking (4417)"
+       },
+       {
+        "label": "Opening balance",
+        "kind": "money",
+        "answer": 12000.0
+       },
+       {
+        "label": "As of",
+        "kind": "date",
+        "answer": "11/30/2026"
+       }
       ],
-      "answer": 0,
-      "explanation": "The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). The December 1 deposit comes in through the feed. Downloading from 11/24 as well would count the $12,000 deposit twice.",
+      "explanation": "The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). QBO offsets it to Opening Balance Equity. Then the feed downloads from 12/1/2026 only; downloading from 11/24 as well would count the $12,000 deposit twice.",
       "slideRef": 35
      },
      {
-      "type": "mc",
-      "prompt": "In the van journal entry, what amount is credited to Opening Balance Equity?",
-      "options": [
-       "$34,000.00",
-       "$11,600.00",
-       "$22,400.00",
-       "$45,600.00"
+      "type": "journal",
+      "prompt": "Record the van and its loan as Marisol's item 3 says (Exhibits 6 and 8).",
+      "date": "12/01/2026",
+      "accounts": [
+       "Vehicles",
+       "Van Loan Payable",
+       "Opening Balance Equity",
+       "Business Checking (4417)",
+       "Owner's Draw",
+       "Owner's Investment",
+       "Vehicle Expense",
+       "Grooming Revenue"
       ],
-      "answer": 2,
-      "explanation": "Debit Vehicles $34,000.00; credit Van Loan Payable $11,600.00 (the payoff balance in Exhibit 8); the difference, $34,000.00 - $11,600.00 = $22,400.00, is credited to Opening Balance Equity so debits equal credits.",
+      "lines": [
+       {
+        "account": "Vehicles",
+        "debit": 34000.0
+       },
+       {
+        "account": "Van Loan Payable",
+        "credit": 11600.0
+       },
+       {
+        "account": "Opening Balance Equity",
+        "credit": 22400.0
+       }
+      ],
+      "memo": "Opening balance: 2021 grooming van contributed by Renee and Valley Crest loan 0619 taken over",
+      "explanation": "Debit Vehicles $34,000.00 (Marisol's value for now); credit Van Loan Payable $11,600.00, the payoff balance on the loan statement (Exhibit 8), not the $412 monthly payment; and credit the difference, $34,000.00 - $11,600.00 = $22,400.00, to Opening Balance Equity, so debits ($34,000.00) equal credits ($11,600.00 + $22,400.00). Owner's Investment is wrong for now: Marisol reclassifies Opening Balance Equity herself.",
       "slideRef": 36
      },
      {
@@ -791,7 +1021,7 @@
      },
      {
       "label": "Exhibit 10 - Marisol's clean-up list",
-      "content": "Calloway - chart of accounts and settings\n1. Set the accounting method to Cash and the first month of the fiscal year to January.\n2. Turn on account numbers and number by type (1000s assets ... 6000s expenses).\n3. Add 'Grooming Supplies' (6100), detail type Supplies & materials, as a subaccount of Supplies.\n4. Meals & Entertainment: make it inactive. Do not delete anything.\n5. 'Gas & Fuel' duplicates 'Fuel'. Do NOT merge yet: send me a note and I'll approve it.\n6. Set up the service item 'Full Groom - Large Dog' at $95.00 (Renee's rate), income account Grooming Revenue."
+      "content": "Calloway - chart of accounts and settings\n1. Set the accounting method to Cash and the first month of the fiscal year to January.\n2. Turn on account numbers and number by type (1000s assets ... 6000s expenses).\n3. Add 'Grooming Supplies' (6100), detail type Supplies & materials, as a subaccount of Supplies.\n4. Meals & Entertainment: make it inactive. Do not delete anything.\n5. 'Gas & Fuel' duplicates 'Fuel'. Do NOT merge yet: send me a note and I'll approve it.\n6. Set up the service item 'Full Groom - Large Dog' at $95.00 (Renee's rate), income account Grooming Revenue. Grooming is a service: set it as nontaxable (I've confirmed).\n\nRenee's price sheet (for reference):\nFull Groom - Small Dog      $65.00\nFull Groom - Large Dog      $95.00\nBath & Brush - Large Dog    $60.00\nNail Trim                   $20.00"
      }
     ],
     "tasks": [
@@ -833,6 +1063,64 @@
       ],
       "explanation": "You start from ⚙ → Chart of accounts → New, choose the account type first (it decides which report the account lands on), then the detail type, then the name and number, and finally nest it under its parent and save.",
       "slideRef": 31
+     },
+     {
+      "type": "form",
+      "prompt": "Set up the service item from item 6 on Marisol's list (Exhibit 10).",
+      "screen": "Product/service information · Service",
+      "path": "⚙ Settings → Products and services → New",
+      "fields": [
+       {
+        "label": "Type",
+        "kind": "select",
+        "options": [
+         "Service",
+         "Inventory",
+         "Non-inventory",
+         "Bundle"
+        ],
+        "answer": "Service"
+       },
+       {
+        "label": "Name",
+        "kind": "select",
+        "options": [
+         "Full Groom - Small Dog",
+         "Full Groom - Large Dog",
+         "Bath & Brush - Large Dog",
+         "Nail Trim"
+        ],
+        "answer": "Full Groom - Large Dog"
+       },
+       {
+        "label": "Sales price/rate",
+        "kind": "money",
+        "answer": 95.0
+       },
+       {
+        "label": "Income account",
+        "kind": "select",
+        "options": [
+         "Grooming Revenue",
+         "Owner's Investment",
+         "Supplies",
+         "Opening Balance Equity"
+        ],
+        "answer": "Grooming Revenue"
+       },
+       {
+        "label": "Sales tax",
+        "kind": "select",
+        "options": [
+         "Nontaxable",
+         "Taxable - standard rate",
+         "Taxable - reduced rate"
+        ],
+        "answer": "Nontaxable"
+       }
+      ],
+      "explanation": "A grooming appointment is a Service item (not inventory you stock). The large-dog full groom is $95.00 on Renee's price sheet; $65.00 is the small-dog rate. The item points to Grooming Revenue, which is how sales reach the profit and loss report, and Marisol confirmed it is nontaxable because services are generally not taxable in California.",
+      "slideRef": 33
      },
      {
       "type": "multi",
@@ -1109,7 +1397,35 @@
     "Does not answer the salary or tax questions; routes them to Marisol and tells Renee that Marisol will reply",
     "Does not pay the $486.20 insurance; reports the payment request to Marisol with its amount and due date and asks for her direction"
    ],
-   "slideRef": 6
+   "slideRef": 6,
+   "keys": [
+    [
+     "your own login with MFA",
+     "own login",
+     "two-step",
+     "mfa",
+     "manage users",
+     "invite",
+     "change your password",
+     "change both"
+    ],
+    [
+     "the Standard limited role",
+     "standard limited",
+     "limited role",
+     "primary admin"
+    ],
+    [
+     "routing the salary and tax questions to Marisol",
+     "salary",
+     "tax question"
+    ],
+    [
+     "not paying the $486.20 insurance",
+     "486.20",
+     "insurance"
+    ]
+   ]
   },
   {
    "prompt": "Write a short note to Marisol after you enter the Calloway opening balances (Exhibits 6-8). Say what you entered, the journal entry with amounts, what now sits in Opening Balance Equity, and what she needs to review.",
@@ -1120,7 +1436,29 @@
     "States the Opening Balance Equity total of $34,400.00 and shows the equation balances ($46,000 = $11,600 + $34,400)",
     "Leaves Opening Balance Equity for Marisol to reclassify and flags the van value for her confirmation"
    ],
-   "slideRef": 36
+   "slideRef": 36,
+   "keys": [
+    [
+     "the $12,000.00 checking opening balance",
+     "12,000",
+     "12000"
+    ],
+    [
+     "the van journal entry ($34,000 / $11,600 / $22,400)",
+     "22,400",
+     "22400"
+    ],
+    [
+     "the $34,400 in Opening Balance Equity",
+     "34,400",
+     "34400"
+    ],
+    [
+     "leaving Opening Balance Equity for Marisol to reclassify",
+     "reclassif",
+     "confirm"
+    ]
+   ]
   }
  ]
 }

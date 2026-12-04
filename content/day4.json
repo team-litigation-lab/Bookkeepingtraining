@@ -446,6 +446,7 @@
  "practiceLab": {
   "title": "Practice Lab: The Brennan File",
   "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "company": "Brennan Trail Outfitters",
   "caseFile": {
    "client": "Owen Brennan, owner of Brennan Trail Outfitters, Inc. (an S corporation), Glendale, California",
    "matter": "November 2026 month-end close: bank and credit card reconciliations, payroll from an outside provider, sales tax and the close package for Marisol Vance, CPA",
@@ -467,7 +468,7 @@
     "exhibits": [
      {
       "label": "Exhibit 1 - Bank statement summary",
-      "content": "VERDUGO COMMUNITY BANK - BUSINESS CHECKING ...2281\nBrennan Trail Outfitters, Inc.\nStatement period: 11/01/2026 - 11/30/2026\n\nBeginning balance 10/31/2026 ............ $38,402.65\nDeposits and other credits ............... $61,240.30\nChecks and other debits .................. $56,826.55\nEnding balance 11/30/2026 ................ $42,816.40\n\nSelected items:\n11/09 Check #2207 ........................ $912.40\n11/17 Check #2209 ........................ $1,118.00\n11/24 Check #2210 ........................ $640.00\n11/30 Interest earned .................... $4.10\n11/30 Monthly service fee ................ $30.00\n\n(Deposits and other credits include the $4.10 interest; checks and other debits include the $30.00 fee.)"
+      "content": "VERDUGO COMMUNITY BANK - BUSINESS CHECKING ...2281\nBrennan Trail Outfitters, Inc.\nStatement period: 11/01/2026 - 11/30/2026\n\nBeginning balance 10/31/2026 ............ $38,402.65\nDeposits and other credits ............... $61,240.30\nChecks and other debits .................. $56,826.55\nEnding balance 11/30/2026 ................ $42,816.40\n\nSelected items:\n11/09 Check #2207 ........................ $912.40\n11/17 Check #2209 ........................ $1,118.00\n11/24 Check #2210 ........................ $640.00\n11/30 Interest earned .................... $4.10\n11/30 Monthly service fee ................ $30.00\n\n(Deposits and other credits include the $4.10 interest; checks and other debits include the $30.00 fee.)\n\nStatement activity, page 2 (routine items grouped as the bank lists them):\n11/02-11/27 Deposits: 26 card settlement batches and 4 store deposits .. $61,236.20\n11/30 Interest earned ..................................................... $4.10\n11/02-11/30 Electronic payments and check #2207: Pinecrest Payroll\n            (11/13 and 11/30, $21,788.40), Visa ...6630 payment (11/20,\n            $1,500.00), vendor ACH ($30,837.75), check #2207 ($912.40) ... $55,038.55\n11/17 Check #2209 ......................................................... $1,118.00\n11/24 Check #2210 ......................................................... $640.00\n11/30 Monthly service fee ................................................. $30.00"
      },
      {
       "label": "Exhibit 2 - QuickBooks register: items not on the statement",
@@ -532,6 +533,88 @@
       ],
       "explanation": "Start from ⚙ → Reconcile, copy the statement's ending date and balance exactly, add fees and interest, tick only what cleared, and finish only when the difference is exactly $0.00, saving the report as evidence for the close package.",
       "slideRef": 10
+     },
+     {
+      "type": "reconcile",
+      "prompt": "You've entered the statement's ending date and balance, plus the $30.00 service charge and $4.10 interest earned, on the Start screen. Now tick every item that appears on the November statement (Exhibit 1) and leave the rest for December. Finish only at a $0.00 difference.",
+      "account": "Checking ...2281",
+      "statementEnding": "11/30/2026",
+      "beginning": 38402.65,
+      "ending": 42816.4,
+      "items": [
+       {
+        "date": "11/27/2026",
+        "ref": "Dep",
+        "payee": "Deposits: card batches and store deposits (11/02-11/27)",
+        "amount": 61236.2,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Int",
+        "payee": "Interest earned",
+        "amount": 4.1,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Pmts",
+        "payee": "Pinecrest payroll, Visa payment, vendor ACH and check #2207 (11/02-11/30)",
+        "amount": -55038.55,
+        "cleared": true
+       },
+       {
+        "date": "11/17/2026",
+        "ref": "2209",
+        "payee": "Check #2209",
+        "amount": -1118.0,
+        "cleared": true
+       },
+       {
+        "date": "11/20/2026",
+        "ref": "2208",
+        "payee": "Sierra Pack Supply",
+        "amount": -1450.0,
+        "cleared": false
+       },
+       {
+        "date": "11/24/2026",
+        "ref": "2210",
+        "payee": "Check #2210",
+        "amount": -640.0,
+        "cleared": true
+       },
+       {
+        "date": "11/27/2026",
+        "ref": "2211",
+        "payee": "Foothill Print & Sign",
+        "amount": -386.2,
+        "cleared": false
+       },
+       {
+        "date": "11/28/2026",
+        "ref": "2212",
+        "payee": "Verdugo Plaza Properties",
+        "amount": -2075.0,
+        "cleared": false
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "SC",
+        "payee": "Service charge",
+        "amount": -30.0,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Dep",
+        "payee": "Store cash and checks, night drop",
+        "amount": 3184.75,
+        "cleared": false
+       }
+      ],
+      "explanation": "Tick only what the bank shows: the grouped deposits ($61,236.20), interest ($4.10), the grouped payments ($55,038.55), checks #2209 ($1,118.00) and #2210 ($640.00) and the service charge ($30.00). $38,402.65 + $61,236.20 + $4.10 − $55,038.55 − $1,118.00 − $640.00 − $30.00 = $42,816.40, the statement's ending balance, so the difference is $0.00. Checks #2208, #2211 and #2212 and the 11/30 night-drop deposit stay unticked; they should clear on the December statement.",
+      "slideRef": 10
      }
     ]
    },
@@ -553,7 +636,7 @@
      },
      {
       "label": "Exhibit 4 - Statement lines vs. ticked QuickBooks items (selected)",
-      "content": "STATEMENT (Visa ...6630)               QUICKBOOKS (ticked)\n11/03 Trailhead Fuel Stop   $47.15     11/03 Trailhead Fuel Stop   $47.15\n11/09 Canyon Shipping Co.   $214.00    11/09 Canyon Shipping Co.   $214.00\n11/14 Glendale Hardware     $18.40     11/14 Glendale Hardware     $81.40\n11/18 Summit Web Hosting    $36.00     11/18 Summit Web Hosting    $36.00\n11/20 Payment - thank you  ($1,500.00) 11/20 Transfer from checking ($1,500.00)\n\nReceipt on file, Glendale Hardware, 11/14/2026: tent stakes and cord for repair bench, total $18.40.\n\nAlso noticed: an October charge, 10/19 Mesa Camp Supply, $129.00, is marked R (reconciled in October). The October statement shows it as $192.00."
+      "content": "STATEMENT (Visa ...6630)               QUICKBOOKS (ticked)\n11/03 Trailhead Fuel Stop   $47.15     11/03 Trailhead Fuel Stop   $47.15\n11/09 Canyon Shipping Co.   $214.00    11/09 Canyon Shipping Co.   $214.00\n11/14 Glendale Hardware     $18.40     11/14 Glendale Hardware     $81.40\n11/18 Summit Web Hosting    $36.00     11/18 Summit Web Hosting    $36.00\n11/20 Payment - thank you  ($1,500.00) 11/20 Transfer from checking ($1,500.00)\n\nReceipt on file, Glendale Hardware, 11/14/2026: tent stakes and cord for repair bench, total $18.40.\nIn QuickBooks the 11/14 charge is an Expense: payee Glendale Hardware, payment account Visa ...6630, category Repair Bench Supplies, amount $81.40.\n\nAlso noticed: an October charge, 10/19 Mesa Camp Supply, $129.00, is marked R (reconciled in October). The October statement shows it as $192.00."
      },
      {
       "label": "Exhibit 5 - Text from Owen",
@@ -588,6 +671,59 @@
       "slideRef": 12
      },
      {
+      "type": "form",
+      "prompt": "Open the 11/14 Glendale Hardware expense (it is not reconciled yet) and correct it to match the receipt.",
+      "screen": "Expense",
+      "path": "Reconcile screen → click the 11/14 Glendale Hardware line (or + New → Expense to see the same screen)",
+      "fields": [
+       {
+        "label": "Payee",
+        "kind": "select",
+        "options": [
+         "Glendale Hardware",
+         "Mesa Camp Supply",
+         "Canyon Shipping Co.",
+         "Trailhead Fuel Stop"
+        ],
+        "answer": "Glendale Hardware"
+       },
+       {
+        "label": "Payment account",
+        "kind": "select",
+        "options": [
+         "Visa ...6630",
+         "Checking ...2281",
+         "Payments to deposit",
+         "Accounts Payable"
+        ],
+        "answer": "Visa ...6630"
+       },
+       {
+        "label": "Payment date",
+        "kind": "date",
+        "answer": "11/14/2026"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Repair Bench Supplies",
+         "Reconciliation Discrepancies",
+         "Inventory Asset",
+         "Shipping and Delivery"
+        ],
+        "answer": "Repair Bench Supplies"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 18.4
+       }
+      ],
+      "explanation": "Only the amount was wrong: the receipt and the statement both show $18.40, so the payee, card account, date and category stay as they were and the amount changes from $81.40 to $18.40. Back on the Reconcile screen the cleared balance drops by $63.00 to $4,286.90 and the difference is $0.00. Never use Reconciliation Discrepancies to hide an error.",
+      "slideRef": 12
+     },
+     {
       "type": "multi",
       "prompt": "Which actions are appropriate for finishing the November card reconciliation? Select ALL that apply.",
       "options": [
@@ -608,16 +744,17 @@
      },
      {
       "type": "mc",
-      "prompt": "What do you do about the October Mesa Camp Supply charge ($129.00 in QuickBooks, $192.00 on the October statement), which is marked R?",
+      "prompt": "\"And while you're in there, un-reconcile October and fix that Mesa Camp thing too, thanks!\" (Mesa Camp Supply: $129.00 in QuickBooks, $192.00 on the October statement, marked R.) How do you reply?",
       "options": [
-       "Un-reconcile October and edit the charge to $192.00, as Owen asked",
-       "Delete the October charge and re-enter it in November",
-       "Leave it alone and say nothing, since October is already reconciled",
-       "Don't edit or un-reconcile it; document it and ask Marisol how to correct it, often with an entry in the open month"
+       "\"Will do. I'll un-reconcile October and change the charge to $192.00 now.\"",
+       "\"I'll delete the October charge and re-enter it in November so October stays tidy.\"",
+       "\"October is already reconciled, so there's nothing to do about it.\"",
+       "\"I'll leave October as it is and send the Mesa Camp error to Marisol; she decides how to correct it, often with an entry in November.\""
       ],
       "answer": 3,
       "explanation": "Editing a reconciled transaction changes a prior month's proven balance and breaks the next beginning balance. You document the error (it is also a $63 transposition) and take it to Marisol, who decides the fix. The client's request does not authorize changing a reconciled or closed period.",
-      "slideRef": 13
+      "slideRef": 13,
+      "from": "Owen Brennan (client)"
      }
     ]
    },
@@ -670,23 +807,39 @@
       "slideRef": 18
      },
      {
-      "type": "multi",
-      "prompt": "Which lines belong in the journal entry recording the 11/30 Pinecrest payroll? Select ALL that apply.",
-      "options": [
-       "Debit Payroll Expenses: Wages $10,000.00",
-       "Debit Payroll Expenses: Taxes $847.00",
-       "Credit Checking ...2281 (net pay) $7,815.00",
-       "Credit Payroll Liabilities $3,032.00",
-       "Credit Payroll Expenses: Wages $2,185.00",
-       "Debit Payroll Liabilities $7,815.00"
+      "type": "journal",
+      "prompt": "Record the 11/30 Pinecrest payroll from the summary in Exhibit 7 (+ New → Journal entry). Net pay is paid from checking; withholdings and employer taxes sit in Payroll Liabilities until Pinecrest's tax impound pays them.",
+      "date": "11/30/2026",
+      "accounts": [
+       "Payroll Expenses: Wages",
+       "Payroll Expenses: Taxes",
+       "Checking ...2281",
+       "Payroll Liabilities",
+       "Payroll Expenses: Service Fees",
+       "Owner's Draw",
+       "Sales Tax Payable",
+       "Accrued Liabilities"
       ],
-      "answer": [
-       0,
-       1,
-       2,
-       3
+      "lines": [
+       {
+        "account": "Payroll Expenses: Wages",
+        "debit": 10000.0
+       },
+       {
+        "account": "Payroll Expenses: Taxes",
+        "debit": 847.0
+       },
+       {
+        "account": "Checking ...2281",
+        "credit": 7815.0
+       },
+       {
+        "account": "Payroll Liabilities",
+        "credit": 3032.0
+       }
       ],
-      "explanation": "Debits: wages $10,000.00 + employer taxes $847.00 = $10,847.00. Credits: net pay from checking $7,815.00 + payroll liabilities $3,032.00 (withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. Debits equal credits.",
+      "memo": "Pinecrest payroll, pay date 11/30/2026 (4 employees)",
+      "explanation": "Debits: gross wages $10,000.00 + employer taxes $847.00 ($620.00 + $145.00 + $12.00 + $70.00) = $10,847.00. Credits: net pay from checking $7,815.00 + Payroll Liabilities $3,032.00 (employee withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. The $65.00 fee is not part of this entry; it is a separate bank feed line to Payroll Expenses: Service Fees.",
       "slideRef": 25
      },
      {
@@ -728,34 +881,93 @@
     ],
     "tasks": [
      {
-      "type": "mc",
-      "prompt": "Using the example rate of 10.25%, how much sales tax belongs on receipt #11-0482?",
-      "options": [
-       "$26.65",
-       "$20.50",
-       "$20.00",
-       "$14.50"
+      "type": "form",
+      "prompt": "Finish draft sales receipt #11-0482 (Exhibit 8) in QuickBooks: set each line's tax and check the amounts before you save. Use the lab's example rate of 10.25%.",
+      "screen": "Sales receipt",
+      "path": "+ New → Sales receipt",
+      "fields": [
+       {
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Priya Castellanos",
+         "Owen Brennan",
+         "Sierra Pack Supply",
+         "Walk-in (no name)"
+        ],
+        "answer": "Priya Castellanos"
+       },
+       {
+        "label": "Sales receipt date",
+        "kind": "date",
+        "answer": "11/21/2026"
+       },
+       {
+        "label": "Deposit to",
+        "kind": "select",
+        "options": [
+         "Payments to deposit",
+         "Checking ...2281",
+         "Sales Tax Payable",
+         "Visa ...6630"
+        ],
+        "answer": "Payments to deposit"
+       },
+       {
+        "label": "Line 2: Replacement tent poles (parts), tax",
+        "kind": "select",
+        "options": [
+         "Taxable",
+         "Non-taxable",
+         "Exempt (resale)"
+        ],
+        "answer": "Taxable"
+       },
+       {
+        "label": "Line 3: Tent repair labor (2 hrs), tax",
+        "kind": "select",
+        "options": [
+         "Taxable",
+         "Non-taxable",
+         "Exempt (resale)"
+        ],
+        "answer": "Non-taxable"
+       },
+       {
+        "label": "Taxable subtotal",
+        "kind": "money",
+        "answer": 200.0
+       },
+       {
+        "label": "Sales tax (example rate 10.25%)",
+        "kind": "money",
+        "answer": 20.5
+       },
+       {
+        "label": "Total",
+        "kind": "money",
+        "answer": 280.5
+       }
       ],
-      "answer": 1,
-      "explanation": "Only the taxable items are taxed: $129.00 + $71.00 = $200.00 × 10.25% = $20.50. The $60.00 of separately stated repair labor is not taxed ($26.65 would tax all $260.00; $14.50 uses only the 7.25% state base rate).",
-      "slideRef": 29
+      "explanation": "The sleeping pad ($129.00) and the parts ($71.00) are taxable; separately stated repair labor ($60.00) is not. Taxable subtotal $200.00 × 10.25% = $20.50 (taxing all $260.00 would give $26.65). Total $129.00 + $71.00 + $60.00 + $20.50 = $280.50, deposited to Payments to deposit because the debit card batch reaches the bank later. In real work the rate comes from QuickBooks automated sales tax and the CDTFA lookup.",
+      "slideRef": 30
      },
      {
       "type": "mc",
-      "prompt": "What is the total the customer pays, and how is the tax recorded?",
+      "prompt": "The receipt totals $280.50. How is the $20.50 of tax recorded?",
       "options": [
-       "$280.50, with $20.50 credited to Sales Tax Payable",
-       "$280.50, with $20.50 credited to Sales: Merchandise",
-       "$260.00, because tax is recorded only when the return is filed",
-       "$286.65, with $26.65 credited to Sales Tax Payable"
+       "Credited to Sales Tax Payable, a liability, until it is paid to the CDTFA",
+       "Credited to Sales: Merchandise, because the customer paid it to Brennan",
+       "Not recorded until the quarterly return is filed",
+       "Debited to Sales Tax Expense"
       ],
       "answer": 0,
-      "explanation": "$200.00 goods + $60.00 labor + $20.50 tax = $280.50. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected is a liability, never income.",
+      "explanation": "Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected belongs to the state: it is a liability, never income, and it is not an expense of the business.",
       "slideRef": 30
      },
      {
       "type": "multi",
-      "prompt": "Which statements are correct responses to Owen's email? Select ALL that apply.",
+      "prompt": "\"My accountant buddy says I should charge tax on repair labor too, so can you just flip the labor item to taxable? And the sales tax we collected is ours until the return is due, right? Can you file the Q4 return for me when it's ready?\" Which points belong in your reply? Select ALL that apply.",
       "options": [
        "The sales tax collected belongs to the state and stays in Sales Tax Payable until it is paid",
        "You will switch the labor item to taxable today because Owen asked",
@@ -770,7 +982,8 @@
        4
       ],
       "explanation": "Sales tax collected is a liability. Changing an item's taxable setting is a tax judgment that goes to Marisol (and the general California rule is that separately stated labor is not taxable while parts are). You prepare the return; you never file it for the client.",
-      "slideRef": 27
+      "slideRef": 27,
+      "from": "Owen Brennan (client)"
      },
      {
       "type": "order",
@@ -825,16 +1038,30 @@
       "slideRef": 33
      },
      {
-      "type": "mc",
-      "prompt": "What is the November adjusting entry for the insurance policy?",
-      "options": [
-       "Debit Prepaid Insurance $300.00; credit Insurance Expense $300.00",
-       "Debit Insurance Expense $3,600.00; credit Prepaid Insurance $3,600.00",
-       "Debit Insurance Expense $900.00; credit Prepaid Insurance $900.00",
-       "Debit Insurance Expense $300.00; credit Prepaid Insurance $300.00"
+      "type": "journal",
+      "prompt": "Post Marisol's first adjusting entry (Exhibit 10, item 1): November's share of the general liability policy.",
+      "date": "11/30/2026",
+      "accounts": [
+       "Insurance Expense",
+       "Prepaid Insurance",
+       "Checking ...2281",
+       "Accrued Liabilities",
+       "Utilities Expense",
+       "Accounts Payable",
+       "Depreciation Expense"
       ],
-      "answer": 3,
-      "explanation": "$3,600.00 ÷ 12 months = $300.00 per month. Each month one share moves from the Prepaid Insurance asset to Insurance Expense. September and October should already have been amortized; November gets its own $300.00.",
+      "lines": [
+       {
+        "account": "Insurance Expense",
+        "debit": 300.0
+       },
+       {
+        "account": "Prepaid Insurance",
+        "credit": 300.0
+       }
+      ],
+      "memo": "Nov 2026 insurance: 1/12 of $3,600.00 policy (9/1/2026-8/31/2027)",
+      "explanation": "$3,600.00 ÷ 12 months = $300.00 a month. The entry moves November's share out of the Prepaid Insurance asset (credit) into Insurance Expense (debit). No cash moves: the policy was paid on 9/1. Leave depreciation alone until Marisol sends the figure.",
       "slideRef": 34
      },
      {
@@ -852,16 +1079,17 @@
      },
      {
       "type": "mc",
-      "prompt": "How do you answer Owen's request to lock November today?",
+      "prompt": "\"Can you lock November today so nobody messes with it? I'll give you the password.\"",
       "options": [
-       "Thank him and explain that the closing date is set after Marisol reviews and approves the close package; she will hold the password",
-       "Set the closing date now with Owen's password, since he owns the company",
-       "Set the closing date now without a password so it is easy to fix later",
-       "Tell him closing dates are not used for small businesses"
+       "\"Thanks, Owen. We'll set the closing date once Marisol has reviewed and approved the November package, and she'll hold the password.\"",
+       "\"Sure, send me the password and I'll lock it right now.\"",
+       "\"I'll set the closing date now without a password so it's easy to fix later.\"",
+       "\"Small businesses don't really need a closing date, so there's no need.\""
       ],
       "answer": 0,
       "explanation": "Closing the books is the last step of the close and is done only after the CPA approves. Marisol's email says so explicitly, and she holds the password so later changes require her involvement; the Audit log records any change after the closing date.",
-      "slideRef": 37
+      "slideRef": 37,
+      "from": "Owen Brennan (client)"
      }
     ]
    }
@@ -1119,7 +1347,44 @@
     "Reports the reconciled October error without having changed it and asks Marisol how to correct it",
     "Lists the payroll and adjusting entries posted, the open items (depreciation, sales tax question) and that the closing date waits for her approval"
    ],
-   "slideRef": 36
+   "slideRef": 36,
+   "keys": [
+    [
+     "the agreeing adjusted balance, $42,089.95",
+     "42,089.95",
+     "42089.95"
+    ],
+    [
+     "the $63.00 card difference ($81.40 for $18.40)",
+     "$63",
+     "63.00",
+     "18.40",
+     "81.40"
+    ],
+    [
+     "no forced adjustment posted",
+     "no adjustment",
+     "not post",
+     "no forced",
+     "without an adjustment"
+    ],
+    [
+     "the October error, left for Marisol",
+     "october"
+    ],
+    [
+     "the payroll and adjusting entries",
+     "payroll",
+     "accrual",
+     "amortization"
+    ],
+    [
+     "the closing date waits for Marisol",
+     "closing date",
+     "close the books",
+     "lock"
+    ]
+   ]
   },
   {
    "prompt": "Reply to Owen's 7:52 a.m. text (Exhibit 5), in which he asks you to 'just hit Finish' on the card reconciliation and let QuickBooks add the $63 adjustment, and to un-reconcile October to fix the Mesa Camp charge. Explain what you will do instead and why, in plain language a busy owner will accept.",
@@ -1130,7 +1395,31 @@
     "Declines to un-reconcile or edit the reconciled October transaction and routes it to Marisol",
     "Uses a courteous, plain-language tone suited to the client and gives no tax or accounting advice beyond the procedure"
    ],
-   "slideRef": 11
+   "slideRef": 11,
+   "keys": [
+    [
+     "not letting QuickBooks post an adjustment",
+     "adjustment"
+    ],
+    [
+     "the real cause: $81.40 entered for $18.40",
+     "18.40",
+     "81.40",
+     "transpos"
+    ],
+    [
+     "leaving reconciled October alone",
+     "october",
+     "un-reconcil",
+     "unreconcil"
+    ],
+    [
+     "Marisol's decision and approval",
+     "marisol",
+     "approval",
+     "cpa"
+    ]
+   ]
   }
  ]
 }

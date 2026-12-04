@@ -447,6 +447,7 @@
  "practiceLab": {
   "title": "Practice Lab: The Nakamura File",
   "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "company": "Sunrise Bakehouse & Café, Inc.",
   "caseFile": {
    "client": "Kenji and Aiko Nakamura, owners of Sunrise Bakehouse & Café, Inc. (an S corporation), Pasadena, California",
    "matter": "Six-week bank-feed backlog cleanup, catering invoicing, daily card-processor deposits and a duplicate-income correction in QuickBooks Online",
@@ -469,11 +470,11 @@
     "exhibits": [
      {
       "label": "Exhibit 1 - Bank feed, For review (Checking ...4417, excerpt)",
-      "content": "SUNRISE BAKEHOUSE & CAFE, INC. - BANK TRANSACTIONS - FOR REVIEW\nAccount: Checking ...4417          Sorted: oldest first\n\nLine  Date        Bank description                        Amount      QBO suggestion\nL1    10/23/2026  TAPLINE PAYMENTS DEPOSIT BATCH 1022    +1,418.62   Match: Deposit 10/23/2026 $1,418.62\nL2    10/26/2026  ONLINE TRANSFER TO SAV ...9035         -5,000.00   Uncategorized Expense\nL3    10/28/2026  CARD SVCS PAYMENT THANK YOU ...8821    -2,350.00   Uncategorized Expense\nL4    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   Match: Bill payment, Check 2207, 10/27/2026, $1,284.60\nL5    11/02/2026  FOOTHILL GAS CO AUTOPAY                  -312.48   Utilities (no match found)\nL6    11/05/2026  ONLINE TRANSFER TO K NAKAMURA ...3302  -1,200.00   Uncategorized Expense\nL7    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   (imported a second time by a CSV upload on 11/09)\n\nNotes from the file:\n- Savings ...9035 and Business credit card ...8821 are Sunrise accounts connected in QBO.\n- Account ...3302 is Kenji Nakamura's personal checking account. It is not on Sunrise's books.\n- Check 2207 was entered on 10/27 as a bill payment to San Gabriel Flour Mill (flour invoice SG-5530)."
+      "content": "SUNRISE BAKEHOUSE & CAFE, INC. - BANK TRANSACTIONS - FOR REVIEW\nAccount: Checking ...4417          Sorted: oldest first\n\nLine  Date        Bank description                        Amount      QBO suggestion\nL1    10/23/2026  TAPLINE PAYMENTS DEPOSIT BATCH 1022    +1,418.62   Match: Deposit 10/23/2026 $1,418.62\nL2    10/26/2026  ONLINE TRANSFER TO SAV ...9035         -5,000.00   Uncategorized Expense\nL3    10/28/2026  CARD SVCS PAYMENT THANK YOU ...8821    -2,350.00   Uncategorized Expense\nL4    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   Match: Bill payment, Check 2207, 10/27/2026, $1,284.60\nL5    11/02/2026  FOOTHILL GAS CO AUTOPAY                  -312.48   Utilities (no match found)\nL6    11/05/2026  ONLINE TRANSFER TO K NAKAMURA ...3302  -1,200.00   Uncategorized Expense\nL7    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   (imported a second time by a CSV upload on 11/09)\n\nNotes from the file:\n- Savings ...9035 and Business credit card ...8821 are Sunrise accounts connected in QBO.\n- Account ...3302 is Kenji Nakamura's personal checking account. It is not on Sunrise's books.\n- Check 2207 was entered on 10/27 as a bill payment to San Gabriel Flour Mill (flour invoice SG-5530).\n- Aiko entered the 10/23 TapLine deposit by hand ($1,418.62, from the 10/22 sales receipt). Nothing else on this list is in QBO."
      },
      {
       "label": "Exhibit 2 - Email from Marisol Vance, CPA",
-      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Nakamura - bank feed\n\nWork Checking oldest first. Match before you add anything: Aiko entered some checks and deposits by hand before she stopped. Money moved between Sunrise's own accounts is a transfer. Anything going to Kenji or Aiko personally is my call (it could be payroll, a distribution or a loan repayment for an S corp), so leave those lines in For review and put them on the questions list with the date, amount and account. Exclude only true duplicates or lines that never belong in the books, and note why."
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Nakamura - bank feed\n\nWork Checking oldest first. Match before you add anything: Aiko entered some checks and deposits by hand before she stopped. Money moved between Sunrise's own accounts is a transfer. Anything going to Kenji or Aiko personally is my call (it could be payroll, a distribution or a loan repayment for an S corp), so leave those lines in For review and put them on the questions list with the date, amount and account. Exclude only true duplicates or lines that never belong in the books, and note why.\n\nOne more thing: L1 to L4 and L7 are dated before our 10/31/2026 closing date. Matching and excluding don't change October, but the 10/26 savings transfer and the 10/28 card payment are missing from October, so recording them as transfers will ask for the closing password. Set them up and send me the two lines; I'll approve and enter the password."
      }
     ],
     "tasks": [
@@ -491,23 +492,76 @@
       "slideRef": 11
      },
      {
-      "type": "multi",
-      "prompt": "Which of these lines must NOT be added to an expense account? Select ALL that apply.",
-      "options": [
-       "L2 - Online transfer to Savings ...9035, $5,000.00",
-       "L3 - Card payment to ...8821, $2,350.00",
-       "L5 - Foothill Gas Co autopay, $312.48",
-       "L6 - Online transfer to K Nakamura ...3302, $1,200.00",
-       "L7 - Second import of Check 2207, $1,284.60"
+      "type": "feed",
+      "prompt": "Work the six lines of Exhibit 1 other than L6 (L6 stays in For review for Marisol). Choose Add, Match, Transfer or Exclude for each, with its category, match or transfer account.",
+      "bank": "Checking ...4417",
+      "categories": [
+       "Utilities",
+       "Sales",
+       "Cost of Goods Sold: Ingredients",
+       "Officer Compensation",
+       "Bank Charges",
+       "Uncategorized Expense"
       ],
-      "answer": [
-       0,
-       1,
-       3,
-       4
+      "transferTo": [
+       "Savings ...9035",
+       "Business credit card ...8821"
       ],
-      "explanation": "L2 is a transfer from Checking to Savings and L3 is a transfer to the credit card (the card's purchases were expensed when they hit the card feed). L6 goes to Kenji personally, so it stays in For review for Marisol. L7 is a duplicate import of a check that L4 already matched, so it is excluded. Only L5, the gas bill paid by autopay with nothing in QBO yet, is added as a Utilities expense.",
-      "slideRef": 13
+      "matches": [
+       "Deposit · 10/23/2026 · TapLine batch 10/22 · $1,418.62",
+       "Bill payment · Check 2207 · San Gabriel Flour Mill · 10/27/2026 · $1,284.60"
+      ],
+      "rows": [
+       {
+        "date": "10/23/2026",
+        "desc": "TAPLINE PAYMENTS DEPOSIT BATCH 1022",
+        "amount": 1418.62,
+        "action": "Match",
+        "category": "Deposit · 10/23/2026 · TapLine batch 10/22 · $1,418.62",
+        "why": "Aiko already recorded this deposit by hand, for the same date and amount. Adding it would count the 10/22 sales twice."
+       },
+       {
+        "date": "10/26/2026",
+        "desc": "ONLINE TRANSFER TO SAV ...9035",
+        "amount": -5000.0,
+        "action": "Transfer",
+        "category": "Savings ...9035",
+        "why": "Money moved from Checking to Sunrise's own savings account: not an expense. Marisol enters the closing password for this October line."
+       },
+       {
+        "date": "10/28/2026",
+        "desc": "CARD SVCS PAYMENT THANK YOU ...8821",
+        "amount": -2350.0,
+        "action": "Transfer",
+        "category": "Business credit card ...8821",
+        "why": "A payment to Sunrise's own credit card. The card's purchases are expensed from the card feed; the payment only moves money."
+       },
+       {
+        "date": "10/30/2026",
+        "desc": "CHECK 2207 SAN GABRIEL FLOUR MILL",
+        "amount": -1284.6,
+        "action": "Match",
+        "category": "Bill payment · Check 2207 · San Gabriel Flour Mill · 10/27/2026 · $1,284.60",
+        "why": "Check 2207 is already in QBO as the 10/27 bill payment: same payee, check number and amount."
+       },
+       {
+        "date": "11/02/2026",
+        "desc": "FOOTHILL GAS CO AUTOPAY",
+        "amount": -312.48,
+        "action": "Add",
+        "category": "Utilities",
+        "why": "An autopay with nothing in QBO to match, so it is added, as a Utilities expense with payee Foothill Gas Co."
+       },
+       {
+        "date": "10/30/2026",
+        "desc": "CHECK 2207 SAN GABRIEL FLOUR MILL (CSV import 11/09)",
+        "amount": -1284.6,
+        "action": "Exclude",
+        "why": "The same check imported a second time by a CSV upload. The real line (L4) is already matched, so this duplicate is excluded."
+       }
+      ],
+      "explanation": "Match first (L1, L4), transfer between Sunrise's own accounts (L2, L3), add only what is truly new (L5, Utilities $312.48) and exclude the duplicate import (L7). L6, $1,200.00 to Kenji's personal account, is not in this set: it stays in For review for Marisol.",
+      "slideRef": 11
      },
      {
       "type": "mc",
@@ -554,7 +608,7 @@
      },
      {
       "label": "Exhibit 4 - Repeating lines (10/22 to 12/02) and Marisol's email",
-      "content": "Bank description                    Count  Amounts                 Category history\nFOOTHILL GAS CO AUTOPAY             2      $312.48, $298.15        Always Utilities\nBREADBOX POS SOFTWARE MONTHLY       2      $89.00, $89.00          Always Software Subscriptions\nROSE CITY RESTAURANT SUPPLY         5      $64.20 to $4,180.00     Smallwares and cleaning; 11/12 = new mixer $4,180.00\nTAPLINE PAYMENTS DEPOSIT            30     varies                  Daily card batches, net of fees\nONLINE TRANSFER TO SAV ...9035      2      $5,000.00 each          Transfer to savings\n\nFrom: Marisol Vance, CPA - 12/03/2026 9:30 a.m.\nTurn the Deposits rule off now (do not delete it until we have fixed what it added). Then write a Foothill Gas rule for Checking. Auto-add is only for fixed recurring bills with a single category, and only after you have tested the rule. Rose City needs a person every time: the mixer may be equipment, and that is my call."
+      "content": "Bank description                    Count  Amounts                 Category history\nFOOTHILL GAS CO AUTOPAY             2      $312.48, $298.15        Always Utilities\nBREADBOX POS SOFTWARE MONTHLY       2      $89.00, $89.00          Always Software Subscriptions\nROSE CITY RESTAURANT SUPPLY         5      $64.20 to $4,180.00     Smallwares and cleaning; 11/12 = new mixer $4,180.00\nTAPLINE PAYMENTS DEPOSIT            30     varies                  Daily card batches, net of fees\nONLINE TRANSFER TO SAV ...9035      2      $5,000.00 each          Transfer to savings\n\nFrom: Marisol Vance, CPA - 12/03/2026 9:30 a.m.\nTurn the Deposits rule off now (do not delete it until we have fixed what it added). Then write a Foothill Gas rule for Checking: name it \"Foothill Gas - Utilities\", payee is our vendor record Foothill Gas Co. Auto-add is only for fixed recurring bills with a single category, and only after you have tested the rule. Rose City needs a person every time: the mixer may be equipment, and that is my call."
      }
     ],
     "tasks": [
@@ -572,18 +626,92 @@
       "slideRef": 18
      },
      {
-      "type": "order",
-      "prompt": "Put the steps for creating and testing the Foothill Gas rule in order.",
-      "items": [
-       "Name the rule 'Foothill Gas - Utilities'",
-       "Apply it to Money out in Checking ...4417 only",
-       "Set the condition: Bank text contains FOOTHILL GAS",
-       "Set type Expense, payee Foothill Gas Co and category Utilities",
-       "Leave Automatically confirm off and save",
-       "Check the lines it categorizes for a month, then decide on auto-add"
+      "type": "form",
+      "prompt": "Create the Foothill Gas rule Marisol asked for in Exhibit 4.",
+      "screen": "Bank rule",
+      "path": "Transactions → Bank transactions → Rules → New rule",
+      "fields": [
+       {
+        "label": "Rule name",
+        "kind": "text",
+        "answer": "Foothill Gas - Utilities"
+       },
+       {
+        "label": "Apply this to",
+        "kind": "select",
+        "options": [
+         "Money in",
+         "Money out"
+        ],
+        "answer": "Money out"
+       },
+       {
+        "label": "In",
+        "kind": "select",
+        "options": [
+         "All bank accounts",
+         "Checking ...4417",
+         "Savings ...9035",
+         "Business credit card ...8821"
+        ],
+        "answer": "Checking ...4417"
+       },
+       {
+        "label": "Bank text contains",
+        "kind": "select",
+        "options": [
+         "GAS",
+         "AUTOPAY",
+         "FOOTHILL GAS",
+         "DEPOSIT"
+        ],
+        "answer": "FOOTHILL GAS"
+       },
+       {
+        "label": "Transaction type",
+        "kind": "select",
+        "options": [
+         "Expense",
+         "Deposit",
+         "Transfer",
+         "Check"
+        ],
+        "answer": "Expense"
+       },
+       {
+        "label": "Payee",
+        "kind": "select",
+        "options": [
+         "Foothill Gas Co",
+         "Rose City Restaurant Supply",
+         "BreadBox POS",
+         "(blank)"
+        ],
+        "answer": "Foothill Gas Co"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Utilities",
+         "Repairs & Maintenance",
+         "Software Subscriptions",
+         "Sales"
+        ],
+        "answer": "Utilities"
+       },
+       {
+        "label": "Automatically confirm",
+        "kind": "select",
+        "options": [
+         "Off",
+         "On"
+        ],
+        "answer": "Off"
+       }
       ],
-      "explanation": "A good rule is narrow (one account, one direction, distinctive bank text) and tested with auto-add off before it is trusted. The path is Transactions, then Bank transactions, Rules, New rule.",
-      "slideRef": 16
+      "explanation": "A good rule is narrow: Money out, Checking ...4417 only, and the distinctive bank text FOOTHILL GAS (plain GAS or AUTOPAY would catch other lines). It sets Expense, payee Foothill Gas Co and Utilities, the category in every past line. Automatically confirm stays off until the rule has been tested, as Marisol said; after a month of correct lines, auto-add can be considered.",
+      "slideRef": 17
      },
      {
       "type": "multi",
@@ -604,16 +732,17 @@
      },
      {
       "type": "mc",
-      "prompt": "A colleague suggests the condition 'Bank text contains GAS' for the new rule, 'to be safe'. Why is that a poor choice?",
+      "prompt": "I saw you're writing a gas rule. Why not just make it 'Bank text contains GAS', to be safe? That way it catches everything.",
       "options": [
        "Bank rules cannot read three-letter words",
-       "It is too broad: any line containing GAS, such as a fuel stop or a vendor with GAS in its name, would be categorized as Utilities",
-       "It is too narrow and would miss the Foothill Gas autopay",
+       "It would be too broad: any line with GAS in it, such as a fuel stop or a vendor with GAS in its name, would be categorized as Utilities",
+       "It would be too narrow and would miss the Foothill Gas autopay",
        "It would make the rule apply to Money in"
       ],
       "answer": 1,
-      "explanation": "Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay.",
-      "slideRef": 17
+      "explanation": "Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay. You can explain how the rule works to Aiko; it is a bookkeeping setting, not tax advice.",
+      "slideRef": 17,
+      "from": "Aiko Nakamura (client)"
      }
     ]
    },
@@ -643,7 +772,7 @@
     "tasks": [
      {
       "type": "mc",
-      "prompt": "The invoice is dated November 21, 2026 with Mariposa's Net 30 terms. What due date will QBO show?",
+      "prompt": "Lena asked when the rest is due. If the invoice is dated November 21 with her usual Net 30 terms, what due date will it show?",
       "options": [
        "December 20, 2026",
        "December 21, 2026",
@@ -652,7 +781,8 @@
       ],
       "answer": 1,
       "explanation": "Net 30 means 30 days after the invoice date. November has 30 days, so November 21 plus 30 days is December 21, 2026. QBO sets the due date from the terms.",
-      "slideRef": 22
+      "slideRef": 22,
+      "from": "Aiko Nakamura (client)"
      },
      {
       "type": "mc",
@@ -668,23 +798,61 @@
       "slideRef": 23
      },
      {
-      "type": "multi",
-      "prompt": "You record check #3381 with + New, then Receive payment. Which settings are correct? Select ALL that apply.",
-      "options": [
-       "Customer: Mariposa Event Co.",
-       "Amount received $600.00, applied to the Mariposa invoice",
-       "Deposit to: Payments to deposit",
-       "Deposit to: Checking ...4417, because the check will be deposited Friday",
-       "Amount received $1,220.00, so the invoice shows as paid",
-       "After saving, the invoice shows an open balance of $620.00"
+      "type": "form",
+      "prompt": "The invoice is saved (dated 11/21/2026, $1,220.00). Record check #3381 from Aiko's email.",
+      "screen": "Receive payment",
+      "path": "+ New → Receive payment",
+      "fields": [
+       {
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Mariposa Event Co.",
+         "Lena Ortiz",
+         "Villa Park Book Club",
+         "Sunrise Bakehouse & Café"
+        ],
+        "answer": "Mariposa Event Co."
+       },
+       {
+        "label": "Payment date",
+        "kind": "date",
+        "answer": "12/02/2026"
+       },
+       {
+        "label": "Payment method",
+        "kind": "select",
+        "options": [
+         "Check",
+         "Cash",
+         "Credit card",
+         "ACH"
+        ],
+        "answer": "Check"
+       },
+       {
+        "label": "Reference no.",
+        "kind": "text",
+        "answer": "3381"
+       },
+       {
+        "label": "Deposit to",
+        "kind": "select",
+        "options": [
+         "Payments to deposit",
+         "Checking ...4417",
+         "Savings ...9035",
+         "Accounts Receivable"
+        ],
+        "answer": "Payments to deposit"
+       },
+       {
+        "label": "Amount received (applied to the 11/21 invoice)",
+        "kind": "money",
+        "answer": 600.0
+       }
       ],
-      "answer": [
-       0,
-       1,
-       2,
-       5
-      ],
-      "explanation": "Enter only what was paid, $600.00, applied to the invoice, so $1,220.00 - $600.00 = $620.00 stays open. The check has not reached the bank, so it goes to Payments to deposit; Friday's bank deposit will move it to Checking together with the cash, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00.",
+      "explanation": "The customer is the company, Mariposa Event Co., not Lena. Lena dropped off the check on 12/02, the date of Aiko's email. Enter only what was paid, $600.00, so $1,220.00 - $600.00 = $620.00 stays open on the invoice. The check is still in the bank bag, so it goes to Payments to deposit; Friday's bank deposit moves it to Checking, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00.",
       "slideRef": 24
      },
      {
@@ -751,16 +919,34 @@
       "slideRef": 28
      },
      {
-      "type": "mc",
-      "prompt": "Which journal entry does the finished bank deposit record?",
-      "options": [
-       "Dr Checking $7,570.70; Cr Sales $7,570.70",
-       "Dr Checking $7,804.85; Cr Payments to deposit $7,804.85",
-       "Dr Checking $7,570.70; Dr Merchant Fees $234.15; Cr Sales $7,804.85",
-       "Dr Checking $7,570.70; Dr Merchant Fees $234.15; Cr Payments to deposit $7,804.85"
+      "type": "journal",
+      "prompt": "Before you save the bank deposit, Marisol wants proof that it ties: in the practice view, write the entry the finished 11/30 deposit will post (in the client's file, the Bank deposit screen posts it for you; you don't add a separate journal entry).",
+      "date": "11/30/2026",
+      "accounts": [
+       "Checking ...4417",
+       "Merchant Fees",
+       "Payments to deposit",
+       "Sales",
+       "Accounts Receivable",
+       "Savings ...9035",
+       "Bank Charges"
       ],
-      "answer": 3,
-      "explanation": "The sales receipts already credited Sales $7,804.85 and debited Payments to deposit. The deposit clears Payments to deposit (credit $7,804.85), puts the net in Checking (debit $7,570.70) and records the fee as an expense (debit $234.15). Debits $7,804.85 = credits $7,804.85.",
+      "lines": [
+       {
+        "account": "Checking ...4417",
+        "debit": 7570.7
+       },
+       {
+        "account": "Merchant Fees",
+        "debit": 234.15
+       },
+       {
+        "account": "Payments to deposit",
+        "credit": 7804.85
+       }
+      ],
+      "memo": "TapLine settlement 11/30: batches 11/27-11/29, gross $7,804.85 - fees $234.15 = net $7,570.70",
+      "explanation": "The sales receipts already credited Sales $7,804.85 and debited Payments to deposit, so the deposit adds no income. It clears the three receipts from Payments to deposit (credit $2,486.40 + $3,102.85 + $2,215.60 = $7,804.85), puts the net in Checking (debit $7,570.70, the bank line) and records the fees as an expense (debit $74.59 + $93.09 + $66.47 = $234.15). Debits $7,804.85 = credits $7,804.85.",
       "slideRef": 30
      },
      {
@@ -833,17 +1019,61 @@
       "slideRef": 32
      },
      {
-      "type": "mc",
-      "prompt": "When you rebuild the 11/23 deposit, what amount goes on the Merchant Fees line, and what is the deposit total?",
-      "options": [
-       "+$61.43; total $2,081.23",
-       "-$61.43; total $1,958.37",
-       "No fee line; total $2,019.80",
-       "-$1,958.37; total $61.43"
+      "type": "form",
+      "prompt": "You have undone the two added deposits, so both lines are back in For review. Build the deposit for the 11/23 TapLine line.",
+      "screen": "Bank deposit",
+      "path": "+ New → Bank deposit",
+      "fields": [
+       {
+        "label": "Account",
+        "kind": "select",
+        "options": [
+         "Checking ...4417",
+         "Savings ...9035",
+         "Payments to deposit",
+         "Business credit card ...8821"
+        ],
+        "answer": "Checking ...4417"
+       },
+       {
+        "label": "Date",
+        "kind": "date",
+        "answer": "11/23/2026"
+       },
+       {
+        "label": "Selected payment",
+        "kind": "select",
+        "options": [
+         "Sales receipt 11/22 · Daily card sales · $2,019.80",
+         "Payment 11/06 · Villa Park Book Club · $450.00",
+         "Both open items · $2,469.80"
+        ],
+        "answer": "Sales receipt 11/22 · Daily card sales · $2,019.80"
+       },
+       {
+        "label": "Add funds: Account",
+        "kind": "select",
+        "options": [
+         "Merchant Fees",
+         "Sales",
+         "Bank Charges",
+         "Uncategorized Expense"
+        ],
+        "answer": "Merchant Fees"
+       },
+       {
+        "label": "Add funds: Amount",
+        "kind": "money",
+        "answer": -61.43
+       },
+       {
+        "label": "Total",
+        "kind": "money",
+        "answer": 1958.37
+       }
       ],
-      "answer": 1,
-      "explanation": "The fee is a negative line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense.",
-      "slideRef": 30
+      "explanation": "The deposit is dated the bank's date, 11/23, into Checking, and includes only the 11/22 card batch; check #1187 gets its own $450.00 deposit for the 11/09 line. The fee is a negative Merchant Fees line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense. Then Match the bank line to this deposit.",
+      "slideRef": 31
      },
      {
       "type": "multi",
@@ -1120,7 +1350,36 @@
     "Gives no tax or payroll advice on the owner transfers and routes the question to Marisol",
     "Sends Marisol a precise record: dates, amounts, the closing-date check, the rule status and the open 11/05 transfer"
    ],
-   "slideRef": 32
+   "slideRef": 32,
+   "keys": [
+    [
+     "no money was lost: income was counted twice",
+     "counted twice",
+     "twice",
+     "double",
+     "duplicate",
+     "no money was lost",
+     "no cash"
+    ],
+    [
+     "the $2,408.37 overstatement",
+     "2,408.37",
+     "2408.37"
+    ],
+    [
+     "the $61.43 processor fee",
+     "61.43"
+    ],
+    [
+     "routing the owner-transfer question to Marisol",
+     "cannot advise",
+     "can't advise",
+     "passed it to marisol",
+     "marisol will",
+     "please advise",
+     "payroll question"
+    ]
+   ]
   },
   {
    "prompt": "Write your end-of-day status note to Marisol on the Nakamura bank feed after Activities 1 to 4: what you recorded, what you changed in the rules, what you posted for Mariposa and the weekend deposit, and what is waiting for her decision.",
@@ -1131,7 +1390,40 @@
     "States the Mariposa and weekend-deposit figures exactly ($1,220.00, $600.00, $620.00 due 12/21/2026; $7,804.85, -$234.15, $7,570.70)",
     "Lists the open items for Marisol's decision (owner transfer, sales tax, equipment question, auto-added deposits) without deciding them"
    ],
-   "slideRef": 35
+   "slideRef": 35,
+   "keys": [
+    [
+     "the feed decisions, incl. the excluded duplicate",
+     "exclude",
+     "duplicate"
+    ],
+    [
+     "the rule changes (old rule off, new rule with auto-add off)",
+     "auto-add",
+     "auto add",
+     "turned off",
+     "rule is off"
+    ],
+    [
+     "the Mariposa figures ($1,220.00, $600.00, $620.00)",
+     "620.00",
+     "$620",
+     "1,220"
+    ],
+    [
+     "the weekend deposit ($7,804.85 less $234.15 = $7,570.70)",
+     "7,570.70",
+     "7570.70",
+     "234.15"
+    ],
+    [
+     "the open items for Marisol's decision",
+     "for your decision",
+     "your decision",
+     "open items",
+     "please decide"
+    ]
+   ]
   }
  ]
 }

@@ -29,10 +29,12 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
     assert.ok(w[0] <= w[1] + 1, `${what} scrolls sideways (${w[0]} > ${w[1]})`);
   };
 
+  // each run's trainees have their own names, so a local store that kept earlier runs doesn't resume them mid-day
+  const RUN = 'r' + Date.now().toString(36);
   for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     const tag = `${viewport.width}px`;
     const p = await page(viewport);
-    const t = ticket({ first: 'Ada', last: 'Lovelace' + viewport.width, b: 'B100926', exp: Date.now() + 5 * 60 * 1000 });
+    const t = ticket({ first: 'Ada', last: 'Lovelace' + viewport.width + RUN, b: 'B100926', exp: Date.now() + 5 * 60 * 1000 });
     await p.goto(BASE + '?ticket=' + encodeURIComponent(t));
     await p.waitForSelector('.day-card');
     assert.ok(!(await p.evaluate(() => location.search)).includes('ticket'), 'the ticket is taken out of the address');
@@ -104,12 +106,15 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
         if (await p.locator('.qa-list textarea').count()) {
           await p.fill('.qa-list li:nth-child(1) textarea', `Answer from ${tag}`);
           assert.match(await p.textContent('.qa-count'), /^1\//);
-          // 🏅 the automated grader: key concepts covered, with what to think about
-          await p.fill('.qa-list li:nth-child(2) textarea', 'A statutory lien is created by law and must be repaid first; a contractual lien comes from the plan contract; a medical provider lien or letter of protection is the provider waiting to be paid from the settlement, so each has a different legal priority and reimbursement right.');
-          await p.click('button:has-text("Check my answers")');
-          await p.waitForSelector('.qa-grade');
-          assert.match(await p.textContent('.qa-list li:nth-child(2) .qa-fb'), /5\/5 key concepts/);
-          assert.match(await p.textContent('.qa-list li:nth-child(1) .qa-fb'), /think about/);
+          // ✍ the autograder: graded automatically a moment after typing stops (no button), the model answer covers every
+          // key concept, a thin answer gets what to think about, and the grade is saved for the Scorecard
+          assert.equal(await p.locator('button:has-text("Check my answers")').count(), 0, what + ': graded automatically');
+          const wid = await p.evaluate(() => document.querySelector('[id^="qa-grade-"]').id.replace('qa-grade-', ''));
+          await p.fill('.qa-list li:nth-child(2) textarea', await p.evaluate((id) => moduleById(id).questions[1].model, wid));
+          await p.waitForSelector('.qa-grade', { timeout: 5000 });
+          assert.match(await p.textContent('.qa-list li:nth-child(2) .qa-fb'), /(\d)\/\1 key concepts/, what + ': the model answer covers every key concept');
+          assert.match(await p.textContent('.qa-list li:nth-child(1) .qa-fb'), /think about/, what + ': a thin answer gets hints');
+          assert.equal(await p.evaluate((id) => typeof state.progress.answerGrades[id].score, wid), 'number', what + ': the grade is saved');
         }
         await noSideScroll(p, what);
       }
@@ -126,6 +131,19 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       await p.waitForSelector('.day-card');
       assert.equal(await p.locator(`#day-${day}.mc-done`).count(), hasLab ? 0 : 1, `day ${day} ${hasLab ? 'waits for its case activity' : 'shows as completed'}`);
     }
+    // 🧪 the Practice Lab, off the deck (as CM's Skill Builders): its own page with a card per day; a lab opens at the
+    // Brightline workstation (Client File + QuickBooks Online practice view) and ← Back returns to the page
+    assert.equal(await p.locator('.stage-module .ws').count(), 0, 'no Practice Lab on the deck');
+    if(await p.locator('.mobile-menu-btn').isVisible()) await p.click('.mobile-menu-btn');
+    await p.click('.nav button:has-text("Practice Lab")'); await p.waitForSelector('.lab-card');
+    assert.equal(await p.locator('.lab-card').count(), 5, `${tag}: a Practice Lab card per day`);
+    await noSideScroll(p, `${tag} Practice Lab page`);
+    await p.click('#lab-1 .module-start-btn'); await p.waitForSelector('.ws-hello');
+    await p.click('.ws-hello .btn-primary'); await p.waitForSelector('.ws-file .ws-tab');
+    assert.match(await p.textContent('.ws-top'), /Assignment 1 of 5/);
+    await p.click('.lab-bar .btn:has-text("Back")'); await p.waitForSelector('.lab-card');
+    if(await p.locator('.mobile-menu-btn').isVisible()) await p.click('.mobile-menu-btn');
+    await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     // The Slide Map jumps to a step.
     await p.click('#day-1 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
@@ -153,11 +171,11 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.waitForSelector('.day-card');
   await a.click('.nav button:has-text("Admin")');
   // 🏅 the batch scorecard (the EA PA Scorecard): every trainee once, and a trainee's row opens their card
-  await a.waitForSelector('.lsc-sheet tr:has-text("Ada Lovelace1366")');
-  assert.equal(await a.locator('.lsc-sheet tbody tr').count(), 2);
+  await a.waitForSelector(`.lsc-sheet tr:has-text("Ada Lovelace1366${RUN}")`);
+  assert.equal(await a.locator('.lsc-sheet tbody tr', { hasText: RUN }).count(), 2, 'this run\'s two trainees, once each');
   await noSideScroll(a, 'admin');
-  await a.locator('.lsc-sheet tbody tr', { hasText: 'Ada Lovelace1366' }).click();
-  await a.waitForSelector('#lsc-card-ada-lovelace1366--b100926');
+  await a.locator('.lsc-sheet tbody tr', { hasText: 'Ada Lovelace1366' + RUN }).click();
+  await a.waitForSelector(`#lsc-card-ada-lovelace1366${RUN}--b100926`);
   // (no recorded videos in this course yet: the 🎬 unlock list and video links come back when a day gets a video module)
   await a.click('.nav button:has-text("Dashboard")'); await a.waitForSelector('.day-card'); await a.click('#day-1 .module-start-btn'); await a.waitForSelector('.obj-list');
   await a.click('.stage-bar .btn-primary'); await a.waitForSelector('.stage-agenda');

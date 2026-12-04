@@ -34,7 +34,15 @@ const { LN_COURSE, lnEmbed, CS_DECKS, CS_PRACTICE } = ctx.window;
 for (const [k, sim] of Object.entries(CS_PRACTICE || {})) for (const sc of sim.scenarios || []) {
   if (!sc.title || !Array.isArray(sc.brief) || !Array.isArray(sc.steps) || !sc.steps.length) fail.push(`js/cs-practice.js ${k}: every scenario needs a title, a brief and steps`);
   for (const st of sc.steps || []) {
-    if (!['choice', 'fields', 'number', 'order'].includes(st.t)) fail.push(`js/cs-practice.js ${k}: unknown step kind ${st.t}`);
+    if (!['choice', 'fields', 'number', 'order', 'journal', 'feed', 'reconcile', 'form'].includes(st.t)) fail.push(`js/cs-practice.js ${k}: unknown step kind ${st.t}`);
+    if (['journal', 'feed', 'reconcile', 'form'].includes(st.t) && !sim.workstation) fail.push(`js/cs-practice.js ${k}: "${st.q}" is a QuickBooks task, played only at the workstation (workstation: true)`);
+    // 🖥 the QuickBooks tasks at the Brightline workstation (js/bk-sim.js): every one gradable, its numbers consistent
+    const c = (x) => Math.round(Number(x) * 100);
+    if (st.t === 'journal') { const dr = st.lines.reduce((a, l) => a + (l.debit != null ? c(l.debit) : 0), 0), cr = st.lines.reduce((a, l) => a + (l.credit != null ? c(l.credit) : 0), 0);
+      if (dr !== cr || st.lines.some((l) => !st.accounts.includes(l.account))) fail.push(`js/bk-practice.js ${k}: "${st.q}": the entry must balance, on accounts in the list`); }
+    if (st.t === 'feed' && st.rows.some((r) => !['Add', 'Match', 'Transfer', 'Exclude'].includes(r.action) || (r.action !== 'Exclude' && !({ Add: st.categories, Match: st.matches, Transfer: st.transferTo }[r.action] || []).includes(r.category)))) fail.push(`js/bk-practice.js ${k}: "${st.q}": every feed line needs an action and a category, match or transfer account from its list`);
+    if (st.t === 'reconcile' && c(st.beginning) + st.items.reduce((a, it) => a + (it.cleared ? c(it.amount) : 0), 0) !== c(st.ending)) fail.push(`js/bk-practice.js ${k}: "${st.q}": beginning + cleared items must equal the ending balance`);
+    if (st.t === 'form' && st.fields.some((f) => !['select', 'text', 'money', 'date'].includes(f.kind) || (f.kind === 'select' && !f.options.includes(f.answer)) || (f.kind === 'date' && !/^\d{2}\/\d{2}\/\d{4}$/.test(f.answer)))) fail.push(`js/bk-practice.js ${k}: "${st.q}": every field needs a kind and a valid answer`);
     if (st.t === 'choice' && ((st.options || []).filter((o) => o.ok).length !== 1 || st.options.some((o) => !o.fb))) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs exactly one right option, and feedback on every option`);
     if (st.t === 'fields' && (st.fields || []).some((f) => { try { new RegExp(f.re, 'i'); return !f.answer; } catch (e) { return true; } })) fail.push(`js/cs-practice.js ${k}: "${st.q}" has a box without a valid rule or answer`);
     if (st.t === 'number' && (typeof st.answer !== 'number' || typeof st.tol !== 'number')) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs a numeric answer and tol`);

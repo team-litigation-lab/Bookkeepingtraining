@@ -1,0 +1,159 @@
+/* ============================================================
+   🧪 The Practice Lab, off the lesson deck (as CM's Skill Builders and the EA / PA Practice Lab):
+     .labs-page  the 🧪 Practice Lab page: the navy banner card and one Day card per lab (the Dashboard's cards);
+     .lab-page   one lab on its own page, played at the Brightline workstation (js/bk-sim.js).
+   One screen, no scrolling: on a laptop or desktop the lab page fills the window and the workstation fills the page;
+   each pane's type steps down until it fits (BKSim.fit), so there's never a scrollbar.
+   Elite navy and orange, big and bold.
+   ============================================================ */
+
+/* ---------- the Practice Lab page ---------- */
+.labs-page{display:flex;flex-direction:column;gap:0;}
+.labs-page .lab-banner{background:linear-gradient(135deg,#262B45,#3C4268);}
+.labs-page .dash-layout{display:block;}
+.labs-grid .lab-card .module-body{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.labs-grid .lab-co{margin:0;font:800 1em/1.3 'Poppins','Inter',sans-serif;color:#262B45;text-align:center;}
+.labs-grid .lab-acts{margin:0;padding:0;text-align:left;font:600 .92em/1.3 'Inter',sans-serif;color:#2E3350;align-self:stretch;}
+.labs-grid .lab-acts li{margin:1px 0;}
+.labs-grid .lab-st{font:700 .9em/1.3 'Inter',sans-serif;color:#4A5070;text-align:center;padding:4px 6px;}
+.labs-grid .lab-st.st-done{color:#0E6A43;}
+.labs-grid .lab-st.st-locked{color:#7A4A1D;}
+.labs-grid .lab-card.locked{filter:grayscale(.55);opacity:.8;}
+.labs-grid .lab-card .mc-grid{display:grid;grid-template-columns:1fr;}
+.labs-grid .lab-card .module-start-btn:disabled{cursor:not-allowed;opacity:.7;}
+
+/* ---------- one lab, on its own page ---------- */
+.lab-page{display:flex;flex-direction:column;gap:10px;min-height:0;}
+.lab-bar{display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:14px;background:linear-gradient(135deg,#262B45,#3C4268);color:#fff;}
+.lab-bar b{flex:1;min-width:0;font:800 19px/1.25 'Poppins','Inter',sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lab-bar .btn.btn-ghost{color:#fff;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);font-weight:800;}
+.lab-bar .btn.btn-ghost:hover{background:#fff;color:#262B45;}
+.lab-stage{display:flex;flex-direction:column;min-height:0;}
+.lab-stage > .px-box{flex:1;min-height:0;display:flex;flex-direction:column;}
+
+/* ---------- the workstation ---------- */
+.ws{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;color:#1E2340;font-family:'Inter',sans-serif;}
+.ws-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 14px;border-radius:12px;background:#fff;border:2px solid #E1E4EF;font-weight:700;font-size:15px;}
+.ws-top .ws-co{flex:1;min-width:0;font:800 17px 'Poppins','Inter',sans-serif;color:#262B45;}
+.ws-top .mono{color:#3C4268;}
+.ws-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:10px;}
+.ws-file,.ws-app{display:flex;flex-direction:column;min-height:0;border-radius:14px;overflow:hidden;background:#fff;border:2px solid #D9DDEA;box-shadow:0 10px 28px -18px rgba(22,24,41,.55);}
+.ws-ttl{padding:9px 14px;background:#262B45;color:#fff;font:800 16px 'Poppins','Inter',sans-serif;}
+.ws-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;background:#EEF0F7;border-bottom:1px solid #D9DDEA;}
+.ws-tab{border:1.5px solid #C9CEDF;background:#fff;color:#262B45;border-radius:8px;padding:5px 10px;font:700 13px 'Inter',sans-serif;cursor:pointer;}
+.ws-tab:hover,.ws-tab:focus-visible{border-color:#DB8437;outline:none;}
+.ws-tab.on{background:#DB8437;border-color:#DB8437;color:#1E1305;}
+.ws-doc{flex:1;min-height:0;overflow:hidden;padding:10px 14px;}
+.ws-mail .ws-mh{padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #E1E4EF;line-height:1.45;}
+.ws-mail p{margin:0;line-height:1.5;font-weight:600;white-space:pre-line;}
+.ws-pre{margin:0;white-space:pre-wrap;word-break:break-word;font:600 0.9em/1.42 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;color:#1E2340;}
+.ws-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;background:#262B45;color:#fff;}
+.ws-bar i{width:11px;height:11px;border-radius:50%;background:#F26B5B;flex:0 0 auto;}
+.ws-bar i:nth-child(2){background:#F5C451;} .ws-bar i:nth-child(3){background:#3FBF7F;}
+.ws-bar b{margin-left:8px;font:800 15.5px 'Poppins','Inter',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ws-app-qbo .ws-bar{background:linear-gradient(90deg,#1F6B45,#2C8A5B);}
+.ws-body{flex:1;min-height:0;overflow:hidden;padding:10px 14px;display:flex;flex-direction:column;gap:8px;}
+.ws-q{margin:0;font-weight:800;line-height:1.4;}
+.ws-meta{font-size:.88em;color:#4A5070;font-weight:600;}
+
+/* chat */
+.ws-chat{display:flex;flex-direction:column;gap:8px;}
+.ws-msg{display:flex;gap:8px;align-items:flex-start;}
+.ws-msg > div{max-width:88%;padding:8px 12px;border-radius:12px;background:#EEF0F7;}
+.ws-msg small{display:block;font-weight:800;color:#3C4268;font-size:.8em;margin-bottom:2px;}
+.ws-msg p{margin:0;font-weight:600;line-height:1.45;}
+.ws-msg.me{justify-content:flex-end;}
+.ws-msg.me > div{background:#FCEBDD;}
+.ws-av{flex:0 0 auto;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:#262B45;color:#fff;font-weight:800;font-size:.8em;}
+.ws-msg.me .ws-av{background:#DB8437;color:#1E1305;}
+.ws-replies{display:flex;flex-direction:column;gap:6px;}
+.ws-replies > small{font-weight:800;color:#3C4268;}
+.ws .px-opt{font-size:1em;font-weight:600;min-height:0;padding:.5em .8em;}
+.ws-picks{display:flex;flex-direction:column;gap:6px;}
+.ws .px-order{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:3px;font-weight:600;}
+.ws .px-order li.ok{color:#0E6A43;} .ws .px-order li.bad{color:#9B2C1F;}
+.ws .px-fb{font-size:1em;font-weight:600;line-height:1.45;}
+.ws-next,.ws-act{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto;padding-top:4px;}
+.ws-act .ws-meta{flex:1;}
+
+/* QuickBooks Online · practice view */
+.qb-row{display:flex;gap:10px;}
+.qb-row label{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:.85em;color:#3C4268;}
+.qb-row label.wide{flex:1;}
+.ws input,.ws select{font:inherit;font-size:.95em;padding:.3em .45em;border:1.5px solid #B9C0D4;border-radius:6px;background:#fff;color:#1E2340;min-width:0;width:100%;box-sizing:border-box;}
+.ws input:focus,.ws select:focus{outline:none;border-color:#2C8A5B;box-shadow:0 0 0 2px rgba(44,138,91,.25);}
+.ws input:disabled,.ws select:disabled{background:#F4F5F9;color:#1E2340;opacity:1;}
+.qb-t{width:100%;border-collapse:collapse;font-size:.92em;}
+.qb-t th{text-align:left;padding:.3em .45em;background:#EEF0F7;color:#262B45;font-weight:800;border-bottom:2px solid #C9CEDF;}
+.qb-t td{padding:.22em .45em;border-bottom:1px solid #E6E8F0;vertical-align:middle;}
+.qb-t .num{text-align:right;white-space:nowrap;}
+.qb-t td.num input{text-align:right;max-width:8.5em;}
+.qb-t tr.ok td{background:#E8F6EE;} .qb-t tr.bad td{background:#FBEAE7;}
+.qb-tot td{font-weight:800;border-top:2px solid #262B45;}
+.qb-feedh{font-weight:800;color:#1F6B45;}
+.qb-why{display:block;font-weight:600;color:#3C4268;font-size:.86em;}
+.qb-rech{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;}
+.qb-rech > div{background:#F4F5F9;border-radius:8px;padding:.35em .5em;}
+.qb-rech small{display:block;font-weight:700;color:#4A5070;font-size:.78em;}
+.qb-rech b{font-size:.98em;}
+.qb-diff{background:#FBEAE7 !important;} .qb-diff.zero{background:#E3F3EA !important;}
+.qb-path{font-weight:700;color:#1F6B45;}
+.qb-form{border:1.5px solid #C9CEDF;border-radius:10px;overflow:hidden;}
+.qb-fh{padding:.4em .8em;background:#EEF0F7;font-weight:800;color:#262B45;}
+.qb-fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:.6em .8em;}
+.qb-fg label{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:.9em;color:#3C4268;}
+.qb-fg label.ok span{color:#0E6A43;} .qb-fg label.bad span{color:#9B2C1F;}
+.qb-fg label em{font-style:normal;font-weight:800;}
+
+/* the sign-in and sign-out screens */
+.ws-intro{align-items:center;justify-content:center;}
+.ws-hello{max-width:980px;width:100%;max-height:100%;overflow:hidden;box-sizing:border-box;padding:22px 30px;border-radius:18px;background:#fff;border:2px solid #D9DDEA;box-shadow:0 14px 36px -20px rgba(22,24,41,.6);display:flex;flex-direction:column;gap:10px;}
+.ws-badge{align-self:flex-start;padding:5px 14px;border-radius:999px;background:#262B45;color:#fff;font-weight:800;font-size:.85em;}
+.ws-hello h3{margin:0;font:800 1.65em/1.2 'Poppins','Inter',sans-serif;color:#262B45;}
+.ws-hello p{margin:0;font-weight:600;line-height:1.5;}
+.ws-plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.ws-plan li{display:flex;align-items:center;gap:12px;padding:.45em .8em;border-radius:10px;background:#F4F5F9;font-weight:700;}
+.ws-plan li > b:first-child{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:#DB8437;color:#1E1305;}
+.ws-plan li span{flex:1;} .ws-plan li small{color:#4A5070;font-weight:700;}
+.ws-res li > b{width:auto;height:auto;background:none;border-radius:0;color:#262B45;font-size:1.1em;}
+.ws-hello .btn{align-self:flex-start;font-size:1.05em;font-weight:800;}
+
+/* laptop and desktop: one screen, the lab page fills the window down to the footer */
+@media (min-width:1001px) and (min-height:560px){
+  main.main-player > .lab-page{flex:1;min-height:0;}
+  .lab-page > .lab-stage{flex:1;min-height:0;}
+  .lab-stage .px-box{overflow:hidden;}
+  main.main-dash > .labs-page{flex:1;min-height:0;}
+  main.main-dash .labs-page .dash-layout,main.main-dash .labs-page .dash-main{flex:1;min-height:0;display:flex;flex-direction:column;}
+  main.main-dash .labs-grid{flex:1 1 0 !important;min-height:0;}
+  .labs-grid .lab-card{display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+  .labs-grid .lab-card .module-body{flex:1 1 0;min-height:0;overflow:hidden;justify-content:flex-start;}
+}
+/* a short laptop screen: tighter */
+@media (min-width:1001px) and (max-height:800px){
+  .lab-bar{padding:5px 12px;} .lab-bar b{font-size:16.5px;}
+  .ws-top{padding:5px 12px;font-size:13.5px;} .ws-top .ws-co{font-size:15px;}
+  .ws-ttl,.ws-bar{padding:6px 12px;} .ws-ttl{font-size:14.5px;} .ws-bar b{font-size:14px;}
+  .ws-tabs{padding:4px 6px;} .ws-tab{padding:3px 8px;font-size:12px;}
+  .labs-grid .module-icon{font-size:28px !important;}
+}
+/* a phone or a narrow window: the panes stack and the page flows */
+@media (max-width:1000px){
+  .ws-grid{grid-template-columns:minmax(0,1fr);}
+  .ws-doc,.ws-body{overflow:visible;}
+  .qb-rech{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .qb-fg{grid-template-columns:minmax(0,1fr);}
+  .lab-bar{flex-wrap:wrap;} .lab-bar b{white-space:normal;flex-basis:100%;order:-1;}
+}
+
+/* the lab cards, aligned: every card's icon, client and activity list start at the same height; the activities are
+   left-aligned rows with the number in its own column (the Day cards' bold-type rule is lifted so the card can fit) */
+html:root body:not(#a):not(#b) main.main-dash .labs-grid .lab-card .module-body{justify-content:flex-start !important;align-items:stretch !important;text-align:left !important;gap:6px !important;padding:8px 14px 6px !important;}
+html:root body:not(#a):not(#b) .labs-grid .lab-card .module-icon{align-self:center;font-size:2.2em !important;line-height:1.1 !important;margin:0 !important;}
+html:root body:not(#a):not(#b) .labs-grid .lab-co{text-align:center;min-height:2.6em;display:flex;align-items:center;justify-content:center;}
+html:root body:not(#a):not(#b) .labs-grid .lab-acts{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px;counter-reset:act;}
+html:root body:not(#a):not(#b) .labs-grid .lab-acts li{counter-increment:act;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;align-items:start;margin:0;
+  font-size:1em !important;font-weight:700 !important;line-height:1.3 !important;text-align:left;color:#1E2340;}
+html:root body:not(#a):not(#b) .labs-grid .lab-acts li::before{content:counter(act);display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#DB8437;color:#1E1305;font-weight:800;font-size:.85em;margin-top:.05em;}
+html:root body:not(#a):not(#b) .labs-grid .lab-card.locked .lab-acts li::before{background:#C9CEDF;color:#262B45;}
+html:root body:not(#a):not(#b) .labs-grid .lab-st{margin-top:auto;text-align:center;}

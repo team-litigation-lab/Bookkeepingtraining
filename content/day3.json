@@ -446,6 +446,7 @@
  "practiceLab": {
   "title": "Practice Lab: The Delacroix File",
   "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "company": "Delacroix Landscape Design Co.",
   "caseFile": {
    "client": "Delacroix Landscape Design Co., LLC (Long Beach, California), owned by Simone Delacroix and her partner Marcus Ibe",
    "matter": "Accounts payable clean-up, overdue customer invoices and the 2026 year-end 1099 review",
@@ -469,7 +470,7 @@
     "exhibits": [
      {
       "label": "Exhibit 1 - AP intake log",
-      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC - AP INTAKE LOG\nLogged by Brightline (VA), Thursday 12/03/2026\n\nItem A  Harbor Nursery Wholesale, Inc. - Invoice HN-88412\n        Dated 11/27/2026 - $6,450.00 - Terms 2/10 net 30 - NOT YET PAID\nItem B  Hardware store receipt, 12/01/2026 - $186.40 - hand tools\n        Paid at the counter on the business Visa ending 4417\nItem C  Check stub #2215, 11/30/2026 - $350.00\n        Payee: Long Beach Irrigation Repair (Ray Okafor)\n        Same-day valve repair; Marcus handed Ray the check on site\nItem D  Seaside Equipment Rentals - Invoice SER-7730\n        Dated 12/02/2026 - $1,280.00 - Terms Net 15 - NOT YET PAID\nItem E  Phone service autopay, 12/01/2026 - $142.18\n        Debited from checking ending 0925\n\nNone of these items is in QuickBooks Online yet."
+      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC - AP INTAKE LOG\nLogged by Brightline (VA), Thursday 12/03/2026\n\nItem A  Harbor Nursery Wholesale, Inc. - Invoice HN-88412\n        Dated 11/27/2026 - $6,450.00 - Terms 2/10 net 30 - NOT YET PAID\nItem B  Hardware store receipt, 12/01/2026 - $186.40 - hand tools\n        Paid at the counter on the business Visa ending 4417\nItem C  Check stub #2215, 11/30/2026 - $350.00\n        Payee: Long Beach Irrigation Repair (Ray Okafor)\n        Same-day valve repair; Marcus handed Ray the check on site\nItem D  Seaside Equipment Rentals - Invoice SER-7730\n        Dated 12/02/2026 - $1,280.00 - Terms Net 15 - NOT YET PAID\nItem E  Phone service autopay, 12/01/2026 - $142.18\n        Debited from checking ending 0925\n\nNone of these items is in QuickBooks Online yet.\n\nDelacroix expense accounts used for AP (chart of accounts):\n  Job Materials (COGS)    - plants, stone, mulch bought for client jobs\n  Tools & Small Equipment - hand tools and small equipment\n  Equipment Rental        - rented machinery\n  Repairs & Maintenance   - repairs to Delacroix's own equipment\n  Telephone               - office and mobile phone lines"
      },
      {
       "label": "Exhibit 2 - Three-way match documents: Harbor Nursery Wholesale",
@@ -521,6 +522,70 @@
       "slideRef": 6
      },
      {
+      "type": "form",
+      "prompt": "The three-way match is done and the vendor's $70.00 credit is on its way. Enter Harbor Nursery Wholesale's invoice HN-88412 in QuickBooks Online as a bill, exactly as the vendor issued it, so Simone can approve it.",
+      "screen": "Bill",
+      "path": "+ New → Bill",
+      "fields": [
+       {
+        "label": "Vendor",
+        "kind": "select",
+        "options": [
+         "Harbor Nursery Wholesale, Inc.",
+         "Seaside Equipment Rentals",
+         "Coastal Mulch & Soil Co.",
+         "Pacific Stone & Paver Supply"
+        ],
+        "answer": "Harbor Nursery Wholesale, Inc."
+       },
+       {
+        "label": "Terms",
+        "kind": "select",
+        "options": [
+         "Due on receipt",
+         "Net 15",
+         "Net 30",
+         "2/10 net 30"
+        ],
+        "answer": "2/10 net 30"
+       },
+       {
+        "label": "Bill date",
+        "kind": "date",
+        "answer": "11/27/2026"
+       },
+       {
+        "label": "Due date",
+        "kind": "date",
+        "answer": "12/27/2026"
+       },
+       {
+        "label": "Bill no.",
+        "kind": "text",
+        "answer": "HN-88412"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Job Materials (COGS)",
+         "Tools & Small Equipment",
+         "Equipment Rental",
+         "Repairs & Maintenance",
+         "Telephone"
+        ],
+        "answer": "Job Materials (COGS)"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 6450.0
+       }
+      ],
+      "explanation": "The bill copies the vendor's invoice: Harbor Nursery Wholesale, Inc., bill no. HN-88412, dated 11/27/2026, terms 2/10 net 30, so QBO sets the due date 30 days later, 12/27/2026 (the 10-day discount date, 12/07/2026, is not the due date). Trees and shrubs bought for client jobs go to Job Materials (COGS), and the amount is the full $6,450.00 the vendor billed. The $70.00 short shipment is not netted on the bill: it is entered as vendor credit HN-C-1190 when the credit memo arrives and applied in Pay bills. Attach the PO, the receiving slip and the invoice.",
+      "slideRef": 8
+     },
+     {
       "type": "mc",
       "prompt": "After the $70.00 vendor credit is applied, what is the last day to take the 2% discount on HN-88412, and how much should Delacroix pay?",
       "options": [
@@ -549,7 +614,7 @@
     "exhibits": [
      {
       "label": "Exhibit 3 - A/P Aging Summary",
-      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC\nA/P AGING SUMMARY - as of December 3, 2026\n\nVendor                           Current      1-30     31-60    61-90   91+       Total\nCoastal Mulch & Soil Co.            0.00  2,240.00      0.00     0.00  0.00    2,240.00\nHarbor Nursery Wholesale, Inc.  6,450.00      0.00      0.00     0.00  0.00    6,450.00\nLong Beach Fleet Fuel               0.00    612.50      0.00     0.00  0.00      612.50\nPacific Stone & Paver Supply        0.00      0.00  3,875.00     0.00  0.00    3,875.00\nSeaside Equipment Rentals       1,280.00      0.00      0.00     0.00  0.00    1,280.00\nVerde Lighting Supply               0.00      0.00      0.00   940.00  0.00      940.00\nTOTAL                           7,730.00  2,852.50  3,875.00   940.00  0.00   15,397.50\n\n(Harbor Nursery credit memo HN-C-1190 for $70.00 not yet received.)"
+      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC\nA/P AGING SUMMARY - as of December 3, 2026\n\nVendor                           Current      1-30     31-60    61-90   91+       Total\nCoastal Mulch & Soil Co.            0.00  2,240.00      0.00     0.00  0.00    2,240.00\nHarbor Nursery Wholesale, Inc.  6,450.00      0.00      0.00     0.00  0.00    6,450.00\nLong Beach Fleet Fuel               0.00    612.50      0.00     0.00  0.00      612.50\nPacific Stone & Paver Supply        0.00      0.00  3,875.00     0.00  0.00    3,875.00\nSeaside Equipment Rentals       1,280.00      0.00      0.00     0.00  0.00    1,280.00\nVerde Lighting Supply               0.00      0.00      0.00   940.00  0.00      940.00\nTOTAL                           7,730.00  2,852.50  3,875.00   940.00  0.00   15,397.50\n\n(Harbor Nursery credit memo HN-C-1190 for $70.00 not yet received.)\n(Long Beach Fleet Fuel's open bill is FF-1130, $612.50; the vendor collects\n it by autopay from checking ending 0925.)\n\nBEFORE THE PAYMENT RUN - check the checking 0925 bank feed (For review)\nRecorded in QBO, waiting for its bank line:\n  Check 2215, 11/30/2026, Long Beach Irrigation Repair, $350.00\n  (entered today from the AP pile)\n\nTEXT from Simone Delacroix, 12/02/2026 6:10 p.m.:\n'FYI I paid $1,500 on the business Visa (ending 4417) from checking today.\n The CityLine Wireless phone bill ($142.18) autopays on the 1st - it's our\n business line. I checked online banking: it only came out once.'"
      },
      {
       "label": "Exhibit 4 - Unpaid bills detail and vendor statement: Coastal Mulch & Soil Co.",
@@ -573,6 +638,71 @@
       "answer": 1,
       "explanation": "Past due is everything outside the Current column: 1-30 ($2,852.50) + 31-60 ($3,875.00) + 61-90 ($940.00) + 91+ ($0.00) = $7,667.50. Check: total $15,397.50 − current $7,730.00 = $7,667.50.",
       "slideRef": 17
+     },
+     {
+      "type": "feed",
+      "prompt": "Before you build the payment run, clear the For review tab of Delacroix's checking feed, so nothing that has already left the bank gets paid or recorded twice.",
+      "bank": "Checking ...0925",
+      "categories": [
+       "Telephone",
+       "Job Materials (COGS)",
+       "Equipment Rental",
+       "Fuel",
+       "Bank Charges",
+       "Partner Distributions"
+      ],
+      "transferTo": [
+       "Visa ...4417"
+      ],
+      "matches": [
+       "Check 2215 · Long Beach Irrigation Repair · $350.00",
+       "Bill FF-1130 · Long Beach Fleet Fuel · $612.50",
+       "Bill CM-5521 · Coastal Mulch & Soil Co. · $1,120.00",
+       "Bill PS-29977 · Pacific Stone & Paver Supply · $3,875.00"
+      ],
+      "rows": [
+       {
+        "date": "12/01/2026",
+        "desc": "CHECK 2215",
+        "amount": -350.0,
+        "action": "Match",
+        "category": "Check 2215 · Long Beach Irrigation Repair · $350.00",
+        "why": "Check 2215 is already in QBO; matching it clears it instead of recording the repair a second time."
+       },
+       {
+        "date": "12/01/2026",
+        "desc": "CITYLINE WIRELESS AUTOPAY",
+        "amount": -142.18,
+        "action": "Add",
+        "category": "Telephone",
+        "why": "The business phone autopay has no record in QBO yet, so it is added as a Telephone expense."
+       },
+       {
+        "date": "12/01/2026",
+        "desc": "CITYLINE WIRELESS AUTOPAY",
+        "amount": -142.18,
+        "action": "Exclude",
+        "why": "Simone saw only one $142.18 payment in online banking: this second line is a duplicate download."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "LB FLEET FUEL AUTOPAY",
+        "amount": -612.5,
+        "action": "Match",
+        "category": "Bill FF-1130 · Long Beach Fleet Fuel · $612.50",
+        "why": "The autopay paid open bill FF-1130. Matching records the bill payment; adding it as Fuel would count the cost twice and leave the bill open."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "ONLINE PMT VISA 4417",
+        "amount": -1500.0,
+        "action": "Transfer",
+        "category": "Visa ...4417",
+        "why": "Paying the business Visa from checking moves money between two Delacroix accounts; it is not an expense."
+       }
+      ],
+      "explanation": "Of the five lines, two match records already in QBO (check 2215 and Fleet Fuel bill FF-1130), one is new (the $142.18 phone autopay), one is a duplicate download and one is a $1,500.00 transfer to the Visa. Because the $612.50 autopay paid FF-1130, Long Beach Fleet Fuel drops off the aging and must not go on Simone's payment run: the aging in Exhibit 3 was run before the feed was reviewed. Always clear the feed before preparing Pay bills.",
+      "slideRef": 18
      },
      {
       "type": "mc",
@@ -629,7 +759,8 @@
      21,
      24,
      26,
-     29
+     29,
+     30
     ],
     "brief": "Simone is worried about cash flow before the holidays. Read the AR aging and the collection notes, total what is past due, and plan the next collection step for each customer. Simone has also sent you two requests by text that you need to handle within your role.",
     "exhibits": [
@@ -639,7 +770,7 @@
      },
      {
       "label": "Exhibit 7 - Collection notes and Simone's text",
-      "content": "COLLECTION NOTES (typed from Simone's notebook, 12/03/2026)\n\nBixby Knolls Dental Group - Inv 1187, dated 10/02/2026, Net 30, due 11/01/2026,\n  $4,200.00 (patio planters). Friendly reminder emailed 11/06 with invoice copy.\n  No reply. Office manager: Priya Lal, (562) 555-0181.\nCasa Marina Apartments LLC - Inv 1170, 10/01/2026, due 10/31/2026, $1,675.00;\n  Inv 1198, 11/01/2026, due 12/01/2026, $1,675.00 (monthly maintenance).\n  Property manager asked for 'everything we owe on one page' for the owner.\nOkoye, Rafael & June - Inv 1124, dated 07/15/2026, due 08/14/2026, $1,150.00\n  (backyard clean-up). Reminders 08/20 and 09/18; statement 10/15;\n  phone disconnected; neighbors say they moved out of state.\nSignal Hill Coffee Roasters - Inv 1201, 11/05/2026, Net 15, due 11/20/2026,\n  $980.00. Usually pays a little late.\n\nTEXT from Simone Delacroix, 12/03/2026 9:14 a.m.:\n'Can you just write off the Okoye job today? I'm done with them.\n And send Bixby something scary - tell them it goes to collections Monday.'"
+      "content": "COLLECTION NOTES (typed from Simone's notebook, 12/03/2026)\n\nBixby Knolls Dental Group - Inv 1187, dated 10/02/2026, Net 30, due 11/01/2026,\n  $4,200.00 (patio planters). Friendly reminder emailed 11/06 with invoice copy.\n  No reply. Office manager: Priya Lal, (562) 555-0181.\nCasa Marina Apartments LLC - Inv 1170, 10/01/2026, due 10/31/2026, $1,675.00;\n  Inv 1198, 11/01/2026, due 12/01/2026, $1,675.00 (monthly maintenance).\n  Property manager asked for 'everything we owe on one page' for the owner.\nOkoye, Rafael & June - Inv 1124, dated 07/15/2026, due 08/14/2026, $1,150.00\n  (backyard clean-up). Reminders 08/20 and 09/18; statement 10/15;\n  phone disconnected; neighbors say they moved out of state.\nSignal Hill Coffee Roasters - Inv 1201, 11/05/2026, Net 15, due 11/20/2026,\n  $980.00. Usually pays a little late.\n\nTEXT from Simone Delacroix, 12/03/2026 9:14 a.m.:\n'Can you just write off the Okoye job today? I'm done with them.\n And send Bixby something scary - tell them it goes to collections Monday.'\n\nEMAIL from Marisol Vance, CPA, 12/03/2026 2:45 p.m.:\n'I reviewed the Okoye file: reminders, the statement, the disconnected\n phone and the move out of state. Approved: write off invoice 1124,\n $1,150.00, to Bad Debt Expense as of today, 12/03/2026, with the Okoyes\n as the name on the receivable. No collections threat to Bixby - I will\n talk to Simone. - M.V.'"
      }
     ],
     "tasks": [
@@ -671,16 +802,43 @@
      },
      {
       "type": "mc",
-      "prompt": "How do you handle Simone's request to write off the Okoye invoice today?",
+      "prompt": "Can you just write off the Okoye job today? I'm done with them.",
       "options": [
-       "Write it off today with a journal entry debiting Bad Debt Expense, since the owner asked",
-       "Delete invoice 1124 so it no longer shows on the aging",
-       "Reply that a write-off needs Marisol's written approval, send Marisol the invoice, the collection history and Simone's request, and once she approves record a credit memo with the Bad debt item applied to invoice 1124",
-       "Keep sending reminders and never write it off"
+       "Sure - I'll write it off today, since you're the owner.",
+       "I'll delete invoice 1124 so it stops showing on your aging.",
+       "I'll send Marisol the invoice, the collection history and your request today. A write-off needs her written approval, and I'll record it as soon as she approves.",
+       "Let's keep sending reminders. We never write invoices off."
       ],
       "answer": 2,
-      "explanation": "A bad-debt write-off is an accounting and tax judgment, so it waits for the CPA's written approval even when the owner asks. The collection log (reminders, statement, disconnected phone, move out of state) supports the request. Once approved, a credit memo using a Bad debt item mapped to Bad Debt Expense is applied to the invoice; deleting the invoice would erase the record.",
-      "slideRef": 29
+      "explanation": "OK, that makes sense: Marisol signs off on write-offs, even when I'm the one asking. Send her everything - the reminders on 08/20 and 09/18, the statement on 10/15, the disconnected phone and the move out of state. And you're right not to delete the invoice; we need the record.",
+      "slideRef": 29,
+      "from": "Simone Delacroix (client)"
+     },
+     {
+      "type": "journal",
+      "prompt": "Marisol approved the Okoye write-off in writing (Exhibit 7). Record it as a journal entry dated today; you will then apply it to invoice 1124 in Receive payment.",
+      "date": "12/03/2026",
+      "accounts": [
+       "Bad Debt Expense",
+       "Accounts Receivable",
+       "Service Income",
+       "Checking (0925)",
+       "Accounts Payable",
+       "Partner Distributions"
+      ],
+      "lines": [
+       {
+        "account": "Bad Debt Expense",
+        "debit": 1150.0
+       },
+       {
+        "account": "Accounts Receivable",
+        "credit": 1150.0
+       }
+      ],
+      "memo": "Write-off of invoice 1124, Rafael & June Okoye; approved by Marisol Vance, CPA, 12/03/2026",
+      "explanation": "The receivable is written off as an expense: debit Bad Debt Expense $1,150.00, credit Accounts Receivable $1,150.00 (name: Okoye, Rafael & June), so debits equal credits. No cash moves, so Checking is not touched, and income is not reduced because the work was really done. Applying the entry to invoice 1124 in Receive payment closes the invoice, and the 91+ column of the aging drops from $1,150.00 to $0.00. The memo records Marisol's approval; keep the collection log, because bad-debt records are kept for 7 years.",
+      "slideRef": 30
      },
      {
       "type": "mc",
@@ -711,7 +869,7 @@
     "exhibits": [
      {
       "label": "Exhibit 8 - Invoice 1215, the HOA's email, Simone's approval and today's deposit",
-      "content": "INVOICE 1215 - Belmont Shore HOA - dated 11/20/2026 - Terms Net 30 - due 12/20/2026\n  Monthly landscape maintenance (November)    $2,400.00\n  Irrigation repair - zone 4 controller          $450.00\n  TOTAL                                        $2,850.00\n\nEMAIL, 12/02/2026, Gwen Tasker (HOA treasurer) to Simone:\n'Your crew installed the zone 4 controller in June and it is under your\none-year warranty. We should not be charged for the repair. We will pay\nthe maintenance portion.'\n\nEMAIL, 12/03/2026 10:05 a.m., Simone Delacroix to Brightline:\n'Gwen is right, it's under warranty. Please credit the $450 off 1215.\nApproved. - S.D.'\n\nBANK DEPOSIT, 12/03/2026: Belmont Shore HOA check #3318, $2,400.00\n(memo: 'Inv 1215 maintenance')"
+      "content": "INVOICE 1215 - Belmont Shore HOA - dated 11/20/2026 - Terms Net 30 - due 12/20/2026\n  Product/service         Description\n  Landscape Maintenance   Monthly maintenance (November)    $2,400.00\n  Irrigation Repair       Zone 4 controller                   $450.00\n  TOTAL                                                     $2,850.00\n\nEMAIL, 12/02/2026, Gwen Tasker (HOA treasurer) to Simone:\n'Your crew installed the zone 4 controller in June and it is under your\none-year warranty. We should not be charged for the repair. We will pay\nthe maintenance portion.'\n\nEMAIL, 12/03/2026 10:05 a.m., Simone Delacroix to Brightline:\n'Gwen is right, it's under warranty. Please credit the $450 off 1215.\nApproved. - S.D.'\n\nBANK DEPOSIT, 12/03/2026, checking ending 0925: Belmont Shore HOA check\n#3318, $2,400.00 (memo: 'Inv 1215 maintenance'), deposited by itself\nby mobile deposit"
      },
      {
       "label": "Exhibit 9 - Text from Marcus Ibe, 12/03/2026 11:40 a.m.",
@@ -733,6 +891,59 @@
       "slideRef": 27
      },
      {
+      "type": "form",
+      "prompt": "Simone approved the warranty credit this morning. Create the credit memo for the Belmont Shore HOA.",
+      "screen": "Credit memo",
+      "path": "+ New → Credit memo",
+      "fields": [
+       {
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Belmont Shore HOA",
+         "Bixby Knolls Dental Group",
+         "Casa Marina Apartments LLC",
+         "Signal Hill Coffee Roasters"
+        ],
+        "answer": "Belmont Shore HOA"
+       },
+       {
+        "label": "Credit memo date",
+        "kind": "date",
+        "answer": "12/03/2026"
+       },
+       {
+        "label": "Product/service",
+        "kind": "select",
+        "options": [
+         "Irrigation Repair",
+         "Landscape Maintenance",
+         "Bad debt",
+         "Design Services"
+        ],
+        "answer": "Irrigation Repair"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 450.0
+       },
+       {
+        "label": "Attachment",
+        "kind": "select",
+        "options": [
+         "Simone's approval email, 12/03/2026",
+         "Gwen Tasker's email, 12/02/2026",
+         "Check #3318",
+         "None needed"
+        ],
+        "answer": "Simone's approval email, 12/03/2026"
+       }
+      ],
+      "explanation": "The credit goes to the Belmont Shore HOA, dated 12/03/2026 (the day Simone approved it), on the same product/service the invoice charged, Irrigation Repair, for $450.00, so the income it reverses is the repair income. Attach Simone's written approval: it is what authorizes the credit. Bad debt is wrong because this is an approved warranty allowance, not an uncollectible invoice.",
+      "slideRef": 27
+     },
+     {
       "type": "mc",
       "prompt": "Which entry does the $450.00 credit memo create?",
       "options": [
@@ -746,16 +957,66 @@
       "slideRef": 27
      },
      {
-      "type": "mc",
-      "prompt": "You apply the credit memo to invoice 1215 and record the HOA's $2,400.00 check in Receive payment against the same invoice. What is the open balance on invoice 1215?",
-      "options": [
-       "$450.00",
-       "$2,400.00",
-       "$450.00 credit owed to the HOA",
-       "$0.00"
+      "type": "form",
+      "prompt": "Now record the HOA's check in Receive payment, apply the credit memo, and close invoice 1215.",
+      "screen": "Receive payment",
+      "path": "+ New → Receive payment",
+      "fields": [
+       {
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Belmont Shore HOA",
+         "Bixby Knolls Dental Group",
+         "Casa Marina Apartments LLC",
+         "Signal Hill Coffee Roasters"
+        ],
+        "answer": "Belmont Shore HOA"
+       },
+       {
+        "label": "Payment date",
+        "kind": "date",
+        "answer": "12/03/2026"
+       },
+       {
+        "label": "Payment method",
+        "kind": "select",
+        "options": [
+         "Check",
+         "Cash",
+         "Credit card",
+         "ACH"
+        ],
+        "answer": "Check"
+       },
+       {
+        "label": "Reference no.",
+        "kind": "text",
+        "answer": "3318"
+       },
+       {
+        "label": "Deposit to",
+        "kind": "select",
+        "options": [
+         "Checking ...0925",
+         "Payments to deposit",
+         "Accounts Receivable",
+         "Service Income"
+        ],
+        "answer": "Checking ...0925"
+       },
+       {
+        "label": "Amount received",
+        "kind": "money",
+        "answer": 2400.0
+       },
+       {
+        "label": "Credit applied to invoice 1215",
+        "kind": "money",
+        "answer": 450.0
+       }
       ],
-      "answer": 3,
-      "explanation": "$2,850.00 − $450.00 credit memo − $2,400.00 payment = $0.00. Invoice 1215 is paid in full, and the HOA's line on the AR aging drops from $2,850.00 to zero.",
+      "explanation": "The HOA paid by check #3318 for $2,400.00 on 12/03/2026. The check was deposited by itself, so it goes straight to Checking ...0925 and matches the single bank line; Payments to deposit is for checks that are grouped into one bank deposit later. Ticking invoice 1215 and the $450.00 credit memo closes the invoice: $2,850.00 − $450.00 − $2,400.00 = $0.00, and the HOA's $2,850.00 on the AR aging drops to zero.",
       "slideRef": 23
      },
      {
@@ -794,11 +1055,11 @@
     "exhibits": [
      {
       "label": "Exhibit 10 - 2026 payments by payee (1/1/2026 to 12/3/2026; no further payments to these payees are planned in 2026)",
-      "content": "#  Payee                                       W-9 on file / entity type        Paid by                          2026 total\n1  Long Beach Irrigation Repair (Ray Okafor)   Yes - sole proprietor (SSN)      Checks and ACH                   $8,640.00\n2  Tessa Lindqvist (CAD drafting)              Yes - individual                 Business Visa, via an online\n                                                                                 payment platform                 $5,200.00\n3  Harbor Nursery Wholesale, Inc.              Yes - C corporation              Checks (plants and trees)       $31,780.00\n4  Coastal Tree Care LLC                       Yes - LLC taxed as S corporation ACH (tree trimming)             $12,400.00\n5  Morrow & Pike LLP                           Yes - partnership (law firm)     Check (contract review fees)     $3,500.00\n6  Diego Fuentes (stone mason)                 Yes - sole proprietor            Checks                           $1,850.00\n7  Amara Wells Photography (Amara Wells)       NO W-9 ON FILE                   Checks $1,400.00 + ACH $900.00   $2,300.00\n8  Kenji Mori (crew helper)                    NO W-9 ON FILE                   Check every Friday               $6,000.00\n9  Marcus Ibe (partner)                        Member of the LLC                ACH (guaranteed payments)       $24,000.00"
+      "content": "#  Payee                                       W-9 on file / entity type        Paid by                          2026 total\n1  Long Beach Irrigation Repair (Ray Okafor)   Yes - sole proprietor (SSN)      Checks $6,240.00 + ACH $2,400.00\n                                                                                 + business Visa $480.00          $9,120.00\n2  Tessa Lindqvist (CAD drafting)              Yes - individual                 Business Visa, via an online\n                                                                                 payment platform                 $5,200.00\n3  Harbor Nursery Wholesale, Inc.              Yes - C corporation              Checks (plants and trees)       $31,780.00\n4  Coastal Tree Care LLC                       Yes - LLC taxed as S corporation ACH (tree trimming)             $12,400.00\n5  Morrow & Pike LLP                           Yes - partnership (law firm)     Check (contract review fees)     $3,500.00\n6  Diego Fuentes (stone mason)                 Yes - sole proprietor            Checks                           $1,850.00\n7  Amara Wells Photography (Amara Wells)       NO W-9 ON FILE                   Checks $1,400.00 + ACH $900.00   $2,300.00\n8  Kenji Mori (crew helper)                    NO W-9 ON FILE                   Check every Friday               $6,000.00\n9  Marcus Ibe (partner)                        Member of the LLC                ACH (guaranteed payments)       $24,000.00"
      },
      {
       "label": "Exhibit 11 - Notes for the 1099 review",
-      "content": "From Simone (email, 12/02/2026):\n- 'Amara did the photos for our website portfolio. She keeps saying she'll\n   send the W-9. We already asked twice, in October and November.'\n- 'Kenji works Monday to Friday, 7 to 3, on Marcus's crews. He drives our\n   trucks, uses our tools, and Marcus tells him what to do each day. We just\n   call him a contractor and pay him by check.'\n- 'Marcus asked whether he needs a 1099 for his guaranteed payments.'\n\nFrom QBO (Payroll → Contractors): only Ray Okafor and Diego Fuentes are\ncurrently marked 'Track payments for 1099'."
+      "content": "From Simone (email, 12/02/2026):\n- 'Amara did the photos for our website portfolio. She keeps saying she'll\n   send the W-9. We already asked twice, in October and November.'\n- 'Kenji works Monday to Friday, 7 to 3, on Marcus's crews. He drives our\n   trucks, uses our tools, and Marcus tells him what to do each day. We just\n   call him a contractor and pay him by check.'\n- 'Marcus asked whether he needs a 1099 for his guaranteed payments.'\n\nFrom QBO (Payroll → Contractors): only Ray Okafor and Diego Fuentes are\ncurrently marked 'Track payments for 1099'.\n\nQBO expense accounts these payees are paid from:\n  Contract Labor               - Ray Okafor, Diego Fuentes, Coastal Tree Care,\n                                 Amara Wells, Kenji Mori\n  Legal & Professional Fees    - Morrow & Pike LLP, Tessa Lindqvist\n  Job Materials (COGS)         - Harbor Nursery Wholesale"
      }
     ],
     "tasks": [
@@ -806,7 +1067,7 @@
       "type": "multi",
       "prompt": "Based on Exhibits 10 and 11, which payees should be on the draft 2026 Form 1099-NEC list (subject to Marisol's review)? Select ALL that apply.",
       "options": [
-       "Long Beach Irrigation Repair (Ray Okafor) - $8,640.00",
+       "Long Beach Irrigation Repair (Ray Okafor) - $9,120.00 paid in 2026",
        "Tessa Lindqvist - $5,200.00",
        "Coastal Tree Care LLC - $12,400.00",
        "Morrow & Pike LLP - $3,500.00",
@@ -818,12 +1079,59 @@
        3,
        5
       ],
-      "explanation": "Ray Okafor is a sole proprietor paid $8,640.00 by check and ACH, over $2,000. Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold.",
+      "explanation": "Ray Okafor is a sole proprietor paid $6,240.00 + $2,400.00 = $8,640.00 by check and ACH, over $2,000 (his $480.00 Visa payment is left out: the card processor reports it). Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold.",
       "slideRef": 33
      },
      {
+      "type": "form",
+      "prompt": "In Prepare 1099s, map Delacroix's accounts to the right boxes and check the 2026 1099-NEC box 1 amounts QBO should show for the three payees on your draft list.",
+      "screen": "Prepare 1099s · Map accounts and check payments",
+      "path": "Payroll → Contractors → Prepare 1099s",
+      "fields": [
+       {
+        "label": "Contract Labor maps to",
+        "kind": "select",
+        "options": [
+         "1099-NEC box 1 - Nonemployee compensation",
+         "1099-MISC box 1 - Rents",
+         "1099-MISC box 3 - Other income",
+         "Not reported"
+        ],
+        "answer": "1099-NEC box 1 - Nonemployee compensation"
+       },
+       {
+        "label": "Legal & Professional Fees maps to",
+        "kind": "select",
+        "options": [
+         "1099-NEC box 1 - Nonemployee compensation",
+         "1099-MISC box 1 - Rents",
+         "1099-MISC box 3 - Other income",
+         "Not reported"
+        ],
+        "answer": "1099-NEC box 1 - Nonemployee compensation"
+       },
+       {
+        "label": "Long Beach Irrigation Repair (Ray Okafor) - box 1",
+        "kind": "money",
+        "answer": 8640.0
+       },
+       {
+        "label": "Morrow & Pike LLP - box 1",
+        "kind": "money",
+        "answer": 3500.0
+       },
+       {
+        "label": "Amara Wells Photography - box 1",
+        "kind": "money",
+        "answer": 2300.0
+       }
+      ],
+      "explanation": "Contract Labor and Legal & Professional Fees both hold payments for services, so both map to 1099-NEC box 1 (attorneys' fees for services go there whatever the firm's entity type). Box 1 counts only check and ACH payments: Ray $6,240.00 + $2,400.00 = $8,640.00 (his $480.00 Visa payment is excluded because the processor reports it on 1099-K), Morrow & Pike $3,500.00, and Amara $1,400.00 + $900.00 = $2,300.00. Tessa's card payments drop out the same way. Amara's W-9 is still missing, so flag it to Marisol before anything is filed.",
+      "slideRef": 36
+     },
+     {
       "type": "mc",
-      "prompt": "Simone says Diego Fuentes 'got a 1099 last year'. Why is he not on the 2026 list?",
+      "prompt": "Diego Fuentes got a 1099 from us last year. Why isn't he on your 2026 list?",
       "options": [
        "Stone masons are exempt from 1099 reporting",
        "Sole proprietors never receive a 1099-NEC",
@@ -831,8 +1139,9 @@
        "He was paid by check, and check payments are reported on 1099-K"
       ],
       "answer": 2,
-      "explanation": "Under the One Big Beautiful Bill Act, the 1099-NEC threshold is $2,000 for payments made after December 31, 2025. Diego's $1,850.00 would have required a form under the old $600 rule, but not for 2026. Check payments are reported by the payer, not on 1099-K.",
-      "slideRef": 34
+      "explanation": "Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments.",
+      "slideRef": 34,
+      "from": "Simone Delacroix (client)"
      },
      {
       "type": "mc",
@@ -1116,7 +1425,36 @@
     "Verifies by calling Pacific Stone at the number already on file, (562) 555-0137, not any contact in the email",
     "Reports in writing to Marisol and pays PS-29977 ($3,875.00) only to verified details with Simone's written approval"
    ],
-   "slideRef": 19
+   "slideRef": 19,
+   "keys": [
+    [
+     "verifying before any money moves or details change",
+     "verify",
+     "before any money moves",
+     "not changed",
+     "have not changed",
+     "haven't changed"
+    ],
+    [
+     "the red flags (look-alike domain, account 7734, the deadline)",
+     "7734",
+     "look-alike",
+     "lookalike",
+     "domain"
+    ],
+    [
+     "calling the number on file, (562) 555-0137",
+     "555-0137",
+     "number on file",
+     "number already",
+     "vendor record"
+    ],
+    [
+     "paying PS-29977 only on written approval",
+     "ps-29977",
+     "written approval"
+    ]
+   ]
   },
   {
    "prompt": "Write a short 1099 review memo to Marisol Vance for Delacroix's 2026 payments (Exhibits 10 and 11): who you propose for a 1099-NEC and why, who is excluded and why, and the open items that need her decision.",
@@ -1127,7 +1465,44 @@
     "Routes Kenji Mori's classification to Marisol with the relevant facts and does not decide it, and flags Amara's missing W-9 and possible 24% backup withholding",
     "States the QBO next steps (1099 tracking, account mapping, report) and the January 31, 2027 deadline, with filing only on Marisol's approval"
    ],
-   "slideRef": 33
+   "slideRef": 33,
+   "keys": [
+    [
+     "Morrow & Pike (the attorneys' exception)",
+     "morrow",
+     "attorney"
+    ],
+    [
+     "the $2,000 threshold for 2026 payments",
+     "2,000",
+     "2000"
+    ],
+    [
+     "the exclusions (1099-K, corporations, K-1)",
+     "1099-k",
+     "k-1",
+     "corporation"
+    ],
+    [
+     "Amara's missing W-9 (24% backup withholding)",
+     "w-9",
+     "backup withholding",
+     "24%"
+    ],
+    [
+     "Kenji Mori's classification, for Marisol",
+     "kenji",
+     "classification",
+     "classify"
+    ],
+    [
+     "the January 31, 2027 deadline",
+     "january 31",
+     "jan 31",
+     "jan. 31",
+     "1/31"
+    ]
+   ]
   }
  ]
 }

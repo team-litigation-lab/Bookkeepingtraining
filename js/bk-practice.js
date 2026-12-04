@@ -5,54 +5,118 @@ Object.assign(window.CS_PRACTICE, {
  "bk1-sim": {
   "title": "Practice Lab: The Calloway File",
   "intro": "Renee Calloway, 38, has groomed dogs and cats out of a converted 2021 grooming van across the San Fernando Valley since 2022. Until now she ran the business as a sole proprietor and kept her books in a spreadsheet and a shoebox of receipts, often paying business and personal costs from the same account. In November 2026 she formed Calloway Mobile Grooming LLC, a California single-member LLC, obtained an EIN (ending 4821) and, on November 24, opened a business checking account ending 4417 at Sunmark Community Bank with $12,000 from her personal savings, plus a business Visa card ending 2290 that had no charges in November. The LLC starts operating on December 1, 2026, and Renee is contributing the grooming van to it; the LLC is taking over the van's auto loan from Valley Crest Auto Finance ($412 a month). Renee signed Brightline's engagement letter on December 2. Marisol Vance, CPA, has decided the new QuickBooks Online company will start on December 1, 2026, on the cash basis with a January fiscal year, and that as a single-member LLC the business is a disregarded entity for now, so Renee takes owner's draws. Renee can be reached at (818) 555-0164 or renee.calloway@example.com and prefers text. Your job is to set up secure access, build and clean the chart of accounts, set up her service items, connect the bank and card feeds and enter the opening balances exactly as Marisol instructs. You do not answer tax questions, value assets, move money or decide anything about the entity's tax status: those go to Marisol. Your role: Bookkeeping assistant (VA) at Brightline Bookkeeping Partners. Marisol Vance, CPA supervises the file and makes every tax and accounting call.",
+  "workstation": true,
+  "client": "Renee Calloway, owner of Calloway Mobile Grooming LLC, a single-member LLC providing mobile pet grooming in the San Fernando Valley, California",
+  "company": "Calloway Mobile Grooming LLC",
+  "matter": "New bookkeeping engagement: moving from spreadsheets to a new QuickBooks Online company after converting from a sole proprietorship to a single-member LLC, with secure access, chart of accounts and opening balances",
   "scenarios": [
    {
     "title": "Scoping the Engagement and Securing Access",
     "brief": [
-     "Renee signed the engagement letter yesterday and has already started texting you. Read Marisol's scope email and Renee's texts, then set up access the secure way and sort what you handle from what goes to Marisol.",
-     "📎 Exhibit 1 - Email from Marisol Vance, CPA",
-     "From: Marisol Vance, CPA",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 8:40 a.m.",
-     "Re: Calloway Mobile Grooming LLC - new QBO set-up",
-     "Renee signed our engagement letter yesterday. Your scope:",
-     "- Set up the new QBO company (start date 12/1/2026), cash basis, January fiscal year",
-     "- Build and clean the chart of accounts",
-     "- Set up her service items from her price sheet",
-     "- Connect the feeds for checking 4417 and Visa 2290 (Renee signs in to the bank herself)",
-     "- Enter the opening balances per my instructions, which will follow",
-     "Access: Renee stays primary admin. She will invite our firm on the Accounting firms tab and add you as a user with the Standard limited role (banking, expenses, sales, chart of accounts; no payroll).",
-     "Out of scope for you: any tax question, the S corp question she keeps raising, the van's value, and paying any bill. Send all of those to me.",
-     "📎 Exhibit 2 - Text messages from Renee Calloway",
-     "Thu 12/03/2026",
-     "9:02 a.m. Renee: Hi!! Easier if you just log in as me. QBO is renee.calloway@example.com, password Groom!ng2026. My bank password is the same.",
-     "9:04 a.m. Renee: Also, should I start paying myself a salary from the LLC? My friend says the LLC will save me a ton in taxes.",
-     "9:05 a.m. Renee: And can you pay the van insurance ($486.20, due 12/10) from the new account on Monday?",
-     "9:07 a.m. Renee: Or I can just make you the primary admin so you can do everything. Whatever's easiest!"
+     "Renee signed the engagement letter yesterday and has already started texting you. Read Marisol's scope email and Renee's texts, then set up access the secure way and sort what you handle from what goes to Marisol."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Scoping the Engagement and Securing Access",
+     "body": "Renee signed the engagement letter yesterday and has already started texting you. Read Marisol's scope email and Renee's texts, then set up access the secure way and sort what you handle from what goes to Marisol."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 1 - Email from Marisol Vance, CPA",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:40 a.m.\nRe: Calloway Mobile Grooming LLC - new QBO set-up\n\nRenee signed our engagement letter yesterday. Your scope:\n- Set up the new QBO company (start date 12/1/2026), cash basis, January fiscal year\n- Build and clean the chart of accounts\n- Set up her service items from her price sheet\n- Connect the feeds for checking 4417 and Visa 2290 (Renee signs in to the bank herself)\n- Enter the opening balances per my instructions, which will follow\n\nAccess: Renee stays primary admin. She will invite our firm on the Accounting firms tab and add you as a user with the Standard limited role (banking, expenses, sales, chart of accounts; no payroll).\n\nCompany settings (from her LLC filing and EIN letter):\n- Company name: Calloway Mobile Grooming\n- Legal name: Calloway Mobile Grooming LLC\n- EIN ending 4821\n- Tax form: Sole proprietor (Form 1040). The LLC is a disregarded entity for now; do not change this.\n- Company email: renee.calloway@example.com\n\nOut of scope for you: any tax question, the S corp question she keeps raising, the van's value, and paying any bill. Send all of those to me."
+     },
+     {
+      "label": "Exhibit 2 - Text messages from Renee Calloway",
+      "content": "Thu 12/03/2026\n9:02 a.m. Renee: Hi!! Easier if you just log in as me. QBO is renee.calloway@example.com, password Groom!ng2026. My bank password is the same.\n9:04 a.m. Renee: Also, should I start paying myself a salary from the LLC? My friend says the LLC will save me a ton in taxes.\n9:05 a.m. Renee: And can you pay the van insurance ($486.20, due 12/10) from the new account on Monday?\n9:07 a.m. Renee: Or I can just make you the primary admin so you can do everything. Whatever's easiest!"
+     }
     ],
     "steps": [
      {
       "t": "choice",
-      "q": "Renee has texted you her QBO and bank password (Exhibit 2). What is the right response?",
+      "q": "Hi!! Easier if you just log in as me. QBO is renee.calloway@example.com, password Groom!ng2026. My bank password is the same.",
       "options": [
        {
-        "a": "Log in with her password once to get set up quickly, then remind her to change it",
+        "a": "Thanks! I'll log in as you once to get set up, and then you can change it.",
         "fb": "Not quite. Your login is yours alone and you never use or keep a client's password, even once. Renee should change both passwords because they were sent by text, and give you access by invitation, so you have your own login protected by MFA and the audit log shows who did what. For the bank feed, Renee signs in on the bank's secure screen herself."
        },
        {
-        "a": "Save the password in the client file so anyone on the team can help her",
+        "a": "Got it. I'll save it in your client file so anyone on our team can help you.",
         "fb": "Not quite. Your login is yours alone and you never use or keep a client's password, even once. Renee should change both passwords because they were sent by text, and give you access by invitation, so you have your own login protected by MFA and the audit log shows who did what. For the bank feed, Renee signs in on the bank's secure screen herself."
        },
        {
-        "a": "Use it only for the bank feed connection, since that needs her bank login anyway",
+        "a": "Thanks, I'll use it only to connect the bank feed, since that needs your bank login anyway.",
         "fb": "Not quite. Your login is yours alone and you never use or keep a client's password, even once. Renee should change both passwords because they were sent by text, and give you access by invitation, so you have your own login protected by MFA and the audit log shows who did what. For the bank feed, Renee signs in on the bank's secure screen herself."
        },
        {
-        "a": "Do not use it; ask her to change both passwords now and to invite you through ⚙ → Manage users so you get your own login with MFA",
+        "a": "Please don't send passwords: change both now, since they went by text. Then invite me from ⚙ → Manage users so I get my own login with MFA.",
         "ok": true,
         "fb": "Right. Your login is yours alone and you never use or keep a client's password, even once. Renee should change both passwords because they were sent by text, and give you access by invitation, so you have your own login protected by MFA and the audit log shows who did what. For the bank feed, Renee signs in on the bank's secure screen herself."
        }
+      ],
+      "from": "Renee Calloway (client)"
+     },
+     {
+      "t": "order",
+      "q": "Put the steps for setting up your access to the Calloway QBO company in the correct order.",
+      "items": [
+       "Renee, as primary admin, opens ⚙ → Manage users",
+       "On the Accounting firms tab, Renee invites Marisol by name and email",
+       "On the Users tab, Renee adds you with the Standard limited role Marisol specified",
+       "You accept the invitation from your own email and create your own login",
+       "You turn on MFA, confirm your access works and note it in the client file"
       ]
+     },
+     {
+      "screen": "Account and settings · Company",
+      "path": "⚙ Settings → Account and settings → Company",
+      "fields": [
+       {
+        "label": "Company name",
+        "kind": "select",
+        "options": [
+         "Calloway Mobile Grooming",
+         "Renee Calloway",
+         "Calloway Grooming Sole Prop",
+         "Brightline Bookkeeping Partners"
+        ],
+        "answer": "Calloway Mobile Grooming"
+       },
+       {
+        "label": "Legal name",
+        "kind": "select",
+        "options": [
+         "Calloway Mobile Grooming LLC",
+         "Calloway Mobile Grooming",
+         "Renee Calloway",
+         "Renee Calloway DBA Calloway Grooming"
+        ],
+        "answer": "Calloway Mobile Grooming LLC"
+       },
+       {
+        "label": "EIN (last 4 digits)",
+        "kind": "text",
+        "answer": "4821"
+       },
+       {
+        "label": "Tax form",
+        "kind": "select",
+        "options": [
+         "Sole proprietor (Form 1040)",
+         "Partnership or multi-member LLC (Form 1065)",
+         "S corporation (Form 1120-S)",
+         "Corporation (Form 1120)"
+        ],
+        "answer": "Sole proprietor (Form 1040)"
+       },
+       {
+        "label": "Company email",
+        "kind": "text",
+        "answer": "renee.calloway@example.com"
+       }
+      ],
+      "t": "form",
+      "q": "Your invitation is accepted and MFA is on. Fill in the new company's Company settings from Marisol's email (Exhibit 1).",
+      "fb": "The company name is the name customers see; the legal name must match the LLC's filing, Calloway Mobile Grooming LLC. Enter the EIN ending 4821, never Renee's Social Security number. A single-member LLC is disregarded by default, so its tax form is the owner's Form 1040; choosing S corporation would answer Renee's S corp question for her, and only Marisol changes the tax form."
      },
      {
       "t": "choice",
@@ -78,62 +142,50 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "order",
-      "q": "Put the steps for setting up your access to the Calloway QBO company in the correct order.",
-      "items": [
-       "Renee, as primary admin, opens ⚙ → Manage users",
-       "On the Accounting firms tab, Renee invites Marisol by name and email",
-       "On the Users tab, Renee adds you with the Standard limited role Marisol specified",
-       "You accept the invitation from your own email and create your own login",
-       "You turn on MFA, confirm your access works and note it in the client file"
-      ]
-     },
-     {
       "t": "choice",
-      "q": "Renee offers to make you the primary admin 'so you can do everything'. What do you do?",
+      "q": "Or I can just make you the primary admin so you can do everything. Whatever's easiest!",
       "options": [
        {
-        "a": "Accept, because admin access will make the set-up faster",
+        "a": "Sure, admin access will make the set-up faster. Thank you!",
         "fb": "Not quite. The primary admin role stays with the business owner. Users get the least access the job needs, and Marisol has specified Standard limited for you. Reports only would not let you do the set-up work at all."
        },
        {
-        "a": "Thank her and decline: the primary admin stays with the owner, and you keep the Standard limited role Marisol specified",
+        "a": "Thank you, but the primary admin should stay with you. Please add me on the Users tab with the Standard limited role Marisol specified.",
         "ok": true,
         "fb": "Right. The primary admin role stays with the business owner. Users get the least access the job needs, and Marisol has specified Standard limited for you. Reports only would not let you do the set-up work at all."
        },
        {
-        "a": "Accept, but only until the opening balances are entered",
+        "a": "Yes please, but only until the opening balances are in; then switch it back.",
         "fb": "Not quite. The primary admin role stays with the business owner. Users get the least access the job needs, and Marisol has specified Standard limited for you. Reports only would not let you do the set-up work at all."
        },
        {
-        "a": "Ask her to give you the Reports only role instead, so you can see everything",
+        "a": "Could you give me the Reports only role instead? Then I can see everything.",
         "fb": "Not quite. The primary admin role stays with the business owner. Users get the least access the job needs, and Marisol has specified Standard limited for you. Reports only would not let you do the set-up work at all."
        }
-      ]
+      ],
+      "from": "Renee Calloway (client)"
      }
     ]
    },
    {
     "title": "The Owner's Money: Business or Personal?",
     "brief": [
-     "The new LLC checking account has three days of activity, and some of it is clearly Renee's personal spending. Sort business from personal, record the owner's draws correctly and handle Renee's payroll question.",
-     "📎 Exhibit 3 - Bank activity, Sunmark checking ending 4417, 12/01-12/03/2026",
-     "DATE    DESCRIPTION                                          AMOUNT",
-     "12/01   Card processor deposit - grooming sales             +485.00",
-     "12/01   Pawsitive Supply Co. - shampoo, conditioner         -142.36",
-     "12/02   Westside Fitness - monthly membership                -59.00",
-     "12/02   Valley Fuel Stop #22 - van fuel                      -78.40",
-     "12/02   Online transfer to R. Calloway savings ...7730     -1,000.00",
-     "12/03   Greenleaf Grocery                                   -126.18",
-     "12/03   Mobile check deposit - customer K. Ibarra           +190.00",
-     "📎 Exhibit 4 - Renee's notes on the activity",
-     "From: Renee Calloway <renee.calloway@example.com>",
-     "Date: 12/03/2026 11:15 a.m.",
-     "- Gym membership is mine (personal).",
-     "- The $1,000 transfer is me paying myself for November.",
-     "- Groceries were for home - I grabbed the wrong card, sorry!",
-     "- Shampoo and fuel are for the van and the business.",
-     "My friend has an S corp and runs herself through payroll every two weeks. Can we just do that for me too?"
+     "The new LLC checking account has three days of activity, and some of it is clearly Renee's personal spending. Sort business from personal, record the owner's draws correctly and handle Renee's payroll question."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "The Owner's Money: Business or Personal?",
+     "body": "The new LLC checking account has three days of activity, and some of it is clearly Renee's personal spending. Sort business from personal, record the owner's draws correctly and handle Renee's payroll question."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 3 - Bank activity, Sunmark checking ending 4417, 12/01-12/03/2026",
+      "content": "DATE    DESCRIPTION                                          AMOUNT\n12/01   Card processor deposit - grooming sales             +485.00\n12/01   Pawsitive Supply Co. - shampoo, conditioner         -142.36\n12/02   Westside Fitness - monthly membership                -59.00\n12/02   Valley Fuel Stop #22 - van fuel                      -78.40\n12/02   Online transfer to R. Calloway savings ...7730     -1,000.00\n12/03   Greenleaf Grocery                                   -126.18\n12/03   Mobile check deposit - customer K. Ibarra           +190.00  (pending: not yet in the feed)"
+     },
+     {
+      "label": "Exhibit 4 - Renee's notes on the activity",
+      "content": "From: Renee Calloway <renee.calloway@example.com>\nDate: 12/03/2026 11:15 a.m.\n\n- Gym membership is mine (personal).\n- The $1,000 transfer is me paying myself for November.\n- Groceries were for home - I grabbed the wrong card, sorry!\n- Shampoo and fuel are for the van and the business.\n\nMy friend has an S corp and runs herself through payroll every two weeks. Can we just do that for me too?"
+     }
     ],
     "steps": [
      {
@@ -183,6 +235,75 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
+      "bank": "Checking ...4417",
+      "categories": [
+       "Grooming Revenue",
+       "Supplies",
+       "Fuel",
+       "Owner's Draw",
+       "Owner's Investment",
+       "Wages Expense",
+       "Dues & Subscriptions"
+      ],
+      "transferTo": [
+       "Visa ...2290"
+      ],
+      "matches": [],
+      "rows": [
+       {
+        "date": "12/01/2026",
+        "desc": "CARD PROCESSOR DEPOSIT - GROOMING SALES",
+        "amount": 485.0,
+        "action": "Add",
+        "category": "Grooming Revenue",
+        "why": "Customers' card payments for grooming: income, money in."
+       },
+       {
+        "date": "12/01/2026",
+        "desc": "PAWSITIVE SUPPLY CO.",
+        "amount": -142.36,
+        "action": "Add",
+        "category": "Supplies",
+        "why": "Shampoo and conditioner for the van: a business expense (Exhibit 4)."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "WESTSIDE FITNESS MEMBERSHIP",
+        "amount": -59.0,
+        "action": "Add",
+        "category": "Owner's Draw",
+        "why": "Renee says the gym is personal, so it is a draw, not Dues & Subscriptions."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "VALLEY FUEL STOP #22",
+        "amount": -78.4,
+        "action": "Add",
+        "category": "Fuel",
+        "why": "Fuel for the grooming van: a business expense."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "ONLINE TRANSFER TO SAVINGS ...7730",
+        "amount": -1000.0,
+        "action": "Add",
+        "category": "Owner's Draw",
+        "why": "Renee's personal savings is not an account in the LLC's books, so this is not a Transfer and not wages: it is money she took for herself, a draw."
+       },
+       {
+        "date": "12/03/2026",
+        "desc": "GREENLEAF GROCERY",
+        "amount": -126.18,
+        "action": "Add",
+        "category": "Owner's Draw",
+        "why": "Groceries for home paid with the business card: personal, so a draw."
+       }
+      ],
+      "t": "feed",
+      "q": "Six of the lines in Exhibit 3 have downloaded to For review. Using Renee's notes (Exhibit 4), add each one to the right account.",
+      "fb": "Business costs go to expense accounts (Supplies $142.36, Fuel $78.40), the card deposit is Grooming Revenue ($485.00), and Renee's personal spending and the transfer to her own savings are Owner's Draw: $59.00 + $1,000.00 + $126.18 = $1,185.18. A Transfer is only for moving money between two accounts that are both in these books, and a single-member LLC owner is not on payroll by default. The K. Ibarra check is still pending, so it is not in the feed yet."
+     },
+     {
       "t": "choice",
       "q": "Which journal entry records the $1,000 transfer to Renee's personal savings?",
       "options": [
@@ -207,46 +328,45 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "How do you handle Renee's question about running herself through payroll like her friend's S corp?",
+      "q": "My friend has an S corp and runs herself through payroll every two weeks. Can we just do that for me too?",
       "options": [
        {
-        "a": "Tell her yes and set her up as an employee in Payroll → Employees",
+        "a": "Sure! I'll set you up as an employee in Payroll → Employees today.",
         "fb": "Not quite. A single-member LLC is disregarded by default, so the owner takes owner's draws, not a paycheck. An LLC can elect S corporation treatment, which changes how the owner is paid, so 'never' is wrong too, but whether to do that is a tax decision for Marisol."
        },
        {
-        "a": "Tell her no, because LLC owners can never be paid through payroll",
+        "a": "No, LLC owners can never be paid through payroll.",
         "fb": "Not quite. A single-member LLC is disregarded by default, so the owner takes owner's draws, not a paycheck. An LLC can elect S corporation treatment, which changes how the owner is paid, so 'never' is wrong too, but whether to do that is a tax decision for Marisol."
        },
        {
-        "a": "Record the $1,000 transfer as wages so she can start payroll from December",
+        "a": "I'll record your $1,000 transfer as wages so your payroll can start in December.",
         "fb": "Not quite. A single-member LLC is disregarded by default, so the owner takes owner's draws, not a paycheck. An LLC can elect S corporation treatment, which changes how the owner is paid, so 'never' is wrong too, but whether to do that is a tax decision for Marisol."
        },
        {
-        "a": "Explain that for now the LLC is a disregarded entity and she takes owner's draws, and that Marisol will answer the payroll and S corp question; log it and send it to Marisol",
+        "a": "For now your LLC is a disregarded entity, so you take owner's draws. Whether payroll or an S corp makes sense is Marisol's call, so I've sent her your question.",
         "ok": true,
         "fb": "Right. A single-member LLC is disregarded by default, so the owner takes owner's draws, not a paycheck. An LLC can elect S corporation treatment, which changes how the owner is paid, so 'never' is wrong too, but whether to do that is a tax decision for Marisol."
        }
-      ]
+      ],
+      "from": "Renee Calloway (client)"
      }
     ]
    },
    {
     "title": "Classifying Renee's Accounts",
     "brief": [
-     "Renee's spreadsheet used a mix of categories. Before you build the QBO chart of accounts, sort each one into the five account types and check its normal balance.",
-     "📎 Exhibit 5 - Category list from Renee's spreadsheet",
-     "CALLOWAY GROOMING - CATEGORIES (from 'Money 2026.xlsx')",
-     "1.  Business checking (Sunmark ...4417)",
-     "2.  Visa card ...2290",
-     "3.  2021 grooming van",
-     "4.  Van loan - Valley Crest Auto Finance",
-     "5.  Clippers, dryers & tub (equipment)",
-     "6.  Owner's investment",
-     "7.  Owner's draw",
-     "8.  Grooming revenue",
-     "9.  Shampoo & supplies",
-     "10. Fuel",
-     "11. Van insurance"
+     "Renee's spreadsheet used a mix of categories. Before you build the QBO chart of accounts, sort each one into the five account types and check its normal balance."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Classifying Renee's Accounts",
+     "body": "Renee's spreadsheet used a mix of categories. Before you build the QBO chart of accounts, sort each one into the five account types and check its normal balance."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 5 - Category list from Renee's spreadsheet",
+      "content": "CALLOWAY GROOMING - CATEGORIES (from 'Money 2026.xlsx')\n1.  Business checking (Sunmark ...4417)\n2.  Visa card ...2290\n3.  2021 grooming van\n4.  Van loan - Valley Crest Auto Finance\n5.  Clippers, dryers & tub (equipment)\n6.  Owner's investment\n7.  Owner's draw\n8.  Grooming revenue\n9.  Shampoo & supplies\n10. Fuel\n11. Van insurance\n\nMarisol's note: in QBO, set up category 3 as account number 1500, named 'Vehicles' (that is the name my opening-balance entry will use). Choose the account type and detail type that fit it."
+     }
     ],
     "steps": [
      {
@@ -296,6 +416,48 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
+      "screen": "New account",
+      "path": "⚙ Settings → Chart of accounts → New",
+      "fields": [
+       {
+        "label": "Account type",
+        "kind": "select",
+        "options": [
+         "Fixed Assets",
+         "Other Current Assets",
+         "Long Term Liabilities",
+         "Expenses",
+         "Equity"
+        ],
+        "answer": "Fixed Assets"
+       },
+       {
+        "label": "Detail type",
+        "kind": "select",
+        "options": [
+         "Vehicles",
+         "Machinery & Equipment",
+         "Auto",
+         "Accumulated Depreciation"
+        ],
+        "answer": "Vehicles"
+       },
+       {
+        "label": "Account name",
+        "kind": "text",
+        "answer": "Vehicles"
+       },
+       {
+        "label": "Account number",
+        "kind": "text",
+        "answer": "1500"
+       }
+      ],
+      "t": "form",
+      "q": "Create the account for the 2021 grooming van as Marisol's note asks (Exhibit 5).",
+      "fb": "The van is something the business owns and will use for years, so it is an asset of type Fixed Assets with detail type Vehicles, numbered in the 1000s (1500). 'Auto' is an expense detail type for running costs like fuel, and the loan on the van is a separate liability account."
+     },
+     {
       "t": "choice",
       "q": "What are the normal balances of 'Grooming revenue' and 'Owner's draw'?",
       "options": [
@@ -334,77 +496,109 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Recording the Opening Balances",
     "brief": [
-     "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance.",
-     "📎 Exhibit 6 - Email from Marisol Vance, CPA",
-     "From: Marisol Vance, CPA",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 1:20 p.m.",
-     "Re: Calloway - opening balances (QBO start date 12/1/2026)",
-     "1. Checking 4417: enter the opening balance from the Nov 30 statement, as of 11/30/2026. Connect the feed to download from 12/1/2026 only.",
-     "2. Visa 2290: no charges in November, so the opening balance is $0.00.",
-     "3. Van: Renee is contributing the 2021 van to the LLC as of 12/1/2026. Record it at $34,000.00 for now; I will confirm the value. The LLC is taking over the Valley Crest loan: use the payoff balance on the loan statement. One journal entry dated 12/1/2026: debit Vehicles, credit Van Loan Payable, and put the difference in Opening Balance Equity.",
-     "Do not reclassify Opening Balance Equity yourself. I will review it and move it to Owner's Investment.",
-     "📎 Exhibit 7 - Sunmark Community Bank statement summary",
-     "SUNMARK COMMUNITY BANK - BUSINESS CHECKING",
-     "Calloway Mobile Grooming LLC - account ending 4417",
-     "Statement period: 11/24/2026 - 11/30/2026",
-     "Beginning balance 11/24/2026                     $0.00",
-     "11/24  Deposit - transfer from R. Calloway savings   +$12,000.00",
-     "Ending balance 11/30/2026                    $12,000.00",
-     "📎 Exhibit 8 - Valley Crest Auto Finance loan statement",
-     "VALLEY CREST AUTO FINANCE - LOAN STATEMENT",
-     "Loan ending 0619 - Borrower: Renee Calloway",
-     "Collateral: 2021 grooming van",
-     "Payoff balance as of 11/30/2026      $11,600.00",
-     "Monthly payment                         $412.00",
-     "Next payment due                     12/15/2026"
+     "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Recording the Opening Balances",
+     "body": "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 6 - Email from Marisol Vance, CPA",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 1:20 p.m.\nRe: Calloway - opening balances (QBO start date 12/1/2026)\n\n1. Checking 4417: enter the opening balance from the Nov 30 statement, as of 11/30/2026. Connect the feed to download from 12/1/2026 only.\n2. Visa 2290: no charges in November, so the opening balance is $0.00.\n3. Van: Renee is contributing the 2021 van to the LLC as of 12/1/2026. Record it at $34,000.00 for now; I will confirm the value. The LLC is taking over the Valley Crest loan: use the payoff balance on the loan statement. One journal entry dated 12/1/2026: debit Vehicles, credit Van Loan Payable, and put the difference in Opening Balance Equity.\n\nDo not reclassify Opening Balance Equity yourself. I will review it and move it to Owner's Investment."
+     },
+     {
+      "label": "Exhibit 7 - Sunmark Community Bank statement summary",
+      "content": "SUNMARK COMMUNITY BANK - BUSINESS CHECKING\nCalloway Mobile Grooming LLC - account ending 4417\nStatement period: 11/24/2026 - 11/30/2026\n\nBeginning balance 11/24/2026                     $0.00\n11/24  Deposit - transfer from R. Calloway savings   +$12,000.00\nEnding balance 11/30/2026                    $12,000.00"
+     },
+     {
+      "label": "Exhibit 8 - Valley Crest Auto Finance loan statement",
+      "content": "VALLEY CREST AUTO FINANCE - LOAN STATEMENT\nLoan ending 0619 - Borrower: Renee Calloway\nCollateral: 2021 grooming van\n\nPayoff balance as of 11/30/2026      $11,600.00\nMonthly payment                         $412.00\nNext payment due                     12/15/2026"
+     }
     ],
     "steps": [
      {
-      "t": "choice",
-      "q": "What opening balance do you enter for checking 4417, and as of what date?",
-      "options": [
+      "screen": "New account · Bank",
+      "path": "⚙ Settings → Chart of accounts → New",
+      "fields": [
        {
-        "a": "$12,000.00 as of 11/30/2026, the Nov 30 statement ending balance",
-        "ok": true,
-        "fb": "Right. The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). The December 1 deposit comes in through the feed. Downloading from 11/24 as well would count the $12,000 deposit twice."
+        "label": "Account type",
+        "kind": "select",
+        "options": [
+         "Bank",
+         "Credit Card",
+         "Other Current Assets",
+         "Equity"
+        ],
+        "answer": "Bank"
        },
        {
-        "a": "$0.00 as of 12/1/2026, because the LLC starts on December 1",
-        "fb": "Not quite. The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). The December 1 deposit comes in through the feed. Downloading from 11/24 as well would count the $12,000 deposit twice."
+        "label": "Detail type",
+        "kind": "select",
+        "options": [
+         "Checking",
+         "Savings",
+         "Money Market",
+         "Cash on hand"
+        ],
+        "answer": "Checking"
        },
        {
-        "a": "$12,485.00 as of 12/1/2026, including the first grooming deposit",
-        "fb": "Not quite. The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). The December 1 deposit comes in through the feed. Downloading from 11/24 as well would count the $12,000 deposit twice."
+        "label": "Account name",
+        "kind": "select",
+        "options": [
+         "Business Checking (4417)",
+         "Visa (2290)",
+         "R. Calloway Savings (7730)"
+        ],
+        "answer": "Business Checking (4417)"
        },
        {
-        "a": "$12,000.00 as of 11/24/2026, and download the feed from 11/24 as well",
-        "fb": "Not quite. The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). The December 1 deposit comes in through the feed. Downloading from 11/24 as well would count the $12,000 deposit twice."
+        "label": "Opening balance",
+        "kind": "money",
+        "answer": 12000.0
+       },
+       {
+        "label": "As of",
+        "kind": "date",
+        "answer": "11/30/2026"
        }
-      ]
+      ],
+      "t": "form",
+      "q": "Create checking 4417 in the chart of accounts with its opening balance, as Marisol's item 1 says (Exhibits 6 and 7).",
+      "fb": "The opening balance is the statement ending balance on the day before the start date: $12,000.00 as of 11/30/2026 (Exhibit 7). QBO offsets it to Opening Balance Equity. Then the feed downloads from 12/1/2026 only; downloading from 11/24 as well would count the $12,000 deposit twice."
      },
      {
-      "t": "choice",
-      "q": "In the van journal entry, what amount is credited to Opening Balance Equity?",
-      "options": [
+      "date": "12/01/2026",
+      "accounts": [
+       "Vehicles",
+       "Van Loan Payable",
+       "Opening Balance Equity",
+       "Business Checking (4417)",
+       "Owner's Draw",
+       "Owner's Investment",
+       "Vehicle Expense",
+       "Grooming Revenue"
+      ],
+      "lines": [
        {
-        "a": "$34,000.00",
-        "fb": "Not quite. Debit Vehicles $34,000.00; credit Van Loan Payable $11,600.00 (the payoff balance in Exhibit 8); the difference, $34,000.00 - $11,600.00 = $22,400.00, is credited to Opening Balance Equity so debits equal credits."
+        "account": "Vehicles",
+        "debit": 34000.0
        },
        {
-        "a": "$11,600.00",
-        "fb": "Not quite. Debit Vehicles $34,000.00; credit Van Loan Payable $11,600.00 (the payoff balance in Exhibit 8); the difference, $34,000.00 - $11,600.00 = $22,400.00, is credited to Opening Balance Equity so debits equal credits."
+        "account": "Van Loan Payable",
+        "credit": 11600.0
        },
        {
-        "a": "$22,400.00",
-        "ok": true,
-        "fb": "Right. Debit Vehicles $34,000.00; credit Van Loan Payable $11,600.00 (the payoff balance in Exhibit 8); the difference, $34,000.00 - $11,600.00 = $22,400.00, is credited to Opening Balance Equity so debits equal credits."
-       },
-       {
-        "a": "$45,600.00",
-        "fb": "Not quite. Debit Vehicles $34,000.00; credit Van Loan Payable $11,600.00 (the payoff balance in Exhibit 8); the difference, $34,000.00 - $11,600.00 = $22,400.00, is credited to Opening Balance Equity so debits equal credits."
+        "account": "Opening Balance Equity",
+        "credit": 22400.0
        }
-      ]
+      ],
+      "memo": "Opening balance: 2021 grooming van contributed by Renee and Valley Crest loan 0619 taken over",
+      "t": "journal",
+      "q": "Record the van and its loan as Marisol's item 3 says (Exhibits 6 and 8).",
+      "fb": "Debit Vehicles $34,000.00 (Marisol's value for now); credit Van Loan Payable $11,600.00, the payoff balance on the loan statement (Exhibit 8), not the $412 monthly payment; and credit the difference, $34,000.00 - $11,600.00 = $22,400.00, to Opening Balance Equity, so debits ($34,000.00) equal credits ($11,600.00 + $22,400.00). Owner's Investment is wrong for now: Marisol reclassifies Opening Balance Equity herself."
      },
      {
       "t": "choice",
@@ -457,24 +651,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Building and Cleaning the Chart of Accounts",
     "brief": [
-     "QBO's default accounts plus Renee's imported categories have left the chart of accounts cluttered. Work through Marisol's clean-up list in the right screens, and stop where her approval is needed.",
-     "📎 Exhibit 9 - Chart of accounts (draft, after import)",
-     "NAME                      TYPE       DETAIL TYPE             ACTIVITY",
-     "Business Checking (4417)  Bank       Checking                in use",
-     "Visa (2290)               Credit Card Credit Card            in use",
-     "Grooming Revenue          Income     Service/fee income      in use",
-     "Supplies                  Expenses   Supplies & materials    1 transaction",
-     "Fuel                      Expenses   Auto                    3 transactions",
-     "Gas & Fuel                Expenses   Auto                    2 transactions (from import)",
-     "Meals & Entertainment     Expenses   Entertainment meals     0 transactions; not used by this business",
-     "📎 Exhibit 10 - Marisol's clean-up list",
-     "Calloway - chart of accounts and settings",
-     "1. Set the accounting method to Cash and the first month of the fiscal year to January.",
-     "2. Turn on account numbers and number by type (1000s assets ... 6000s expenses).",
-     "3. Add 'Grooming Supplies' (6100), detail type Supplies & materials, as a subaccount of Supplies.",
-     "4. Meals & Entertainment: make it inactive. Do not delete anything.",
-     "5. 'Gas & Fuel' duplicates 'Fuel'. Do NOT merge yet: send me a note and I'll approve it.",
-     "6. Set up the service item 'Full Groom - Large Dog' at $95.00 (Renee's rate), income account Grooming Revenue."
+     "QBO's default accounts plus Renee's imported categories have left the chart of accounts cluttered. Work through Marisol's clean-up list in the right screens, and stop where her approval is needed."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Building and Cleaning the Chart of Accounts",
+     "body": "QBO's default accounts plus Renee's imported categories have left the chart of accounts cluttered. Work through Marisol's clean-up list in the right screens, and stop where her approval is needed."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 9 - Chart of accounts (draft, after import)",
+      "content": "NAME                      TYPE       DETAIL TYPE             ACTIVITY\nBusiness Checking (4417)  Bank       Checking                in use\nVisa (2290)               Credit Card Credit Card            in use\nGrooming Revenue          Income     Service/fee income      in use\nSupplies                  Expenses   Supplies & materials    1 transaction\nFuel                      Expenses   Auto                    3 transactions\nGas & Fuel                Expenses   Auto                    2 transactions (from import)\nMeals & Entertainment     Expenses   Entertainment meals     0 transactions; not used by this business"
+     },
+     {
+      "label": "Exhibit 10 - Marisol's clean-up list",
+      "content": "Calloway - chart of accounts and settings\n1. Set the accounting method to Cash and the first month of the fiscal year to January.\n2. Turn on account numbers and number by type (1000s assets ... 6000s expenses).\n3. Add 'Grooming Supplies' (6100), detail type Supplies & materials, as a subaccount of Supplies.\n4. Meals & Entertainment: make it inactive. Do not delete anything.\n5. 'Gas & Fuel' duplicates 'Fuel'. Do NOT merge yet: send me a note and I'll approve it.\n6. Set up the service item 'Full Groom - Large Dog' at $95.00 (Renee's rate), income account Grooming Revenue. Grooming is a service: set it as nontaxable (I've confirmed).\n\nRenee's price sheet (for reference):\nFull Groom - Small Dog      $65.00\nFull Groom - Large Dog      $95.00\nBath & Brush - Large Dog    $60.00\nNail Trim                   $20.00"
+     }
     ],
     "steps": [
      {
@@ -533,6 +725,63 @@ Object.assign(window.CS_PRACTICE, {
        "Name it Grooming Supplies and give it number 6100",
        "Tick Make this a subaccount, choose Supplies as the parent, and save"
       ]
+     },
+     {
+      "screen": "Product/service information · Service",
+      "path": "⚙ Settings → Products and services → New",
+      "fields": [
+       {
+        "label": "Type",
+        "kind": "select",
+        "options": [
+         "Service",
+         "Inventory",
+         "Non-inventory",
+         "Bundle"
+        ],
+        "answer": "Service"
+       },
+       {
+        "label": "Name",
+        "kind": "select",
+        "options": [
+         "Full Groom - Small Dog",
+         "Full Groom - Large Dog",
+         "Bath & Brush - Large Dog",
+         "Nail Trim"
+        ],
+        "answer": "Full Groom - Large Dog"
+       },
+       {
+        "label": "Sales price/rate",
+        "kind": "money",
+        "answer": 95.0
+       },
+       {
+        "label": "Income account",
+        "kind": "select",
+        "options": [
+         "Grooming Revenue",
+         "Owner's Investment",
+         "Supplies",
+         "Opening Balance Equity"
+        ],
+        "answer": "Grooming Revenue"
+       },
+       {
+        "label": "Sales tax",
+        "kind": "select",
+        "options": [
+         "Nontaxable",
+         "Taxable - standard rate",
+         "Taxable - reduced rate"
+        ],
+        "answer": "Nontaxable"
+       }
+      ],
+      "t": "form",
+      "q": "Set up the service item from item 6 on Marisol's list (Exhibit 10).",
+      "fb": "A grooming appointment is a Service item (not inventory you stock). The large-dog full groom is $95.00 on Renee's price sheet; $65.00 is the small-dog rate. The item points to Grooming Revenue, which is how sales reach the profit and loss report, and Marisol confirmed it is nontaxable because services are generally not taxable in California."
      },
      {
       "t": "choice",
@@ -1038,32 +1287,30 @@ Object.assign(window.CS_PRACTICE, {
  "bk2-sim": {
   "title": "Practice Lab: The Nakamura File",
   "intro": "Sunrise Bakehouse & Café, Inc. is a 32-seat bakery and café at 1180 E Colorado Blvd, Pasadena, CA, owned equally by Kenji Nakamura (head baker) and Aiko Nakamura (front of house and catering). The company is an S corporation with a calendar tax year. It sells pastries, bread and coffee at the counter, takes every card payment through its processor, TapLine Payments, which deposits each day's card batch into Checking ...4417 net of its fees, and runs a growing office-catering business billed on Net 30 invoices. The company also has Savings ...9035 and a business credit card ...8821, all connected to the bank feed. Aiko kept the books herself until late October, when the café's busiest season and two staff departures left the bank feed untouched: 6 weeks of lines (October 22 to December 2, 2026) now wait in For review. Before she stopped, Aiko created a bank rule, on November 2, that auto-adds every deposit as Sales. The bank connection then lapsed on November 24 and was reconnected this morning, after the rule was switched off, so the lines since November 24 are all in For review. Brightline Bookkeeping Partners took the engagement on December 1. Your supervising accountant is Marisol Vance, CPA (she/her); the books are closed through October 31, 2026 (closing date set, password held by Marisol). Today is Thursday, December 3, 2026. Your job is to triage the bank feed, fix and write bank rules, invoice catering, record processor deposits to the penny and correct any double-counted income. You do not give the Nakamuras tax advice, decide how owner transfers are treated, or change a closed period; those go to Marisol. Your role: Bookkeeping assistant (VA) at Brightline Bookkeeping Partners. Marisol Vance, CPA supervises the file and makes every tax and accounting call.",
+  "workstation": true,
+  "client": "Kenji and Aiko Nakamura, owners of Sunrise Bakehouse & Café, Inc. (an S corporation), Pasadena, California",
+  "company": "Sunrise Bakehouse & Café, Inc.",
+  "matter": "Six-week bank-feed backlog cleanup, catering invoicing, daily card-processor deposits and a duplicate-income correction in QuickBooks Online",
   "scenarios": [
    {
     "title": "Triaging the Bank Feed",
     "brief": [
-     "Start with the oldest lines in Checking ...4417. Below is an excerpt of For review with QBO's suggestions, and Marisol's instructions. Decide what happens to each line before you click anything.",
-     "📎 Exhibit 1 - Bank feed, For review (Checking ...4417, excerpt)",
-     "SUNRISE BAKEHOUSE & CAFE, INC. - BANK TRANSACTIONS - FOR REVIEW",
-     "Account: Checking ...4417          Sorted: oldest first",
-     "Line  Date        Bank description                        Amount      QBO suggestion",
-     "L1    10/23/2026  TAPLINE PAYMENTS DEPOSIT BATCH 1022    +1,418.62   Match: Deposit 10/23/2026 $1,418.62",
-     "L2    10/26/2026  ONLINE TRANSFER TO SAV ...9035         -5,000.00   Uncategorized Expense",
-     "L3    10/28/2026  CARD SVCS PAYMENT THANK YOU ...8821    -2,350.00   Uncategorized Expense",
-     "L4    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   Match: Bill payment, Check 2207, 10/27/2026, $1,284.60",
-     "L5    11/02/2026  FOOTHILL GAS CO AUTOPAY                  -312.48   Utilities (no match found)",
-     "L6    11/05/2026  ONLINE TRANSFER TO K NAKAMURA ...3302  -1,200.00   Uncategorized Expense",
-     "L7    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   (imported a second time by a CSV upload on 11/09)",
-     "Notes from the file:",
-     "- Savings ...9035 and Business credit card ...8821 are Sunrise accounts connected in QBO.",
-     "- Account ...3302 is Kenji Nakamura's personal checking account. It is not on Sunrise's books.",
-     "- Check 2207 was entered on 10/27 as a bill payment to San Gabriel Flour Mill (flour invoice SG-5530).",
-     "📎 Exhibit 2 - Email from Marisol Vance, CPA",
-     "From: Marisol Vance, CPA",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 8:05 a.m.",
-     "Re: Nakamura - bank feed",
-     "Work Checking oldest first. Match before you add anything: Aiko entered some checks and deposits by hand before she stopped. Money moved between Sunrise's own accounts is a transfer. Anything going to Kenji or Aiko personally is my call (it could be payroll, a distribution or a loan repayment for an S corp), so leave those lines in For review and put them on the questions list with the date, amount and account. Exclude only true duplicates or lines that never belong in the books, and note why."
+     "Start with the oldest lines in Checking ...4417. Below is an excerpt of For review with QBO's suggestions, and Marisol's instructions. Decide what happens to each line before you click anything."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Triaging the Bank Feed",
+     "body": "Start with the oldest lines in Checking ...4417. Below is an excerpt of For review with QBO's suggestions, and Marisol's instructions. Decide what happens to each line before you click anything."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 1 - Bank feed, For review (Checking ...4417, excerpt)",
+      "content": "SUNRISE BAKEHOUSE & CAFE, INC. - BANK TRANSACTIONS - FOR REVIEW\nAccount: Checking ...4417          Sorted: oldest first\n\nLine  Date        Bank description                        Amount      QBO suggestion\nL1    10/23/2026  TAPLINE PAYMENTS DEPOSIT BATCH 1022    +1,418.62   Match: Deposit 10/23/2026 $1,418.62\nL2    10/26/2026  ONLINE TRANSFER TO SAV ...9035         -5,000.00   Uncategorized Expense\nL3    10/28/2026  CARD SVCS PAYMENT THANK YOU ...8821    -2,350.00   Uncategorized Expense\nL4    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   Match: Bill payment, Check 2207, 10/27/2026, $1,284.60\nL5    11/02/2026  FOOTHILL GAS CO AUTOPAY                  -312.48   Utilities (no match found)\nL6    11/05/2026  ONLINE TRANSFER TO K NAKAMURA ...3302  -1,200.00   Uncategorized Expense\nL7    10/30/2026  CHECK 2207 SAN GABRIEL FLOUR MILL      -1,284.60   (imported a second time by a CSV upload on 11/09)\n\nNotes from the file:\n- Savings ...9035 and Business credit card ...8821 are Sunrise accounts connected in QBO.\n- Account ...3302 is Kenji Nakamura's personal checking account. It is not on Sunrise's books.\n- Check 2207 was entered on 10/27 as a bill payment to San Gabriel Flour Mill (flour invoice SG-5530).\n- Aiko entered the 10/23 TapLine deposit by hand ($1,418.62, from the 10/22 sales receipt). Nothing else on this list is in QBO."
+     },
+     {
+      "label": "Exhibit 2 - Email from Marisol Vance, CPA",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Nakamura - bank feed\n\nWork Checking oldest first. Match before you add anything: Aiko entered some checks and deposits by hand before she stopped. Money moved between Sunrise's own accounts is a transfer. Anything going to Kenji or Aiko personally is my call (it could be payroll, a distribution or a loan repayment for an S corp), so leave those lines in For review and put them on the questions list with the date, amount and account. Exclude only true duplicates or lines that never belong in the books, and note why.\n\nOne more thing: L1 to L4 and L7 are dated before our 10/31/2026 closing date. Matching and excluding don't change October, but the 10/26 savings transfer and the 10/28 card payment are missing from October, so recording them as transfers will ask for the closing password. Set them up and send me the two lines; I'll approve and enter the password."
+     }
     ],
     "steps": [
      {
@@ -1090,27 +1337,75 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "Which of these lines must NOT be added to an expense account? Select ALL that apply. (Choose the option that lists all of them.)",
-      "options": [
+      "bank": "Checking ...4417",
+      "categories": [
+       "Utilities",
+       "Sales",
+       "Cost of Goods Sold: Ingredients",
+       "Officer Compensation",
+       "Bank Charges",
+       "Uncategorized Expense"
+      ],
+      "transferTo": [
+       "Savings ...9035",
+       "Business credit card ...8821"
+      ],
+      "matches": [
+       "Deposit · 10/23/2026 · TapLine batch 10/22 · $1,418.62",
+       "Bill payment · Check 2207 · San Gabriel Flour Mill · 10/27/2026 · $1,284.60"
+      ],
+      "rows": [
        {
-        "a": "L3 - Card payment to ...8821, $2,350.00 + L6 - Online transfer to K Nakamura ...3302, $1,200.00 + L7 - Second import of Check 2207, $1,284.60",
-        "fb": "Not quite. L2 is a transfer from Checking to Savings and L3 is a transfer to the credit card (the card's purchases were expensed when they hit the card feed). L6 goes to Kenji personally, so it stays in For review for Marisol. L7 is a duplicate import of a check that L4 already matched, so it is excluded. Only L5, the gas bill paid by autopay with nothing in QBO yet, is added as a Utilities expense."
+        "date": "10/23/2026",
+        "desc": "TAPLINE PAYMENTS DEPOSIT BATCH 1022",
+        "amount": 1418.62,
+        "action": "Match",
+        "category": "Deposit · 10/23/2026 · TapLine batch 10/22 · $1,418.62",
+        "why": "Aiko already recorded this deposit by hand, for the same date and amount. Adding it would count the 10/22 sales twice."
        },
        {
-        "a": "L2 - Online transfer to Savings ...9035, $5,000.00 + L3 - Card payment to ...8821, $2,350.00 + L6 - Online transfer to K Nakamura ...3302, $1,200.00 + L7 - Second import of Check 2207, $1,284.60",
-        "ok": true,
-        "fb": "Right. L2 is a transfer from Checking to Savings and L3 is a transfer to the credit card (the card's purchases were expensed when they hit the card feed). L6 goes to Kenji personally, so it stays in For review for Marisol. L7 is a duplicate import of a check that L4 already matched, so it is excluded. Only L5, the gas bill paid by autopay with nothing in QBO yet, is added as a Utilities expense."
+        "date": "10/26/2026",
+        "desc": "ONLINE TRANSFER TO SAV ...9035",
+        "amount": -5000.0,
+        "action": "Transfer",
+        "category": "Savings ...9035",
+        "why": "Money moved from Checking to Sunrise's own savings account: not an expense. Marisol enters the closing password for this October line."
        },
        {
-        "a": "L2 - Online transfer to Savings ...9035, $5,000.00 + L6 - Online transfer to K Nakamura ...3302, $1,200.00 + L7 - Second import of Check 2207, $1,284.60",
-        "fb": "Not quite. L2 is a transfer from Checking to Savings and L3 is a transfer to the credit card (the card's purchases were expensed when they hit the card feed). L6 goes to Kenji personally, so it stays in For review for Marisol. L7 is a duplicate import of a check that L4 already matched, so it is excluded. Only L5, the gas bill paid by autopay with nothing in QBO yet, is added as a Utilities expense."
+        "date": "10/28/2026",
+        "desc": "CARD SVCS PAYMENT THANK YOU ...8821",
+        "amount": -2350.0,
+        "action": "Transfer",
+        "category": "Business credit card ...8821",
+        "why": "A payment to Sunrise's own credit card. The card's purchases are expensed from the card feed; the payment only moves money."
        },
        {
-        "a": "L2 - Online transfer to Savings ...9035, $5,000.00 + L3 - Card payment to ...8821, $2,350.00 + L7 - Second import of Check 2207, $1,284.60",
-        "fb": "Not quite. L2 is a transfer from Checking to Savings and L3 is a transfer to the credit card (the card's purchases were expensed when they hit the card feed). L6 goes to Kenji personally, so it stays in For review for Marisol. L7 is a duplicate import of a check that L4 already matched, so it is excluded. Only L5, the gas bill paid by autopay with nothing in QBO yet, is added as a Utilities expense."
+        "date": "10/30/2026",
+        "desc": "CHECK 2207 SAN GABRIEL FLOUR MILL",
+        "amount": -1284.6,
+        "action": "Match",
+        "category": "Bill payment · Check 2207 · San Gabriel Flour Mill · 10/27/2026 · $1,284.60",
+        "why": "Check 2207 is already in QBO as the 10/27 bill payment: same payee, check number and amount."
+       },
+       {
+        "date": "11/02/2026",
+        "desc": "FOOTHILL GAS CO AUTOPAY",
+        "amount": -312.48,
+        "action": "Add",
+        "category": "Utilities",
+        "why": "An autopay with nothing in QBO to match, so it is added, as a Utilities expense with payee Foothill Gas Co."
+       },
+       {
+        "date": "10/30/2026",
+        "desc": "CHECK 2207 SAN GABRIEL FLOUR MILL (CSV import 11/09)",
+        "amount": -1284.6,
+        "action": "Exclude",
+        "why": "The same check imported a second time by a CSV upload. The real line (L4) is already matched, so this duplicate is excluded."
        }
-      ]
+      ],
+      "t": "feed",
+      "q": "Work the six lines of Exhibit 1 other than L6 (L6 stays in For review for Marisol). Choose Add, Match, Transfer or Exclude for each, with its category, match or transfer account.",
+      "fb": "Match first (L1, L4), transfer between Sunrise's own accounts (L2, L3), add only what is truly new (L5, Utilities $312.48) and exclude the duplicate import (L7). L6, $1,200.00 to Kenji's personal account, is not in this set: it stays in For review for Marisol."
      },
      {
       "t": "choice",
@@ -1151,28 +1446,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Writing a Bank Rule Correctly",
     "brief": [
-     "Aiko set up a bank rule in October that is still running. Marisol wants it switched off and a proper rule written for the gas bill. Read the rule, the list of lines that repeat, and Marisol's instructions.",
-     "📎 Exhibit 3 - The active bank rule (created by the client)",
-     "RULE: Deposits",
-     "Created 11/02/2026 by aiko.n (client user)",
-     "Apply this to:      Money in",
-     "In:                 All bank accounts",
-     "Conditions:         Bank text contains \"DEPOSIT\"",
-     "Set:                Transaction type Deposit, Category: Sales, Payee: (blank)",
-     "Automatically confirm: ON",
-     "Lines this rule auto-added from 11/02/2026 until the bank connection lapsed on 11/24/2026: 14",
-     "  12 x TAPLINE PAYMENTS DEPOSIT (daily card batches)",
-     "   1 x MOBILE CHECK DEPOSIT (customer check)",
-     "   1 x DEPOSIT FROM SAV ...9035 (transfer back from savings)",
-     "📎 Exhibit 4 - Repeating lines (10/22 to 12/02) and Marisol's email",
-     "Bank description                    Count  Amounts                 Category history",
-     "FOOTHILL GAS CO AUTOPAY             2      $312.48, $298.15        Always Utilities",
-     "BREADBOX POS SOFTWARE MONTHLY       2      $89.00, $89.00          Always Software Subscriptions",
-     "ROSE CITY RESTAURANT SUPPLY         5      $64.20 to $4,180.00     Smallwares and cleaning; 11/12 = new mixer $4,180.00",
-     "TAPLINE PAYMENTS DEPOSIT            30     varies                  Daily card batches, net of fees",
-     "ONLINE TRANSFER TO SAV ...9035      2      $5,000.00 each          Transfer to savings",
-     "From: Marisol Vance, CPA - 12/03/2026 9:30 a.m.",
-     "Turn the Deposits rule off now (do not delete it until we have fixed what it added). Then write a Foothill Gas rule for Checking. Auto-add is only for fixed recurring bills with a single category, and only after you have tested the rule. Rose City needs a person every time: the mixer may be equipment, and that is my call."
+     "Aiko set up a bank rule in October that is still running. Marisol wants it switched off and a proper rule written for the gas bill. Read the rule, the list of lines that repeat, and Marisol's instructions."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Writing a Bank Rule Correctly",
+     "body": "Aiko set up a bank rule in October that is still running. Marisol wants it switched off and a proper rule written for the gas bill. Read the rule, the list of lines that repeat, and Marisol's instructions."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 3 - The active bank rule (created by the client)",
+      "content": "RULE: Deposits\nCreated 11/02/2026 by aiko.n (client user)\nApply this to:      Money in\nIn:                 All bank accounts\nConditions:         Bank text contains \"DEPOSIT\"\nSet:                Transaction type Deposit, Category: Sales, Payee: (blank)\nAutomatically confirm: ON\n\nLines this rule auto-added from 11/02/2026 until the bank connection lapsed on 11/24/2026: 14\n  12 x TAPLINE PAYMENTS DEPOSIT (daily card batches)\n   1 x MOBILE CHECK DEPOSIT (customer check)\n   1 x DEPOSIT FROM SAV ...9035 (transfer back from savings)"
+     },
+     {
+      "label": "Exhibit 4 - Repeating lines (10/22 to 12/02) and Marisol's email",
+      "content": "Bank description                    Count  Amounts                 Category history\nFOOTHILL GAS CO AUTOPAY             2      $312.48, $298.15        Always Utilities\nBREADBOX POS SOFTWARE MONTHLY       2      $89.00, $89.00          Always Software Subscriptions\nROSE CITY RESTAURANT SUPPLY         5      $64.20 to $4,180.00     Smallwares and cleaning; 11/12 = new mixer $4,180.00\nTAPLINE PAYMENTS DEPOSIT            30     varies                  Daily card batches, net of fees\nONLINE TRANSFER TO SAV ...9035      2      $5,000.00 each          Transfer to savings\n\nFrom: Marisol Vance, CPA - 12/03/2026 9:30 a.m.\nTurn the Deposits rule off now (do not delete it until we have fixed what it added). Then write a Foothill Gas rule for Checking: name it \"Foothill Gas - Utilities\", payee is our vendor record Foothill Gas Co. Auto-add is only for fixed recurring bills with a single category, and only after you have tested the rule. Rose City needs a person every time: the mixer may be equipment, and that is my call."
+     }
     ],
     "steps": [
      {
@@ -1199,16 +1488,91 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "order",
-      "q": "Put the steps for creating and testing the Foothill Gas rule in order.",
-      "items": [
-       "Name the rule 'Foothill Gas - Utilities'",
-       "Apply it to Money out in Checking ...4417 only",
-       "Set the condition: Bank text contains FOOTHILL GAS",
-       "Set type Expense, payee Foothill Gas Co and category Utilities",
-       "Leave Automatically confirm off and save",
-       "Check the lines it categorizes for a month, then decide on auto-add"
-      ]
+      "screen": "Bank rule",
+      "path": "Transactions → Bank transactions → Rules → New rule",
+      "fields": [
+       {
+        "label": "Rule name",
+        "kind": "text",
+        "answer": "Foothill Gas - Utilities"
+       },
+       {
+        "label": "Apply this to",
+        "kind": "select",
+        "options": [
+         "Money in",
+         "Money out"
+        ],
+        "answer": "Money out"
+       },
+       {
+        "label": "In",
+        "kind": "select",
+        "options": [
+         "All bank accounts",
+         "Checking ...4417",
+         "Savings ...9035",
+         "Business credit card ...8821"
+        ],
+        "answer": "Checking ...4417"
+       },
+       {
+        "label": "Bank text contains",
+        "kind": "select",
+        "options": [
+         "GAS",
+         "AUTOPAY",
+         "FOOTHILL GAS",
+         "DEPOSIT"
+        ],
+        "answer": "FOOTHILL GAS"
+       },
+       {
+        "label": "Transaction type",
+        "kind": "select",
+        "options": [
+         "Expense",
+         "Deposit",
+         "Transfer",
+         "Check"
+        ],
+        "answer": "Expense"
+       },
+       {
+        "label": "Payee",
+        "kind": "select",
+        "options": [
+         "Foothill Gas Co",
+         "Rose City Restaurant Supply",
+         "BreadBox POS",
+         "(blank)"
+        ],
+        "answer": "Foothill Gas Co"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Utilities",
+         "Repairs & Maintenance",
+         "Software Subscriptions",
+         "Sales"
+        ],
+        "answer": "Utilities"
+       },
+       {
+        "label": "Automatically confirm",
+        "kind": "select",
+        "options": [
+         "Off",
+         "On"
+        ],
+        "answer": "Off"
+       }
+      ],
+      "t": "form",
+      "q": "Create the Foothill Gas rule Marisol asked for in Exhibit 4.",
+      "fb": "A good rule is narrow: Money out, Checking ...4417 only, and the distinctive bank text FOOTHILL GAS (plain GAS or AUTOPAY would catch other lines). It sets Expense, payee Foothill Gas Co and Utilities, the category in every past line. Automatically confirm stays off until the rule has been tested, as Marisol said; after a month of correct lines, auto-add can be considered."
      },
      {
       "t": "choice",
@@ -1235,56 +1599,54 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "A colleague suggests the condition 'Bank text contains GAS' for the new rule, 'to be safe'. Why is that a poor choice?",
+      "q": "I saw you're writing a gas rule. Why not just make it 'Bank text contains GAS', to be safe? That way it catches everything.",
       "options": [
        {
         "a": "Bank rules cannot read three-letter words",
-        "fb": "Not quite. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay."
+        "fb": "Not quite. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay. You can explain how the rule works to Aiko; it is a bookkeeping setting, not tax advice."
        },
        {
-        "a": "It is too broad: any line containing GAS, such as a fuel stop or a vendor with GAS in its name, would be categorized as Utilities",
+        "a": "It would be too broad: any line with GAS in it, such as a fuel stop or a vendor with GAS in its name, would be categorized as Utilities",
         "ok": true,
-        "fb": "Right. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay."
+        "fb": "Right. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay. You can explain how the rule works to Aiko; it is a bookkeeping setting, not tax advice."
        },
        {
-        "a": "It is too narrow and would miss the Foothill Gas autopay",
-        "fb": "Not quite. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay."
+        "a": "It would be too narrow and would miss the Foothill Gas autopay",
+        "fb": "Not quite. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay. You can explain how the rule works to Aiko; it is a bookkeeping setting, not tax advice."
        },
        {
         "a": "It would make the rule apply to Money in",
-        "fb": "Not quite. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay."
+        "fb": "Not quite. Narrow conditions keep a rule from catching lines it was never meant for. 'Contains FOOTHILL GAS', limited to Money out in Checking ...4417, targets only the utility autopay. You can explain how the rule works to Aiko; it is a bookkeeping setting, not tax advice."
        }
-      ]
+      ],
+      "from": "Aiko Nakamura (client)"
      }
     ]
    },
    {
     "title": "Invoicing a Catering Job and a Partial Payment",
     "brief": [
-     "Aiko catered a breakfast for Mariposa Event Co. on November 20 but never sent the invoice, and the customer has now paid part of it. Invoice the job from the accepted estimate and record the payment.",
-     "📎 Exhibit 5 - Estimate E-118 (accepted 11/10/2026)",
-     "SUNRISE BAKEHOUSE & CAFE - ESTIMATE E-118",
-     "Customer: Mariposa Event Co., Attn: Lena Ortiz, 410 E Union St, Pasadena, CA",
-     "Event: office breakfast, 60 guests, Friday 11/20/2026",
-     "Terms (from customer record): Net 30",
-     "Item                         Qty   Rate      Amount     Income account",
-     "Pastry Platter (per guest)   60    $14.50    $870.00    Catering Income",
-     "Coffee Service (per guest)   60    $4.25     $255.00    Catering Income",
-     "Delivery & Setup             1     $95.00    $95.00     Delivery & Setup Income",
-     "                                             ---------",
-     "Total                                        $1,220.00",
-     "Training note: amounts are shown before sales tax. Sales tax on catering is set up by Marisol (Day 4); ignore it in this activity.",
-     "📎 Exhibit 6 - Email from Aiko Nakamura",
-     "From: Aiko Nakamura",
-     "To: Bookkeeping Assistant",
-     "Date: 12/02/2026 4:48 p.m.",
-     "Re: Mariposa invoice!",
-     "The Mariposa breakfast was on Nov 20 and I never invoiced them. Please send it dated Nov 21, as I told Lena. Lena dropped off check #3381 for $600.00 today and said the rest will come by the due date. The check is in the bank bag; I'll deposit it Friday with the cash."
+     "Aiko catered a breakfast for Mariposa Event Co. on November 20 but never sent the invoice, and the customer has now paid part of it. Invoice the job from the accepted estimate and record the payment."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Invoicing a Catering Job and a Partial Payment",
+     "body": "Aiko catered a breakfast for Mariposa Event Co. on November 20 but never sent the invoice, and the customer has now paid part of it. Invoice the job from the accepted estimate and record the payment."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 5 - Estimate E-118 (accepted 11/10/2026)",
+      "content": "SUNRISE BAKEHOUSE & CAFE - ESTIMATE E-118\nCustomer: Mariposa Event Co., Attn: Lena Ortiz, 410 E Union St, Pasadena, CA\nEvent: office breakfast, 60 guests, Friday 11/20/2026\nTerms (from customer record): Net 30\n\nItem                         Qty   Rate      Amount     Income account\nPastry Platter (per guest)   60    $14.50    $870.00    Catering Income\nCoffee Service (per guest)   60    $4.25     $255.00    Catering Income\nDelivery & Setup             1     $95.00    $95.00     Delivery & Setup Income\n                                             ---------\nTotal                                        $1,220.00\n\nTraining note: amounts are shown before sales tax. Sales tax on catering is set up by Marisol (Day 4); ignore it in this activity."
+     },
+     {
+      "label": "Exhibit 6 - Email from Aiko Nakamura",
+      "content": "From: Aiko Nakamura\nTo: Bookkeeping Assistant\nDate: 12/02/2026 4:48 p.m.\nRe: Mariposa invoice!\n\nThe Mariposa breakfast was on Nov 20 and I never invoiced them. Please send it dated Nov 21, as I told Lena. Lena dropped off check #3381 for $600.00 today and said the rest will come by the due date. The check is in the bank bag; I'll deposit it Friday with the cash."
+     }
     ],
     "steps": [
      {
       "t": "choice",
-      "q": "The invoice is dated November 21, 2026 with Mariposa's Net 30 terms. What due date will QBO show?",
+      "q": "Lena asked when the rest is due. If the invoice is dated November 21 with her usual Net 30 terms, what due date will it show?",
       "options": [
        {
         "a": "December 20, 2026",
@@ -1303,7 +1665,8 @@ Object.assign(window.CS_PRACTICE, {
         "a": "January 4, 2027",
         "fb": "Not quite. Net 30 means 30 days after the invoice date. November has 30 days, so November 21 plus 30 days is December 21, 2026. QBO sets the due date from the terms."
        }
-      ]
+      ],
+      "from": "Aiko Nakamura (client)"
      },
      {
       "t": "choice",
@@ -1329,27 +1692,61 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "You record check #3381 with + New, then Receive payment. Which settings are correct? Select ALL that apply. (Choose the option that lists all of them.)",
-      "options": [
+      "screen": "Receive payment",
+      "path": "+ New → Receive payment",
+      "fields": [
        {
-        "a": "Amount received $600.00, applied to the Mariposa invoice + Deposit to: Payments to deposit + After saving, the invoice shows an open balance of $620.00",
-        "fb": "Not quite. Enter only what was paid, $600.00, applied to the invoice, so $1,220.00 - $600.00 = $620.00 stays open. The check has not reached the bank, so it goes to Payments to deposit; Friday's bank deposit will move it to Checking together with the cash, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00."
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Mariposa Event Co.",
+         "Lena Ortiz",
+         "Villa Park Book Club",
+         "Sunrise Bakehouse & Café"
+        ],
+        "answer": "Mariposa Event Co."
        },
        {
-        "a": "Customer: Mariposa Event Co. + Deposit to: Payments to deposit + After saving, the invoice shows an open balance of $620.00",
-        "fb": "Not quite. Enter only what was paid, $600.00, applied to the invoice, so $1,220.00 - $600.00 = $620.00 stays open. The check has not reached the bank, so it goes to Payments to deposit; Friday's bank deposit will move it to Checking together with the cash, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00."
+        "label": "Payment date",
+        "kind": "date",
+        "answer": "12/02/2026"
        },
        {
-        "a": "Customer: Mariposa Event Co. + Amount received $600.00, applied to the Mariposa invoice + Deposit to: Payments to deposit + After saving, the invoice shows an open balance of $620.00",
-        "ok": true,
-        "fb": "Right. Enter only what was paid, $600.00, applied to the invoice, so $1,220.00 - $600.00 = $620.00 stays open. The check has not reached the bank, so it goes to Payments to deposit; Friday's bank deposit will move it to Checking together with the cash, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00."
+        "label": "Payment method",
+        "kind": "select",
+        "options": [
+         "Check",
+         "Cash",
+         "Credit card",
+         "ACH"
+        ],
+        "answer": "Check"
        },
        {
-        "a": "Customer: Mariposa Event Co. + Amount received $600.00, applied to the Mariposa invoice + After saving, the invoice shows an open balance of $620.00",
-        "fb": "Not quite. Enter only what was paid, $600.00, applied to the invoice, so $1,220.00 - $600.00 = $620.00 stays open. The check has not reached the bank, so it goes to Payments to deposit; Friday's bank deposit will move it to Checking together with the cash, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00."
+        "label": "Reference no.",
+        "kind": "text",
+        "answer": "3381"
+       },
+       {
+        "label": "Deposit to",
+        "kind": "select",
+        "options": [
+         "Payments to deposit",
+         "Checking ...4417",
+         "Savings ...9035",
+         "Accounts Receivable"
+        ],
+        "answer": "Payments to deposit"
+       },
+       {
+        "label": "Amount received (applied to the 11/21 invoice)",
+        "kind": "money",
+        "answer": 600.0
        }
-      ]
+      ],
+      "t": "form",
+      "q": "The invoice is saved (dated 11/21/2026, $1,220.00). Record check #3381 from Aiko's email.",
+      "fb": "The customer is the company, Mariposa Event Co., not Lena. Lena dropped off the check on 12/02, the date of Aiko's email. Enter only what was paid, $600.00, so $1,220.00 - $600.00 = $620.00 stays open on the invoice. The check is still in the bank bag, so it goes to Payments to deposit; Friday's bank deposit moves it to Checking, and that deposit is matched in the feed. The entry is Dr Payments to deposit $600.00, Cr Accounts Receivable $600.00."
      },
      {
       "t": "order",
@@ -1367,25 +1764,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Recording a Weekend Processor Deposit",
     "brief": [
-     "TapLine settled the Thanksgiving weekend's three card batches as one deposit on Monday, November 30. The daily sales receipts are already in Payments to deposit. Build the bank deposit so it ties to the bank line to the penny.",
-     "📎 Exhibit 7 - TapLine batch report",
-     "TAPLINE PAYMENTS - SETTLEMENT REPORT - SUNRISE BAKEHOUSE & CAFE",
-     "Deposit account: ...4417       Settlement date: 11/30/2026",
-     "Batch date        Gross sales    Processor fee    Net",
-     "11/27/2026 Fri    $2,486.40      $74.59           $2,411.81",
-     "11/28/2026 Sat    $3,102.85      $93.09           $3,009.76",
-     "11/29/2026 Sun    $2,215.60      $66.47           $2,149.13",
-     "Total settled 11/30/2026:                         $7,570.70",
-     "The 11/30 batch settles separately on 12/01/2026.",
-     "📎 Exhibit 8 - QBO: Payments to deposit and the bank feed line",
-     "PAYMENTS TO DEPOSIT - OPEN ITEMS (as of 12/02/2026, excerpt)",
-     "Date        Type            Memo                   Amount",
-     "11/27/2026  Sales receipt   Daily card sales       $2,486.40",
-     "11/28/2026  Sales receipt   Daily card sales       $3,102.85",
-     "11/29/2026  Sales receipt   Daily card sales       $2,215.60",
-     "11/30/2026  Sales receipt   Daily card sales       $1,704.25",
-     "BANK FEED - FOR REVIEW - Checking ...4417",
-     "11/30/2026  TAPLINE PAYMENTS DEPOSIT    +7,570.70    QBO suggestion: Add as Sales"
+     "TapLine settled the Thanksgiving weekend's three card batches as one deposit on Monday, November 30. The daily sales receipts are already in Payments to deposit. Build the bank deposit so it ties to the bank line to the penny."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Recording a Weekend Processor Deposit",
+     "body": "TapLine settled the Thanksgiving weekend's three card batches as one deposit on Monday, November 30. The daily sales receipts are already in Payments to deposit. Build the bank deposit so it ties to the bank line to the penny."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 7 - TapLine batch report",
+      "content": "TAPLINE PAYMENTS - SETTLEMENT REPORT - SUNRISE BAKEHOUSE & CAFE\nDeposit account: ...4417       Settlement date: 11/30/2026\n\nBatch date        Gross sales    Processor fee    Net\n11/27/2026 Fri    $2,486.40      $74.59           $2,411.81\n11/28/2026 Sat    $3,102.85      $93.09           $3,009.76\n11/29/2026 Sun    $2,215.60      $66.47           $2,149.13\n\nTotal settled 11/30/2026:                         $7,570.70\n\nThe 11/30 batch settles separately on 12/01/2026."
+     },
+     {
+      "label": "Exhibit 8 - QBO: Payments to deposit and the bank feed line",
+      "content": "PAYMENTS TO DEPOSIT - OPEN ITEMS (as of 12/02/2026, excerpt)\nDate        Type            Memo                   Amount\n11/27/2026  Sales receipt   Daily card sales       $2,486.40\n11/28/2026  Sales receipt   Daily card sales       $3,102.85\n11/29/2026  Sales receipt   Daily card sales       $2,215.60\n11/30/2026  Sales receipt   Daily card sales       $1,704.25\n\nBANK FEED - FOR REVIEW - Checking ...4417\n11/30/2026  TAPLINE PAYMENTS DEPOSIT    +7,570.70    QBO suggestion: Add as Sales"
+     }
     ],
     "steps": [
      {
@@ -1435,27 +1829,34 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "Which journal entry does the finished bank deposit record?",
-      "options": [
+      "date": "11/30/2026",
+      "accounts": [
+       "Checking ...4417",
+       "Merchant Fees",
+       "Payments to deposit",
+       "Sales",
+       "Accounts Receivable",
+       "Savings ...9035",
+       "Bank Charges"
+      ],
+      "lines": [
        {
-        "a": "Dr Checking $7,570.70; Cr Sales $7,570.70",
-        "fb": "Not quite. The sales receipts already credited Sales $7,804.85 and debited Payments to deposit. The deposit clears Payments to deposit (credit $7,804.85), puts the net in Checking (debit $7,570.70) and records the fee as an expense (debit $234.15). Debits $7,804.85 = credits $7,804.85."
+        "account": "Checking ...4417",
+        "debit": 7570.7
        },
        {
-        "a": "Dr Checking $7,804.85; Cr Payments to deposit $7,804.85",
-        "fb": "Not quite. The sales receipts already credited Sales $7,804.85 and debited Payments to deposit. The deposit clears Payments to deposit (credit $7,804.85), puts the net in Checking (debit $7,570.70) and records the fee as an expense (debit $234.15). Debits $7,804.85 = credits $7,804.85."
+        "account": "Merchant Fees",
+        "debit": 234.15
        },
        {
-        "a": "Dr Checking $7,570.70; Dr Merchant Fees $234.15; Cr Sales $7,804.85",
-        "fb": "Not quite. The sales receipts already credited Sales $7,804.85 and debited Payments to deposit. The deposit clears Payments to deposit (credit $7,804.85), puts the net in Checking (debit $7,570.70) and records the fee as an expense (debit $234.15). Debits $7,804.85 = credits $7,804.85."
-       },
-       {
-        "a": "Dr Checking $7,570.70; Dr Merchant Fees $234.15; Cr Payments to deposit $7,804.85",
-        "ok": true,
-        "fb": "Right. The sales receipts already credited Sales $7,804.85 and debited Payments to deposit. The deposit clears Payments to deposit (credit $7,804.85), puts the net in Checking (debit $7,570.70) and records the fee as an expense (debit $234.15). Debits $7,804.85 = credits $7,804.85."
+        "account": "Payments to deposit",
+        "credit": 7804.85
        }
-      ]
+      ],
+      "memo": "TapLine settlement 11/30: batches 11/27-11/29, gross $7,804.85 - fees $234.15 = net $7,570.70",
+      "t": "journal",
+      "q": "Before you save the bank deposit, Marisol wants proof that it ties: in the practice view, write the entry the finished 11/30 deposit will post (in the client's file, the Bank deposit screen posts it for you; you don't add a separate journal entry).",
+      "fb": "The sales receipts already credited Sales $7,804.85 and debited Payments to deposit, so the deposit adds no income. It clears the three receipts from Payments to deposit (credit $2,486.40 + $3,102.85 + $2,215.60 = $7,804.85), puts the net in Checking (debit $7,570.70, the bank line) and records the fees as an expense (debit $74.59 + $93.09 + $66.47 = $234.15). Debits $7,804.85 = credits $7,804.85."
      },
      {
       "t": "choice",
@@ -1485,18 +1886,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Catching Double-Counted Income",
     "brief": [
-     "Running the weekly check of Payments to deposit, you find old items that should have cleared. Compare the Categorized tab with the open items, work out the effect, and fix it the right way.",
-     "📎 Exhibit 9 - Bank feed, Categorized tab (Checking ...4417, excerpt)",
-     "Date        Bank description              Amount      Recorded as",
-     "11/09/2026  MOBILE CHECK DEPOSIT          +450.00     Added: Deposit, Sales (rule: Deposits)",
-     "11/23/2026  TAPLINE PAYMENTS DEPOSIT      +1,958.37   Added: Deposit, Sales (rule: Deposits)",
-     "TapLine settlement 11/23/2026: batch 11/22, gross $2,019.80, fee $61.43, net $1,958.37",
-     "Books closed through: 10/31/2026",
-     "📎 Exhibit 10 - Payments to deposit, open items (as of 12/02/2026, excerpt)",
-     "Date        Type            Name / memo                                   Amount",
-     "11/06/2026  Payment         Villa Park Book Club, check #1187, Inv. 1049   $450.00",
-     "11/22/2026  Sales receipt   Daily card sales                               $2,019.80",
-     "Note: Invoice 1049 shows as paid. The bank shows no other deposit of $450.00 in November."
+     "Running the weekly check of Payments to deposit, you find old items that should have cleared. Compare the Categorized tab with the open items, work out the effect, and fix it the right way."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Catching Double-Counted Income",
+     "body": "Running the weekly check of Payments to deposit, you find old items that should have cleared. Compare the Categorized tab with the open items, work out the effect, and fix it the right way."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 9 - Bank feed, Categorized tab (Checking ...4417, excerpt)",
+      "content": "Date        Bank description              Amount      Recorded as\n11/09/2026  MOBILE CHECK DEPOSIT          +450.00     Added: Deposit, Sales (rule: Deposits)\n11/23/2026  TAPLINE PAYMENTS DEPOSIT      +1,958.37   Added: Deposit, Sales (rule: Deposits)\n\nTapLine settlement 11/23/2026: batch 11/22, gross $2,019.80, fee $61.43, net $1,958.37\nBooks closed through: 10/31/2026"
+     },
+     {
+      "label": "Exhibit 10 - Payments to deposit, open items (as of 12/02/2026, excerpt)",
+      "content": "Date        Type            Name / memo                                   Amount\n11/06/2026  Payment         Villa Park Book Club, check #1187, Inv. 1049   $450.00\n11/22/2026  Sales receipt   Daily card sales                               $2,019.80\n\nNote: Invoice 1049 shows as paid. The bank shows no other deposit of $450.00 in November."
+     }
     ],
     "steps": [
      {
@@ -1534,27 +1939,60 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "When you rebuild the 11/23 deposit, what amount goes on the Merchant Fees line, and what is the deposit total?",
-      "options": [
+      "screen": "Bank deposit",
+      "path": "+ New → Bank deposit",
+      "fields": [
        {
-        "a": "+$61.43; total $2,081.23",
-        "fb": "Not quite. The fee is a negative line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense."
+        "label": "Account",
+        "kind": "select",
+        "options": [
+         "Checking ...4417",
+         "Savings ...9035",
+         "Payments to deposit",
+         "Business credit card ...8821"
+        ],
+        "answer": "Checking ...4417"
        },
        {
-        "a": "-$61.43; total $1,958.37",
-        "ok": true,
-        "fb": "Right. The fee is a negative line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense."
+        "label": "Date",
+        "kind": "date",
+        "answer": "11/23/2026"
        },
        {
-        "a": "No fee line; total $2,019.80",
-        "fb": "Not quite. The fee is a negative line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense."
+        "label": "Selected payment",
+        "kind": "select",
+        "options": [
+         "Sales receipt 11/22 · Daily card sales · $2,019.80",
+         "Payment 11/06 · Villa Park Book Club · $450.00",
+         "Both open items · $2,469.80"
+        ],
+        "answer": "Sales receipt 11/22 · Daily card sales · $2,019.80"
        },
        {
-        "a": "-$1,958.37; total $61.43",
-        "fb": "Not quite. The fee is a negative line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense."
+        "label": "Add funds: Account",
+        "kind": "select",
+        "options": [
+         "Merchant Fees",
+         "Sales",
+         "Bank Charges",
+         "Uncategorized Expense"
+        ],
+        "answer": "Merchant Fees"
+       },
+       {
+        "label": "Add funds: Amount",
+        "kind": "money",
+        "answer": -61.43
+       },
+       {
+        "label": "Total",
+        "kind": "money",
+        "answer": 1958.37
        }
-      ]
+      ],
+      "t": "form",
+      "q": "You have undone the two added deposits, so both lines are back in For review. Build the deposit for the 11/23 TapLine line.",
+      "fb": "The deposit is dated the bank's date, 11/23, into Checking, and includes only the 11/22 card batch; check #1187 gets its own $450.00 deposit for the 11/09 line. The fee is a negative Merchant Fees line: $2,019.80 - $61.43 = $1,958.37, the exact bank line. Income stays at the gross $2,019.80 from the sales receipt, and the $61.43 fee, missing until now, is recorded as an expense. Then Match the bank line to this deposit."
      },
      {
       "t": "choice",
@@ -2060,44 +2498,30 @@ Object.assign(window.CS_PRACTICE, {
  "bk3-sim": {
   "title": "Practice Lab: The Delacroix File",
   "intro": "Delacroix Landscape Design Co., LLC designs, installs and maintains gardens, patios and irrigation for homeowners, apartment owners and small businesses across Long Beach and Signal Hill. It is a two-member LLC taxed as a partnership: Simone Delacroix, the managing member, runs design, sales and the office, and her partner Marcus Ibe runs the installation crews and orders materials. The company keeps its books in QuickBooks Online on the accrual basis, with a checking account ending 0925 and a business Visa ending 4417. Brightline Bookkeeping Partners took over the books in November 2026 after the previous bookkeeper left, and the supervising accountant is Marisol Vance, CPA (she/her). Today is Thursday, December 3, 2026. You have a pile of unentered vendor invoices, receipts and check stubs; an AP aging that shows past-due vendors and what may be a duplicate bill; an urgent email asking Delacroix to send a past-due payment to a new bank account; $9,680.00 of past-due customer invoices, one of which Simone wants written off today; a warranty dispute that needs a credit memo; and a year-end list of 2026 vendor payments that has to become an accurate 1099-NEC review before January 31, 2027. Simone's contact details are (562) 555-0164 and simone@delacroixlandscape.example.com. Your job is to record, prepare, compute and flag. Simone approves every payment, credit and refund in writing; Marisol makes every classification, write-off and filing decision; and you never move money or change a vendor's bank details on your own. Your role: Bookkeeping assistant (VA) at Brightline Bookkeeping Partners. Marisol Vance, CPA supervises the file and makes every tax and accounting call.",
+  "workstation": true,
+  "client": "Delacroix Landscape Design Co., LLC (Long Beach, California), owned by Simone Delacroix and her partner Marcus Ibe",
+  "company": "Delacroix Landscape Design Co.",
+  "matter": "Accounts payable clean-up, overdue customer invoices and the 2026 year-end 1099 review",
   "scenarios": [
    {
     "title": "Sorting the AP Pile",
     "brief": [
-     "Simone dropped off a folder of paperwork from the last two weeks. Log each item, decide which QuickBooks Online form it belongs on, and run the three-way match on the largest bill before it goes to Simone for approval. Compute the early-payment discount exactly so Simone can decide whether to take it.",
-     "📎 Exhibit 1 - AP intake log",
-     "DELACROIX LANDSCAPE DESIGN CO., LLC - AP INTAKE LOG",
-     "Logged by Brightline (VA), Thursday 12/03/2026",
-     "Item A  Harbor Nursery Wholesale, Inc. - Invoice HN-88412",
-     "        Dated 11/27/2026 - $6,450.00 - Terms 2/10 net 30 - NOT YET PAID",
-     "Item B  Hardware store receipt, 12/01/2026 - $186.40 - hand tools",
-     "        Paid at the counter on the business Visa ending 4417",
-     "Item C  Check stub #2215, 11/30/2026 - $350.00",
-     "        Payee: Long Beach Irrigation Repair (Ray Okafor)",
-     "        Same-day valve repair; Marcus handed Ray the check on site",
-     "Item D  Seaside Equipment Rentals - Invoice SER-7730",
-     "        Dated 12/02/2026 - $1,280.00 - Terms Net 15 - NOT YET PAID",
-     "Item E  Phone service autopay, 12/01/2026 - $142.18",
-     "        Debited from checking ending 0925",
-     "None of these items is in QuickBooks Online yet.",
-     "📎 Exhibit 2 - Three-way match documents: Harbor Nursery Wholesale",
-     "PURCHASE ORDER 1042 - issued 11/20/2026 by Marcus Ibe",
-     "  30 x 15-gal coast live oak   @ $145.00   $4,350.00",
-     "  60 x 5-gal ceanothus         @  $35.00   $2,100.00",
-     "  PO TOTAL                                 $6,450.00",
-     "RECEIVING SLIP - signed by crew lead Teo Bautista, 11/27/2026",
-     "  15-gal coast live oak received: 30",
-     "  5-gal ceanothus received:       58",
-     "  Note: '2 ceanothus not on the truck'",
-     "VENDOR INVOICE HN-88412 - dated 11/27/2026 - Terms 2/10 net 30",
-     "  30 x 15-gal coast live oak   @ $145.00   $4,350.00",
-     "  60 x 5-gal ceanothus         @  $35.00   $2,100.00",
-     "  INVOICE TOTAL                            $6,450.00",
-     "EMAIL - Harbor Nursery Wholesale AR to Simone Delacroix, 12/02/2026 4:18 p.m.",
-     "'Sorry about the two missing shrubs. We will issue credit memo HN-C-1190",
-     "for $70.00 against HN-88412. Our 2% early-payment discount applies to the",
-     "balance after the credit, as long as payment reaches us within 10 days",
-     "of the invoice date.'"
+     "Simone dropped off a folder of paperwork from the last two weeks. Log each item, decide which QuickBooks Online form it belongs on, and run the three-way match on the largest bill before it goes to Simone for approval. Compute the early-payment discount exactly so Simone can decide whether to take it."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Sorting the AP Pile",
+     "body": "Simone dropped off a folder of paperwork from the last two weeks. Log each item, decide which QuickBooks Online form it belongs on, and run the three-way match on the largest bill before it goes to Simone for approval. Compute the early-payment discount exactly so Simone can decide whether to take it."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 1 - AP intake log",
+      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC - AP INTAKE LOG\nLogged by Brightline (VA), Thursday 12/03/2026\n\nItem A  Harbor Nursery Wholesale, Inc. - Invoice HN-88412\n        Dated 11/27/2026 - $6,450.00 - Terms 2/10 net 30 - NOT YET PAID\nItem B  Hardware store receipt, 12/01/2026 - $186.40 - hand tools\n        Paid at the counter on the business Visa ending 4417\nItem C  Check stub #2215, 11/30/2026 - $350.00\n        Payee: Long Beach Irrigation Repair (Ray Okafor)\n        Same-day valve repair; Marcus handed Ray the check on site\nItem D  Seaside Equipment Rentals - Invoice SER-7730\n        Dated 12/02/2026 - $1,280.00 - Terms Net 15 - NOT YET PAID\nItem E  Phone service autopay, 12/01/2026 - $142.18\n        Debited from checking ending 0925\n\nNone of these items is in QuickBooks Online yet.\n\nDelacroix expense accounts used for AP (chart of accounts):\n  Job Materials (COGS)    - plants, stone, mulch bought for client jobs\n  Tools & Small Equipment - hand tools and small equipment\n  Equipment Rental        - rented machinery\n  Repairs & Maintenance   - repairs to Delacroix's own equipment\n  Telephone               - office and mobile phone lines"
+     },
+     {
+      "label": "Exhibit 2 - Three-way match documents: Harbor Nursery Wholesale",
+      "content": "PURCHASE ORDER 1042 - issued 11/20/2026 by Marcus Ibe\n  30 x 15-gal coast live oak   @ $145.00   $4,350.00\n  60 x 5-gal ceanothus         @  $35.00   $2,100.00\n  PO TOTAL                                 $6,450.00\n\nRECEIVING SLIP - signed by crew lead Teo Bautista, 11/27/2026\n  15-gal coast live oak received: 30\n  5-gal ceanothus received:       58\n  Note: '2 ceanothus not on the truck'\n\nVENDOR INVOICE HN-88412 - dated 11/27/2026 - Terms 2/10 net 30\n  30 x 15-gal coast live oak   @ $145.00   $4,350.00\n  60 x 5-gal ceanothus         @  $35.00   $2,100.00\n  INVOICE TOTAL                            $6,450.00\n\nEMAIL - Harbor Nursery Wholesale AR to Simone Delacroix, 12/02/2026 4:18 p.m.\n'Sorry about the two missing shrubs. We will issue credit memo HN-C-1190\nfor $70.00 against HN-88412. Our 2% early-payment discount applies to the\nbalance after the credit, as long as payment reaches us within 10 days\nof the invoice date.'"
+     }
     ],
     "steps": [
      {
@@ -2170,6 +2594,69 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
+      "screen": "Bill",
+      "path": "+ New → Bill",
+      "fields": [
+       {
+        "label": "Vendor",
+        "kind": "select",
+        "options": [
+         "Harbor Nursery Wholesale, Inc.",
+         "Seaside Equipment Rentals",
+         "Coastal Mulch & Soil Co.",
+         "Pacific Stone & Paver Supply"
+        ],
+        "answer": "Harbor Nursery Wholesale, Inc."
+       },
+       {
+        "label": "Terms",
+        "kind": "select",
+        "options": [
+         "Due on receipt",
+         "Net 15",
+         "Net 30",
+         "2/10 net 30"
+        ],
+        "answer": "2/10 net 30"
+       },
+       {
+        "label": "Bill date",
+        "kind": "date",
+        "answer": "11/27/2026"
+       },
+       {
+        "label": "Due date",
+        "kind": "date",
+        "answer": "12/27/2026"
+       },
+       {
+        "label": "Bill no.",
+        "kind": "text",
+        "answer": "HN-88412"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Job Materials (COGS)",
+         "Tools & Small Equipment",
+         "Equipment Rental",
+         "Repairs & Maintenance",
+         "Telephone"
+        ],
+        "answer": "Job Materials (COGS)"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 6450.0
+       }
+      ],
+      "t": "form",
+      "q": "The three-way match is done and the vendor's $70.00 credit is on its way. Enter Harbor Nursery Wholesale's invoice HN-88412 in QuickBooks Online as a bill, exactly as the vendor issued it, so Simone can approve it.",
+      "fb": "The bill copies the vendor's invoice: Harbor Nursery Wholesale, Inc., bill no. HN-88412, dated 11/27/2026, terms 2/10 net 30, so QBO sets the due date 30 days later, 12/27/2026 (the 10-day discount date, 12/07/2026, is not the due date). Trees and shrubs bought for client jobs go to Job Materials (COGS), and the amount is the full $6,450.00 the vendor billed. The $70.00 short shipment is not netted on the bill: it is entered as vendor credit HN-C-1190 when the credit memo arrives and applied in Pay bills. Attach the PO, the receiving slip and the invoice."
+     },
+     {
       "t": "choice",
       "q": "After the $70.00 vendor credit is applied, what is the last day to take the 2% discount on HN-88412, and how much should Delacroix pay?",
       "options": [
@@ -2197,50 +2684,26 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Paying Bills Safely",
     "brief": [
-     "Simone wants to approve this week's payment run. Before you prepare it, review the AP aging, check a suspicious pair of bills from Coastal Mulch & Soil, and deal with an urgent email that arrived this morning from someone claiming to be Pacific Stone & Paver Supply.",
-     "📎 Exhibit 3 - A/P Aging Summary",
-     "DELACROIX LANDSCAPE DESIGN CO., LLC",
-     "A/P AGING SUMMARY - as of December 3, 2026",
-     "Vendor                           Current      1-30     31-60    61-90   91+       Total",
-     "Coastal Mulch & Soil Co.            0.00  2,240.00      0.00     0.00  0.00    2,240.00",
-     "Harbor Nursery Wholesale, Inc.  6,450.00      0.00      0.00     0.00  0.00    6,450.00",
-     "Long Beach Fleet Fuel               0.00    612.50      0.00     0.00  0.00      612.50",
-     "Pacific Stone & Paver Supply        0.00      0.00  3,875.00     0.00  0.00    3,875.00",
-     "Seaside Equipment Rentals       1,280.00      0.00      0.00     0.00  0.00    1,280.00",
-     "Verde Lighting Supply               0.00      0.00      0.00   940.00  0.00      940.00",
-     "TOTAL                           7,730.00  2,852.50  3,875.00   940.00  0.00   15,397.50",
-     "(Harbor Nursery credit memo HN-C-1190 for $70.00 not yet received.)",
-     "📎 Exhibit 4 - Unpaid bills detail and vendor statement: Coastal Mulch & Soil Co.",
-     "UNPAID BILLS - Coastal Mulch & Soil Co. (terms Net 15)",
-     "Bill date   Bill no.  Due date    Amount     Entered by          Attachment",
-     "11/12/2026  CM-5521   11/27/2026  1,120.00   prior bookkeeper    scan of mailed invoice",
-     "11/14/2026  CM-5521   11/29/2026  1,120.00   prior bookkeeper    PDF from vendor email",
-     "                                  --------",
-     "                                  2,240.00",
-     "VENDOR STATEMENT from Coastal Mulch & Soil Co., dated 11/30/2026",
-     "Open invoices:",
-     "  CM-5521   11/12/2026   $1,120.00   (12 cu. yd. shredded cedar mulch)",
-     "Balance due: $1,120.00",
-     "📎 Exhibit 5 - Email received 12/03/2026 7:52 a.m., and the QBO vendor record",
-     "From: Pacific Stone Accounts <billing@pacificstone-paver.example.net>",
-     "To: ap@delacroixlandscape.example.com; Simone Delacroix",
-     "Subject: URGENT - updated remittance details - account on hold",
-     "Hello,",
-     "We have moved our banking to a new institution. Effective immediately,",
-     "please send all payments, including your past-due invoice PS-29977 for",
-     "$3,875.00, by ACH to our new account:",
-     "   First Meridian Bank - account ending 7734 - routing on attached form",
-     "Your account will be placed on credit hold if payment is not received",
-     "by 5:00 p.m. today. Our phone lines are being upgraded this week, so",
-     "please reply to this email only.",
-     "Thank you,",
-     "Dana R., Accounts Receivable",
-     "--------------------------------------------------------------",
-     "QBO VENDOR RECORD - Pacific Stone & Paver Supply",
-     "Email: ar@pacificstonepaver.example.com",
-     "Phone: (562) 555-0137",
-     "ACH account on file: ending 2058 (last changed 03/14/2025)",
-     "Open bill: PS-29977, dated 10/15/2026, Net 30, $3,875.00"
+     "Simone wants to approve this week's payment run. Before you prepare it, review the AP aging, check a suspicious pair of bills from Coastal Mulch & Soil, and deal with an urgent email that arrived this morning from someone claiming to be Pacific Stone & Paver Supply."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Paying Bills Safely",
+     "body": "Simone wants to approve this week's payment run. Before you prepare it, review the AP aging, check a suspicious pair of bills from Coastal Mulch & Soil, and deal with an urgent email that arrived this morning from someone claiming to be Pacific Stone & Paver Supply."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 3 - A/P Aging Summary",
+      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC\nA/P AGING SUMMARY - as of December 3, 2026\n\nVendor                           Current      1-30     31-60    61-90   91+       Total\nCoastal Mulch & Soil Co.            0.00  2,240.00      0.00     0.00  0.00    2,240.00\nHarbor Nursery Wholesale, Inc.  6,450.00      0.00      0.00     0.00  0.00    6,450.00\nLong Beach Fleet Fuel               0.00    612.50      0.00     0.00  0.00      612.50\nPacific Stone & Paver Supply        0.00      0.00  3,875.00     0.00  0.00    3,875.00\nSeaside Equipment Rentals       1,280.00      0.00      0.00     0.00  0.00    1,280.00\nVerde Lighting Supply               0.00      0.00      0.00   940.00  0.00      940.00\nTOTAL                           7,730.00  2,852.50  3,875.00   940.00  0.00   15,397.50\n\n(Harbor Nursery credit memo HN-C-1190 for $70.00 not yet received.)\n(Long Beach Fleet Fuel's open bill is FF-1130, $612.50; the vendor collects\n it by autopay from checking ending 0925.)\n\nBEFORE THE PAYMENT RUN - check the checking 0925 bank feed (For review)\nRecorded in QBO, waiting for its bank line:\n  Check 2215, 11/30/2026, Long Beach Irrigation Repair, $350.00\n  (entered today from the AP pile)\n\nTEXT from Simone Delacroix, 12/02/2026 6:10 p.m.:\n'FYI I paid $1,500 on the business Visa (ending 4417) from checking today.\n The CityLine Wireless phone bill ($142.18) autopays on the 1st - it's our\n business line. I checked online banking: it only came out once.'"
+     },
+     {
+      "label": "Exhibit 4 - Unpaid bills detail and vendor statement: Coastal Mulch & Soil Co.",
+      "content": "UNPAID BILLS - Coastal Mulch & Soil Co. (terms Net 15)\nBill date   Bill no.  Due date    Amount     Entered by          Attachment\n11/12/2026  CM-5521   11/27/2026  1,120.00   prior bookkeeper    scan of mailed invoice\n11/14/2026  CM-5521   11/29/2026  1,120.00   prior bookkeeper    PDF from vendor email\n                                  --------\n                                  2,240.00\n\nVENDOR STATEMENT from Coastal Mulch & Soil Co., dated 11/30/2026\nOpen invoices:\n  CM-5521   11/12/2026   $1,120.00   (12 cu. yd. shredded cedar mulch)\nBalance due: $1,120.00"
+     },
+     {
+      "label": "Exhibit 5 - Email received 12/03/2026 7:52 a.m., and the QBO vendor record",
+      "content": "From: Pacific Stone Accounts <billing@pacificstone-paver.example.net>\nTo: ap@delacroixlandscape.example.com; Simone Delacroix\nSubject: URGENT - updated remittance details - account on hold\n\nHello,\nWe have moved our banking to a new institution. Effective immediately,\nplease send all payments, including your past-due invoice PS-29977 for\n$3,875.00, by ACH to our new account:\n   First Meridian Bank - account ending 7734 - routing on attached form\nYour account will be placed on credit hold if payment is not received\nby 5:00 p.m. today. Our phone lines are being upgraded this week, so\nplease reply to this email only.\nThank you,\nDana R., Accounts Receivable\n\n--------------------------------------------------------------\nQBO VENDOR RECORD - Pacific Stone & Paver Supply\nEmail: ar@pacificstonepaver.example.com\nPhone: (562) 555-0137\nACH account on file: ending 2058 (last changed 03/14/2025)\nOpen bill: PS-29977, dated 10/15/2026, Net 30, $3,875.00"
+     }
     ],
     "steps": [
      {
@@ -2265,6 +2728,70 @@ Object.assign(window.CS_PRACTICE, {
         "fb": "Not quite. Past due is everything outside the Current column: 1-30 ($2,852.50) + 31-60 ($3,875.00) + 61-90 ($940.00) + 91+ ($0.00) = $7,667.50. Check: total $15,397.50 − current $7,730.00 = $7,667.50."
        }
       ]
+     },
+     {
+      "bank": "Checking ...0925",
+      "categories": [
+       "Telephone",
+       "Job Materials (COGS)",
+       "Equipment Rental",
+       "Fuel",
+       "Bank Charges",
+       "Partner Distributions"
+      ],
+      "transferTo": [
+       "Visa ...4417"
+      ],
+      "matches": [
+       "Check 2215 · Long Beach Irrigation Repair · $350.00",
+       "Bill FF-1130 · Long Beach Fleet Fuel · $612.50",
+       "Bill CM-5521 · Coastal Mulch & Soil Co. · $1,120.00",
+       "Bill PS-29977 · Pacific Stone & Paver Supply · $3,875.00"
+      ],
+      "rows": [
+       {
+        "date": "12/01/2026",
+        "desc": "CHECK 2215",
+        "amount": -350.0,
+        "action": "Match",
+        "category": "Check 2215 · Long Beach Irrigation Repair · $350.00",
+        "why": "Check 2215 is already in QBO; matching it clears it instead of recording the repair a second time."
+       },
+       {
+        "date": "12/01/2026",
+        "desc": "CITYLINE WIRELESS AUTOPAY",
+        "amount": -142.18,
+        "action": "Add",
+        "category": "Telephone",
+        "why": "The business phone autopay has no record in QBO yet, so it is added as a Telephone expense."
+       },
+       {
+        "date": "12/01/2026",
+        "desc": "CITYLINE WIRELESS AUTOPAY",
+        "amount": -142.18,
+        "action": "Exclude",
+        "why": "Simone saw only one $142.18 payment in online banking: this second line is a duplicate download."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "LB FLEET FUEL AUTOPAY",
+        "amount": -612.5,
+        "action": "Match",
+        "category": "Bill FF-1130 · Long Beach Fleet Fuel · $612.50",
+        "why": "The autopay paid open bill FF-1130. Matching records the bill payment; adding it as Fuel would count the cost twice and leave the bill open."
+       },
+       {
+        "date": "12/02/2026",
+        "desc": "ONLINE PMT VISA 4417",
+        "amount": -1500.0,
+        "action": "Transfer",
+        "category": "Visa ...4417",
+        "why": "Paying the business Visa from checking moves money between two Delacroix accounts; it is not an expense."
+       }
+      ],
+      "t": "feed",
+      "q": "Before you build the payment run, clear the For review tab of Delacroix's checking feed, so nothing that has already left the bank gets paid or recorded twice.",
+      "fb": "Of the five lines, two match records already in QBO (check 2215 and Fleet Fuel bill FF-1130), one is new (the $142.18 phone autopay), one is a duplicate download and one is a $1,500.00 transfer to the Visa. Because the $612.50 autopay paid FF-1130, Long Beach Fleet Fuel drops off the aging and must not go on Simone's payment run: the aging in Exhibit 3 was run before the feed was reviewed. Always clear the feed before preparing Pay bills."
      },
      {
       "t": "choice",
@@ -2327,33 +2854,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Chasing the Overdue Invoices",
     "brief": [
-     "Simone is worried about cash flow before the holidays. Read the AR aging and the collection notes, total what is past due, and plan the next collection step for each customer. Simone has also sent you two requests by text that you need to handle within your role.",
-     "📎 Exhibit 6 - A/R Aging Summary",
-     "DELACROIX LANDSCAPE DESIGN CO., LLC",
-     "A/R AGING SUMMARY - as of December 3, 2026",
-     "Customer                       Current      1-30     31-60   61-90       91+       Total",
-     "Belmont Shore HOA             2,850.00      0.00      0.00    0.00      0.00    2,850.00",
-     "Bixby Knolls Dental Group         0.00      0.00  4,200.00    0.00      0.00    4,200.00",
-     "Casa Marina Apartments LLC        0.00  1,675.00  1,675.00    0.00      0.00    3,350.00",
-     "Okoye, Rafael & June              0.00      0.00      0.00    0.00  1,150.00    1,150.00",
-     "Signal Hill Coffee Roasters       0.00    980.00      0.00    0.00      0.00      980.00",
-     "TOTAL                         2,850.00  2,655.00  5,875.00    0.00  1,150.00   12,530.00",
-     "📎 Exhibit 7 - Collection notes and Simone's text",
-     "COLLECTION NOTES (typed from Simone's notebook, 12/03/2026)",
-     "Bixby Knolls Dental Group - Inv 1187, dated 10/02/2026, Net 30, due 11/01/2026,",
-     "  $4,200.00 (patio planters). Friendly reminder emailed 11/06 with invoice copy.",
-     "  No reply. Office manager: Priya Lal, (562) 555-0181.",
-     "Casa Marina Apartments LLC - Inv 1170, 10/01/2026, due 10/31/2026, $1,675.00;",
-     "  Inv 1198, 11/01/2026, due 12/01/2026, $1,675.00 (monthly maintenance).",
-     "  Property manager asked for 'everything we owe on one page' for the owner.",
-     "Okoye, Rafael & June - Inv 1124, dated 07/15/2026, due 08/14/2026, $1,150.00",
-     "  (backyard clean-up). Reminders 08/20 and 09/18; statement 10/15;",
-     "  phone disconnected; neighbors say they moved out of state.",
-     "Signal Hill Coffee Roasters - Inv 1201, 11/05/2026, Net 15, due 11/20/2026,",
-     "  $980.00. Usually pays a little late.",
-     "TEXT from Simone Delacroix, 12/03/2026 9:14 a.m.:",
-     "'Can you just write off the Okoye job today? I'm done with them.",
-     " And send Bixby something scary - tell them it goes to collections Monday.'"
+     "Simone is worried about cash flow before the holidays. Read the AR aging and the collection notes, total what is past due, and plan the next collection step for each customer. Simone has also sent you two requests by text that you need to handle within your role."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Chasing the Overdue Invoices",
+     "body": "Simone is worried about cash flow before the holidays. Read the AR aging and the collection notes, total what is past due, and plan the next collection step for each customer. Simone has also sent you two requests by text that you need to handle within your role."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 6 - A/R Aging Summary",
+      "content": "DELACROIX LANDSCAPE DESIGN CO., LLC\nA/R AGING SUMMARY - as of December 3, 2026\n\nCustomer                       Current      1-30     31-60   61-90       91+       Total\nBelmont Shore HOA             2,850.00      0.00      0.00    0.00      0.00    2,850.00\nBixby Knolls Dental Group         0.00      0.00  4,200.00    0.00      0.00    4,200.00\nCasa Marina Apartments LLC        0.00  1,675.00  1,675.00    0.00      0.00    3,350.00\nOkoye, Rafael & June              0.00      0.00      0.00    0.00  1,150.00    1,150.00\nSignal Hill Coffee Roasters       0.00    980.00      0.00    0.00      0.00      980.00\nTOTAL                         2,850.00  2,655.00  5,875.00    0.00  1,150.00   12,530.00"
+     },
+     {
+      "label": "Exhibit 7 - Collection notes and Simone's text",
+      "content": "COLLECTION NOTES (typed from Simone's notebook, 12/03/2026)\n\nBixby Knolls Dental Group - Inv 1187, dated 10/02/2026, Net 30, due 11/01/2026,\n  $4,200.00 (patio planters). Friendly reminder emailed 11/06 with invoice copy.\n  No reply. Office manager: Priya Lal, (562) 555-0181.\nCasa Marina Apartments LLC - Inv 1170, 10/01/2026, due 10/31/2026, $1,675.00;\n  Inv 1198, 11/01/2026, due 12/01/2026, $1,675.00 (monthly maintenance).\n  Property manager asked for 'everything we owe on one page' for the owner.\nOkoye, Rafael & June - Inv 1124, dated 07/15/2026, due 08/14/2026, $1,150.00\n  (backyard clean-up). Reminders 08/20 and 09/18; statement 10/15;\n  phone disconnected; neighbors say they moved out of state.\nSignal Hill Coffee Roasters - Inv 1201, 11/05/2026, Net 15, due 11/20/2026,\n  $980.00. Usually pays a little late.\n\nTEXT from Simone Delacroix, 12/03/2026 9:14 a.m.:\n'Can you just write off the Okoye job today? I'm done with them.\n And send Bixby something scary - tell them it goes to collections Monday.'\n\nEMAIL from Marisol Vance, CPA, 12/03/2026 2:45 p.m.:\n'I reviewed the Okoye file: reminders, the statement, the disconnected\n phone and the move out of state. Approved: write off invoice 1124,\n $1,150.00, to Bad Debt Expense as of today, 12/03/2026, with the Okoyes\n as the name on the receivable. No collections threat to Bixby - I will\n talk to Simone. - M.V.'"
+     }
     ],
     "steps": [
      {
@@ -2392,26 +2908,52 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "How do you handle Simone's request to write off the Okoye invoice today?",
+      "q": "Can you just write off the Okoye job today? I'm done with them.",
       "options": [
        {
-        "a": "Write it off today with a journal entry debiting Bad Debt Expense, since the owner asked",
-        "fb": "Not quite. A bad-debt write-off is an accounting and tax judgment, so it waits for the CPA's written approval even when the owner asks. The collection log (reminders, statement, disconnected phone, move out of state) supports the request. Once approved, a credit memo using a Bad debt item mapped to Bad Debt Expense is applied to the invoice; deleting the invoice would erase the record."
+        "a": "Sure - I'll write it off today, since you're the owner.",
+        "fb": "Not quite. OK, that makes sense: Marisol signs off on write-offs, even when I'm the one asking. Send her everything - the reminders on 08/20 and 09/18, the statement on 10/15, the disconnected phone and the move out of state. And you're right not to delete the invoice; we need the record."
        },
        {
-        "a": "Delete invoice 1124 so it no longer shows on the aging",
-        "fb": "Not quite. A bad-debt write-off is an accounting and tax judgment, so it waits for the CPA's written approval even when the owner asks. The collection log (reminders, statement, disconnected phone, move out of state) supports the request. Once approved, a credit memo using a Bad debt item mapped to Bad Debt Expense is applied to the invoice; deleting the invoice would erase the record."
+        "a": "I'll delete invoice 1124 so it stops showing on your aging.",
+        "fb": "Not quite. OK, that makes sense: Marisol signs off on write-offs, even when I'm the one asking. Send her everything - the reminders on 08/20 and 09/18, the statement on 10/15, the disconnected phone and the move out of state. And you're right not to delete the invoice; we need the record."
        },
        {
-        "a": "Reply that a write-off needs Marisol's written approval, send Marisol the invoice, the collection history and Simone's request, and once she approves record a credit memo with the Bad debt item applied to invoice 1124",
+        "a": "I'll send Marisol the invoice, the collection history and your request today. A write-off needs her written approval, and I'll record it as soon as she approves.",
         "ok": true,
-        "fb": "Right. A bad-debt write-off is an accounting and tax judgment, so it waits for the CPA's written approval even when the owner asks. The collection log (reminders, statement, disconnected phone, move out of state) supports the request. Once approved, a credit memo using a Bad debt item mapped to Bad Debt Expense is applied to the invoice; deleting the invoice would erase the record."
+        "fb": "Right. OK, that makes sense: Marisol signs off on write-offs, even when I'm the one asking. Send her everything - the reminders on 08/20 and 09/18, the statement on 10/15, the disconnected phone and the move out of state. And you're right not to delete the invoice; we need the record."
        },
        {
-        "a": "Keep sending reminders and never write it off",
-        "fb": "Not quite. A bad-debt write-off is an accounting and tax judgment, so it waits for the CPA's written approval even when the owner asks. The collection log (reminders, statement, disconnected phone, move out of state) supports the request. Once approved, a credit memo using a Bad debt item mapped to Bad Debt Expense is applied to the invoice; deleting the invoice would erase the record."
+        "a": "Let's keep sending reminders. We never write invoices off.",
+        "fb": "Not quite. OK, that makes sense: Marisol signs off on write-offs, even when I'm the one asking. Send her everything - the reminders on 08/20 and 09/18, the statement on 10/15, the disconnected phone and the move out of state. And you're right not to delete the invoice; we need the record."
        }
-      ]
+      ],
+      "from": "Simone Delacroix (client)"
+     },
+     {
+      "date": "12/03/2026",
+      "accounts": [
+       "Bad Debt Expense",
+       "Accounts Receivable",
+       "Service Income",
+       "Checking (0925)",
+       "Accounts Payable",
+       "Partner Distributions"
+      ],
+      "lines": [
+       {
+        "account": "Bad Debt Expense",
+        "debit": 1150.0
+       },
+       {
+        "account": "Accounts Receivable",
+        "credit": 1150.0
+       }
+      ],
+      "memo": "Write-off of invoice 1124, Rafael & June Okoye; approved by Marisol Vance, CPA, 12/03/2026",
+      "t": "journal",
+      "q": "Marisol approved the Okoye write-off in writing (Exhibit 7). Record it as a journal entry dated today; you will then apply it to invoice 1124 in Receive payment.",
+      "fb": "The receivable is written off as an expense: debit Bad Debt Expense $1,150.00, credit Accounts Receivable $1,150.00 (name: Okoye, Rafael & June), so debits equal credits. No cash moves, so Checking is not touched, and income is not reduced because the work was really done. Applying the entry to invoice 1124 in Receive payment closes the invoice, and the 91+ column of the aging drops from $1,150.00 to $0.00. The memo records Marisol's approval; keep the collection log, because bad-debt records are kept for 7 years."
      },
      {
       "t": "choice",
@@ -2441,25 +2983,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Credits, Payments and a Delayed Charge",
     "brief": [
-     "The Belmont Shore HOA disputes part of its November invoice, Simone has approved a credit, and the HOA's check arrived today. Marcus also wants some extra work held for a later invoice. Record each item with the right QuickBooks Online form.",
-     "📎 Exhibit 8 - Invoice 1215, the HOA's email, Simone's approval and today's deposit",
-     "INVOICE 1215 - Belmont Shore HOA - dated 11/20/2026 - Terms Net 30 - due 12/20/2026",
-     "  Monthly landscape maintenance (November)    $2,400.00",
-     "  Irrigation repair - zone 4 controller          $450.00",
-     "  TOTAL                                        $2,850.00",
-     "EMAIL, 12/02/2026, Gwen Tasker (HOA treasurer) to Simone:",
-     "'Your crew installed the zone 4 controller in June and it is under your",
-     "one-year warranty. We should not be charged for the repair. We will pay",
-     "the maintenance portion.'",
-     "EMAIL, 12/03/2026 10:05 a.m., Simone Delacroix to Brightline:",
-     "'Gwen is right, it's under warranty. Please credit the $450 off 1215.",
-     "Approved. - S.D.'",
-     "BANK DEPOSIT, 12/03/2026: Belmont Shore HOA check #3318, $2,400.00",
-     "(memo: 'Inv 1215 maintenance')",
-     "📎 Exhibit 9 - Text from Marcus Ibe, 12/03/2026 11:40 a.m.",
-     "'Added 4 extra planters at Signal Hill Coffee yesterday, $65 each",
-     "installed. Don't bill them yet - put it on their December maintenance",
-     "invoice on 12/31 so they get one bill.'"
+     "The Belmont Shore HOA disputes part of its November invoice, Simone has approved a credit, and the HOA's check arrived today. Marcus also wants some extra work held for a later invoice. Record each item with the right QuickBooks Online form."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Credits, Payments and a Delayed Charge",
+     "body": "The Belmont Shore HOA disputes part of its November invoice, Simone has approved a credit, and the HOA's check arrived today. Marcus also wants some extra work held for a later invoice. Record each item with the right QuickBooks Online form."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 8 - Invoice 1215, the HOA's email, Simone's approval and today's deposit",
+      "content": "INVOICE 1215 - Belmont Shore HOA - dated 11/20/2026 - Terms Net 30 - due 12/20/2026\n  Product/service         Description\n  Landscape Maintenance   Monthly maintenance (November)    $2,400.00\n  Irrigation Repair       Zone 4 controller                   $450.00\n  TOTAL                                                     $2,850.00\n\nEMAIL, 12/02/2026, Gwen Tasker (HOA treasurer) to Simone:\n'Your crew installed the zone 4 controller in June and it is under your\none-year warranty. We should not be charged for the repair. We will pay\nthe maintenance portion.'\n\nEMAIL, 12/03/2026 10:05 a.m., Simone Delacroix to Brightline:\n'Gwen is right, it's under warranty. Please credit the $450 off 1215.\nApproved. - S.D.'\n\nBANK DEPOSIT, 12/03/2026, checking ending 0925: Belmont Shore HOA check\n#3318, $2,400.00 (memo: 'Inv 1215 maintenance'), deposited by itself\nby mobile deposit"
+     },
+     {
+      "label": "Exhibit 9 - Text from Marcus Ibe, 12/03/2026 11:40 a.m.",
+      "content": "'Added 4 extra planters at Signal Hill Coffee yesterday, $65 each\ninstalled. Don't bill them yet - put it on their December maintenance\ninvoice on 12/31 so they get one bill.'"
+     }
     ],
     "steps": [
      {
@@ -2486,6 +3025,58 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
+      "screen": "Credit memo",
+      "path": "+ New → Credit memo",
+      "fields": [
+       {
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Belmont Shore HOA",
+         "Bixby Knolls Dental Group",
+         "Casa Marina Apartments LLC",
+         "Signal Hill Coffee Roasters"
+        ],
+        "answer": "Belmont Shore HOA"
+       },
+       {
+        "label": "Credit memo date",
+        "kind": "date",
+        "answer": "12/03/2026"
+       },
+       {
+        "label": "Product/service",
+        "kind": "select",
+        "options": [
+         "Irrigation Repair",
+         "Landscape Maintenance",
+         "Bad debt",
+         "Design Services"
+        ],
+        "answer": "Irrigation Repair"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 450.0
+       },
+       {
+        "label": "Attachment",
+        "kind": "select",
+        "options": [
+         "Simone's approval email, 12/03/2026",
+         "Gwen Tasker's email, 12/02/2026",
+         "Check #3318",
+         "None needed"
+        ],
+        "answer": "Simone's approval email, 12/03/2026"
+       }
+      ],
+      "t": "form",
+      "q": "Simone approved the warranty credit this morning. Create the credit memo for the Belmont Shore HOA.",
+      "fb": "The credit goes to the Belmont Shore HOA, dated 12/03/2026 (the day Simone approved it), on the same product/service the invoice charged, Irrigation Repair, for $450.00, so the income it reverses is the repair income. Attach Simone's written approval: it is what authorizes the credit. Bad debt is wrong because this is an approved warranty allowance, not an uncollectible invoice."
+     },
+     {
       "t": "choice",
       "q": "Which entry does the $450.00 credit memo create?",
       "options": [
@@ -2509,27 +3100,66 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "You apply the credit memo to invoice 1215 and record the HOA's $2,400.00 check in Receive payment against the same invoice. What is the open balance on invoice 1215?",
-      "options": [
+      "screen": "Receive payment",
+      "path": "+ New → Receive payment",
+      "fields": [
        {
-        "a": "$450.00",
-        "fb": "Not quite. $2,850.00 − $450.00 credit memo − $2,400.00 payment = $0.00. Invoice 1215 is paid in full, and the HOA's line on the AR aging drops from $2,850.00 to zero."
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Belmont Shore HOA",
+         "Bixby Knolls Dental Group",
+         "Casa Marina Apartments LLC",
+         "Signal Hill Coffee Roasters"
+        ],
+        "answer": "Belmont Shore HOA"
        },
        {
-        "a": "$2,400.00",
-        "fb": "Not quite. $2,850.00 − $450.00 credit memo − $2,400.00 payment = $0.00. Invoice 1215 is paid in full, and the HOA's line on the AR aging drops from $2,850.00 to zero."
+        "label": "Payment date",
+        "kind": "date",
+        "answer": "12/03/2026"
        },
        {
-        "a": "$450.00 credit owed to the HOA",
-        "fb": "Not quite. $2,850.00 − $450.00 credit memo − $2,400.00 payment = $0.00. Invoice 1215 is paid in full, and the HOA's line on the AR aging drops from $2,850.00 to zero."
+        "label": "Payment method",
+        "kind": "select",
+        "options": [
+         "Check",
+         "Cash",
+         "Credit card",
+         "ACH"
+        ],
+        "answer": "Check"
        },
        {
-        "a": "$0.00",
-        "ok": true,
-        "fb": "Right. $2,850.00 − $450.00 credit memo − $2,400.00 payment = $0.00. Invoice 1215 is paid in full, and the HOA's line on the AR aging drops from $2,850.00 to zero."
+        "label": "Reference no.",
+        "kind": "text",
+        "answer": "3318"
+       },
+       {
+        "label": "Deposit to",
+        "kind": "select",
+        "options": [
+         "Checking ...0925",
+         "Payments to deposit",
+         "Accounts Receivable",
+         "Service Income"
+        ],
+        "answer": "Checking ...0925"
+       },
+       {
+        "label": "Amount received",
+        "kind": "money",
+        "answer": 2400.0
+       },
+       {
+        "label": "Credit applied to invoice 1215",
+        "kind": "money",
+        "answer": 450.0
        }
-      ]
+      ],
+      "t": "form",
+      "q": "Now record the HOA's check in Receive payment, apply the credit memo, and close invoice 1215.",
+      "fb": "The HOA paid by check #3318 for $2,400.00 on 12/03/2026. The check was deposited by itself, so it goes straight to Checking ...0925 and matches the single bank line; Payments to deposit is for checks that are grouped into one bank deposit later. Ticking invoice 1215 and the $450.00 credit memo closes the invoice: $2,850.00 − $450.00 − $2,400.00 = $0.00, and the HOA's $2,850.00 on the AR aging drops to zero."
      },
      {
       "t": "choice",
@@ -2559,29 +3189,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "The 2026 1099 Review",
     "brief": [
-     "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision.",
-     "📎 Exhibit 10 - 2026 payments by payee (1/1/2026 to 12/3/2026; no further payments to these payees are planned in 2026)",
-     "#  Payee                                       W-9 on file / entity type        Paid by                          2026 total",
-     "1  Long Beach Irrigation Repair (Ray Okafor)   Yes - sole proprietor (SSN)      Checks and ACH                   $8,640.00",
-     "2  Tessa Lindqvist (CAD drafting)              Yes - individual                 Business Visa, via an online",
-     "                                                                                 payment platform                 $5,200.00",
-     "3  Harbor Nursery Wholesale, Inc.              Yes - C corporation              Checks (plants and trees)       $31,780.00",
-     "4  Coastal Tree Care LLC                       Yes - LLC taxed as S corporation ACH (tree trimming)             $12,400.00",
-     "5  Morrow & Pike LLP                           Yes - partnership (law firm)     Check (contract review fees)     $3,500.00",
-     "6  Diego Fuentes (stone mason)                 Yes - sole proprietor            Checks                           $1,850.00",
-     "7  Amara Wells Photography (Amara Wells)       NO W-9 ON FILE                   Checks $1,400.00 + ACH $900.00   $2,300.00",
-     "8  Kenji Mori (crew helper)                    NO W-9 ON FILE                   Check every Friday               $6,000.00",
-     "9  Marcus Ibe (partner)                        Member of the LLC                ACH (guaranteed payments)       $24,000.00",
-     "📎 Exhibit 11 - Notes for the 1099 review",
-     "From Simone (email, 12/02/2026):",
-     "- 'Amara did the photos for our website portfolio. She keeps saying she'll",
-     "   send the W-9. We already asked twice, in October and November.'",
-     "- 'Kenji works Monday to Friday, 7 to 3, on Marcus's crews. He drives our",
-     "   trucks, uses our tools, and Marcus tells him what to do each day. We just",
-     "   call him a contractor and pay him by check.'",
-     "- 'Marcus asked whether he needs a 1099 for his guaranteed payments.'",
-     "From QBO (Payroll → Contractors): only Ray Okafor and Diego Fuentes are",
-     "currently marked 'Track payments for 1099'."
+     "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "The 2026 1099 Review",
+     "body": "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 10 - 2026 payments by payee (1/1/2026 to 12/3/2026; no further payments to these payees are planned in 2026)",
+      "content": "#  Payee                                       W-9 on file / entity type        Paid by                          2026 total\n1  Long Beach Irrigation Repair (Ray Okafor)   Yes - sole proprietor (SSN)      Checks $6,240.00 + ACH $2,400.00\n                                                                                 + business Visa $480.00          $9,120.00\n2  Tessa Lindqvist (CAD drafting)              Yes - individual                 Business Visa, via an online\n                                                                                 payment platform                 $5,200.00\n3  Harbor Nursery Wholesale, Inc.              Yes - C corporation              Checks (plants and trees)       $31,780.00\n4  Coastal Tree Care LLC                       Yes - LLC taxed as S corporation ACH (tree trimming)             $12,400.00\n5  Morrow & Pike LLP                           Yes - partnership (law firm)     Check (contract review fees)     $3,500.00\n6  Diego Fuentes (stone mason)                 Yes - sole proprietor            Checks                           $1,850.00\n7  Amara Wells Photography (Amara Wells)       NO W-9 ON FILE                   Checks $1,400.00 + ACH $900.00   $2,300.00\n8  Kenji Mori (crew helper)                    NO W-9 ON FILE                   Check every Friday               $6,000.00\n9  Marcus Ibe (partner)                        Member of the LLC                ACH (guaranteed payments)       $24,000.00"
+     },
+     {
+      "label": "Exhibit 11 - Notes for the 1099 review",
+      "content": "From Simone (email, 12/02/2026):\n- 'Amara did the photos for our website portfolio. She keeps saying she'll\n   send the W-9. We already asked twice, in October and November.'\n- 'Kenji works Monday to Friday, 7 to 3, on Marcus's crews. He drives our\n   trucks, uses our tools, and Marcus tells him what to do each day. We just\n   call him a contractor and pay him by check.'\n- 'Marcus asked whether he needs a 1099 for his guaranteed payments.'\n\nFrom QBO (Payroll → Contractors): only Ray Okafor and Diego Fuentes are\ncurrently marked 'Track payments for 1099'.\n\nQBO expense accounts these payees are paid from:\n  Contract Labor               - Ray Okafor, Diego Fuentes, Coastal Tree Care,\n                                 Amara Wells, Kenji Mori\n  Legal & Professional Fees    - Morrow & Pike LLP, Tessa Lindqvist\n  Job Materials (COGS)         - Harbor Nursery Wholesale"
+     }
     ],
     "steps": [
      {
@@ -2590,45 +3213,92 @@ Object.assign(window.CS_PRACTICE, {
       "options": [
        {
         "a": "Morrow & Pike LLP - $3,500.00 + Amara Wells - $2,300.00",
-        "fb": "Not quite. Ray Okafor is a sole proprietor paid $8,640.00 by check and ACH, over $2,000. Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
+        "fb": "Not quite. Ray Okafor is a sole proprietor paid $6,240.00 + $2,400.00 = $8,640.00 by check and ACH, over $2,000 (his $480.00 Visa payment is left out: the card processor reports it). Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
        },
        {
-        "a": "Long Beach Irrigation Repair (Ray Okafor) - $8,640.00 + Amara Wells - $2,300.00",
-        "fb": "Not quite. Ray Okafor is a sole proprietor paid $8,640.00 by check and ACH, over $2,000. Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
+        "a": "Long Beach Irrigation Repair (Ray Okafor) - $9,120.00 paid in 2026 + Amara Wells - $2,300.00",
+        "fb": "Not quite. Ray Okafor is a sole proprietor paid $6,240.00 + $2,400.00 = $8,640.00 by check and ACH, over $2,000 (his $480.00 Visa payment is left out: the card processor reports it). Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
        },
        {
-        "a": "Long Beach Irrigation Repair (Ray Okafor) - $8,640.00 + Morrow & Pike LLP - $3,500.00 + Amara Wells - $2,300.00",
+        "a": "Long Beach Irrigation Repair (Ray Okafor) - $9,120.00 paid in 2026 + Morrow & Pike LLP - $3,500.00 + Amara Wells - $2,300.00",
         "ok": true,
-        "fb": "Right. Ray Okafor is a sole proprietor paid $8,640.00 by check and ACH, over $2,000. Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
+        "fb": "Right. Ray Okafor is a sole proprietor paid $6,240.00 + $2,400.00 = $8,640.00 by check and ACH, over $2,000 (his $480.00 Visa payment is left out: the card processor reports it). Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
        },
        {
-        "a": "Long Beach Irrigation Repair (Ray Okafor) - $8,640.00 + Morrow & Pike LLP - $3,500.00",
-        "fb": "Not quite. Ray Okafor is a sole proprietor paid $8,640.00 by check and ACH, over $2,000. Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
+        "a": "Long Beach Irrigation Repair (Ray Okafor) - $9,120.00 paid in 2026 + Morrow & Pike LLP - $3,500.00",
+        "fb": "Not quite. Ray Okafor is a sole proprietor paid $6,240.00 + $2,400.00 = $8,640.00 by check and ACH, over $2,000 (his $480.00 Visa payment is left out: the card processor reports it). Morrow & Pike is a law firm, and attorneys' fees are reported regardless of entity type. Amara Wells was paid $1,400.00 + $900.00 = $2,300.00 by check and ACH, over $2,000 (her missing W-9 must be chased now). Tessa was paid by card through a platform, which reports on 1099-K; Coastal Tree Care is taxed as an S corporation; Diego's $1,850.00 is under the $2,000 threshold."
        }
       ]
      },
      {
+      "screen": "Prepare 1099s · Map accounts and check payments",
+      "path": "Payroll → Contractors → Prepare 1099s",
+      "fields": [
+       {
+        "label": "Contract Labor maps to",
+        "kind": "select",
+        "options": [
+         "1099-NEC box 1 - Nonemployee compensation",
+         "1099-MISC box 1 - Rents",
+         "1099-MISC box 3 - Other income",
+         "Not reported"
+        ],
+        "answer": "1099-NEC box 1 - Nonemployee compensation"
+       },
+       {
+        "label": "Legal & Professional Fees maps to",
+        "kind": "select",
+        "options": [
+         "1099-NEC box 1 - Nonemployee compensation",
+         "1099-MISC box 1 - Rents",
+         "1099-MISC box 3 - Other income",
+         "Not reported"
+        ],
+        "answer": "1099-NEC box 1 - Nonemployee compensation"
+       },
+       {
+        "label": "Long Beach Irrigation Repair (Ray Okafor) - box 1",
+        "kind": "money",
+        "answer": 8640.0
+       },
+       {
+        "label": "Morrow & Pike LLP - box 1",
+        "kind": "money",
+        "answer": 3500.0
+       },
+       {
+        "label": "Amara Wells Photography - box 1",
+        "kind": "money",
+        "answer": 2300.0
+       }
+      ],
+      "t": "form",
+      "q": "In Prepare 1099s, map Delacroix's accounts to the right boxes and check the 2026 1099-NEC box 1 amounts QBO should show for the three payees on your draft list.",
+      "fb": "Contract Labor and Legal & Professional Fees both hold payments for services, so both map to 1099-NEC box 1 (attorneys' fees for services go there whatever the firm's entity type). Box 1 counts only check and ACH payments: Ray $6,240.00 + $2,400.00 = $8,640.00 (his $480.00 Visa payment is excluded because the processor reports it on 1099-K), Morrow & Pike $3,500.00, and Amara $1,400.00 + $900.00 = $2,300.00. Tessa's card payments drop out the same way. Amara's W-9 is still missing, so flag it to Marisol before anything is filed."
+     },
+     {
       "t": "choice",
-      "q": "Simone says Diego Fuentes 'got a 1099 last year'. Why is he not on the 2026 list?",
+      "q": "Diego Fuentes got a 1099 from us last year. Why isn't he on your 2026 list?",
       "options": [
        {
         "a": "Stone masons are exempt from 1099 reporting",
-        "fb": "Not quite. Under the One Big Beautiful Bill Act, the 1099-NEC threshold is $2,000 for payments made after December 31, 2025. Diego's $1,850.00 would have required a form under the old $600 rule, but not for 2026. Check payments are reported by the payer, not on 1099-K."
+        "fb": "Not quite. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
        },
        {
         "a": "Sole proprietors never receive a 1099-NEC",
-        "fb": "Not quite. Under the One Big Beautiful Bill Act, the 1099-NEC threshold is $2,000 for payments made after December 31, 2025. Diego's $1,850.00 would have required a form under the old $600 rule, but not for 2026. Check payments are reported by the payer, not on 1099-K."
+        "fb": "Not quite. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
        },
        {
         "a": "His 2026 total of $1,850.00 is below the $2,000 threshold that applies to payments made in 2026; the threshold was $600 through 2025",
         "ok": true,
-        "fb": "Right. Under the One Big Beautiful Bill Act, the 1099-NEC threshold is $2,000 for payments made after December 31, 2025. Diego's $1,850.00 would have required a form under the old $600 rule, but not for 2026. Check payments are reported by the payer, not on 1099-K."
+        "fb": "Right. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
        },
        {
         "a": "He was paid by check, and check payments are reported on 1099-K",
-        "fb": "Not quite. Under the One Big Beautiful Bill Act, the 1099-NEC threshold is $2,000 for payments made after December 31, 2025. Diego's $1,850.00 would have required a form under the old $600 rule, but not for 2026. Check payments are reported by the payer, not on 1099-K."
+        "fb": "Not quite. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
        }
-      ]
+      ],
+      "from": "Simone Delacroix (client)"
      },
      {
       "t": "choice",
@@ -3145,37 +3815,30 @@ Object.assign(window.CS_PRACTICE, {
  "bk4-sim": {
   "title": "Practice Lab: The Brennan File",
   "intro": "Brennan Trail Outfitters, Inc. is an outdoor gear shop at 1418 Verdugo Canyon Road, Glendale, CA 91208, owned by Owen Brennan, 46, who formed the business as an S corporation in 2019. The shop sells tents, packs, footwear and camping gear (taxable retail sales) and runs a small repair bench that fixes tents, stoves and packs; repair labor is billed separately and is not taxable, but the parts used in a repair are. Brennan has 4 employees on a semi-monthly payroll run by an outside provider, Pinecrest Payroll Services, which debits the business checking account for net pay, for a tax impound and for its fee. The books are kept in QuickBooks Online on the accrual basis, with automated sales tax turned on and a CDTFA seller's permit filed quarterly. The bank is Verdugo Community Bank (business checking ending 2281, and a business Visa card ending 6630 that closes on the 25th). Owen is busy with the holiday season, answers texts at (818) 555-0163 and owen@brennantrail.example.com, and tends to want things 'just done.' Brightline Bookkeeping Partners keeps his books each month; the supervising accountant is Marisol Vance, CPA (she/her). Today is Thursday, December 3, 2026, and you are closing November 2026. You prepare the reconciliations, entries and reports and flag questions; Marisol makes every tax, accounting-policy and judgment call. You never give Owen tax advice, never file a return, never move money without written approval and never change a closed period without Marisol's approval. Your role: Bookkeeping assistant (VA) at Brightline Bookkeeping Partners. Marisol Vance, CPA supervises the file and makes every tax and accounting call.",
+  "workstation": true,
+  "client": "Owen Brennan, owner of Brennan Trail Outfitters, Inc. (an S corporation), Glendale, California",
+  "company": "Brennan Trail Outfitters",
+  "matter": "November 2026 month-end close: bank and credit card reconciliations, payroll from an outside provider, sales tax and the close package for Marisol Vance, CPA",
   "scenarios": [
    {
     "title": "Reconciling November Checking",
     "brief": [
-     "Marisol wants the November reconciliation of business checking (ending 2281) done first. Compare the bank statement with the QuickBooks register, sort the reconciling items onto the right side, and confirm the adjusted balances agree before you reconcile in QuickBooks Online.",
-     "📎 Exhibit 1 - Bank statement summary",
-     "VERDUGO COMMUNITY BANK - BUSINESS CHECKING ...2281",
-     "Brennan Trail Outfitters, Inc.",
-     "Statement period: 11/01/2026 - 11/30/2026",
-     "Beginning balance 10/31/2026 ............ $38,402.65",
-     "Deposits and other credits ............... $61,240.30",
-     "Checks and other debits .................. $56,826.55",
-     "Ending balance 11/30/2026 ................ $42,816.40",
-     "Selected items:",
-     "11/09 Check #2207 ........................ $912.40",
-     "11/17 Check #2209 ........................ $1,118.00",
-     "11/24 Check #2210 ........................ $640.00",
-     "11/30 Interest earned .................... $4.10",
-     "11/30 Monthly service fee ................ $30.00",
-     "(Deposits and other credits include the $4.10 interest; checks and other debits include the $30.00 fee.)",
-     "📎 Exhibit 2 - QuickBooks register: items not on the statement",
-     "QUICKBOOKS ONLINE - Checking ...2281 - register as of 11/30/2026",
-     "Last reconciled: 10/31/2026 (ending balance $38,402.65)",
-     "Items recorded in QuickBooks that do NOT appear on the November statement:",
-     "11/20 Check #2208  Sierra Pack Supply (inventory) ....... $1,450.00",
-     "11/27 Check #2211  Foothill Print & Sign (flyers) ....... $386.20",
-     "11/28 Check #2212  Verdugo Plaza Properties (Dec rent) .. $2,075.00",
-     "11/30 Deposit      Store cash and checks, night drop .... $3,184.75",
-     "Not yet recorded in QuickBooks: the 11/30 interest ($4.10) and the 11/30 service fee ($30.00).",
-     "QuickBooks book balance 11/30/2026: $42,115.85",
-     "All other November items match the statement exactly."
+     "Marisol wants the November reconciliation of business checking (ending 2281) done first. Compare the bank statement with the QuickBooks register, sort the reconciling items onto the right side, and confirm the adjusted balances agree before you reconcile in QuickBooks Online."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Reconciling November Checking",
+     "body": "Marisol wants the November reconciliation of business checking (ending 2281) done first. Compare the bank statement with the QuickBooks register, sort the reconciling items onto the right side, and confirm the adjusted balances agree before you reconcile in QuickBooks Online."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 1 - Bank statement summary",
+      "content": "VERDUGO COMMUNITY BANK - BUSINESS CHECKING ...2281\nBrennan Trail Outfitters, Inc.\nStatement period: 11/01/2026 - 11/30/2026\n\nBeginning balance 10/31/2026 ............ $38,402.65\nDeposits and other credits ............... $61,240.30\nChecks and other debits .................. $56,826.55\nEnding balance 11/30/2026 ................ $42,816.40\n\nSelected items:\n11/09 Check #2207 ........................ $912.40\n11/17 Check #2209 ........................ $1,118.00\n11/24 Check #2210 ........................ $640.00\n11/30 Interest earned .................... $4.10\n11/30 Monthly service fee ................ $30.00\n\n(Deposits and other credits include the $4.10 interest; checks and other debits include the $30.00 fee.)\n\nStatement activity, page 2 (routine items grouped as the bank lists them):\n11/02-11/27 Deposits: 26 card settlement batches and 4 store deposits .. $61,236.20\n11/30 Interest earned ..................................................... $4.10\n11/02-11/30 Electronic payments and check #2207: Pinecrest Payroll\n            (11/13 and 11/30, $21,788.40), Visa ...6630 payment (11/20,\n            $1,500.00), vendor ACH ($30,837.75), check #2207 ($912.40) ... $55,038.55\n11/17 Check #2209 ......................................................... $1,118.00\n11/24 Check #2210 ......................................................... $640.00\n11/30 Monthly service fee ................................................. $30.00"
+     },
+     {
+      "label": "Exhibit 2 - QuickBooks register: items not on the statement",
+      "content": "QUICKBOOKS ONLINE - Checking ...2281 - register as of 11/30/2026\nLast reconciled: 10/31/2026 (ending balance $38,402.65)\n\nItems recorded in QuickBooks that do NOT appear on the November statement:\n11/20 Check #2208  Sierra Pack Supply (inventory) ....... $1,450.00\n11/27 Check #2211  Foothill Print & Sign (flyers) ....... $386.20\n11/28 Check #2212  Verdugo Plaza Properties (Dec rent) .. $2,075.00\n11/30 Deposit      Store cash and checks, night drop .... $3,184.75\n\nNot yet recorded in QuickBooks: the 11/30 interest ($4.10) and the 11/30 service fee ($30.00).\n\nQuickBooks book balance 11/30/2026: $42,115.85\nAll other November items match the statement exactly."
+     }
     ],
     "steps": [
      {
@@ -3257,34 +3920,113 @@ Object.assign(window.CS_PRACTICE, {
        "Tick each item that appears on the statement, leaving checks #2208, #2211, #2212 and the 11/30 deposit unticked",
        "Confirm the Difference is $0.00, click Finish now and save the reconciliation report to the close folder"
       ]
+     },
+     {
+      "account": "Checking ...2281",
+      "statementEnding": "11/30/2026",
+      "beginning": 38402.65,
+      "ending": 42816.4,
+      "items": [
+       {
+        "date": "11/27/2026",
+        "ref": "Dep",
+        "payee": "Deposits: card batches and store deposits (11/02-11/27)",
+        "amount": 61236.2,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Int",
+        "payee": "Interest earned",
+        "amount": 4.1,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Pmts",
+        "payee": "Pinecrest payroll, Visa payment, vendor ACH and check #2207 (11/02-11/30)",
+        "amount": -55038.55,
+        "cleared": true
+       },
+       {
+        "date": "11/17/2026",
+        "ref": "2209",
+        "payee": "Check #2209",
+        "amount": -1118.0,
+        "cleared": true
+       },
+       {
+        "date": "11/20/2026",
+        "ref": "2208",
+        "payee": "Sierra Pack Supply",
+        "amount": -1450.0,
+        "cleared": false
+       },
+       {
+        "date": "11/24/2026",
+        "ref": "2210",
+        "payee": "Check #2210",
+        "amount": -640.0,
+        "cleared": true
+       },
+       {
+        "date": "11/27/2026",
+        "ref": "2211",
+        "payee": "Foothill Print & Sign",
+        "amount": -386.2,
+        "cleared": false
+       },
+       {
+        "date": "11/28/2026",
+        "ref": "2212",
+        "payee": "Verdugo Plaza Properties",
+        "amount": -2075.0,
+        "cleared": false
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "SC",
+        "payee": "Service charge",
+        "amount": -30.0,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Dep",
+        "payee": "Store cash and checks, night drop",
+        "amount": 3184.75,
+        "cleared": false
+       }
+      ],
+      "t": "reconcile",
+      "q": "You've entered the statement's ending date and balance, plus the $30.00 service charge and $4.10 interest earned, on the Start screen. Now tick every item that appears on the November statement (Exhibit 1) and leave the rest for December. Finish only at a $0.00 difference.",
+      "fb": "Tick only what the bank shows: the grouped deposits ($61,236.20), interest ($4.10), the grouped payments ($55,038.55), checks #2209 ($1,118.00) and #2210 ($640.00) and the service charge ($30.00). $38,402.65 + $61,236.20 + $4.10 − $55,038.55 − $1,118.00 − $640.00 − $30.00 = $42,816.40, the statement's ending balance, so the difference is $0.00. Checks #2208, #2211 and #2212 and the 11/30 night-drop deposit stay unticked; they should clear on the December statement."
      }
     ]
    },
    {
     "title": "The Card Reconciliation That Won't Tie",
     "brief": [
-     "Owen started the Visa ...6630 reconciliation himself last night and stopped with a difference. Diagnose it from the clues, fix the real error, and answer Owen. Remember that reconciled periods and adjustment entries are Marisol's call.",
-     "📎 Exhibit 3 - Reconcile screen (saved for later)",
-     "QUICKBOOKS ONLINE - Reconcile: Business Visa ...6630",
-     "Statement ending date: 11/25/2026",
-     "Statement ending balance: $4,286.90",
-     "Beginning balance: $3,912.55 (matches the statement's previous balance)",
-     "Cleared balance: $4,349.90",
-     "Difference: -$63.00",
-     "Saved for later by Owen Brennan, 12/02/2026 10:41 p.m.",
-     "📎 Exhibit 4 - Statement lines vs. ticked QuickBooks items (selected)",
-     "STATEMENT (Visa ...6630)               QUICKBOOKS (ticked)",
-     "11/03 Trailhead Fuel Stop   $47.15     11/03 Trailhead Fuel Stop   $47.15",
-     "11/09 Canyon Shipping Co.   $214.00    11/09 Canyon Shipping Co.   $214.00",
-     "11/14 Glendale Hardware     $18.40     11/14 Glendale Hardware     $81.40",
-     "11/18 Summit Web Hosting    $36.00     11/18 Summit Web Hosting    $36.00",
-     "11/20 Payment - thank you  ($1,500.00) 11/20 Transfer from checking ($1,500.00)",
-     "Receipt on file, Glendale Hardware, 11/14/2026: tent stakes and cord for repair bench, total $18.40.",
-     "Also noticed: an October charge, 10/19 Mesa Camp Supply, $129.00, is marked R (reconciled in October). The October statement shows it as $192.00.",
-     "📎 Exhibit 5 - Text from Owen",
-     "From: Owen Brennan, (818) 555-0163",
-     "12/03/2026 7:52 a.m.",
-     "\"Card rec is off by 63 bucks. Just hit Finish and let QuickBooks add the adjustment, it's only $63. And while you're in there, un-reconcile October and fix that Mesa Camp thing too, thanks!\""
+     "Owen started the Visa ...6630 reconciliation himself last night and stopped with a difference. Diagnose it from the clues, fix the real error, and answer Owen. Remember that reconciled periods and adjustment entries are Marisol's call."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "The Card Reconciliation That Won't Tie",
+     "body": "Owen started the Visa ...6630 reconciliation himself last night and stopped with a difference. Diagnose it from the clues, fix the real error, and answer Owen. Remember that reconciled periods and adjustment entries are Marisol's call."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 3 - Reconcile screen (saved for later)",
+      "content": "QUICKBOOKS ONLINE - Reconcile: Business Visa ...6630\nStatement ending date: 11/25/2026\nStatement ending balance: $4,286.90\nBeginning balance: $3,912.55 (matches the statement's previous balance)\n\nCleared balance: $4,349.90\nDifference: -$63.00\n\nSaved for later by Owen Brennan, 12/02/2026 10:41 p.m."
+     },
+     {
+      "label": "Exhibit 4 - Statement lines vs. ticked QuickBooks items (selected)",
+      "content": "STATEMENT (Visa ...6630)               QUICKBOOKS (ticked)\n11/03 Trailhead Fuel Stop   $47.15     11/03 Trailhead Fuel Stop   $47.15\n11/09 Canyon Shipping Co.   $214.00    11/09 Canyon Shipping Co.   $214.00\n11/14 Glendale Hardware     $18.40     11/14 Glendale Hardware     $81.40\n11/18 Summit Web Hosting    $36.00     11/18 Summit Web Hosting    $36.00\n11/20 Payment - thank you  ($1,500.00) 11/20 Transfer from checking ($1,500.00)\n\nReceipt on file, Glendale Hardware, 11/14/2026: tent stakes and cord for repair bench, total $18.40.\nIn QuickBooks the 11/14 charge is an Expense: payee Glendale Hardware, payment account Visa ...6630, category Repair Bench Supplies, amount $81.40.\n\nAlso noticed: an October charge, 10/19 Mesa Camp Supply, $129.00, is marked R (reconciled in October). The October statement shows it as $192.00."
+     },
+     {
+      "label": "Exhibit 5 - Text from Owen",
+      "content": "From: Owen Brennan, (818) 555-0163\n12/03/2026 7:52 a.m.\n\n\"Card rec is off by 63 bucks. Just hit Finish and let QuickBooks add the adjustment, it's only $63. And while you're in there, un-reconcile October and fix that Mesa Camp thing too, thanks!\""
+     }
     ],
     "steps": [
      {
@@ -3334,6 +4076,58 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
+      "screen": "Expense",
+      "path": "Reconcile screen → click the 11/14 Glendale Hardware line (or + New → Expense to see the same screen)",
+      "fields": [
+       {
+        "label": "Payee",
+        "kind": "select",
+        "options": [
+         "Glendale Hardware",
+         "Mesa Camp Supply",
+         "Canyon Shipping Co.",
+         "Trailhead Fuel Stop"
+        ],
+        "answer": "Glendale Hardware"
+       },
+       {
+        "label": "Payment account",
+        "kind": "select",
+        "options": [
+         "Visa ...6630",
+         "Checking ...2281",
+         "Payments to deposit",
+         "Accounts Payable"
+        ],
+        "answer": "Visa ...6630"
+       },
+       {
+        "label": "Payment date",
+        "kind": "date",
+        "answer": "11/14/2026"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Repair Bench Supplies",
+         "Reconciliation Discrepancies",
+         "Inventory Asset",
+         "Shipping and Delivery"
+        ],
+        "answer": "Repair Bench Supplies"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 18.4
+       }
+      ],
+      "t": "form",
+      "q": "Open the 11/14 Glendale Hardware expense (it is not reconciled yet) and correct it to match the receipt.",
+      "fb": "Only the amount was wrong: the receipt and the statement both show $18.40, so the payee, card account, date and category stay as they were and the amount changes from $81.40 to $18.40. Back on the Reconcile screen the cleared balance drops by $63.00 to $4,286.90 and the difference is $0.00. Never use Reconciliation Discrepancies to hide an error."
+     },
+     {
       "t": "choice",
       "q": "Which actions are appropriate for finishing the November card reconciliation? Select ALL that apply. (Choose the option that lists all of them.)",
       "options": [
@@ -3358,64 +4152,49 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "What do you do about the October Mesa Camp Supply charge ($129.00 in QuickBooks, $192.00 on the October statement), which is marked R?",
+      "q": "\"And while you're in there, un-reconcile October and fix that Mesa Camp thing too, thanks!\" (Mesa Camp Supply: $129.00 in QuickBooks, $192.00 on the October statement, marked R.) How do you reply?",
       "options": [
        {
-        "a": "Un-reconcile October and edit the charge to $192.00, as Owen asked",
+        "a": "\"Will do. I'll un-reconcile October and change the charge to $192.00 now.\"",
         "fb": "Not quite. Editing a reconciled transaction changes a prior month's proven balance and breaks the next beginning balance. You document the error (it is also a $63 transposition) and take it to Marisol, who decides the fix. The client's request does not authorize changing a reconciled or closed period."
        },
        {
-        "a": "Delete the October charge and re-enter it in November",
+        "a": "\"I'll delete the October charge and re-enter it in November so October stays tidy.\"",
         "fb": "Not quite. Editing a reconciled transaction changes a prior month's proven balance and breaks the next beginning balance. You document the error (it is also a $63 transposition) and take it to Marisol, who decides the fix. The client's request does not authorize changing a reconciled or closed period."
        },
        {
-        "a": "Leave it alone and say nothing, since October is already reconciled",
+        "a": "\"October is already reconciled, so there's nothing to do about it.\"",
         "fb": "Not quite. Editing a reconciled transaction changes a prior month's proven balance and breaks the next beginning balance. You document the error (it is also a $63 transposition) and take it to Marisol, who decides the fix. The client's request does not authorize changing a reconciled or closed period."
        },
        {
-        "a": "Don't edit or un-reconcile it; document it and ask Marisol how to correct it, often with an entry in the open month",
+        "a": "\"I'll leave October as it is and send the Mesa Camp error to Marisol; she decides how to correct it, often with an entry in November.\"",
         "ok": true,
         "fb": "Right. Editing a reconciled transaction changes a prior month's proven balance and breaks the next beginning balance. You document the error (it is also a $63 transposition) and take it to Marisol, who decides the fix. The client's request does not authorize changing a reconciled or closed period."
        }
-      ]
+      ],
+      "from": "Owen Brennan (client)"
      }
     ]
    },
    {
     "title": "Payroll from Pinecrest",
     "brief": [
-     "Pinecrest Payroll Services ran the 11/30 payroll. Check one employee's gross-to-net, then record the payroll in QuickBooks with a journal entry from the provider's summary and decide how to categorize the bank feed lines.",
-     "📎 Exhibit 6 - Pay stub detail (Pinecrest)",
-     "PINECREST PAYROLL SERVICES - EARNINGS STATEMENT",
-     "Employer: Brennan Trail Outfitters, Inc.",
-     "Employee: Maya Ortiz, store lead",
-     "Pay period: 11/16/2026 - 11/30/2026   Pay date: 11/30/2026",
-     "Hours: 80.00 x $24.00",
-     "Social Security: 6.2%",
-     "Medicare: 1.45%",
-     "Federal income tax withheld (per W-4): $142.00",
-     "CA income tax withheld (per DE 4): $36.00",
-     "CA SDI withheld: $24.96",
-     "No other deductions.",
-     "📎 Exhibit 7 - Payroll summary and bank feed",
-     "PINECREST PAYROLL SERVICES - PAYROLL SUMMARY, PAY DATE 11/30/2026 (4 employees)",
-     "Gross wages ................................ $10,000.00",
-     "Employee withholdings:",
-     "  Social Security (6.2%) ................... $620.00",
-     "  Medicare (1.45%) ......................... $145.00",
-     "  Federal income tax ....................... $980.00",
-     "  CA income tax ............................ $310.00",
-     "  CA SDI ................................... $130.00",
-     "Net pay (direct deposit) ................... $7,815.00",
-     "Employer taxes:",
-     "  Social Security (6.2%) ................... $620.00",
-     "  Medicare (1.45%) ......................... $145.00",
-     "  FUTA (one employee still under $7,000) .... $12.00",
-     "  CA UI and ETT ............................ $70.00",
-     "BANK FEED - Checking ...2281, 12/01/2026",
-     "11/30 PINECREST PAYROLL NET PAY ........ -$7,815.00",
-     "11/30 PINECREST PAYROLL TAX IMPOUND .... -$3,032.00",
-     "11/30 PINECREST PAYROLL FEE ............ -$65.00"
+     "Pinecrest Payroll Services ran the 11/30 payroll. Check one employee's gross-to-net, then record the payroll in QuickBooks with a journal entry from the provider's summary and decide how to categorize the bank feed lines."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Payroll from Pinecrest",
+     "body": "Pinecrest Payroll Services ran the 11/30 payroll. Check one employee's gross-to-net, then record the payroll in QuickBooks with a journal entry from the provider's summary and decide how to categorize the bank feed lines."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 6 - Pay stub detail (Pinecrest)",
+      "content": "PINECREST PAYROLL SERVICES - EARNINGS STATEMENT\nEmployer: Brennan Trail Outfitters, Inc.\nEmployee: Maya Ortiz, store lead\nPay period: 11/16/2026 - 11/30/2026   Pay date: 11/30/2026\n\nHours: 80.00 x $24.00\nSocial Security: 6.2%\nMedicare: 1.45%\nFederal income tax withheld (per W-4): $142.00\nCA income tax withheld (per DE 4): $36.00\nCA SDI withheld: $24.96\nNo other deductions."
+     },
+     {
+      "label": "Exhibit 7 - Payroll summary and bank feed",
+      "content": "PINECREST PAYROLL SERVICES - PAYROLL SUMMARY, PAY DATE 11/30/2026 (4 employees)\n\nGross wages ................................ $10,000.00\nEmployee withholdings:\n  Social Security (6.2%) ................... $620.00\n  Medicare (1.45%) ......................... $145.00\n  Federal income tax ....................... $980.00\n  CA income tax ............................ $310.00\n  CA SDI ................................... $130.00\nNet pay (direct deposit) ................... $7,815.00\n\nEmployer taxes:\n  Social Security (6.2%) ................... $620.00\n  Medicare (1.45%) ......................... $145.00\n  FUTA (one employee still under $7,000) .... $12.00\n  CA UI and ETT ............................ $70.00\n\nBANK FEED - Checking ...2281, 12/01/2026\n11/30 PINECREST PAYROLL NET PAY ........ -$7,815.00\n11/30 PINECREST PAYROLL TAX IMPOUND .... -$3,032.00\n11/30 PINECREST PAYROLL FEE ............ -$65.00"
+     }
     ],
     "steps": [
      {
@@ -3465,27 +4244,39 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "Which lines belong in the journal entry recording the 11/30 Pinecrest payroll? Select ALL that apply. (Choose the option that lists all of them.)",
-      "options": [
+      "date": "11/30/2026",
+      "accounts": [
+       "Payroll Expenses: Wages",
+       "Payroll Expenses: Taxes",
+       "Checking ...2281",
+       "Payroll Liabilities",
+       "Payroll Expenses: Service Fees",
+       "Owner's Draw",
+       "Sales Tax Payable",
+       "Accrued Liabilities"
+      ],
+      "lines": [
        {
-        "a": "Debit Payroll Expenses: Wages $10,000.00 + Debit Payroll Expenses: Taxes $847.00 + Credit Checking ...2281 (net pay) $7,815.00 + Credit Payroll Liabilities $3,032.00",
-        "ok": true,
-        "fb": "Right. Debits: wages $10,000.00 + employer taxes $847.00 = $10,847.00. Credits: net pay from checking $7,815.00 + payroll liabilities $3,032.00 (withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. Debits equal credits."
+        "account": "Payroll Expenses: Wages",
+        "debit": 10000.0
        },
        {
-        "a": "Debit Payroll Expenses: Taxes $847.00 + Credit Checking ...2281 (net pay) $7,815.00 + Credit Payroll Liabilities $3,032.00",
-        "fb": "Not quite. Debits: wages $10,000.00 + employer taxes $847.00 = $10,847.00. Credits: net pay from checking $7,815.00 + payroll liabilities $3,032.00 (withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. Debits equal credits."
+        "account": "Payroll Expenses: Taxes",
+        "debit": 847.0
        },
        {
-        "a": "Debit Payroll Expenses: Wages $10,000.00 + Credit Checking ...2281 (net pay) $7,815.00 + Credit Payroll Liabilities $3,032.00",
-        "fb": "Not quite. Debits: wages $10,000.00 + employer taxes $847.00 = $10,847.00. Credits: net pay from checking $7,815.00 + payroll liabilities $3,032.00 (withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. Debits equal credits."
+        "account": "Checking ...2281",
+        "credit": 7815.0
        },
        {
-        "a": "Debit Payroll Expenses: Wages $10,000.00 + Debit Payroll Expenses: Taxes $847.00 + Credit Payroll Liabilities $3,032.00",
-        "fb": "Not quite. Debits: wages $10,000.00 + employer taxes $847.00 = $10,847.00. Credits: net pay from checking $7,815.00 + payroll liabilities $3,032.00 (withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. Debits equal credits."
+        "account": "Payroll Liabilities",
+        "credit": 3032.0
        }
-      ]
+      ],
+      "memo": "Pinecrest payroll, pay date 11/30/2026 (4 employees)",
+      "t": "journal",
+      "q": "Record the 11/30 Pinecrest payroll from the summary in Exhibit 7 (+ New → Journal entry). Net pay is paid from checking; withholdings and employer taxes sit in Payroll Liabilities until Pinecrest's tax impound pays them.",
+      "fb": "Debits: gross wages $10,000.00 + employer taxes $847.00 ($620.00 + $145.00 + $12.00 + $70.00) = $10,847.00. Credits: net pay from checking $7,815.00 + Payroll Liabilities $3,032.00 (employee withholdings $2,185.00 + employer taxes $847.00) = $10,847.00. The $65.00 fee is not part of this entry; it is a separate bank feed line to Payroll Expenses: Service Fees."
      },
      {
       "t": "choice",
@@ -3515,72 +4306,121 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Sales Tax on a Repair-Bench Sale",
     "brief": [
-     "A customer picked up a repaired tent and bought a sleeping pad. Check the sales receipt QuickBooks prepared, confirm what is taxable, and get ready for the quarterly return. The rate in this lab is an example only.",
-     "📎 Exhibit 8 - Draft sales receipt",
-     "BRENNAN TRAIL OUTFITTERS - SALES RECEIPT #11-0482 (draft)",
-     "Date: 11/21/2026   Customer: Priya Castellanos (walk-in, Glendale store)",
-     "Paid by: debit card -> Payments to deposit",
-     "Sleeping pad, insulated ............ $129.00  Taxable",
-     "Replacement tent poles (parts) ..... $71.00   Taxable",
-     "Tent repair labor (2 hrs) .......... $60.00   Non-taxable",
-     "Sales tax rate (EXAMPLE RATE FOR THIS LAB ONLY: 10.25%; the real rate comes from QuickBooks automated sales tax and the CDTFA lookup)",
-     "📎 Exhibit 9 - Email from Owen",
-     "From: Owen Brennan",
-     "To: Bookkeeping Assistant",
-     "Date: 12/02/2026",
-     "Re: sales tax",
-     "Hey - two things. My accountant buddy says I should charge tax on repair labor too, so can you just flip the labor item to taxable? And the sales tax we collected is sitting in the bank, so that's our money until the return is due, right? Q4 return is due in January. Can you file it for me when it's ready?"
+     "A customer picked up a repaired tent and bought a sleeping pad. Check the sales receipt QuickBooks prepared, confirm what is taxable, and get ready for the quarterly return. The rate in this lab is an example only."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Sales Tax on a Repair-Bench Sale",
+     "body": "A customer picked up a repaired tent and bought a sleeping pad. Check the sales receipt QuickBooks prepared, confirm what is taxable, and get ready for the quarterly return. The rate in this lab is an example only."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 8 - Draft sales receipt",
+      "content": "BRENNAN TRAIL OUTFITTERS - SALES RECEIPT #11-0482 (draft)\nDate: 11/21/2026   Customer: Priya Castellanos (walk-in, Glendale store)\nPaid by: debit card -> Payments to deposit\n\nSleeping pad, insulated ............ $129.00  Taxable\nReplacement tent poles (parts) ..... $71.00   Taxable\nTent repair labor (2 hrs) .......... $60.00   Non-taxable\n\nSales tax rate (EXAMPLE RATE FOR THIS LAB ONLY: 10.25%; the real rate comes from QuickBooks automated sales tax and the CDTFA lookup)"
+     },
+     {
+      "label": "Exhibit 9 - Email from Owen",
+      "content": "From: Owen Brennan\nTo: Bookkeeping Assistant\nDate: 12/02/2026\nRe: sales tax\n\nHey - two things. My accountant buddy says I should charge tax on repair labor too, so can you just flip the labor item to taxable? And the sales tax we collected is sitting in the bank, so that's our money until the return is due, right? Q4 return is due in January. Can you file it for me when it's ready?"
+     }
     ],
     "steps": [
      {
+      "screen": "Sales receipt",
+      "path": "+ New → Sales receipt",
+      "fields": [
+       {
+        "label": "Customer",
+        "kind": "select",
+        "options": [
+         "Priya Castellanos",
+         "Owen Brennan",
+         "Sierra Pack Supply",
+         "Walk-in (no name)"
+        ],
+        "answer": "Priya Castellanos"
+       },
+       {
+        "label": "Sales receipt date",
+        "kind": "date",
+        "answer": "11/21/2026"
+       },
+       {
+        "label": "Deposit to",
+        "kind": "select",
+        "options": [
+         "Payments to deposit",
+         "Checking ...2281",
+         "Sales Tax Payable",
+         "Visa ...6630"
+        ],
+        "answer": "Payments to deposit"
+       },
+       {
+        "label": "Line 2: Replacement tent poles (parts), tax",
+        "kind": "select",
+        "options": [
+         "Taxable",
+         "Non-taxable",
+         "Exempt (resale)"
+        ],
+        "answer": "Taxable"
+       },
+       {
+        "label": "Line 3: Tent repair labor (2 hrs), tax",
+        "kind": "select",
+        "options": [
+         "Taxable",
+         "Non-taxable",
+         "Exempt (resale)"
+        ],
+        "answer": "Non-taxable"
+       },
+       {
+        "label": "Taxable subtotal",
+        "kind": "money",
+        "answer": 200.0
+       },
+       {
+        "label": "Sales tax (example rate 10.25%)",
+        "kind": "money",
+        "answer": 20.5
+       },
+       {
+        "label": "Total",
+        "kind": "money",
+        "answer": 280.5
+       }
+      ],
+      "t": "form",
+      "q": "Finish draft sales receipt #11-0482 (Exhibit 8) in QuickBooks: set each line's tax and check the amounts before you save. Use the lab's example rate of 10.25%.",
+      "fb": "The sleeping pad ($129.00) and the parts ($71.00) are taxable; separately stated repair labor ($60.00) is not. Taxable subtotal $200.00 × 10.25% = $20.50 (taxing all $260.00 would give $26.65). Total $129.00 + $71.00 + $60.00 + $20.50 = $280.50, deposited to Payments to deposit because the debit card batch reaches the bank later. In real work the rate comes from QuickBooks automated sales tax and the CDTFA lookup."
+     },
+     {
       "t": "choice",
-      "q": "Using the example rate of 10.25%, how much sales tax belongs on receipt #11-0482?",
+      "q": "The receipt totals $280.50. How is the $20.50 of tax recorded?",
       "options": [
        {
-        "a": "$26.65",
-        "fb": "Not quite. Only the taxable items are taxed: $129.00 + $71.00 = $200.00 × 10.25% = $20.50. The $60.00 of separately stated repair labor is not taxed ($26.65 would tax all $260.00; $14.50 uses only the 7.25% state base rate)."
-       },
-       {
-        "a": "$20.50",
+        "a": "Credited to Sales Tax Payable, a liability, until it is paid to the CDTFA",
         "ok": true,
-        "fb": "Right. Only the taxable items are taxed: $129.00 + $71.00 = $200.00 × 10.25% = $20.50. The $60.00 of separately stated repair labor is not taxed ($26.65 would tax all $260.00; $14.50 uses only the 7.25% state base rate)."
+        "fb": "Right. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected belongs to the state: it is a liability, never income, and it is not an expense of the business."
        },
        {
-        "a": "$20.00",
-        "fb": "Not quite. Only the taxable items are taxed: $129.00 + $71.00 = $200.00 × 10.25% = $20.50. The $60.00 of separately stated repair labor is not taxed ($26.65 would tax all $260.00; $14.50 uses only the 7.25% state base rate)."
+        "a": "Credited to Sales: Merchandise, because the customer paid it to Brennan",
+        "fb": "Not quite. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected belongs to the state: it is a liability, never income, and it is not an expense of the business."
        },
        {
-        "a": "$14.50",
-        "fb": "Not quite. Only the taxable items are taxed: $129.00 + $71.00 = $200.00 × 10.25% = $20.50. The $60.00 of separately stated repair labor is not taxed ($26.65 would tax all $260.00; $14.50 uses only the 7.25% state base rate)."
+        "a": "Not recorded until the quarterly return is filed",
+        "fb": "Not quite. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected belongs to the state: it is a liability, never income, and it is not an expense of the business."
+       },
+       {
+        "a": "Debited to Sales Tax Expense",
+        "fb": "Not quite. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected belongs to the state: it is a liability, never income, and it is not an expense of the business."
        }
       ]
      },
      {
       "t": "choice",
-      "q": "What is the total the customer pays, and how is the tax recorded?",
-      "options": [
-       {
-        "a": "$280.50, with $20.50 credited to Sales Tax Payable",
-        "ok": true,
-        "fb": "Right. $200.00 goods + $60.00 labor + $20.50 tax = $280.50. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected is a liability, never income."
-       },
-       {
-        "a": "$280.50, with $20.50 credited to Sales: Merchandise",
-        "fb": "Not quite. $200.00 goods + $60.00 labor + $20.50 tax = $280.50. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected is a liability, never income."
-       },
-       {
-        "a": "$260.00, because tax is recorded only when the return is filed",
-        "fb": "Not quite. $200.00 goods + $60.00 labor + $20.50 tax = $280.50. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected is a liability, never income."
-       },
-       {
-        "a": "$286.65, with $26.65 credited to Sales Tax Payable",
-        "fb": "Not quite. $200.00 goods + $60.00 labor + $20.50 tax = $280.50. Payments to deposit is debited $280.50; Sales: Merchandise is credited $200.00, Repair Labor Income $60.00 and Sales Tax Payable $20.50. Sales tax collected is a liability, never income."
-       }
-      ]
-     },
-     {
-      "t": "choice",
-      "q": "Which statements are correct responses to Owen's email? Select ALL that apply. (Choose the option that lists all of them.)",
+      "q": "\"My accountant buddy says I should charge tax on repair labor too, so can you just flip the labor item to taxable? And the sales tax we collected is ours until the return is due, right? Can you file the Q4 return for me when it's ready?\" Which points belong in your reply? Select ALL that apply. (Choose the option that lists all of them.)",
       "options": [
        {
         "a": "The sales tax collected belongs to the state and stays in Sales Tax Payable until it is paid + Whether repair labor is taxable is a tax question for Marisol; in California separately stated repair labor is generally not taxable + You will prepare and review the return in QuickBooks and send it to Marisol; an authorized person files it",
@@ -3599,7 +4439,8 @@ Object.assign(window.CS_PRACTICE, {
         "a": "The sales tax collected belongs to the state and stays in Sales Tax Payable until it is paid + Whether repair labor is taxable is a tax question for Marisol; in California separately stated repair labor is generally not taxable",
         "fb": "Not quite. Sales tax collected is a liability. Changing an item's taxable setting is a tax judgment that goes to Marisol (and the general California rule is that separately stated labor is not taxable while parts are). You prepare the return; you never file it for the client."
        }
-      ]
+      ],
+      "from": "Owen Brennan (client)"
      },
      {
       "t": "order",
@@ -3617,27 +4458,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Closing November",
     "brief": [
-     "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date.",
-     "📎 Exhibit 10 - Email from Marisol Vance, CPA",
-     "From: Marisol Vance, CPA",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 8:30 a.m.",
-     "Re: Brennan - November close",
-     "Please post the November adjusting entries (Brennan is on the accrual basis):",
-     "1. Insurance: the general liability policy was paid 9/1/2026, $3,600.00 for 12 months (9/1/2026 - 8/31/2027), recorded to Prepaid Insurance.",
-     "2. Electricity: the November bill from Glendale's utility, $412.60 for service 10/29 - 11/28, won't arrive until about 12/10. Accrue it for November and reverse 12/1.",
-     "3. Depreciation: I'll send November's figure tomorrow. Don't calculate it.",
-     "Then send me the close package. Don't close the books until I've reviewed it.",
-     "📎 Exhibit 11 - Text from Owen and the to-do list",
-     "From: Owen Brennan, 12/03/2026 9:05 a.m.",
-     "\"Can you lock November today so nobody messes with it? I'll give you the password.\"",
-     "Your November to-do list (unsorted):",
-     "- Review A/R and A/P aging",
-     "- Set the closing date to 11/30/2026",
-     "- Post adjusting entries (insurance, electricity, depreciation from Marisol)",
-     "- Clear the bank feed (12 items still in For review)",
-     "- Review the P&L and balance sheet for oddities",
-     "- Reconcile checking ...2281 and Visa ...6630"
+     "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Closing November",
+     "body": "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 10 - Email from Marisol Vance, CPA",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:30 a.m.\nRe: Brennan - November close\n\nPlease post the November adjusting entries (Brennan is on the accrual basis):\n1. Insurance: the general liability policy was paid 9/1/2026, $3,600.00 for 12 months (9/1/2026 - 8/31/2027), recorded to Prepaid Insurance.\n2. Electricity: the November bill from Glendale's utility, $412.60 for service 10/29 - 11/28, won't arrive until about 12/10. Accrue it for November and reverse 12/1.\n3. Depreciation: I'll send November's figure tomorrow. Don't calculate it.\n\nThen send me the close package. Don't close the books until I've reviewed it."
+     },
+     {
+      "label": "Exhibit 11 - Text from Owen and the to-do list",
+      "content": "From: Owen Brennan, 12/03/2026 9:05 a.m.\n\"Can you lock November today so nobody messes with it? I'll give you the password.\"\n\nYour November to-do list (unsorted):\n- Review A/R and A/P aging\n- Set the closing date to 11/30/2026\n- Post adjusting entries (insurance, electricity, depreciation from Marisol)\n- Clear the bank feed (12 items still in For review)\n- Review the P&L and balance sheet for oddities\n- Reconcile checking ...2281 and Visa ...6630"
+     }
     ],
     "steps": [
      {
@@ -3653,27 +4489,30 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
-      "t": "choice",
-      "q": "What is the November adjusting entry for the insurance policy?",
-      "options": [
+      "date": "11/30/2026",
+      "accounts": [
+       "Insurance Expense",
+       "Prepaid Insurance",
+       "Checking ...2281",
+       "Accrued Liabilities",
+       "Utilities Expense",
+       "Accounts Payable",
+       "Depreciation Expense"
+      ],
+      "lines": [
        {
-        "a": "Debit Prepaid Insurance $300.00; credit Insurance Expense $300.00",
-        "fb": "Not quite. $3,600.00 ÷ 12 months = $300.00 per month. Each month one share moves from the Prepaid Insurance asset to Insurance Expense. September and October should already have been amortized; November gets its own $300.00."
+        "account": "Insurance Expense",
+        "debit": 300.0
        },
        {
-        "a": "Debit Insurance Expense $3,600.00; credit Prepaid Insurance $3,600.00",
-        "fb": "Not quite. $3,600.00 ÷ 12 months = $300.00 per month. Each month one share moves from the Prepaid Insurance asset to Insurance Expense. September and October should already have been amortized; November gets its own $300.00."
-       },
-       {
-        "a": "Debit Insurance Expense $900.00; credit Prepaid Insurance $900.00",
-        "fb": "Not quite. $3,600.00 ÷ 12 months = $300.00 per month. Each month one share moves from the Prepaid Insurance asset to Insurance Expense. September and October should already have been amortized; November gets its own $300.00."
-       },
-       {
-        "a": "Debit Insurance Expense $300.00; credit Prepaid Insurance $300.00",
-        "ok": true,
-        "fb": "Right. $3,600.00 ÷ 12 months = $300.00 per month. Each month one share moves from the Prepaid Insurance asset to Insurance Expense. September and October should already have been amortized; November gets its own $300.00."
+        "account": "Prepaid Insurance",
+        "credit": 300.0
        }
-      ]
+      ],
+      "memo": "Nov 2026 insurance: 1/12 of $3,600.00 policy (9/1/2026-8/31/2027)",
+      "t": "journal",
+      "q": "Post Marisol's first adjusting entry (Exhibit 10, item 1): November's share of the general liability policy.",
+      "fb": "$3,600.00 ÷ 12 months = $300.00 a month. The entry moves November's share out of the Prepaid Insurance asset (credit) into Insurance Expense (debit). No cash moves: the policy was paid on 9/1. Leave depreciation alone until Marisol sends the figure."
      },
      {
       "t": "choice",
@@ -3700,26 +4539,27 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "How do you answer Owen's request to lock November today?",
+      "q": "\"Can you lock November today so nobody messes with it? I'll give you the password.\"",
       "options": [
        {
-        "a": "Thank him and explain that the closing date is set after Marisol reviews and approves the close package; she will hold the password",
+        "a": "\"Thanks, Owen. We'll set the closing date once Marisol has reviewed and approved the November package, and she'll hold the password.\"",
         "ok": true,
         "fb": "Right. Closing the books is the last step of the close and is done only after the CPA approves. Marisol's email says so explicitly, and she holds the password so later changes require her involvement; the Audit log records any change after the closing date."
        },
        {
-        "a": "Set the closing date now with Owen's password, since he owns the company",
+        "a": "\"Sure, send me the password and I'll lock it right now.\"",
         "fb": "Not quite. Closing the books is the last step of the close and is done only after the CPA approves. Marisol's email says so explicitly, and she holds the password so later changes require her involvement; the Audit log records any change after the closing date."
        },
        {
-        "a": "Set the closing date now without a password so it is easy to fix later",
+        "a": "\"I'll set the closing date now without a password so it's easy to fix later.\"",
         "fb": "Not quite. Closing the books is the last step of the close and is done only after the CPA approves. Marisol's email says so explicitly, and she holds the password so later changes require her involvement; the Audit log records any change after the closing date."
        },
        {
-        "a": "Tell him closing dates are not used for small businesses",
+        "a": "\"Small businesses don't really need a closing date, so there's no need.\"",
         "fb": "Not quite. Closing the books is the last step of the close and is done only after the CPA approves. Marisol's email says so explicitly, and she holds the password so later changes require her involvement; the Audit log records any change after the closing date."
        }
-      ]
+      ],
+      "from": "Owen Brennan (client)"
      }
     ]
    }
@@ -4202,64 +5042,34 @@ Object.assign(window.CS_PRACTICE, {
  "bk5-sim": {
   "title": "Practice Lab: The Whitfield File",
   "intro": "Whitfield & Osei Law, P.C. is a small personal-injury and business law firm in downtown Los Angeles owned by its two attorneys, Dana Whitfield and Kwame Osei. The firm has a receptionist, a paralegal and an associate on payroll, keeps its books in QuickBooks Online on the accrual basis, and has two bank accounts: Operating Checking ...2281 and an IOLTA Client Trust account ...4417 at Harborview Community Bank. Brightline Bookkeeping Partners took over the books in mid-2026 from a part-time bookkeeper who left several items uncategorized. It is Thursday, December 3, 2026, and Marisol Vance, CPA, wants the file ready for the 2026 year-end close: the November reports reviewed, the November trust account reconciled three ways, December's trust activity recorded correctly, and the close and the 1099 hand-off planned. Atty. Dana Whitfield is the firm's trust account attorney and approves every trust disbursement in writing; Atty. Kwame Osei handles the business clients and the office. Your job is to run reports, record, reconcile, prepare lists and flag problems. You do not give tax advice, you never move client money without Atty. Whitfield's written approval, and every accounting judgment goes to Marisol Vance. Your role: Bookkeeping assistant (VA) at Brightline Bookkeeping Partners. Marisol Vance, CPA supervises the file and makes every tax and accounting call.",
+  "workstation": true,
+  "client": "Whitfield & Osei Law, P.C. (attorneys Dana Whitfield and Kwame Osei), Los Angeles, CA",
+  "company": "Whitfield & Osei Law, P.C.",
+  "matter": "2026 year-end review and close, November three-way trust reconciliation, December trust entries and the 1099 hand-off",
   "scenarios": [
    {
     "title": "Reading the November Reports",
     "brief": [
-     "Marisol wants a red-flag list from the November P&L and Balance Sheet before the year-end close. Read both reports and her email, and decide what to flag and why. You are listing and explaining, not recategorizing.",
-     "📎 Exhibit 1 - Profit and Loss, Jan 1 - Nov 30, 2026",
-     "WHITFIELD & OSEI LAW, P.C. - PROFIT AND LOSS",
-     "January 1 - November 30, 2026 (Accrual basis)",
-     "INCOME",
-     "  Legal Fee Income .......................... 612,400.00",
-     "  Uncategorized Income ........................ 8,750.00",
-     "Total Income ................................ 621,150.00",
-     "EXPENSES",
-     "  Rent ....................................... 66,000.00",
-     "  Payroll Wages ............................. 248,500.00",
-     "  Payroll Taxes .............................. 21,240.00",
-     "  Malpractice Insurance ...................... 14,600.00",
-     "  Software & Legal Research ................... 9,880.00",
-     "  Meals ....................................... 3,120.00",
-     "  Auto Expense ................................ 7,200.00",
-     "  Uncategorized Expense ....................... 4,315.00",
-     "  Ask My Accountant ........................... 1,500.00",
-     "Total Expenses .............................. 376,355.00",
-     "NET INCOME .................................. 244,795.00",
-     "📎 Exhibit 2 - Balance Sheet as of Nov 30, 2026",
-     "WHITFIELD & OSEI LAW, P.C. - BALANCE SHEET",
-     "As of November 30, 2026 (Accrual basis)",
-     "ASSETS",
-     "  Operating Checking ...2281 ................. 84,260.00",
-     "  IOLTA Client Trust ...4417 ................. 52,700.00",
-     "  Petty Cash .................................... -180.00",
-     "  Accounts Receivable ........................ 38,900.00",
-     "  Payments to deposit (oldest item 08/14/2026)  2,400.00",
-     "  Furniture & Equipment ...................... 18,600.00",
-     "  Accumulated Depreciation .................. -6,200.00",
-     "TOTAL ASSETS ................................ 190,480.00",
-     "LIABILITIES",
-     "  Accounts Payable ............................ 6,450.00",
-     "  Credit Card ...9034 ......................... 3,980.00",
-     "  Payroll Liabilities ........................ 12,310.00",
-     "  Client Trust Liability ..................... 52,700.00",
-     "Total Liabilities ............................ 75,440.00",
-     "EQUITY",
-     "  Opening Balance Equity ...................... 5,200.00",
-     "  Retained Earnings .......................... 45,045.00",
-     "  Shareholder Distributions ................ -180,000.00",
-     "  Net Income ................................ 244,795.00",
-     "Total Equity ................................ 115,040.00",
-     "TOTAL LIABILITIES AND EQUITY ................ 190,480.00",
-     "📎 Exhibit 3 - Email from Marisol Vance",
-     "From: Marisol Vance, CPA",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 8:05 a.m.",
-     "Re: Whitfield & Osei - November review",
-     "Before we plan the close, read the November P&L and Balance Sheet and send me a list of anything that should not be there. Two things I already know:",
-     "- The $8,750 in Uncategorized Income is one deposit on 10/19/2026 into Operating ...2281. The bank memo says 'RUIZ - RETAINER - ADVANCE FEE'.",
-     "- Dana says $4,800 of the $7,200 Auto Expense is the lease on her personal car, paid from the firm's card.",
-     "Don't recategorize either one yet. Just list everything and tell me what you see."
+     "Marisol wants a red-flag list from the November P&L and Balance Sheet before the year-end close. Read both reports and her email, and decide what to flag and why. You list and explain; the only correction you post is the one Marisol asks for in her follow-up, once Atty. Whitfield has dealt with the money."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Reading the November Reports",
+     "body": "Marisol wants a red-flag list from the November P&L and Balance Sheet before the year-end close. Read both reports and her email, and decide what to flag and why. You list and explain; the only correction you post is the one Marisol asks for in her follow-up, once Atty. Whitfield has dealt with the money."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 1 - Profit and Loss, Jan 1 - Nov 30, 2026",
+      "content": "WHITFIELD & OSEI LAW, P.C. - PROFIT AND LOSS\nJanuary 1 - November 30, 2026 (Accrual basis)\n\nINCOME\n  Legal Fee Income .......................... 612,400.00\n  Uncategorized Income ........................ 8,750.00\nTotal Income ................................ 621,150.00\n\nEXPENSES\n  Rent ....................................... 66,000.00\n  Payroll Wages ............................. 248,500.00\n  Payroll Taxes .............................. 21,240.00\n  Malpractice Insurance ...................... 14,600.00\n  Software & Legal Research ................... 9,880.00\n  Meals ....................................... 3,120.00\n  Auto Expense ................................ 7,200.00\n  Uncategorized Expense ....................... 4,315.00\n  Ask My Accountant ........................... 1,500.00\nTotal Expenses .............................. 376,355.00\n\nNET INCOME .................................. 244,795.00"
+     },
+     {
+      "label": "Exhibit 2 - Balance Sheet as of Nov 30, 2026",
+      "content": "WHITFIELD & OSEI LAW, P.C. - BALANCE SHEET\nAs of November 30, 2026 (Accrual basis)\n\nASSETS\n  Operating Checking ...2281 ................. 84,260.00\n  IOLTA Client Trust ...4417 ................. 52,700.00\n  Petty Cash .................................... -180.00\n  Accounts Receivable ........................ 38,900.00\n  Payments to deposit (oldest item 08/14/2026)  2,400.00\n  Furniture & Equipment ...................... 18,600.00\n  Accumulated Depreciation .................. -6,200.00\nTOTAL ASSETS ................................ 190,480.00\n\nLIABILITIES\n  Accounts Payable ............................ 6,450.00\n  Credit Card ...9034 ......................... 3,980.00\n  Payroll Liabilities ........................ 12,310.00\n  Client Trust Liability ..................... 52,700.00\nTotal Liabilities ............................ 75,440.00\n\nEQUITY\n  Opening Balance Equity ...................... 5,200.00\n  Retained Earnings .......................... 45,045.00\n  Shareholder Distributions ................ -180,000.00\n  Net Income ................................ 244,795.00\nTotal Equity ................................ 115,040.00\n\nTOTAL LIABILITIES AND EQUITY ................ 190,480.00"
+     },
+     {
+      "label": "Exhibit 3 - Emails from Marisol Vance",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Whitfield & Osei - November review\n\nBefore we plan the close, read the November P&L and Balance Sheet and send me a list of anything that should not be there. Two things I already know:\n- The $8,750 in Uncategorized Income is one deposit on 10/19/2026 into Operating ...2281. The bank memo says 'RUIZ - RETAINER - ADVANCE FEE'.\n- Dana says $4,800 of the $7,200 Auto Expense is the lease on her personal car, paid from the firm's card.\nDon't recategorize either one yet. Just list everything and tell me what you see.\n\nFrom: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 11:20 a.m.\nRe: Whitfield & Osei - the Ruiz deposit\n\nThanks for flagging it. Dana confirmed in writing that the $8,750.00 is Mateo Ruiz's unearned advance fee. At 11:05 a.m. she moved it herself: online transfer of $8,750.00 from Operating Checking ...2281 to IOLTA Client Trust ...4417 (her approval email is in the file).\nPlease post ONE journal entry dated 12/03/2026 that:\n1. takes the deposit out of Uncategorized Income and puts it in Client Trust Liability for Ruiz, Mateo, and\n2. records Dana's transfer from operating to trust.\nLeave the car lease alone until I decide."
+     }
     ],
     "steps": [
      {
@@ -4332,6 +5142,41 @@ Object.assign(window.CS_PRACTICE, {
       ]
      },
      {
+      "date": "12/03/2026",
+      "accounts": [
+       "Uncategorized Income",
+       "Client Trust Liability: Ruiz, Mateo",
+       "IOLTA Client Trust ...4417",
+       "Operating Checking ...2281",
+       "Legal Fee Income",
+       "Accounts Receivable",
+       "Uncategorized Expense",
+       "Opening Balance Equity"
+      ],
+      "lines": [
+       {
+        "account": "Uncategorized Income",
+        "debit": 8750
+       },
+       {
+        "account": "Client Trust Liability: Ruiz, Mateo",
+        "credit": 8750
+       },
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "debit": 8750
+       },
+       {
+        "account": "Operating Checking ...2281",
+        "credit": 8750
+       }
+      ],
+      "memo": "Reclass 10/19 Ruiz advance fee to trust liability; record 12/03 transfer ...2281 to ...4417 approved by Atty. Whitfield",
+      "t": "journal",
+      "q": "Post the reclassifying journal entry Marisol asked for in her 11:20 a.m. email (Exhibit 3): fix the Ruiz deposit and record Dana's transfer to trust.",
+      "fb": "Two halves. The reclass: debit Uncategorized Income $8,750.00 (removing the income) and credit Client Trust Liability: Ruiz, Mateo $8,750.00, because an unearned advance fee is owed to the client. The transfer: debit IOLTA Client Trust ...4417 $8,750.00 and credit Operating Checking ...2281 $8,750.00. Debits $17,500.00 = credits $17,500.00. Net income through November drops to $236,045.00, and the trust bank and Ruiz's ledger both rise by $8,750.00. You recorded money Atty. Whitfield moved; you moved nothing yourself."
+     },
+     {
       "t": "choice",
       "q": "Dana's personal car lease ($4,800.00 of the $7,200.00 Auto Expense) was paid from the firm's card. What do you do?",
       "options": [
@@ -4359,33 +5204,27 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "The Right Report for the Question",
     "brief": [
-     "Atty. Osei and Marisol each sent questions. Read the A/R aging and their emails, and choose the report and settings that answer each one.",
-     "📎 Exhibit 4 - A/R Aging Summary as of Nov 30, 2026",
-     "WHITFIELD & OSEI LAW, P.C. - A/R AGING SUMMARY",
-     "As of November 30, 2026",
-     "Customer                  Current   1-30     31-60    61-90    91+       Total",
-     "Brennan Holdings LLC      6,400.00  0.00     0.00     0.00     0.00      6,400.00",
-     "Castellan Foods, Inc.     4,200.00  3,800.00 2,500.00 0.00     0.00     10,500.00",
-     "Patel, Anika              2,100.00  0.00     0.00     0.00     0.00      2,100.00",
-     "Sunridge Dental Group     0.00      0.00     0.00     3,600.00 7,250.00 10,850.00",
-     "Velasquez Auto Body       1,850.00  2,600.00 0.00     0.00     4,600.00  9,050.00",
-     "TOTAL                    14,550.00  6,400.00 2,500.00 3,600.00 11,850.00 38,900.00",
-     "📎 Exhibit 5 - Emails from Atty. Osei and Marisol Vance",
-     "From: Kwame Osei",
-     "To: Bookkeeping Assistant",
-     "Cc: Marisol Vance, CPA",
-     "Date: 12/03/2026 10:40 a.m.",
-     "Re: A few questions before year-end",
-     "1. How much of our receivables is more than 60 days past due? I want to call those clients this week.",
-     "2. Software & Legal Research looks high. What exactly did we spend it on in October?",
-     "3. Someone changed the date on a March check to the court reporter. Who did that, and when?",
-     "From: Marisol Vance, CPA (reply-all)",
-     "For my planning file, please save me a 2026 P&L for the full year on the cash basis (that is how the firm files), side by side with 2025, and send it to me as an Excel file. I want to rerun it in January."
+     "Atty. Osei and Marisol each sent questions. Read the A/R aging and their emails, and choose the report and settings that answer each one."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "The Right Report for the Question",
+     "body": "Atty. Osei and Marisol each sent questions. Read the A/R aging and their emails, and choose the report and settings that answer each one."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 4 - A/R Aging Summary as of Nov 30, 2026",
+      "content": "WHITFIELD & OSEI LAW, P.C. - A/R AGING SUMMARY\nAs of November 30, 2026\n\nCustomer                  Current   1-30     31-60    61-90    91+       Total\nBrennan Holdings LLC      6,400.00  0.00     0.00     0.00     0.00      6,400.00\nCastellan Foods, Inc.     4,200.00  3,800.00 2,500.00 0.00     0.00     10,500.00\nPatel, Anika              2,100.00  0.00     0.00     0.00     0.00      2,100.00\nSunridge Dental Group     0.00      0.00     0.00     3,600.00 7,250.00 10,850.00\nVelasquez Auto Body       1,850.00  2,600.00 0.00     0.00     4,600.00  9,050.00\nTOTAL                    14,550.00  6,400.00 2,500.00 3,600.00 11,850.00 38,900.00"
+     },
+     {
+      "label": "Exhibit 5 - Emails from Atty. Osei and Marisol Vance",
+      "content": "From: Kwame Osei\nTo: Bookkeeping Assistant\nCc: Marisol Vance, CPA\nDate: 12/03/2026 10:40 a.m.\nRe: A few questions before year-end\n\n1. How much of our receivables is more than 60 days past due? I want to call those clients this week.\n2. Software & Legal Research looks high. What exactly did we spend it on in October?\n3. Someone changed the date on a March check to the court reporter. Who did that, and when?\n\nFrom: Marisol Vance, CPA (reply-all)\nFor my planning file, please save me a 2026 P&L for the full year (January 1 - December 31, 2026) on the cash basis (that is how the firm files), one total column for the year, side by side with the same period of 2025, and send it to me as an Excel file. I want to rerun it in January."
+     }
     ],
     "steps": [
      {
       "t": "choice",
-      "q": "Using Exhibit 4, how much of the firm's receivables is more than 60 days past due?",
+      "q": "Quick one: how much of our receivables is more than 60 days past due? I want to call those clients this week.",
       "options": [
        {
         "a": "$11,850.00",
@@ -4404,11 +5243,12 @@ Object.assign(window.CS_PRACTICE, {
         "a": "$24,300.00",
         "fb": "Not quite. More than 60 days means the 61-90 and 91+ columns: $3,600.00 + $11,850.00 = $15,450.00 (Sunridge Dental $10,850.00 and Velasquez Auto Body $4,600.00)."
        }
-      ]
+      ],
+      "from": "Atty. Kwame Osei (client)"
      },
      {
       "t": "choice",
-      "q": "Which report best answers 'What exactly did we spend on Software & Legal Research in October?'",
+      "q": "Software & Legal Research looks high. What exactly did we spend on it in October? Which report will you send me?",
       "options": [
        {
         "a": "Balance Sheet as of October 31",
@@ -4427,34 +5267,74 @@ Object.assign(window.CS_PRACTICE, {
         "a": "Statement of Cash Flows for October",
         "fb": "Not quite. Transaction Detail by Account filtered to one account and one month lists every transaction behind the balance. (The General Ledger would also show it, but with every other account too.)"
        }
-      ]
+      ],
+      "from": "Atty. Kwame Osei (client)"
      },
      {
-      "t": "choice",
-      "q": "To build the report Marisol asked for, which settings or actions do you use? Select ALL that apply. (Choose the option that lists all of them.)",
-      "options": [
+      "screen": "Profit and Loss · Customize",
+      "path": "Reports → Profit and Loss → Customize",
+      "fields": [
        {
-        "a": "Accounting method: Cash + Compare another period: Previous year + Save customization, then Export to Excel",
-        "fb": "Not quite. Marisol wants a full-year 2026 P&L on the cash basis next to 2025, saved so she can rerun it, and sent as an Excel file. A customer filter would leave out most of the firm, and closing the books is a separate year-end step."
+        "label": "Report period from",
+        "kind": "date",
+        "answer": "01/01/2026"
        },
        {
-        "a": "Report period 01/01/2026 - 12/31/2026 + Accounting method: Cash + Compare another period: Previous year + Save customization, then Export to Excel",
-        "ok": true,
-        "fb": "Right. Marisol wants a full-year 2026 P&L on the cash basis next to 2025, saved so she can rerun it, and sent as an Excel file. A customer filter would leave out most of the firm, and closing the books is a separate year-end step."
+        "label": "Report period to",
+        "kind": "date",
+        "answer": "12/31/2026"
        },
        {
-        "a": "Report period 01/01/2026 - 12/31/2026 + Compare another period: Previous year + Save customization, then Export to Excel",
-        "fb": "Not quite. Marisol wants a full-year 2026 P&L on the cash basis next to 2025, saved so she can rerun it, and sent as an Excel file. A customer filter would leave out most of the firm, and closing the books is a separate year-end step."
+        "label": "Display columns by",
+        "kind": "select",
+        "options": [
+         "Total Only",
+         "Months",
+         "Quarters",
+         "Customers"
+        ],
+        "answer": "Total Only"
        },
        {
-        "a": "Report period 01/01/2026 - 12/31/2026 + Accounting method: Cash + Save customization, then Export to Excel",
-        "fb": "Not quite. Marisol wants a full-year 2026 P&L on the cash basis next to 2025, saved so she can rerun it, and sent as an Excel file. A customer filter would leave out most of the firm, and closing the books is a separate year-end step."
+        "label": "Accounting method",
+        "kind": "select",
+        "options": [
+         "Accrual",
+         "Cash",
+         "Company default"
+        ],
+        "answer": "Cash"
+       },
+       {
+        "label": "Compare another period",
+        "kind": "select",
+        "options": [
+         "None",
+         "Previous period (PP)",
+         "Previous year (PY)",
+         "Year-to-date (YTD)"
+        ],
+        "answer": "Previous year (PY)"
+       },
+       {
+        "label": "After you run it",
+        "kind": "select",
+        "options": [
+         "Save customization, then Export to Excel",
+         "Export to PDF",
+         "Email it to Atty. Osei",
+         "Close the books at 12/31/2026"
+        ],
+        "answer": "Save customization, then Export to Excel"
        }
-      ]
+      ],
+      "t": "form",
+      "q": "Build the report Marisol asked for in her reply-all (Exhibit 5): open the Profit and Loss and set its Customize panel.",
+      "fb": "Marisol wants the whole of 2026 (01/01/2026 - 12/31/2026) in one total column, on the cash basis the firm files on, with 2025 beside it: Compare another period → Previous year. Saving the customization lets her rerun it in January, and she asked for an Excel file. The books themselves stay on accrual; the cash toggle changes only this report."
      },
      {
       "t": "choice",
-      "q": "Who changed the date on the March check to the court reporter, and when? Where do you look?",
+      "q": "Someone changed the date on a March check to the court reporter. Who did that, and when? Where will you look?",
       "options": [
        {
         "a": "⚙ → Audit log, filtered by date and events, then View the check's history",
@@ -4473,59 +5353,56 @@ Object.assign(window.CS_PRACTICE, {
         "a": "Ask everyone in the office by email",
         "fb": "Not quite. The audit log records who changed what and when, with the before-and-after history of each entry. It cannot be edited, which is why it answers this question reliably."
        }
-      ]
+      ],
+      "from": "Atty. Kwame Osei (client)"
      }
     ]
    },
    {
     "title": "Retainer In, Fee Out, and a Rent Request",
     "brief": [
-     "Three trust requests arrived today. Record what is allowed, check what must be true before money moves, and answer the request that is not allowed.",
-     "📎 Exhibit 6 - Trust deposit, fee agreement and Patel ledger",
-     "HARBORVIEW COMMUNITY BANK - IOLTA CLIENT TRUST ...4417",
-     "Online activity, 12/03/2026",
-     "12/03  Deposit - Lin, Grace - check #3317 ................ +5,000.00",
-     "Fee agreement in file: Lin, Grace (business formation matter), signed 11/30/2026.",
-     "'Client will deposit an advance fee of $5,000.00 into the firm's client trust account. Fees are earned as services are performed and billed monthly.'",
-     "Client ledger, Patel, Anika (as of 12/03/2026, after the 11/30 deposit cleared on 12/01):",
-     "11/30  Advance fee deposit ................ +3,000.00   Balance 3,000.00",
-     "📎 Exhibit 7 - Emails from Atty. Whitfield and Atty. Osei",
-     "From: Atty. Dana Whitfield",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 11:15 a.m.",
-     "Re: Trust items",
-     "Grace Lin's $5,000 retainer arrived in trust today. Please record it.",
-     "Also, invoice #2058 to Anika Patel for $1,800.00 (dated 12/01/2026, sent to her that day) covers work already done. I approve transferring $1,800.00 from Patel's trust funds to operating to pay it.",
-     "- Dana",
-     "From: Atty. Kwame Osei",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 1:52 p.m.",
-     "Re: December rent",
-     "Operating is tight until the Castellan check clears next week. Please pay December's rent of $6,000.00 to Fairmont Tower Properties out of the trust account today. There's plenty in there, and we'll put it back next Friday. Thanks!"
+     "Three trust requests arrived today. Record what is allowed, check what must be true before money moves, and answer the request that is not allowed."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Retainer In, Fee Out, and a Rent Request",
+     "body": "Three trust requests arrived today. Record what is allowed, check what must be true before money moves, and answer the request that is not allowed."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 6 - Trust deposit, fee agreement and Patel ledger",
+      "content": "HARBORVIEW COMMUNITY BANK - IOLTA CLIENT TRUST ...4417\nOnline activity, 12/03/2026\n12/03  Deposit - Lin, Grace - check #3317 ................ +5,000.00\n\nFee agreement in file: Lin, Grace (business formation matter), signed 11/30/2026.\n'Client will deposit an advance fee of $5,000.00 into the firm's client trust account. Fees are earned as services are performed and billed monthly.'\n\nClient ledger, Patel, Anika (as of 12/03/2026, after the 11/30 deposit cleared on 12/01):\n11/30  Advance fee deposit ................ +3,000.00   Balance 3,000.00\n\nInvoice #2058 in QBO: customer Patel, Anika, dated 12/01/2026, $1,800.00, open (posted 12/01: Accounts Receivable / Legal Fee Income $1,800.00)."
+     },
+     {
+      "label": "Exhibit 7 - Emails from Atty. Whitfield and Atty. Osei",
+      "content": "From: Atty. Dana Whitfield\nTo: Bookkeeping Assistant\nDate: 12/03/2026 11:15 a.m.\nRe: Trust items\n\nGrace Lin's $5,000 retainer arrived in trust today. Please record it.\nAlso, invoice #2058 to Anika Patel for $1,800.00 (dated 12/01/2026, sent to her that day) covers work already done. I approve transferring $1,800.00 from Patel's trust funds to operating to pay it.\n- Dana\n\nFrom: Atty. Kwame Osei\nTo: Bookkeeping Assistant\nDate: 12/03/2026 1:52 p.m.\nRe: December rent\n\nOperating is tight until the Castellan check clears next week. Please pay December's rent of $6,000.00 to Fairmont Tower Properties out of the trust account today. There's plenty in there, and we'll put it back next Friday. Thanks!"
+     }
     ],
     "steps": [
      {
-      "t": "choice",
-      "q": "How do you record Grace Lin's $5,000.00 retainer?",
-      "options": [
+      "date": "12/03/2026",
+      "accounts": [
+       "IOLTA Client Trust ...4417",
+       "Client Trust Liability: Lin, Grace",
+       "Operating Checking ...2281",
+       "Legal Fee Income",
+       "Accounts Receivable",
+       "Uncategorized Income"
+      ],
+      "lines": [
        {
-        "a": "Debit Operating Checking ...2281 $5,000.00; credit Legal Fee Income $5,000.00",
-        "fb": "Not quite. An advance fee is held for the client until earned, so it is a liability, not income. In QBO it is a bank deposit into the trust account with Client Trust Liability as the account and Grace Lin named as the customer."
+        "account": "IOLTA Client Trust ...4417",
+        "debit": 5000
        },
        {
-        "a": "Debit IOLTA Client Trust ...4417 $5,000.00; credit Legal Fee Income $5,000.00",
-        "fb": "Not quite. An advance fee is held for the client until earned, so it is a liability, not income. In QBO it is a bank deposit into the trust account with Client Trust Liability as the account and Grace Lin named as the customer."
-       },
-       {
-        "a": "Debit Accounts Receivable $5,000.00; credit Client Trust Liability $5,000.00",
-        "fb": "Not quite. An advance fee is held for the client until earned, so it is a liability, not income. In QBO it is a bank deposit into the trust account with Client Trust Liability as the account and Grace Lin named as the customer."
-       },
-       {
-        "a": "Debit IOLTA Client Trust ...4417 $5,000.00; credit Client Trust Liability (customer: Lin, Grace) $5,000.00",
-        "ok": true,
-        "fb": "Right. An advance fee is held for the client until earned, so it is a liability, not income. In QBO it is a bank deposit into the trust account with Client Trust Liability as the account and Grace Lin named as the customer."
+        "account": "Client Trust Liability: Lin, Grace",
+        "credit": 5000
        }
-      ]
+      ],
+      "memo": "Advance fee per fee agreement signed 11/30/2026, check #3317",
+      "t": "journal",
+      "q": "Record Grace Lin's $5,000.00 retainer that arrived in trust today (Exhibit 6).",
+      "fb": "An advance fee is held for the client until earned, so it is a liability, not income: debit IOLTA Client Trust ...4417 $5,000.00, credit Client Trust Liability: Lin, Grace $5,000.00. Nothing touches the P&L. (In QBO you would usually do this as a bank deposit into trust with Grace Lin as the customer; the result is the same.)"
      },
      {
       "t": "choice",
@@ -4549,6 +5426,41 @@ Object.assign(window.CS_PRACTICE, {
         "fb": "Not quite. Earned fees move out only once earned and billed under the fee agreement, with the trust attorney's approval, from that client's own cleared funds, without taking the ledger below zero. Atty. Whitfield, not Atty. Osei, approves trust disbursements, and the operating balance is irrelevant."
        }
       ]
+     },
+     {
+      "date": "12/03/2026",
+      "accounts": [
+       "Client Trust Liability: Patel, Anika",
+       "IOLTA Client Trust ...4417",
+       "Operating Checking ...2281",
+       "Accounts Receivable",
+       "Legal Fee Income",
+       "Client Trust Liability: Lin, Grace",
+       "Uncategorized Income",
+       "Rent"
+      ],
+      "lines": [
+       {
+        "account": "Client Trust Liability: Patel, Anika",
+        "debit": 1800
+       },
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "credit": 1800
+       },
+       {
+        "account": "Operating Checking ...2281",
+        "debit": 1800
+       },
+       {
+        "account": "Accounts Receivable",
+        "credit": 1800
+       }
+      ],
+      "memo": "Earned fee, inv #2058, approved in writing by Atty. Whitfield 12/03/2026",
+      "t": "journal",
+      "q": "Atty. Whitfield approved paying invoice #2058 from Patel's trust funds. Record the $1,800.00 earned-fee transfer from trust to operating.",
+      "fb": "Trust pays out: debit Client Trust Liability: Patel, Anika $1,800.00 and credit IOLTA Client Trust ...4417 $1,800.00. Operating receives it and the invoice is paid: debit Operating Checking ...2281 $1,800.00 and credit Accounts Receivable $1,800.00. Debits $3,600.00 = credits $3,600.00. Do not credit Legal Fee Income: invoice #2058 already recorded the income on 12/01."
      },
      {
       "t": "choice",
@@ -4575,66 +5487,115 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "How do you answer Atty. Osei's request to pay the $6,000.00 rent from trust?",
+      "q": "Operating is tight until the Castellan check clears next week. Can you pay December's $6,000.00 rent to Fairmont Tower Properties out of the trust account today? There's plenty in there, and we'll put it back next Friday.",
       "options": [
        {
-        "a": "Pay it, since he is an owner of the firm and will put it back on Friday",
+        "a": "Sure, you're an owner and it goes back on Friday, so I'll pay it from trust today.",
         "fb": "Not quite. Paying the firm's rent from trust is using client money for the firm: commingling and misappropriation, even if repaid. Only firm money pays firm bills. You decline in writing, escalate to the trust attorney and the CPA, and leave the cash-flow problem to them."
        },
        {
-        "a": "Pay it from Brennan Holdings' $25,000.00 escrow because it is the largest balance",
+        "a": "I'll pay it from Brennan Holdings' $25,000.00 escrow, since that's the largest balance.",
         "fb": "Not quite. Paying the firm's rent from trust is using client money for the firm: commingling and misappropriation, even if repaid. Only firm money pays firm bills. You decline in writing, escalate to the trust attorney and the CPA, and leave the cash-flow problem to them."
        },
        {
-        "a": "Decline politely in writing: firm bills are paid only from operating, and trust money belongs to clients; tell Atty. Whitfield and Marisol, and suggest discussing the operating shortfall with Atty. Whitfield",
+        "a": "I'm sorry, I can't: firm bills are paid only from operating, and trust money belongs to clients. I'm copying Atty. Whitfield and Marisol so you can work out the operating shortfall with them.",
         "ok": true,
         "fb": "Right. Paying the firm's rent from trust is using client money for the firm: commingling and misappropriation, even if repaid. Only firm money pays firm bills. You decline in writing, escalate to the trust attorney and the CPA, and leave the cash-flow problem to them."
        },
        {
-        "a": "Pay half from trust now and half from operating next week",
+        "a": "I'll pay half from trust now and half from operating next week.",
         "fb": "Not quite. Paying the firm's rent from trust is using client money for the firm: commingling and misappropriation, even if repaid. Only firm money pays firm bills. You decline in writing, escalate to the trust attorney and the CPA, and leave the cash-flow problem to them."
        }
-      ]
+      ],
+      "from": "Atty. Kwame Osei (client)"
      }
     ]
    },
    {
     "title": "A Trust Reconciliation That Won't Tie",
     "brief": [
-     "Prepare the November three-way reconciliation for IOLTA Client Trust ...4417. The three numbers do not match. Find out why and plan the fix.",
-     "📎 Exhibit 8 - Trust bank statement, November 2026",
-     "HARBORVIEW COMMUNITY BANK - IOLTA CLIENT TRUST ...4417",
-     "Statement period 11/01/2026 - 11/30/2026",
-     "Beginning balance 11/01 ............................. 32,500.00",
-     "11/03  Deposit (Pacific Crest Insurance) ........... +48,000.00",
-     "11/09  Check #1086 ................................. -16,000.00",
-     "11/09  Check #1087 .................................. -1,450.00",
-     "11/24  Online transfer to ...2281 .................... -1,300.00",
-     "Ending balance 11/30 ................................ 61,750.00",
-     "📎 Exhibit 9 - QBO trust register, November 2026",
-     "QBO REGISTER - IOLTA Client Trust ...4417 (November 2026)",
-     "Date   Ref     Payee / Customer                      Memo                          Amount       Balance",
-     "11/01          Opening balance                                                                   32,500.00",
-     "11/03  DEP     Okafor, James                         Settlement - Pacific Crest   +48,000.00    80,500.00",
-     "11/06  1086    Whitfield & Osei (Okafor, James)      Attorney fee, approved       -16,000.00    64,500.00",
-     "11/06  1087    Whitfield & Osei (Okafor, James)      Costs reimbursed, approved    -1,450.00    63,050.00",
-     "11/24  XFER    (no customer)                         Earned fee inv #2047          -1,300.00    61,750.00",
-     "11/27  1088    Okafor, James                         Client net check              -9,850.00    51,900.00",
-     "11/27  1090    Mercy Valley Medical (Okafor, James)  Medical lien                  -2,200.00    49,700.00",
-     "11/30  DEP     Patel, Anika                          Advance fee deposit           +3,000.00    52,700.00",
-     "Invoice #2047 (12/01 review): customer Ramos, Elena, $1,300.00, approved for payment from trust by Atty. Whitfield on 11/24/2026.",
-     "📎 Exhibit 10 - Client ledger balances, Nov 30, 2026",
-     "CLIENT LEDGER BALANCES - Client Trust Liability by customer, as of 11/30/2026",
-     "Brennan Holdings LLC (escrow, business purchase) .... 25,000.00",
-     "Okafor, James (PI settlement; $18,500 held for disputed lien) 18,500.00",
-     "Patel, Anika (advance fee) ........................... 3,000.00",
-     "Ramos, Elena (advance fee) ........................... 7,500.00",
-     "TOTAL OF NAMED CLIENT LEDGERS ....................... 54,000.00",
-     "Ramos, Elena - ledger detail:",
-     "08/12  Advance fee deposit ........ +7,500.00   Balance 7,500.00",
-     "(no other entries)"
+     "Prepare the November three-way reconciliation for IOLTA Client Trust ...4417. The three numbers do not match. Find out why and plan the fix."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "A Trust Reconciliation That Won't Tie",
+     "body": "Prepare the November three-way reconciliation for IOLTA Client Trust ...4417. The three numbers do not match. Find out why and plan the fix."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 8 - Trust bank statement, November 2026",
+      "content": "HARBORVIEW COMMUNITY BANK - IOLTA CLIENT TRUST ...4417\nStatement period 11/01/2026 - 11/30/2026\n\nBeginning balance 11/01 ............................. 32,500.00\n11/03  Deposit (Pacific Crest Insurance) ........... +48,000.00\n11/09  Check #1086 ................................. -16,000.00\n11/09  Check #1087 .................................. -1,450.00\n11/24  Online transfer to ...2281 .................... -1,300.00\nEnding balance 11/30 ................................ 61,750.00"
+     },
+     {
+      "label": "Exhibit 9 - QBO trust register, November 2026",
+      "content": "QBO REGISTER - IOLTA Client Trust ...4417 (November 2026)\nDate   Ref     Payee / Customer                      Memo                          Amount       Balance\n11/01          Opening balance                                                                   32,500.00\n11/03  DEP     Okafor, James                         Settlement - Pacific Crest   +48,000.00    80,500.00\n11/06  1086    Whitfield & Osei (Okafor, James)      Attorney fee, approved       -16,000.00    64,500.00\n11/06  1087    Whitfield & Osei (Okafor, James)      Costs reimbursed, approved    -1,450.00    63,050.00\n11/24  XFER    (no customer)                         Earned fee inv #2047          -1,300.00    61,750.00\n11/27  1088    Okafor, James                         Client net check              -9,850.00    51,900.00\n11/27  1090    Mercy Valley Medical (Okafor, James)  Medical lien                  -2,200.00    49,700.00\n11/30  DEP     Patel, Anika                          Advance fee deposit           +3,000.00    52,700.00\n\nInvoice #2047 (12/01 review): customer Ramos, Elena, $1,300.00, approved for payment from trust by Atty. Whitfield on 11/24/2026."
+     },
+     {
+      "label": "Exhibit 10 - Client ledger balances, Nov 30, 2026",
+      "content": "CLIENT LEDGER BALANCES - Client Trust Liability by customer, as of 11/30/2026\nBrennan Holdings LLC (escrow, business purchase) .... 25,000.00\nOkafor, James (PI settlement; $18,500 held for disputed lien) 18,500.00\nPatel, Anika (advance fee) ........................... 3,000.00\nRamos, Elena (advance fee) ........................... 7,500.00\nTOTAL OF NAMED CLIENT LEDGERS ....................... 54,000.00\n\nRamos, Elena - ledger detail:\n08/12  Advance fee deposit ........ +7,500.00   Balance 7,500.00\n(no other entries)"
+     }
     ],
     "steps": [
+     {
+      "account": "IOLTA Client Trust ...4417",
+      "statementEnding": "11/30/2026",
+      "beginning": 32500.0,
+      "ending": 61750.0,
+      "items": [
+       {
+        "date": "11/03/2026",
+        "ref": "DEP",
+        "payee": "Okafor, James (Pacific Crest settlement)",
+        "amount": 48000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/06/2026",
+        "ref": "1086",
+        "payee": "Whitfield & Osei (Okafor, James)",
+        "amount": -16000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/06/2026",
+        "ref": "1087",
+        "payee": "Whitfield & Osei (Okafor, James)",
+        "amount": -1450.0,
+        "cleared": true
+       },
+       {
+        "date": "11/24/2026",
+        "ref": "XFER",
+        "payee": "(no customer) Earned fee inv #2047",
+        "amount": -1300.0,
+        "cleared": true
+       },
+       {
+        "date": "11/27/2026",
+        "ref": "1088",
+        "payee": "Okafor, James",
+        "amount": -9850.0,
+        "cleared": false
+       },
+       {
+        "date": "11/27/2026",
+        "ref": "1090",
+        "payee": "Mercy Valley Medical (Okafor, James)",
+        "amount": -2200.0,
+        "cleared": false
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "DEP",
+        "payee": "Patel, Anika",
+        "amount": 3000.0,
+        "cleared": false
+       }
+      ],
+      "t": "reconcile",
+      "q": "Start with the bank: reconcile IOLTA Client Trust ...4417 in QBO to the November statement (Exhibit 8). Tick only what the bank shows.",
+      "fb": "The statement shows the 11/03 deposit, checks #1086 and #1087 and the 11/24 transfer: $32,500.00 + $48,000.00 - $16,000.00 - $1,450.00 - $1,300.00 = $61,750.00, the statement's ending balance, so the difference is $0.00. Checks #1088 ($9,850.00) and #1090 ($2,200.00) and the 11/30 Patel deposit ($3,000.00) are not on the statement yet: they stay outstanding and become the reconciling items in the three-way reconciliation."
+     },
      {
       "t": "choice",
       "q": "What is the adjusted bank balance at November 30?",
@@ -4721,28 +5682,22 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Planning the Year-End Close",
     "brief": [
-     "Marisol sent the close tasks out of order and asked for a draft 1099 list. Build the plan and the list, and handle two questions that come up.",
-     "📎 Exhibit 11 - Email from Marisol Vance",
-     "From: Marisol Vance, CPA",
-     "To: Bookkeeping Assistant",
-     "Date: 12/03/2026 3:30 p.m.",
-     "Re: 2026 close - plan and 1099 list",
-     "Here is what has to happen for the year-end close, in no particular order - put it in the right order on your plan:",
-     "- Set the closing date 12/31/2026 with a password (I'll keep the password)",
-     "- Post my adjusting entries (depreciation, accrued payroll) when I send them in January",
-     "- Reconcile every account through 12/31, including the trust three-way reconciliation",
-     "- Clear Uncategorized, Ask My Accountant and the old Payments to deposit item; review A/R and A/P aging",
-     "- Send me the 1099 list with W-9 status, the payroll W-2 confirmation and the fixed-asset list",
-     "And please draft the 1099 list from the vendor payments below. Don't decide anything you're unsure about; flag it.",
-     "📎 Exhibit 12 - Vendor payments for 2026",
-     "VENDOR PAYMENTS 2026 (from Expenses by Vendor Summary, Jan 1 - Dec 3, 2026, plus scheduled December payments)",
-     "Vendor                          Entity type          Paid by         2026 total    W-9 on file",
-     "Rivera Process Serving          Sole proprietor      Check / ACH      3,450.00     Yes",
-     "Hollis Court Reporting, Inc.    Corporation          Check            5,200.00     Yes",
-     "Marcus Bell, Esq. (co-counsel)  Professional corp.   Check           12,000.00     Yes",
-     "Tanya Ng (freelance paralegal)  Sole proprietor      ACH              1,850.00     Yes",
-     "Quill Design Studio             Sole proprietor      Credit card      2,600.00     Yes",
-     "Jonah Pratt (IT consultant)     Sole proprietor      Check            4,100.00     No"
+     "Marisol sent the close tasks out of order and asked for a draft 1099 list. Build the plan and the list, handle two questions that come up, and set up the Close the books screen when January comes."
+    ],
+    "mail": {
+     "from": "Marisol Vance, CPA",
+     "subject": "Planning the Year-End Close",
+     "body": "Marisol sent the close tasks out of order and asked for a draft 1099 list. Build the plan and the list, handle two questions that come up, and set up the Close the books screen when January comes."
+    },
+    "docs": [
+     {
+      "label": "Exhibit 11 - Email from Marisol Vance",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 3:30 p.m.\nRe: 2026 close - plan and 1099 list\n\nHere is what has to happen for the year-end close, in no particular order - put it in the right order on your plan:\n- Set the closing date 12/31/2026 with a password (I'll keep the password)\n- Post my adjusting entries (depreciation, accrued payroll) when I send them in January\n- Reconcile every account through 12/31, including the trust three-way reconciliation\n- Clear Uncategorized, Ask My Accountant and the old Payments to deposit item; review A/R and A/P aging\n- Send me the 1099 list with W-9 status, the payroll W-2 confirmation and the fixed-asset list\n\nAnd please draft the 1099 list from the vendor payments below. Don't decide anything you're unsure about; flag it.\n\nOne more thing for January: once my adjusting entries are posted, fill in the Close the books screen for me. The firm's fiscal year runs January to December and the books stay on the accrual basis (the cash basis is only a report setting for the return). Close through the last day of 2026, and set it so anyone changing a closed-period transaction sees a warning AND needs the password. I'll type the password myself."
+     },
+     {
+      "label": "Exhibit 12 - Vendor payments for 2026",
+      "content": "VENDOR PAYMENTS 2026 (from Expenses by Vendor Summary, Jan 1 - Dec 3, 2026, plus scheduled December payments)\nVendor                          Entity type          Paid by         2026 total    W-9 on file\nRivera Process Serving          Sole proprietor      Check / ACH      3,450.00     Yes\nHollis Court Reporting, Inc.    Corporation          Check            5,200.00     Yes\nMarcus Bell, Esq. (co-counsel)  Professional corp.   Check           12,000.00     Yes\nTanya Ng (freelance paralegal)  Sole proprietor      ACH              1,850.00     Yes\nQuill Design Studio             Sole proprietor      Credit card      2,600.00     Yes\nJonah Pratt (IT consultant)     Sole proprietor      Check            4,100.00     No"
+     }
     ],
     "steps": [
      {
@@ -4781,7 +5736,7 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "Dana asks you to post a journal entry on 12/31/2026 moving the year's net income into Retained Earnings. What do you tell her?",
+      "q": "Before the year ends, can you post a journal entry on 12/31/2026 moving the year's net income into Retained Earnings?",
       "options": [
        {
         "a": "I'll post it: debit Net Income, credit Retained Earnings",
@@ -4800,7 +5755,64 @@ Object.assign(window.CS_PRACTICE, {
         "a": "We need to export the books to Excel and do it there",
         "fb": "Not quite. QBO rolls the prior year's net income into retained earnings by itself on the first day of the new fiscal year. A manual closing entry would double it. Entries that close distributions are the CPA's decision."
        }
-      ]
+      ],
+      "from": "Atty. Dana Whitfield (client)"
+     },
+     {
+      "screen": "Account and settings · Advanced · Accounting",
+      "path": "⚙ → Account and settings → Advanced → Accounting",
+      "fields": [
+       {
+        "label": "First month of fiscal year",
+        "kind": "select",
+        "options": [
+         "January",
+         "July",
+         "October",
+         "December"
+        ],
+        "answer": "January"
+       },
+       {
+        "label": "Accounting method",
+        "kind": "select",
+        "options": [
+         "Accrual",
+         "Cash",
+         "Company default"
+        ],
+        "answer": "Accrual"
+       },
+       {
+        "label": "Closing date",
+        "kind": "date",
+        "answer": "12/31/2026"
+       },
+       {
+        "label": "Changes after closing",
+        "kind": "select",
+        "options": [
+         "Allow changes after viewing a warning",
+         "Allow changes after viewing a warning and entering password",
+         "Turn off Close the books"
+        ],
+        "answer": "Allow changes after viewing a warning and entering password"
+       },
+       {
+        "label": "Password entered by",
+        "kind": "select",
+        "options": [
+         "Marisol Vance, CPA",
+         "You, the bookkeeping assistant",
+         "Atty. Dana Whitfield",
+         "Atty. Kwame Osei"
+        ],
+        "answer": "Marisol Vance, CPA"
+       }
+      ],
+      "t": "form",
+      "q": "It's January 2027 and Marisol's adjusting entries are posted. Fill in the Close the books screen as she asked in Exhibit 11.",
+      "fb": "The fiscal year starts in January, and the company setting stays Accrual: the cash basis Marisol uses for the return is a report toggle, not a change to the books. The closing date is 12/31/2026, and a warning plus a password protects the closed year. Marisol types and keeps the password, so no one changes 2026 without her."
      },
      {
       "t": "choice",

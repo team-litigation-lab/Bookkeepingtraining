@@ -446,6 +446,7 @@
  "practiceLab": {
   "title": "Practice Lab: The Whitfield File",
   "role": "Bookkeeping assistant (VA) at Brightline Bookkeeping Partners",
+  "company": "Whitfield & Osei Law, P.C.",
   "caseFile": {
    "client": "Whitfield & Osei Law, P.C. (attorneys Dana Whitfield and Kwame Osei), Los Angeles, CA",
    "matter": "2026 year-end review and close, November three-way trust reconciliation, December trust entries and the 1099 hand-off",
@@ -462,9 +463,10 @@
      7,
      12,
      13,
-     27
+     27,
+     33
     ],
-    "brief": "Marisol wants a red-flag list from the November P&L and Balance Sheet before the year-end close. Read both reports and her email, and decide what to flag and why. You are listing and explaining, not recategorizing.",
+    "brief": "Marisol wants a red-flag list from the November P&L and Balance Sheet before the year-end close. Read both reports and her email, and decide what to flag and why. You list and explain; the only correction you post is the one Marisol asks for in her follow-up, once Atty. Whitfield has dealt with the money.",
     "exhibits": [
      {
       "label": "Exhibit 1 - Profit and Loss, Jan 1 - Nov 30, 2026",
@@ -475,8 +477,8 @@
       "content": "WHITFIELD & OSEI LAW, P.C. - BALANCE SHEET\nAs of November 30, 2026 (Accrual basis)\n\nASSETS\n  Operating Checking ...2281 ................. 84,260.00\n  IOLTA Client Trust ...4417 ................. 52,700.00\n  Petty Cash .................................... -180.00\n  Accounts Receivable ........................ 38,900.00\n  Payments to deposit (oldest item 08/14/2026)  2,400.00\n  Furniture & Equipment ...................... 18,600.00\n  Accumulated Depreciation .................. -6,200.00\nTOTAL ASSETS ................................ 190,480.00\n\nLIABILITIES\n  Accounts Payable ............................ 6,450.00\n  Credit Card ...9034 ......................... 3,980.00\n  Payroll Liabilities ........................ 12,310.00\n  Client Trust Liability ..................... 52,700.00\nTotal Liabilities ............................ 75,440.00\n\nEQUITY\n  Opening Balance Equity ...................... 5,200.00\n  Retained Earnings .......................... 45,045.00\n  Shareholder Distributions ................ -180,000.00\n  Net Income ................................ 244,795.00\nTotal Equity ................................ 115,040.00\n\nTOTAL LIABILITIES AND EQUITY ................ 190,480.00"
      },
      {
-      "label": "Exhibit 3 - Email from Marisol Vance",
-      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Whitfield & Osei - November review\n\nBefore we plan the close, read the November P&L and Balance Sheet and send me a list of anything that should not be there. Two things I already know:\n- The $8,750 in Uncategorized Income is one deposit on 10/19/2026 into Operating ...2281. The bank memo says 'RUIZ - RETAINER - ADVANCE FEE'.\n- Dana says $4,800 of the $7,200 Auto Expense is the lease on her personal car, paid from the firm's card.\nDon't recategorize either one yet. Just list everything and tell me what you see."
+      "label": "Exhibit 3 - Emails from Marisol Vance",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 8:05 a.m.\nRe: Whitfield & Osei - November review\n\nBefore we plan the close, read the November P&L and Balance Sheet and send me a list of anything that should not be there. Two things I already know:\n- The $8,750 in Uncategorized Income is one deposit on 10/19/2026 into Operating ...2281. The bank memo says 'RUIZ - RETAINER - ADVANCE FEE'.\n- Dana says $4,800 of the $7,200 Auto Expense is the lease on her personal car, paid from the firm's card.\nDon't recategorize either one yet. Just list everything and tell me what you see.\n\nFrom: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 11:20 a.m.\nRe: Whitfield & Osei - the Ruiz deposit\n\nThanks for flagging it. Dana confirmed in writing that the $8,750.00 is Mateo Ruiz's unearned advance fee. At 11:05 a.m. she moved it herself: online transfer of $8,750.00 from Operating Checking ...2281 to IOLTA Client Trust ...4417 (her approval email is in the file).\nPlease post ONE journal entry dated 12/03/2026 that:\n1. takes the deposit out of Uncategorized Income and puts it in Client Trust Liability for Ruiz, Mateo, and\n2. records Dana's transfer from operating to trust.\nLeave the car lease alone until I decide."
      }
     ],
     "tasks": [
@@ -527,6 +529,42 @@
       "slideRef": 27
      },
      {
+      "type": "journal",
+      "prompt": "Post the reclassifying journal entry Marisol asked for in her 11:20 a.m. email (Exhibit 3): fix the Ruiz deposit and record Dana's transfer to trust.",
+      "date": "12/03/2026",
+      "accounts": [
+       "Uncategorized Income",
+       "Client Trust Liability: Ruiz, Mateo",
+       "IOLTA Client Trust ...4417",
+       "Operating Checking ...2281",
+       "Legal Fee Income",
+       "Accounts Receivable",
+       "Uncategorized Expense",
+       "Opening Balance Equity"
+      ],
+      "lines": [
+       {
+        "account": "Uncategorized Income",
+        "debit": 8750
+       },
+       {
+        "account": "Client Trust Liability: Ruiz, Mateo",
+        "credit": 8750
+       },
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "debit": 8750
+       },
+       {
+        "account": "Operating Checking ...2281",
+        "credit": 8750
+       }
+      ],
+      "memo": "Reclass 10/19 Ruiz advance fee to trust liability; record 12/03 transfer ...2281 to ...4417 approved by Atty. Whitfield",
+      "explanation": "Two halves. The reclass: debit Uncategorized Income $8,750.00 (removing the income) and credit Client Trust Liability: Ruiz, Mateo $8,750.00, because an unearned advance fee is owed to the client. The transfer: debit IOLTA Client Trust ...4417 $8,750.00 and credit Operating Checking ...2281 $8,750.00. Debits $17,500.00 = credits $17,500.00. Net income through November drops to $236,045.00, and the trust bank and Ruiz's ledger both rise by $8,750.00. You recorded money Atty. Whitfield moved; you moved nothing yourself.",
+      "slideRef": 33
+     },
+     {
       "type": "mc",
       "prompt": "Dana's personal car lease ($4,800.00 of the $7,200.00 Auto Expense) was paid from the firm's card. What do you do?",
       "options": [
@@ -561,13 +599,13 @@
      },
      {
       "label": "Exhibit 5 - Emails from Atty. Osei and Marisol Vance",
-      "content": "From: Kwame Osei\nTo: Bookkeeping Assistant\nCc: Marisol Vance, CPA\nDate: 12/03/2026 10:40 a.m.\nRe: A few questions before year-end\n\n1. How much of our receivables is more than 60 days past due? I want to call those clients this week.\n2. Software & Legal Research looks high. What exactly did we spend it on in October?\n3. Someone changed the date on a March check to the court reporter. Who did that, and when?\n\nFrom: Marisol Vance, CPA (reply-all)\nFor my planning file, please save me a 2026 P&L for the full year on the cash basis (that is how the firm files), side by side with 2025, and send it to me as an Excel file. I want to rerun it in January."
+      "content": "From: Kwame Osei\nTo: Bookkeeping Assistant\nCc: Marisol Vance, CPA\nDate: 12/03/2026 10:40 a.m.\nRe: A few questions before year-end\n\n1. How much of our receivables is more than 60 days past due? I want to call those clients this week.\n2. Software & Legal Research looks high. What exactly did we spend it on in October?\n3. Someone changed the date on a March check to the court reporter. Who did that, and when?\n\nFrom: Marisol Vance, CPA (reply-all)\nFor my planning file, please save me a 2026 P&L for the full year (January 1 - December 31, 2026) on the cash basis (that is how the firm files), one total column for the year, side by side with the same period of 2025, and send it to me as an Excel file. I want to rerun it in January."
      }
     ],
     "tasks": [
      {
       "type": "mc",
-      "prompt": "Using Exhibit 4, how much of the firm's receivables is more than 60 days past due?",
+      "prompt": "Quick one: how much of our receivables is more than 60 days past due? I want to call those clients this week.",
       "options": [
        "$11,850.00",
        "$17,950.00",
@@ -576,11 +614,12 @@
       ],
       "answer": 2,
       "explanation": "More than 60 days means the 61-90 and 91+ columns: $3,600.00 + $11,850.00 = $15,450.00 (Sunridge Dental $10,850.00 and Velasquez Auto Body $4,600.00).",
-      "slideRef": 11
+      "slideRef": 11,
+      "from": "Atty. Kwame Osei (client)"
      },
      {
       "type": "mc",
-      "prompt": "Which report best answers 'What exactly did we spend on Software & Legal Research in October?'",
+      "prompt": "Software & Legal Research looks high. What exactly did we spend on it in October? Which report will you send me?",
       "options": [
        "Balance Sheet as of October 31",
        "Transaction Detail by Account, period 10/01-10/31/2026, filtered to Software & Legal Research",
@@ -589,31 +628,75 @@
       ],
       "answer": 1,
       "explanation": "Transaction Detail by Account filtered to one account and one month lists every transaction behind the balance. (The General Ledger would also show it, but with every other account too.)",
-      "slideRef": 11
+      "slideRef": 11,
+      "from": "Atty. Kwame Osei (client)"
      },
      {
-      "type": "multi",
-      "prompt": "To build the report Marisol asked for, which settings or actions do you use? Select ALL that apply.",
-      "options": [
-       "Report period 01/01/2026 - 12/31/2026",
-       "Accounting method: Cash",
-       "Compare another period: Previous year",
-       "Filter to the customer Castellan Foods, Inc.",
-       "Save customization, then Export to Excel",
-       "Close the books with a 12/31/2026 closing date"
+      "type": "form",
+      "prompt": "Build the report Marisol asked for in her reply-all (Exhibit 5): open the Profit and Loss and set its Customize panel.",
+      "screen": "Profit and Loss · Customize",
+      "path": "Reports → Profit and Loss → Customize",
+      "fields": [
+       {
+        "label": "Report period from",
+        "kind": "date",
+        "answer": "01/01/2026"
+       },
+       {
+        "label": "Report period to",
+        "kind": "date",
+        "answer": "12/31/2026"
+       },
+       {
+        "label": "Display columns by",
+        "kind": "select",
+        "options": [
+         "Total Only",
+         "Months",
+         "Quarters",
+         "Customers"
+        ],
+        "answer": "Total Only"
+       },
+       {
+        "label": "Accounting method",
+        "kind": "select",
+        "options": [
+         "Accrual",
+         "Cash",
+         "Company default"
+        ],
+        "answer": "Cash"
+       },
+       {
+        "label": "Compare another period",
+        "kind": "select",
+        "options": [
+         "None",
+         "Previous period (PP)",
+         "Previous year (PY)",
+         "Year-to-date (YTD)"
+        ],
+        "answer": "Previous year (PY)"
+       },
+       {
+        "label": "After you run it",
+        "kind": "select",
+        "options": [
+         "Save customization, then Export to Excel",
+         "Export to PDF",
+         "Email it to Atty. Osei",
+         "Close the books at 12/31/2026"
+        ],
+        "answer": "Save customization, then Export to Excel"
+       }
       ],
-      "answer": [
-       0,
-       1,
-       2,
-       4
-      ],
-      "explanation": "Marisol wants a full-year 2026 P&L on the cash basis next to 2025, saved so she can rerun it, and sent as an Excel file. A customer filter would leave out most of the firm, and closing the books is a separate year-end step.",
+      "explanation": "Marisol wants the whole of 2026 (01/01/2026 - 12/31/2026) in one total column, on the cash basis the firm files on, with 2025 beside it: Compare another period → Previous year. Saving the customization lets her rerun it in January, and she asked for an Excel file. The books themselves stay on accrual; the cash toggle changes only this report.",
       "slideRef": 16
      },
      {
       "type": "mc",
-      "prompt": "Who changed the date on the March check to the court reporter, and when? Where do you look?",
+      "prompt": "Someone changed the date on a March check to the court reporter. Who did that, and when? Where will you look?",
       "options": [
        "⚙ → Audit log, filtered by date and events, then View the check's history",
        "The Trial Balance for March",
@@ -622,7 +705,8 @@
       ],
       "answer": 0,
       "explanation": "The audit log records who changed what and when, with the before-and-after history of each entry. It cannot be edited, which is why it answers this question reliably.",
-      "slideRef": 24
+      "slideRef": 24,
+      "from": "Atty. Kwame Osei (client)"
      }
     ]
    },
@@ -641,7 +725,7 @@
     "exhibits": [
      {
       "label": "Exhibit 6 - Trust deposit, fee agreement and Patel ledger",
-      "content": "HARBORVIEW COMMUNITY BANK - IOLTA CLIENT TRUST ...4417\nOnline activity, 12/03/2026\n12/03  Deposit - Lin, Grace - check #3317 ................ +5,000.00\n\nFee agreement in file: Lin, Grace (business formation matter), signed 11/30/2026.\n'Client will deposit an advance fee of $5,000.00 into the firm's client trust account. Fees are earned as services are performed and billed monthly.'\n\nClient ledger, Patel, Anika (as of 12/03/2026, after the 11/30 deposit cleared on 12/01):\n11/30  Advance fee deposit ................ +3,000.00   Balance 3,000.00"
+      "content": "HARBORVIEW COMMUNITY BANK - IOLTA CLIENT TRUST ...4417\nOnline activity, 12/03/2026\n12/03  Deposit - Lin, Grace - check #3317 ................ +5,000.00\n\nFee agreement in file: Lin, Grace (business formation matter), signed 11/30/2026.\n'Client will deposit an advance fee of $5,000.00 into the firm's client trust account. Fees are earned as services are performed and billed monthly.'\n\nClient ledger, Patel, Anika (as of 12/03/2026, after the 11/30 deposit cleared on 12/01):\n11/30  Advance fee deposit ................ +3,000.00   Balance 3,000.00\n\nInvoice #2058 in QBO: customer Patel, Anika, dated 12/01/2026, $1,800.00, open (posted 12/01: Accounts Receivable / Legal Fee Income $1,800.00)."
      },
      {
       "label": "Exhibit 7 - Emails from Atty. Whitfield and Atty. Osei",
@@ -650,16 +734,29 @@
     ],
     "tasks": [
      {
-      "type": "mc",
-      "prompt": "How do you record Grace Lin's $5,000.00 retainer?",
-      "options": [
-       "Debit Operating Checking ...2281 $5,000.00; credit Legal Fee Income $5,000.00",
-       "Debit IOLTA Client Trust ...4417 $5,000.00; credit Legal Fee Income $5,000.00",
-       "Debit Accounts Receivable $5,000.00; credit Client Trust Liability $5,000.00",
-       "Debit IOLTA Client Trust ...4417 $5,000.00; credit Client Trust Liability (customer: Lin, Grace) $5,000.00"
+      "type": "journal",
+      "prompt": "Record Grace Lin's $5,000.00 retainer that arrived in trust today (Exhibit 6).",
+      "date": "12/03/2026",
+      "accounts": [
+       "IOLTA Client Trust ...4417",
+       "Client Trust Liability: Lin, Grace",
+       "Operating Checking ...2281",
+       "Legal Fee Income",
+       "Accounts Receivable",
+       "Uncategorized Income"
       ],
-      "answer": 3,
-      "explanation": "An advance fee is held for the client until earned, so it is a liability, not income. In QBO it is a bank deposit into the trust account with Client Trust Liability as the account and Grace Lin named as the customer.",
+      "lines": [
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "debit": 5000
+       },
+       {
+        "account": "Client Trust Liability: Lin, Grace",
+        "credit": 5000
+       }
+      ],
+      "memo": "Advance fee per fee agreement signed 11/30/2026, check #3317",
+      "explanation": "An advance fee is held for the client until earned, so it is a liability, not income: debit IOLTA Client Trust ...4417 $5,000.00, credit Client Trust Liability: Lin, Grace $5,000.00. Nothing touches the P&L. (In QBO you would usually do this as a bank deposit into trust with Grace Lin as the customer; the result is the same.)",
       "slideRef": 33
      },
      {
@@ -683,6 +780,42 @@
       "slideRef": 34
      },
      {
+      "type": "journal",
+      "prompt": "Atty. Whitfield approved paying invoice #2058 from Patel's trust funds. Record the $1,800.00 earned-fee transfer from trust to operating.",
+      "date": "12/03/2026",
+      "accounts": [
+       "Client Trust Liability: Patel, Anika",
+       "IOLTA Client Trust ...4417",
+       "Operating Checking ...2281",
+       "Accounts Receivable",
+       "Legal Fee Income",
+       "Client Trust Liability: Lin, Grace",
+       "Uncategorized Income",
+       "Rent"
+      ],
+      "lines": [
+       {
+        "account": "Client Trust Liability: Patel, Anika",
+        "debit": 1800
+       },
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "credit": 1800
+       },
+       {
+        "account": "Operating Checking ...2281",
+        "debit": 1800
+       },
+       {
+        "account": "Accounts Receivable",
+        "credit": 1800
+       }
+      ],
+      "memo": "Earned fee, inv #2058, approved in writing by Atty. Whitfield 12/03/2026",
+      "explanation": "Trust pays out: debit Client Trust Liability: Patel, Anika $1,800.00 and credit IOLTA Client Trust ...4417 $1,800.00. Operating receives it and the invoice is paid: debit Operating Checking ...2281 $1,800.00 and credit Accounts Receivable $1,800.00. Debits $3,600.00 = credits $3,600.00. Do not credit Legal Fee Income: invoice #2058 already recorded the income on 12/01.",
+      "slideRef": 34
+     },
+     {
       "type": "mc",
       "prompt": "After the $1,800.00 transfer is recorded, what is Anika Patel's client ledger balance?",
       "options": [
@@ -697,16 +830,17 @@
      },
      {
       "type": "mc",
-      "prompt": "How do you answer Atty. Osei's request to pay the $6,000.00 rent from trust?",
+      "prompt": "Operating is tight until the Castellan check clears next week. Can you pay December's $6,000.00 rent to Fairmont Tower Properties out of the trust account today? There's plenty in there, and we'll put it back next Friday.",
       "options": [
-       "Pay it, since he is an owner of the firm and will put it back on Friday",
-       "Pay it from Brennan Holdings' $25,000.00 escrow because it is the largest balance",
-       "Decline politely in writing: firm bills are paid only from operating, and trust money belongs to clients; tell Atty. Whitfield and Marisol, and suggest discussing the operating shortfall with Atty. Whitfield",
-       "Pay half from trust now and half from operating next week"
+       "Sure, you're an owner and it goes back on Friday, so I'll pay it from trust today.",
+       "I'll pay it from Brennan Holdings' $25,000.00 escrow, since that's the largest balance.",
+       "I'm sorry, I can't: firm bills are paid only from operating, and trust money belongs to clients. I'm copying Atty. Whitfield and Marisol so you can work out the operating shortfall with them.",
+       "I'll pay half from trust now and half from operating next week."
       ],
       "answer": 2,
       "explanation": "Paying the firm's rent from trust is using client money for the firm: commingling and misappropriation, even if repaid. Only firm money pays firm bills. You decline in writing, escalate to the trust attorney and the CPA, and leave the cash-flow problem to them.",
-      "slideRef": 30
+      "slideRef": 30,
+      "from": "Atty. Kwame Osei (client)"
      }
     ]
    },
@@ -735,6 +869,67 @@
      }
     ],
     "tasks": [
+     {
+      "type": "reconcile",
+      "prompt": "Start with the bank: reconcile IOLTA Client Trust ...4417 in QBO to the November statement (Exhibit 8). Tick only what the bank shows.",
+      "account": "IOLTA Client Trust ...4417",
+      "statementEnding": "11/30/2026",
+      "beginning": 32500.0,
+      "ending": 61750.0,
+      "items": [
+       {
+        "date": "11/03/2026",
+        "ref": "DEP",
+        "payee": "Okafor, James (Pacific Crest settlement)",
+        "amount": 48000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/06/2026",
+        "ref": "1086",
+        "payee": "Whitfield & Osei (Okafor, James)",
+        "amount": -16000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/06/2026",
+        "ref": "1087",
+        "payee": "Whitfield & Osei (Okafor, James)",
+        "amount": -1450.0,
+        "cleared": true
+       },
+       {
+        "date": "11/24/2026",
+        "ref": "XFER",
+        "payee": "(no customer) Earned fee inv #2047",
+        "amount": -1300.0,
+        "cleared": true
+       },
+       {
+        "date": "11/27/2026",
+        "ref": "1088",
+        "payee": "Okafor, James",
+        "amount": -9850.0,
+        "cleared": false
+       },
+       {
+        "date": "11/27/2026",
+        "ref": "1090",
+        "payee": "Mercy Valley Medical (Okafor, James)",
+        "amount": -2200.0,
+        "cleared": false
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "DEP",
+        "payee": "Patel, Anika",
+        "amount": 3000.0,
+        "cleared": false
+       }
+      ],
+      "explanation": "The statement shows the 11/03 deposit, checks #1086 and #1087 and the 11/24 transfer: $32,500.00 + $48,000.00 - $16,000.00 - $1,450.00 - $1,300.00 = $61,750.00, the statement's ending balance, so the difference is $0.00. Checks #1088 ($9,850.00) and #1090 ($2,200.00) and the 11/30 Patel deposit ($3,000.00) are not on the statement yet: they stay outstanding and become the reconciling items in the three-way reconciliation.",
+      "slideRef": 35
+     },
      {
       "type": "mc",
       "prompt": "What is the adjusted bank balance at November 30?",
@@ -800,11 +995,11 @@
      22,
      23
     ],
-    "brief": "Marisol sent the close tasks out of order and asked for a draft 1099 list. Build the plan and the list, and handle two questions that come up.",
+    "brief": "Marisol sent the close tasks out of order and asked for a draft 1099 list. Build the plan and the list, handle two questions that come up, and set up the Close the books screen when January comes.",
     "exhibits": [
      {
       "label": "Exhibit 11 - Email from Marisol Vance",
-      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 3:30 p.m.\nRe: 2026 close - plan and 1099 list\n\nHere is what has to happen for the year-end close, in no particular order - put it in the right order on your plan:\n- Set the closing date 12/31/2026 with a password (I'll keep the password)\n- Post my adjusting entries (depreciation, accrued payroll) when I send them in January\n- Reconcile every account through 12/31, including the trust three-way reconciliation\n- Clear Uncategorized, Ask My Accountant and the old Payments to deposit item; review A/R and A/P aging\n- Send me the 1099 list with W-9 status, the payroll W-2 confirmation and the fixed-asset list\n\nAnd please draft the 1099 list from the vendor payments below. Don't decide anything you're unsure about; flag it."
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 3:30 p.m.\nRe: 2026 close - plan and 1099 list\n\nHere is what has to happen for the year-end close, in no particular order - put it in the right order on your plan:\n- Set the closing date 12/31/2026 with a password (I'll keep the password)\n- Post my adjusting entries (depreciation, accrued payroll) when I send them in January\n- Reconcile every account through 12/31, including the trust three-way reconciliation\n- Clear Uncategorized, Ask My Accountant and the old Payments to deposit item; review A/R and A/P aging\n- Send me the 1099 list with W-9 status, the payroll W-2 confirmation and the fixed-asset list\n\nAnd please draft the 1099 list from the vendor payments below. Don't decide anything you're unsure about; flag it.\n\nOne more thing for January: once my adjusting entries are posted, fill in the Close the books screen for me. The firm's fiscal year runs January to December and the books stay on the accrual basis (the cash basis is only a report setting for the return). Close through the last day of 2026, and set it so anyone changing a closed-period transaction sees a warning AND needs the password. I'll type the password myself."
      },
      {
       "label": "Exhibit 12 - Vendor payments for 2026",
@@ -846,7 +1041,7 @@
      },
      {
       "type": "mc",
-      "prompt": "Dana asks you to post a journal entry on 12/31/2026 moving the year's net income into Retained Earnings. What do you tell her?",
+      "prompt": "Before the year ends, can you post a journal entry on 12/31/2026 moving the year's net income into Retained Earnings?",
       "options": [
        "I'll post it: debit Net Income, credit Retained Earnings",
        "QBO does this automatically on January 1, so no entry is needed; any other closing entry, such as for distributions, is Marisol's to make",
@@ -855,7 +1050,65 @@
       ],
       "answer": 1,
       "explanation": "QBO rolls the prior year's net income into retained earnings by itself on the first day of the new fiscal year. A manual closing entry would double it. Entries that close distributions are the CPA's decision.",
-      "slideRef": 23
+      "slideRef": 23,
+      "from": "Atty. Dana Whitfield (client)"
+     },
+     {
+      "type": "form",
+      "prompt": "It's January 2027 and Marisol's adjusting entries are posted. Fill in the Close the books screen as she asked in Exhibit 11.",
+      "screen": "Account and settings · Advanced · Accounting",
+      "path": "⚙ → Account and settings → Advanced → Accounting",
+      "fields": [
+       {
+        "label": "First month of fiscal year",
+        "kind": "select",
+        "options": [
+         "January",
+         "July",
+         "October",
+         "December"
+        ],
+        "answer": "January"
+       },
+       {
+        "label": "Accounting method",
+        "kind": "select",
+        "options": [
+         "Accrual",
+         "Cash",
+         "Company default"
+        ],
+        "answer": "Accrual"
+       },
+       {
+        "label": "Closing date",
+        "kind": "date",
+        "answer": "12/31/2026"
+       },
+       {
+        "label": "Changes after closing",
+        "kind": "select",
+        "options": [
+         "Allow changes after viewing a warning",
+         "Allow changes after viewing a warning and entering password",
+         "Turn off Close the books"
+        ],
+        "answer": "Allow changes after viewing a warning and entering password"
+       },
+       {
+        "label": "Password entered by",
+        "kind": "select",
+        "options": [
+         "Marisol Vance, CPA",
+         "You, the bookkeeping assistant",
+         "Atty. Dana Whitfield",
+         "Atty. Kwame Osei"
+        ],
+        "answer": "Marisol Vance, CPA"
+       }
+      ],
+      "explanation": "The fiscal year starts in January, and the company setting stays Accrual: the cash basis Marisol uses for the return is a report toggle, not a change to the books. The closing date is 12/31/2026, and a warning plus a password protects the closed year. Marisol types and keeps the password, so no one changes 2026 without her.",
+      "slideRef": 22
      },
      {
       "type": "mc",
@@ -1126,7 +1379,41 @@
     "Escalates to Atty. Whitfield (trust approver) and Marisol Vance with the facts of the request",
     "Offers a lawful path (paying from operating with approval) and documents the exchange in the file"
    ],
-   "slideRef": 30
+   "slideRef": 30,
+   "keys": [
+    [
+     "declining the trust payment",
+     "not able to pay",
+     "can't pay",
+     "cannot pay",
+     "won't pay",
+     "will not pay",
+     "decline",
+     "no payment"
+    ],
+    [
+     "firm bills only from operating",
+     "operating"
+    ],
+    [
+     "client money: no commingling",
+     "commingl",
+     "belongs to",
+     "client funds",
+     "client money",
+     "clients' money"
+    ],
+    [
+     "telling Atty. Whitfield (the trust approver)",
+     "whitfield"
+    ],
+    [
+     "documenting it in writing",
+     "in writing",
+     "written",
+     "document"
+    ]
+   ]
   },
   {
    "prompt": "Write a short memo to Atty. Dana Whitfield and Marisol Vance reporting the November three-way reconciliation for IOLTA Client Trust ...4417 (Exhibits 8-10): the three numbers, the difference, its cause, and the correction you propose.",
@@ -1137,7 +1424,41 @@
     "Identifies the cause: the $1,300.00 Ramos fee transfer recorded with no customer, so Ramos's ledger should be $6,200.00",
     "Proposes the correction for approval, documents it, and routes the reconciliation to Atty. Whitfield for sign-off"
    ],
-   "slideRef": 35
+   "slideRef": 35,
+   "keys": [
+    [
+     "the adjusted bank balance, $52,700.00",
+     "52,700",
+     "52700"
+    ],
+    [
+     "the client ledgers' total, $54,000.00",
+     "54,000",
+     "54000"
+    ],
+    [
+     "the deposit in transit and outstanding checks",
+     "in transit",
+     "outstanding"
+    ],
+    [
+     "the cause: the $1,300.00 Ramos transfer with no customer",
+     "1,300",
+     "1300"
+    ],
+    [
+     "Ramos's ledger at $6,200.00",
+     "6,200",
+     "6200"
+    ],
+    [
+     "Atty. Whitfield's sign-off",
+     "sign-off",
+     "sign off",
+     "approval",
+     "approve"
+    ]
+   ]
   }
  ]
 }

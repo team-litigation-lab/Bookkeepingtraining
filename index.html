@@ -404,7 +404,21 @@ main.main-wide{max-width:1600px;}
 .tool-card b{display:block;font-size:18px;color:var(--navy);margin-bottom:4px;}
 .tool-card p{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45;}
 .tool-card small{display:block;font-size:13.5px;color:var(--orange-text);font-weight:700;margin-bottom:8px;}
+/* ✍ Written Responses on a laptop or desktop: the questions side by side, each writing box filling the height left (a long
+   answer scrolls inside its own box, as any writing box does; the step itself never scrolls) */
+@media (min-width:1001px) and (min-height:560px){
+  .qa-list.qa-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow:hidden !important;}
+  .qa-list.qa-side > li{display:flex;flex-direction:column;min-height:0;margin:0;}
+  .qa-list.qa-side > li > textarea{flex:1;min-height:90px;resize:none;}
+  .qa-list.qa-side > li > p{margin:0 0 4px;}
+}
+.qa-auto{font-weight:800;font-size:14px;color:#0E6A43;background:#E3F3EA;border-radius:999px;padding:5px 12px;}
+.qa-model{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#FBF6EE;border:1px solid #E8D9C2;color:var(--ink);font-size:14px;}
+.qa-model summary{cursor:pointer;font-weight:800;color:#7A4A1D;}
+.qa-model p,.qa-model li{font-size:14px;line-height:1.45;font-weight:600;} .qa-keys{color:#262B45;}
 .stage-module:has(.tools-grid) .stage-body,.stage-module:has(.ns-embed) .stage-body{overflow-y:auto;}
+/* one screen: on a laptop or desktop, Know Your Tools is 4 columns (two rows of tools) at any size, so fitStage only scales the type */
+@media (min-width:1001px) and (min-height:560px){ .stage .tools-grid{grid-template-columns:repeat(4,minmax(0,1fr));} .stage .tools-grid .tool-card{padding:12px 14px;} }
 /* the Net Sheet embedded in a step */
 .ns-embed-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#E3E6F2;font-size:15px;font-weight:600;margin-bottom:10px;}
 .ns-embed-head > span:first-child{flex:1 1 400px;}
@@ -649,11 +663,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27b">
 <link rel="stylesheet" href="/css/cs-player.css?v=2026.11.27i">
 <link rel="stylesheet" href="/css/lsh-eapa.css?v=2026.12.03a">
-<link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-flag">   <!-- 🔠 big and bold: the LSH type standard -->
+<link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-light">   <!-- 🔠 big and bold: the LSH type standard -->
+<link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.03c">   <!-- 🧪 the Practice Lab page and the workstation -->
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.12.03a"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
-<script src="/js/bk-practice.js?v=2026.12.03a"></script>
+<script src="/js/bk-practice.js?v=2026.12.03b"></script>
+<script src="/js/bk-sim.js?v=2026.12.04a"></script>   <!-- 🖥 the Brightline workstation: every Practice Lab -->
 <script src="/js/cs-presenter.js?v=2026.11.27h-gold"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.03-re"></script>
@@ -773,8 +789,9 @@ function goto(view, arg){
   state.mobileNavOpen = false;
   state.view = view;
   if(view === "day") state.dayNum = Number(arg) || state.dayNum;
+  if(view === "lab"){ state.labDay = Number(arg) || state.labDay; if(!labOf(dayByNum(state.labDay))) state.view = "labs"; }
   if((view === "day" || view === "player") && !dayByNum(state.dayNum)) state.view = "dashboard";
-  if(state.traineeId) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
+  if(state.traineeId) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step, labDay: state.labDay}));
   render();
   window.scrollTo(0, 0);
 }
@@ -791,6 +808,8 @@ function resumeWhereLeftOff(){
   let last = null; try{ last = JSON.parse(stored(TOKEN_KEYS.last) || "null"); }catch(e){}
   if(last && last.view === "player" && dayByNum(last.dayNum)){ state.dayNum = last.dayNum; state.step = Math.max(0, Math.min(stepsOf(dayByNum(last.dayNum)).length - 1, Number(last.step) || 0)); goto("player"); }
   else if(last && last.view === "day" && dayByNum(last.dayNum)) goto("day", last.dayNum);
+  else if(last && last.view === "lab" && labOf(dayByNum(last.labDay))) goto("lab", last.labDay);
+  else if(last && last.view === "labs") goto("labs");
   else goto("dashboard");
 }
 
@@ -849,9 +868,12 @@ function modLabel(m){ return m.label || KIND[m.kind].label; }
 const LINKED = (m) => m.kind === "deck" || m.kind === "video";
 const slidesOf = (t) => t.slides ? ` <span>slides ${esc(t.slides)}</span>` : "";
 // A day's steps, as the CM course plays a day: the Training Agenda, each module, then Day complete.
+// 🧪 The Practice Lab is not in the deck: it has its own page (🧪 Practice Lab in the top bar), as CM's Skill Builders.
+// deckMods(d) is the day's modules without it; the Scorecard still counts every module (ALL_MODULES).
+function deckMods(d){ return d.modules.filter((m) => !m.offDeck); }
 function stepsOf(d){
   return [{ type: "agenda", title: "Training Agenda" }]
-    .concat(d.modules.flatMap((m, j) => {
+    .concat(deckMods(d).flatMap((m, j) => {
       const mm = Object.assign({ day: d.day }, m), deck = m.kind === "slides" ? deckOf(m) : null;
       // a lesson deck is embedded one slide per step: Next moves slide by slide, and Step n of N counts every slide
       if(deck) return deck.slides.map((sl, k) => ({ type: "module", module: mm, n: j + 1, slide: k, last: k === deck.slides.length - 1,
@@ -862,7 +884,7 @@ function stepsOf(d){
 }
 function dayProg(d, rec){ const dp = ((rec || state.trainee) || {}).dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
 function moduleDone(m, rec){ const p = dayProg(dayByNum(m.day), rec); return !!(p.modules && p.modules[m.id]); }
-function dayCount(d, rec){ return d.modules.filter((m) => moduleDone(Object.assign({ day: d.day }, m), rec)).length; }
+function dayCount(d, rec){ return deckMods(d).filter((m) => moduleDone(Object.assign({ day: d.day }, m), rec)).length; }
 function dayStatus(d, rec){ const p = dayProg(d, rec); return p.done ? "done" : (dayCount(d, rec) || p.step) ? "open" : "new"; }
 function pillFor(st){ return st === "done" ? '<span class="pill pill-done">✓ Completed</span>' : st === "open" ? '<span class="pill pill-open">In progress</span>' : '<span class="pill pill-new">Not started</span>'; }
 // The trainee's place in a day, and what moving on from a step records: a module is complete once they go past it,
@@ -874,7 +896,7 @@ function recordStep(d, from, to){
   if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage))) p.modules[m.id] = true; }
   p.step = to;
   const was = !!p.done;
-  if(steps[to] && steps[to].type === "done" && d.modules.every((m) => p.modules[m.id])) p.done = true;
+  if(steps[to] && steps[to].type === "done" && deckMods(d).every((m) => p.modules[m.id])) p.done = true;
   if(p.done && !was){ p.doneAt = new Date().toISOString(); toast(`Day ${d.day} completed. Nice work!`); }
   dp[d.day] = p;
   state.trainee.lastActive = new Date().toISOString();
@@ -886,6 +908,7 @@ function topbar(){
   const nav = [];
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">📚 Dashboard</button>`);
+    if(LAB_DAYS().length) nav.push(`<button class="${state.view === "labs" || state.view === "lab" ? "active" : ""}" onclick="goto('labs')">🧪 Practice Lab</button>`);
     if(HAS_DESK()) nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
     nav.push(state.isAdmin ? `<button class="${state.view === "scorecards" ? "active" : ""}" onclick="CSScore.openAdmin()">🏅 Scorecards</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
     if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">🛡 Admin</button>`);
@@ -968,7 +991,7 @@ function dayStatusLine(d, st, sc){
   if(state.isAdmin) return `<b>${d.modules.length}</b> modules · <b>${d.topics.length}</b> topics`;
   const x = sc && sc.days.find((y) => y.day === d.day);
   if(x && typeof x.score === "number") return `Day score <b>${x.score}%</b> · ${x.result === "Passed" ? "✓ passed" : x.result === "Needs work" ? `${CSScore.PASS}% to pass` : "in progress"}`;
-  if(st === "open") return `<b>${dayCount(d)}/${d.modules.length}</b> modules done`;
+  if(st === "open") return `<b>${dayCount(d)}/${deckMods(d).length}</b> modules done`;
   if(st === "done") return "✓ Completed";
   return "";
 }
@@ -1002,6 +1025,35 @@ function statsBand(sc){
     ${tile(pc(sc.average), "🏅 My Score Card", `${esc(sc.result)} · ${sc.piecesPassed}/${sc.piecesTotal} graded pieces passed →`, "goto('scorecard')")}
   </div></aside>`;
 }
+/* ---------- 🧪 The Practice Lab page (as CM's Skill Builders): one card per day's lab, in the dashboard's card style ----------
+   A card opens the lab at the Brightline workstation (js/bk-sim.js) on its own page. A day's lab opens with the day
+   (a trainer opens every one). Scores are saved as every practice is (state.progress.practice), so the Scorecard counts them. */
+function labOf(d){ return d ? d.modules.find((m) => m.offDeck && m.kind === "practice") : null; }
+function LAB_DAYS(){ return COURSE.days.filter((d) => labOf(d)); }
+function labOpen(d){ if(state.isAdmin || d.day === 1) return true; const prev = dayByNum(d.day - 1); return !!prev && dayStatus(prev) !== "new" || dayStatus(d) !== "new"; }
+function viewLabs(){
+  const cards = LAB_DAYS().map((d) => {
+    const m = labOf(d), sim = (window.CS_PRACTICE || {})[m.sim] || { scenarios: [] }, p = ((state.progress || {}).practice || {})[m.id], open = labOpen(d);
+    const status = !open ? `<div class="lab-st st-locked">🔒 Opens with Day ${d.day}</div>` : p ? `<div class="lab-st st-done">✅ Best score <b>${p.best}</b> · ${p.runs} run${p.runs === 1 ? "" : "s"}${p.best >= 80 ? " · passed" : " · 80 to pass"}</div>` : `<div class="lab-st">◻ Not started</div>`;
+    return `<div class="module-card day-card mc-clean lab-card${open ? "" : " locked"}" id="lab-${d.day}">
+      <div class="module-head"><div class="mh-day">Day ${d.day} · Practice Lab${p ? " · Completed" : ""}</div><div class="mh-title">${esc(String(m.title).replace(/^Practice Lab:\s*/, ""))}</div></div>
+      <div class="module-body"><div class="module-icon" aria-hidden="true">${open ? d.icon : "🔒"}</div>
+        <p class="lab-co">📒 ${esc(sim.company || "")}</p>
+        <ol class="lab-acts">${sim.scenarios.map((s) => `<li>${esc(s.title)}</li>`).join("")}</ol>${status}</div>
+      <div class="mc-grid"><button class="btn module-start-btn btn-navy" ${open ? `onclick="goto('lab',${d.day})"` : "disabled"}>${open ? (p ? "Practice again" : "Open") : "Locked"}</button></div>
+    </div>`; }).join("");
+  // the same page as the Dashboard: the navy banner card, then one card per day in the Day-card grid
+  return `<div class="labs-page"><div class="kt-card lab-banner"><span class="kt-card-ic" aria-hidden="true">🧪</span><div><b>Practice Lab: work the live client files</b>
+    <small>Each day's lab is a client file at Brightline Bookkeeping Partners. Read Marisol's email and the client file, do the work in QuickBooks Online and answer the messages. Scored out of 100 (80 to pass) on your 🏅 Scorecard.</small></div>
+    <button class="btn btn-ghost" type="button" onclick="goto('dashboard')">← Dashboard</button></div>
+    <div class="dash-layout"><div class="dash-main"><div class="module-grid day-grid labs-grid" style="--days:${LAB_DAYS().length}">${cards}</div></div></div></div>`;
+}
+function viewLab(){
+  const d = dayByNum(state.labDay), m = Object.assign({ day: d.day }, labOf(d));
+  if(!labOpen(d)) return `<div class="labs-page"><a class="back-link" onclick="goto('labs')">← Back to Practice Lab</a><div class="card" style="padding:30px;text-align:center">🔒 Day ${d.day}'s Practice Lab opens with Day ${d.day}.</div></div>`;
+  return `<div class="lab-page"><div class="lab-bar"><button class="btn btn-ghost btn-sm" type="button" onclick="goto('labs')">← Back to Practice Lab</button><b>Day ${d.day} · ${esc(m.title)}</b><button class="btn btn-ghost btn-sm" type="button" onclick="goto('day',${d.day})">📚 Day ${d.day} lesson</button></div>
+    <div class="lab-stage">${CSPractice.html(m)}</div></div>`;
+}
 function viewDashboard(){
   const sc = state.isAdmin ? null : CSScore.compute(state.trainee, state.progress);
   // the EA / PA Track's Day cards: the day kicker, the day's title in a pill, the icon, a navy START band, then ☰ Topics | 🧪 Practice
@@ -1017,7 +1069,7 @@ function viewDashboard(){
         <div class="module-icon" aria-hidden="true">${d.icon}</div>
         ${line ? `<div class="dc-status">${line}</div>` : ""}
       </div>
-      <div class="mc-grid mc-n2"><button class="btn module-start-btn btn-navy" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button type="button" class="btn btn-ghost btn-sm module-finish-btn module-topics-btn" onclick="event.stopPropagation(); showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>${lab ? `<button type="button" class="btn btn-ghost btn-sm module-finish-btn ea-dv-btn dc-foot" onclick="event.stopPropagation(); openModule(${d.day},'${lab.id}')">🧪 Practice</button>` : ""}</div>
+      <div class="mc-grid mc-n2"><button class="btn module-start-btn btn-navy" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button type="button" class="btn btn-ghost btn-sm module-finish-btn module-topics-btn" onclick="event.stopPropagation(); showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>${lab ? `<button type="button" class="btn btn-ghost btn-sm module-finish-btn ea-dv-btn dc-foot" onclick="event.stopPropagation(); ${lab.offDeck ? `goto('lab',${d.day})` : `openModule(${d.day},'${lab.id}')`}">🧪 Practice</button>` : ""}</div>
     </div>`;
   }).join("")}</div>${statsBand(sc)}</div></div>`;
 }
@@ -1099,7 +1151,7 @@ function agendaHtml(d){
   const steps = stepsOf(d);
   const first = (m) => steps.findIndex((st) => st.type === "module" && st.module.id === m.id);
   const tag = (m) => /check/i.test(m.title) ? "Assessment" : /simulation/i.test(m.title + " " + (m.label || "")) ? "Simulation" : AGENDA_TAG[m.kind] || "Activity";
-  const rows = d.modules.map((m, k) => {
+  const rows = deckMods(d).map((m, k) => {
     const t = tag(m), assess = t === "Assessment";
     return `<button type="button" class="ag-row" onclick="stepTo(${first(m)})"><span class="ag-n">${String(k + 1).padStart(2, "0")}</span>
       <span class="ag-t">${esc(m.title)}</span><span class="ag-tag${assess ? " ag-tag-a" : ""}">${esc(t)}</span></button>`;
@@ -1135,14 +1187,14 @@ function viewPlayer(){
     head = m.title; banner = `Day ${d.day} · Module ${s.n} · ${m.group ? m.group : modLabel(m)}${s.slide != null ? ` · Slide ${s.slide + 1} of ${deckOf(m).slides.length}` : ""}`; chip = m.kind === "video" && m.label ? `▶ ${m.label}` : KIND[m.kind].chip;
     body = moduleBody(m);
   } else {
-    const all = d.modules.every((m) => moduleDone(Object.assign({ day: d.day }, m)));
+    const all = deckMods(d).every((m) => moduleDone(Object.assign({ day: d.day }, m)));
     const next = dayByNum(d.day + 1);
     head = "Day Complete"; banner = `Day ${d.day} · ${d.title}`; chip = "🏁 Wrap-up";
     body = `<div class="done-box">
       <div class="done-icon">${state.isAdmin || all ? "🎉" : "🧭"}</div>
       <h2>${state.isAdmin ? "End of the day's steps" : all ? `Day ${d.day} is complete` : "Almost there"}</h2>
       <p>${state.isAdmin ? "Trainees reach this step after every module; their day is recorded as complete here." : all ? "Every module is done and your progress is saved to your account." : "Go through every module first: a module counts as done once you move on from it with Next."}</p>
-      ${d.modules.length > 4 ? `<p class="done-count">${state.isAdmin ? d.modules.length + " modules" : `${dayCount(d)} of ${d.modules.length} modules done`}</p>` : `<ul class="outline">${d.modules.map((m, j) => `<li>${!state.isAdmin && moduleDone(Object.assign({ day: d.day }, m)) ? "✅" : KIND[m.kind].icon} <b>Module ${j + 1}: ${esc(modLabel(m))}</b></li>`).join("")}</ul>`}
+      ${deckMods(d).length > 4 ? `<p class="done-count">${state.isAdmin ? deckMods(d).length + " modules" : `${dayCount(d)} of ${deckMods(d).length} modules done`}</p>` : `<ul class="outline">${d.modules.map((m, j) => `<li>${!state.isAdmin && moduleDone(Object.assign({ day: d.day }, m)) ? "✅" : KIND[m.kind].icon} <b>Module ${j + 1}: ${esc(modLabel(m))}</b></li>`).join("")}</ul>`}
       ${d.wrapUp ? `<div class="wrap-box"><h3>${esc(d.wrapUp.h)}</h3><p>${esc(d.wrapUp.p)}</p><ol>${d.wrapUp.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${d.wrapUp.note ? `<p class="wrap-note">📅 ${esc(d.wrapUp.note)}</p>` : ""}</div>` : ""}
       <div class="done-actions"><button class="btn btn-ghost" onclick="goto('dashboard')">Back to the Dashboard</button>${next ? `<button class="btn btn-primary" onclick="goto('day',${next.day})">Day ${next.day} →</button>` : ""}</div>
     </div>`;
@@ -1231,9 +1283,9 @@ function moduleBody(m){
     const a = answersOf(m.id);
     const n = m.questions.filter((q, j) => (a[j] || "").trim()).length;
     return `<div class="qa-head"><span>Answer each question in your own words. ${state.isAdmin ? "" : "Your answers save to your account as you type."} Name your document <b class="mono">${esc(m.naming)}</b>.</span>
-        ${state.isAdmin ? "" : `<span class="qa-count">${n}/${m.questions.length} answered</span><button class="btn btn-sm btn-primary" onclick="checkAnswers('${m.id}')">🏅 Check my answers</button><button class="btn btn-sm btn-orange" onclick="copyAnswers('${m.id}')">⧉ Copy all answers</button>`}</div>
-      ${!state.isAdmin && ((state.progress || {}).answerGrades || {})[m.id] ? (() => { const g = state.progress.answerGrades[m.id]; return `<div class="qa-grade"><b>🏅 ${g.score}/100</b> · ${g.covered} of ${g.total} key concepts covered · checked ${esc(new Date(g.at).toLocaleString())}</div>`; })() : ""}
-      <ol class="qa-list">${m.questions.map((q, j) => `<li><p>${q.core ? '<span class="core-tag">★ Core</span> ' : ""}${esc(q.q)}</p>${qaFeedback(m, j)}${state.isAdmin ? "" : `<textarea rows="3" aria-label="Your answer to question ${j + 1}" oninput="saveAnswer('${m.id}',${j},this.value)">${esc(a[j] || "")}</textarea>`}</li>`).join("")}</ol>`;
+        ${state.isAdmin ? "" : `<span class="qa-count">${n}/${m.questions.length} answered</span>${m.autoGrade ? `<span class="qa-auto">🏅 Graded automatically as you write</span>` : `<button class="btn btn-sm btn-primary" onclick="checkAnswers('${m.id}')">🏅 Check my answers</button>`}<button class="btn btn-sm btn-orange" onclick="copyAnswers('${m.id}')">⧉ Copy all answers</button>`}</div>
+      <div id="qa-grade-${m.id}">${qaGradeLine(m)}</div>
+      <ol class="qa-list${m.autoGrade ? " qa-side" : ""}">${m.questions.map((q, j) => `<li><p>${q.core ? '<span class="core-tag">★ Core</span> ' : ""}${esc(q.q)}</p><div id="qa-fb-${m.id}-${j}">${qaFeedback(m, j)}</div>${state.isAdmin ? qaModel(q) : `<textarea rows="${m.autoGrade ? 5 : 3}" aria-label="Your answer to question ${j + 1}" oninput="saveAnswer('${m.id}',${j},this.value)">${esc(a[j] || "")}</textarea>`}</li>`).join("")}</ol>`;
   }
   if(m.kind === "guide"){
     return `<div class="guide">${m.sections.map((g, gi) => `<section class="guide-sec"><h3>${esc(g.h)}</h3>
@@ -1269,7 +1321,29 @@ function saveAnswer(id, j, v){
   a[j] = String(v).slice(0, 6000); state.progress.answers[id] = a;
   const m = moduleById(id), c = document.querySelector(".qa-count");
   if(c && m) c.textContent = `${m.questions.filter((q, k) => (a[k] || "").trim()).length}/${m.questions.length} answered`;
+  if(m && m.autoGrade){ clearTimeout(autoGradeT[id]); autoGradeT[id] = setTimeout(() => autoGrade(id), 1200); }
   saveProgress();
+}
+// ✍ the autograder (modules with autoGrade: the Written Responses): a moment after the trainee stops typing, the answers
+// are graded and the score and each question's hints update in place (the page isn't redrawn, so typing isn't interrupted).
+// The grade is saved with the answers (answerGrades), so the 🏅 Scorecard and Admin read it as every graded piece.
+const autoGradeT = {};
+function autoGrade(id){
+  const m = moduleById(id); if(!m || state.isAdmin) return;
+  gradeAll(id);
+  const g = document.getElementById("qa-grade-" + id); if(g) g.innerHTML = qaGradeLine(m);
+  m.questions.forEach((q, j) => { const f = document.getElementById(`qa-fb-${id}-${j}`); if(f) f.innerHTML = qaFeedback(m, j); });
+  fitStage(); saveProgress();
+}
+function qaGradeLine(m){
+  const g = ((state.progress || {}).answerGrades || {})[m.id]; if(!g || state.isAdmin) return "";
+  return `<div class="qa-grade"><b>🏅 ${g.score}/100</b> · ${g.covered} of ${g.total} key concepts covered${g.score >= 80 ? " · passed" : " · 80 to pass"} · graded ${esc(new Date(g.at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}))}</div>`;
+}
+// the trainer's view of a written response: the model answer and the rubric the key concepts come from
+function qaModel(q){
+  if(!q.model) return "";
+  return `<details class="qa-model"><summary>🔒 Model answer and rubric (trainer only)</summary><p>${esc(q.model)}</p>${q.rubric ? `<ul>${q.rubric.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    <p class="qa-keys"><b>Key concepts the grader looks for:</b> ${(q.keys || []).map((g) => esc(g[0])).join(" · ")}</p></details>`;
 }
 // 🏅 the automated grader for the process questions: each question has key concepts (js/cs-course.js keys), each a group
 // of words of which any one counts. An answer's score is the share of its concepts it covers; the step's, their average.
@@ -1278,15 +1352,16 @@ function gradeAnswer(q, text){
   const hit = keys.map((g) => g.some((w) => t.includes(String(w).toLowerCase())));
   return { hit, covered: hit.filter(Boolean).length, total: keys.length, words: String(text || "").trim().split(/\s+/).filter(Boolean).length };
 }
-function checkAnswers(id){
-  const m = moduleById(id), a = answersOf(id); if(!m) return;
+function checkAnswers(id){ if(gradeAll(id)){ const s = state.progress.answerGrades[id].score; saveProgress(); render(); toast(`Your answers: ${s}/100.`); } }
+function gradeAll(id){
+  const m = moduleById(id), a = answersOf(id); if(!m) return false;
   const per = m.questions.map((q, j) => gradeAnswer(q, a[j]));
   const covered = per.reduce((s, x) => s + x.covered, 0), total = per.reduce((s, x) => s + x.total, 0);
   // a one-line answer can't carry the reasoning: under 25 words, the question earns at most half
   const score = Math.round(per.reduce((s, x) => s + (x.total ? x.covered / x.total : 0) * (x.words < 25 ? 0.5 : 1), 0) / per.length * 100);
   state.progress = state.progress || {}; state.progress.answerGrades = state.progress.answerGrades || {};
   state.progress.answerGrades[id] = { score, covered, total, at: new Date().toISOString(), per: per.map((x) => ({ c: x.covered, t: x.total, w: x.words })) };
-  saveProgress(); render(); toast(`Your answers: ${score}/100.`);
+  return true;
 }
 function qaFeedback(m, j){
   const g = ((state.progress || {}).answerGrades || {})[m.id]; if(!g || state.isAdmin) return "";
@@ -1472,14 +1547,32 @@ function render(){
   else if(state.view === "day" && dayByNum(state.dayNum)) main = viewDay();
   else if(state.view === "player" && dayByNum(state.dayNum)) main = viewPlayer();
   else if(state.view === "desk") main = LNDesk.view();
+  else if(state.view === "labs") main = viewLabs();
+  else if(state.view === "lab" && labOf(dayByNum(state.labDay))) main = viewLab();
   else if(state.view === "scorecards" && state.isAdmin) main = CSScore.adminView();
   else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
-  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
+  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" || state.view === "lab" ? "main-player" : state.view === "dashboard" || state.view === "labs" ? "main-dash" : ""}">${main}</main>` + footer();
   fitDayIntro();
+  fitStage();
   if(window.CSPresenter) CSPresenter.refresh();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
+
+// One screen, no scrolling (the LSH rule): on a laptop or desktop, a panel in a step that is taller than its room (the
+// Training Agenda's focus panel, the Know Your Tools cards, the Day complete page ...) has its content zoomed down, step
+// by step to 55% at the least, until it fits, so nothing on a step scrolls. A phone keeps the normal flow.
+function fitStage(){
+  const stage = document.querySelector("main.main-player .stage"); if(!stage) return;
+  const boxes = [...stage.querySelectorAll(".stage-body, .stage-body *")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowY));
+  boxes.forEach((b) => [...b.children].forEach((c) => { c.style.zoom = ""; }));
+  if(!window.matchMedia("(min-width: 1001px) and (min-height: 560px)").matches) return;
+  boxes.forEach((b) => {
+    for(let z = 1; b.scrollHeight > b.clientHeight + 1 && z > 0.56; ){ z -= 0.03; [...b.children].forEach((c) => { c.style.zoom = z.toFixed(2); }); }
+  });
+}
+let fitStageT = 0;
+window.addEventListener("resize", () => { clearTimeout(fitStageT); fitStageT = setTimeout(fitStage, 90); });
 
 // The day's Objectives card is drawn as large as the room allows: if it is taller than the stage, it is zoomed down
 // (to 60% at the least) until it fits, so the whole card shows centered with no scrolling, as the EA / PA "Before you start" page.

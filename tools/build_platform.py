@@ -155,19 +155,34 @@ def exhibit_lines(ex):
     return out
 
 
+def ws_step(t):
+    """A Practice Lab task, as the workstation (js/bk-sim.js) plays it."""
+    if t["type"] in ("journal", "feed", "reconcile", "form"):
+        st = {k: v for k, v in t.items() if k not in ("type", "prompt", "explanation", "slideRef")}
+        st.update({"t": t["type"], "q": t["prompt"], "fb": t["explanation"]})
+        return st
+    st = task_step(t)
+    if t.get("from"): st["from"] = t["from"]
+    return st
+
+
 def practice_for(d):
     n, lab = d["day"], d["practiceLab"]
     cf = lab["caseFile"]
+    company = re.sub(r"\s*\(.*?\)", "", cf["client"].split(",")[0]).strip()
     sim = {
         "title": lab["title"],
         "intro": f"{cf['summary']} Your role: {lab['role']}. {ATTY} supervises the file and makes every tax and accounting call.",
+        "workstation": True, "client": cf["client"], "company": lab.get("company", company), "matter": cf["matter"],
         "scenarios": [],
     }
     for a in lab["activities"]:
         sim["scenarios"].append({
             "title": a["title"],
-            "brief": [a["brief"]] + exhibit_lines(a.get("exhibits", [])),
-            "steps": [task_step(t) for t in a["tasks"]],
+            "brief": [a["brief"]],
+            "mail": {"from": ATTY, "subject": a["title"], "body": a["brief"]},
+            "docs": [{"label": e["label"], "content": e["content"]} for e in a.get("exhibits", [])],
+            "steps": [ws_step(t) for t in a["tasks"]],
         })
     check = {
         "title": f"Day {n} Knowledge Check",
@@ -255,10 +270,17 @@ def course_day(d, deck):
         {"id": f"d{n}-deck", "kind": "slides", "deck": deck, "title": deck_title(n), "slides": len(d["slides"])},
     ]
     mods += [
-        {"id": f"d{n}-sim", "kind": "practice", "sim": f"bk{n}-sim", "title": d["practiceLab"]["title"], "label": "Practice Lab",
-         "note": f"Five activities on one client file at {FIRM}, about 10 minutes each, scored out of 100."},
+        {"id": f"d{n}-sim", "kind": "practice", "sim": f"bk{n}-sim", "title": d["practiceLab"]["title"], "label": "Practice Lab", "offDeck": True,
+         "note": f"Five assignments on one client file at {FIRM}, worked at your Brightline workstation in QuickBooks Online, about 10 minutes each, scored out of 100."},
         {"id": f"d{n}-check", "kind": "practice", "sim": f"bk{n}-check", "title": "Knowledge Check", "label": "Knowledge Check",
          "note": "Twenty questions on today's lesson, scored out of 100, with feedback on every answer."},
+        # ✍ the day's two written responses, on the client file, graded automatically by the answer grader (index.html
+        # gradeAnswer): one key-concept group per rubric point (content/dayN.json takeaways[].keys; scripts/build_course.py
+        # checks that the model answer scores 100). The trainer sees the model answer and the rubric.
+        {"id": f"d{n}-written", "kind": "questions", "title": "Written Responses", "label": "Written Responses",
+         "naming": f"Day {n} - Written Responses - Last name, First name", "autoGrade": True,
+         "note": "Two written responses on today's client file. Write them as you would on the job; they're graded automatically as you write, out of 100.",
+         "questions": [{"q": t["prompt"], "core": True, "keys": t["keys"], "model": t["modelAnswer"], "rubric": t["rubric"]} for t in d["takeaways"]]},
         {"id": f"d{n}-handouts", "kind": "files", "title": "Handouts", "label": "Handouts",
          "note": "The full deck, to keep and read after the session.",
          "items": [{"title": deck_title(n), "link": f"/handouts/{deck}.pdf"}]},

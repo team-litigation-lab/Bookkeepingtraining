@@ -126,7 +126,8 @@ window.LN_COURSE = {
      "sim": "bk1-sim",
      "title": "Practice Lab: The Calloway File",
      "label": "Practice Lab",
-     "note": "Five activities on one client file at Brightline Bookkeeping Partners, about 10 minutes each, scored out of 100."
+     "offDeck": true,
+     "note": "Five assignments on one client file at Brightline Bookkeeping Partners, worked at your Brightline workstation in QuickBooks Online, about 10 minutes each, scored out of 100."
     },
     {
      "id": "d1-check",
@@ -135,6 +136,89 @@ window.LN_COURSE = {
      "title": "Knowledge Check",
      "label": "Knowledge Check",
      "note": "Twenty questions on today's lesson, scored out of 100, with feedback on every answer."
+    },
+    {
+     "id": "d1-written",
+     "kind": "questions",
+     "title": "Written Responses",
+     "label": "Written Responses",
+     "naming": "Day 1 - Written Responses - Last name, First name",
+     "autoGrade": true,
+     "note": "Two written responses on today's client file. Write them as you would on the job; they're graded automatically as you write, out of 100.",
+     "questions": [
+      {
+       "q": "Look again at Renee's texts (Exhibit 2) and Marisol's scope email (Exhibit 1). Write your text reply to Renee and the short note you send Marisol, using the rules from the training.",
+       "core": true,
+       "keys": [
+        [
+         "your own login with MFA",
+         "own login",
+         "two-step",
+         "mfa",
+         "manage users",
+         "invite",
+         "change your password",
+         "change both"
+        ],
+        [
+         "the Standard limited role",
+         "standard limited",
+         "limited role",
+         "primary admin"
+        ],
+        [
+         "routing the salary and tax questions to Marisol",
+         "salary",
+         "tax question"
+        ],
+        [
+         "not paying the $486.20 insurance",
+         "486.20",
+         "insurance"
+        ]
+       ],
+       "model": "Reply to Renee: 'Hi Renee, thanks! For your security I can't use your login, so please change your QBO password and your bank password now, since they were sent by text. Then go to the gear icon, Manage users: on the Accounting firms tab invite Marisol, and on the Users tab add me with the Standard limited role. I'll accept from my own email and set up my own login with two-step verification. You stay the primary admin. I've passed your salary and tax questions and the van insurance payment to Marisol, and she'll get back to you; I can't make payments without her written approval.' Note to Marisol: 'Calloway, 12/3: Renee texted me her QBO and bank password; I did not use them and asked her to change both and to invite us through Manage users (you on Accounting firms, me as Standard limited). She asked whether she should pay herself a salary from the LLC and whether the LLC will save her taxes; she also asked me to pay the van insurance, $486.20 due 12/10, from checking 4417 on Monday, and offered to make me primary admin, which I declined. I told her you will answer the tax questions and that I can't pay bills without your written approval. Please let me know how you want to handle the insurance payment.'",
+       "rubric": [
+        "Refuses to use the shared password, asks Renee to change both passwords, and directs her to invite you and Marisol through Manage users so each person has their own login with MFA",
+        "Keeps the primary admin role with Renee and asks for only the Standard limited role Marisol specified",
+        "Does not answer the salary or tax questions; routes them to Marisol and tells Renee that Marisol will reply",
+        "Does not pay the $486.20 insurance; reports the payment request to Marisol with its amount and due date and asks for her direction"
+       ]
+      },
+      {
+       "q": "Write a short note to Marisol after you enter the Calloway opening balances (Exhibits 6-8). Say what you entered, the journal entry with amounts, what now sits in Opening Balance Equity, and what she needs to review.",
+       "core": true,
+       "keys": [
+        [
+         "the $12,000.00 checking opening balance",
+         "12,000",
+         "12000"
+        ],
+        [
+         "the van journal entry ($34,000 / $11,600 / $22,400)",
+         "22,400",
+         "22400"
+        ],
+        [
+         "the $34,400 in Opening Balance Equity",
+         "34,400",
+         "34400"
+        ],
+        [
+         "leaving Opening Balance Equity for Marisol to reclassify",
+         "reclassif",
+         "confirm"
+        ]
+       ],
+       "model": "To: Marisol Vance, CPA. Re: Calloway Mobile Grooming LLC, opening balances (QBO start date 12/1/2026). (1) Checking 4417: opening balance $12,000.00 as of 11/30/2026, which matches the Nov 30 Sunmark statement ending balance. The feed downloads from 12/1/2026 only, so the 11/24 deposit is not counted twice. (2) Visa 2290: opening balance $0.00, no November charges. (3) Journal entry dated 12/1/2026: debit Vehicles $34,000.00; credit Van Loan Payable $11,600.00 (Valley Crest payoff balance as of 11/30/2026, loan ending 0619); credit Opening Balance Equity $22,400.00. Debits equal credits at $34,000.00. Opening Balance Equity now holds $34,400.00 ($12,000.00 + $22,400.00). The balance sheet balances: assets $46,000.00 = liabilities $11,600.00 + equity $34,400.00. For your review: the van's value of $34,000.00, which you said you would confirm, and reclassifying Opening Balance Equity to Owner's Investment. I have not reclassified it. The next van loan payment of $412.00 is due 12/15/2026.",
+       "rubric": [
+        "Reports the checking opening balance correctly ($12,000.00 as of 11/30/2026, matched to the statement) and the feed start date that avoids double counting",
+        "Gives the journal entry correctly: Vehicles $34,000.00 debit, Van Loan Payable $11,600.00 credit, Opening Balance Equity $22,400.00 credit, with debits equal to credits",
+        "States the Opening Balance Equity total of $34,400.00 and shows the equation balances ($46,000 = $11,600 + $34,400)",
+        "Leaves Opening Balance Equity for Marisol to reclassify and flags the van value for her confirmation"
+       ]
+      }
+     ]
     },
     {
      "id": "d1-handouts",
@@ -200,7 +284,8 @@ window.LN_COURSE = {
      "sim": "bk2-sim",
      "title": "Practice Lab: The Nakamura File",
      "label": "Practice Lab",
-     "note": "Five activities on one client file at Brightline Bookkeeping Partners, about 10 minutes each, scored out of 100."
+     "offDeck": true,
+     "note": "Five assignments on one client file at Brightline Bookkeeping Partners, worked at your Brightline workstation in QuickBooks Online, about 10 minutes each, scored out of 100."
     },
     {
      "id": "d2-check",
@@ -209,6 +294,101 @@ window.LN_COURSE = {
      "title": "Knowledge Check",
      "label": "Knowledge Check",
      "note": "Twenty questions on today's lesson, scored out of 100, with feedback on every answer."
+    },
+    {
+     "id": "d2-written",
+     "kind": "questions",
+     "title": "Written Responses",
+     "label": "Written Responses",
+     "naming": "Day 2 - Written Responses - Last name, First name",
+     "autoGrade": true,
+     "note": "Two written responses on today's client file. Write them as you would on the job; they're graded automatically as you write, out of 100.",
+     "questions": [
+      {
+       "q": "After your correction in Activity 5, Kenji emails: 'Our November sales just dropped by about $2,400 in QuickBooks. Did we lose money? And can I just keep moving $1,200 to my personal account each month as my pay?' Write your reply to Kenji and the note you send to Marisol.",
+       "core": true,
+       "keys": [
+        [
+         "no money was lost: income was counted twice",
+         "counted twice",
+         "twice",
+         "double",
+         "duplicate",
+         "no money was lost",
+         "no cash"
+        ],
+        [
+         "the $2,408.37 overstatement",
+         "2,408.37",
+         "2408.37"
+        ],
+        [
+         "the $61.43 processor fee",
+         "61.43"
+        ],
+        [
+         "routing the owner-transfer question to Marisol",
+         "cannot advise",
+         "can't advise",
+         "passed it to marisol",
+         "marisol will",
+         "please advise",
+         "payroll question"
+        ]
+       ],
+       "model": "To Kenji: No money was lost and no cash moved. Two November deposits, the $450.00 check from Villa Park Book Club on 11/09 and the $1,958.37 card deposit on 11/23, had been recorded as new income even though the same sales were already in the books, on Invoice 1049 and the 11/22 daily sales receipt. That counted $2,408.37 of income twice. I removed the duplicate entries and recorded the deposits properly from Payments to deposit, so November sales now show each sale once, at its gross amount, and the $61.43 processor fee on the 11/22 batch now shows as an expense. Your bank balance is unchanged. As for the $1,200.00 transfers, how owners of an S corporation are paid is a tax and payroll question I cannot advise on; I have passed it to Marisol Vance, CPA, who will get back to you. To Marisol: I undid two added deposits in November (after the 10/31 closing date, so no closed period changed): 11/09 $450.00 (check #1187, Inv. 1049) and 11/23 $1,958.37 (TapLine, rule 'Deposits'). I rebuilt both deposits from Payments to deposit, the second with a Merchant Fees line of -$61.43, and matched the bank lines. Income was overstated by $2,408.37 and Payments to deposit by $2,469.80; both are now corrected. The Deposits rule is off but not deleted. Kenji asks whether he can keep transferring $1,200.00 a month to his personal account ...3302 as pay; the 11/05 transfer is still in For review. Please advise.",
+       "rubric": [
+        "Explains in plain language that income had been counted twice and that no cash was lost or moved",
+        "States the correct figures: $450.00 + $1,958.37 = $2,408.37 overstated, and the $61.43 fee now recorded",
+        "Gives no tax or payroll advice on the owner transfers and routes the question to Marisol",
+        "Sends Marisol a precise record: dates, amounts, the closing-date check, the rule status and the open 11/05 transfer"
+       ]
+      },
+      {
+       "q": "Write your end-of-day status note to Marisol on the Nakamura bank feed after Activities 1 to 4: what you recorded, what you changed in the rules, what you posted for Mariposa and the weekend deposit, and what is waiting for her decision.",
+       "core": true,
+       "keys": [
+        [
+         "the feed decisions, incl. the excluded duplicate",
+         "exclude",
+         "duplicate"
+        ],
+        [
+         "the rule changes (old rule off, new rule with auto-add off)",
+         "auto-add",
+         "auto add",
+         "turned off",
+         "rule is off"
+        ],
+        [
+         "the Mariposa figures ($1,220.00, $600.00, $620.00)",
+         "620.00",
+         "$620",
+         "1,220"
+        ],
+        [
+         "the weekend deposit ($7,804.85 less $234.15 = $7,570.70)",
+         "7,570.70",
+         "7570.70",
+         "234.15"
+        ],
+        [
+         "the open items for Marisol's decision",
+         "for your decision",
+         "your decision",
+         "open items",
+         "please decide"
+        ]
+       ],
+       "model": "Marisol, here is today's status on Sunrise Bakehouse & Café. Bank feed, Checking ...4417: matched L1 (TapLine $1,418.62) and L4 (Check 2207, $1,284.60) to existing transactions; recorded L2 ($5,000.00 to Savings ...9035) and L3 ($2,350.00 card payment to ...8821) as transfers; added L5 (Foothill Gas $312.48) to Utilities with the bill attached; excluded L7 as a duplicate import of Check 2207 from the 11/09 CSV upload. Rules: the 'Deposits' auto-add rule is turned off, not deleted, until its 14 lines are reviewed. New rule 'Foothill Gas - Utilities' (Money out, Checking only, bank text contains FOOTHILL GAS) is in testing with auto-add off. Sales: Invoice to Mariposa Event Co. dated 11/21/2026, Net 30, due 12/21/2026, $1,220.00 before tax; received check #3381 for $600.00 into Payments to deposit, open balance $620.00. Weekend deposit: bank deposit 11/30 for the 11/27 to 11/29 receipts ($7,804.85) with Merchant Fees of -$234.15, total $7,570.70, matched to the bank line. For your decision: L6, $1,200.00 to Kenji's personal account ...3302 on 11/05, left in For review; sales tax on the Mariposa catering invoice; whether Rose City's $4,180.00 mixer on 11/12 is equipment; and the 12 TapLine deposits the old rule auto-added, which I would like to review with you next.",
+       "rubric": [
+        "Reports each bank-feed decision correctly (match, transfer, add, exclude) with amounts",
+        "Describes the rule changes: old rule off but kept, new rule narrow and tested with auto-add off",
+        "States the Mariposa and weekend-deposit figures exactly ($1,220.00, $600.00, $620.00 due 12/21/2026; $7,804.85, -$234.15, $7,570.70)",
+        "Lists the open items for Marisol's decision (owner transfer, sales tax, equipment question, auto-added deposits) without deciding them"
+       ]
+      }
+     ]
     },
     {
      "id": "d2-handouts",
@@ -274,7 +454,8 @@ window.LN_COURSE = {
      "sim": "bk3-sim",
      "title": "Practice Lab: The Delacroix File",
      "label": "Practice Lab",
-     "note": "Five activities on one client file at Brightline Bookkeeping Partners, about 10 minutes each, scored out of 100."
+     "offDeck": true,
+     "note": "Five assignments on one client file at Brightline Bookkeeping Partners, worked at your Brightline workstation in QuickBooks Online, about 10 minutes each, scored out of 100."
     },
     {
      "id": "d3-check",
@@ -283,6 +464,105 @@ window.LN_COURSE = {
      "title": "Knowledge Check",
      "label": "Knowledge Check",
      "note": "Twenty questions on today's lesson, scored out of 100, with feedback on every answer."
+    },
+    {
+     "id": "d3-written",
+     "kind": "questions",
+     "title": "Written Responses",
+     "label": "Written Responses",
+     "naming": "Day 3 - Written Responses - Last name, First name",
+     "autoGrade": true,
+     "note": "Two written responses on today's client file. Write them as you would on the job; they're graded automatically as you write, out of 100.",
+     "questions": [
+      {
+       "q": "At 9:30 a.m., Simone forwards you the Pacific Stone email (Exhibit 5) and writes: 'They say we go on credit hold at 5. Just update their bank info and pay the $3,875 today.' Write your reply to Simone and explain what you send to Marisol Vance, using the rules from the training.",
+       "core": true,
+       "keys": [
+        [
+         "verifying before any money moves or details change",
+         "verify",
+         "before any money moves",
+         "not changed",
+         "have not changed",
+         "haven't changed"
+        ],
+        [
+         "the red flags (look-alike domain, account 7734, the deadline)",
+         "7734",
+         "look-alike",
+         "lookalike",
+         "domain"
+        ],
+        [
+         "calling the number on file, (562) 555-0137",
+         "555-0137",
+         "number on file",
+         "number already",
+         "vendor record"
+        ],
+        [
+         "paying PS-29977 only on written approval",
+         "ps-29977",
+         "written approval"
+        ]
+       ],
+       "model": "To Simone: 'Thanks for sending this, Simone. Before any money moves, I need to verify it, because a change of bank details by email is the most common vendor-fraud scheme. Several things worry me: the email comes from pacificstone-paver.example.net, but Pacific Stone's address on file is ar@pacificstonepaver.example.com; it asks for a new account ending 7734 instead of the account ending 2058 we have used since March 2025; it threatens a hold by 5:00 p.m.; and it says not to call. I have not replied, clicked anything or opened the attachment, and I have not changed anything in QuickBooks. I am calling Pacific Stone now at (562) 555-0137, the number already in their vendor record, to ask whether they changed banks. If they confirm a real change, I will update the details only with your written approval and Marisol's sign-off, and pay PS-29977 for $3,875.00 once you approve the payment in writing. If they did not send it, we will tell them their customers may be targeted, and you may want to tell your bank.' To Marisol, I would send a short written note with the email attached: what arrived and when, the red flags (look-alike domain, new account, deadline, 'reply by email only'), the result of my call to the known number, that nothing has been changed or paid, and that PS-29977 ($3,875.00, dated 10/15/2026, now in the 31-60 column) is waiting for verified details and Simone's approval.",
+       "rubric": [
+        "Declines to change bank details or pay on the strength of the email, and does not reply to or click anything in it",
+        "Names the specific red flags from Exhibit 5: look-alike domain, new account ending 7734, the 5:00 p.m. threat and the 'reply by email only' request",
+        "Verifies by calling Pacific Stone at the number already on file, (562) 555-0137, not any contact in the email",
+        "Reports in writing to Marisol and pays PS-29977 ($3,875.00) only to verified details with Simone's written approval"
+       ]
+      },
+      {
+       "q": "Write a short 1099 review memo to Marisol Vance for Delacroix's 2026 payments (Exhibits 10 and 11): who you propose for a 1099-NEC and why, who is excluded and why, and the open items that need her decision.",
+       "core": true,
+       "keys": [
+        [
+         "Morrow & Pike (the attorneys' exception)",
+         "morrow",
+         "attorney"
+        ],
+        [
+         "the $2,000 threshold for 2026 payments",
+         "2,000",
+         "2000"
+        ],
+        [
+         "the exclusions (1099-K, corporations, K-1)",
+         "1099-k",
+         "k-1",
+         "corporation"
+        ],
+        [
+         "Amara's missing W-9 (24% backup withholding)",
+         "w-9",
+         "backup withholding",
+         "24%"
+        ],
+        [
+         "Kenji Mori's classification, for Marisol",
+         "kenji",
+         "classification",
+         "classify"
+        ],
+        [
+         "the January 31, 2027 deadline",
+         "january 31",
+         "jan 31",
+         "jan. 31",
+         "1/31"
+        ]
+       ],
+       "model": "To: Marisol Vance, CPA. Re: Delacroix Landscape Design Co., LLC, draft 2026 1099-NEC review (payments 1/1-12/3/2026; none further planned). Proposed for 1099-NEC, applying the $2,000 threshold for 2026 payments: (1) Long Beach Irrigation Repair (Ray Okafor), sole proprietor, W-9 on file, $8,640.00 by check and ACH. (2) Morrow & Pike LLP, $3,500.00 by check for contract review: attorneys' fees are reported regardless of entity type. (3) Amara Wells Photography, $2,300.00 ($1,400.00 by check plus $900.00 by ACH); no W-9 on file after requests in October and November, so I am requesting it again today and will tell you if she does not provide a TIN, since backup withholding at 24% may apply. Excluded: Tessa Lindqvist ($5,200.00), paid by business Visa through an online platform, which the processor reports on 1099-K; Harbor Nursery Wholesale, Inc. (C corporation, goods) and Coastal Tree Care LLC (taxed as an S corporation); Diego Fuentes, $1,850.00, under the $2,000 threshold (he received a 1099 for 2025 under the $600 rule); Marcus Ibe, partner, whose $24,000.00 of guaranteed payments goes on his K-1, not a 1099. For your decision: Kenji Mori, $6,000.00 by weekly check, no W-9. Simone says he works fixed hours on Marcus's crews, uses company trucks and tools and takes daily direction; I have not set him up as a 1099 contractor and need your classification call. In QBO only Okafor and Fuentes are marked for 1099 tracking; once you approve the list I will mark Morrow & Pike and Amara Wells, check the account mapping to 1099-NEC box 1 and run the 1099 transaction detail report. Forms are due to the contractors and the IRS by January 31, 2027, and nothing will be filed without your approval.",
+       "rubric": [
+        "Correctly proposes Ray Okafor, Morrow & Pike (attorneys' exception) and Amara Wells, with amounts and reasons tied to the $2,000 threshold for 2026 payments",
+        "Correctly excludes the card/platform payee (1099-K), the corporations, Diego Fuentes (under $2,000) and Marcus Ibe (partner, K-1), with reasons",
+        "Routes Kenji Mori's classification to Marisol with the relevant facts and does not decide it, and flags Amara's missing W-9 and possible 24% backup withholding",
+        "States the QBO next steps (1099 tracking, account mapping, report) and the January 31, 2027 deadline, with filing only on Marisol's approval"
+       ]
+      }
+     ]
     },
     {
      "id": "d3-handouts",
@@ -347,7 +627,8 @@ window.LN_COURSE = {
      "sim": "bk4-sim",
      "title": "Practice Lab: The Brennan File",
      "label": "Practice Lab",
-     "note": "Five activities on one client file at Brightline Bookkeeping Partners, about 10 minutes each, scored out of 100."
+     "offDeck": true,
+     "note": "Five assignments on one client file at Brightline Bookkeeping Partners, worked at your Brightline workstation in QuickBooks Online, about 10 minutes each, scored out of 100."
     },
     {
      "id": "d4-check",
@@ -356,6 +637,100 @@ window.LN_COURSE = {
      "title": "Knowledge Check",
      "label": "Knowledge Check",
      "note": "Twenty questions on today's lesson, scored out of 100, with feedback on every answer."
+    },
+    {
+     "id": "d4-written",
+     "kind": "questions",
+     "title": "Written Responses",
+     "label": "Written Responses",
+     "naming": "Day 4 - Written Responses - Last name, First name",
+     "autoGrade": true,
+     "note": "Two written responses on today's client file. Write them as you would on the job; they're graded automatically as you write, out of 100.",
+     "questions": [
+      {
+       "q": "Write the short cover email that goes to Marisol Vance with Brennan Trail Outfitters' November close package. Summarize the checking and Visa reconciliations (with their outstanding items and the issue you found), the payroll and adjusting entries you posted, what is still open, and what you need from her.",
+       "core": true,
+       "keys": [
+        [
+         "the agreeing adjusted balance, $42,089.95",
+         "42,089.95",
+         "42089.95"
+        ],
+        [
+         "the $63.00 card difference ($81.40 for $18.40)",
+         "$63",
+         "63.00",
+         "18.40",
+         "81.40"
+        ],
+        [
+         "no forced adjustment posted",
+         "no adjustment",
+         "not post",
+         "no forced",
+         "without an adjustment"
+        ],
+        [
+         "the October error, left for Marisol",
+         "october"
+        ],
+        [
+         "the payroll and adjusting entries",
+         "payroll",
+         "accrual",
+         "amortization"
+        ],
+        [
+         "the closing date waits for Marisol",
+         "closing date",
+         "close the books",
+         "lock"
+        ]
+       ],
+       "model": "To: Marisol Vance, CPA. Re: Brennan Trail Outfitters - November 2026 close package. Marisol, the November package is attached: reconciliation reports, A/R and A/P aging, the P&L and balance sheet. Checking ...2281 is reconciled to the 11/30 statement balance of $42,816.40. Outstanding at month-end are checks #2208 ($1,450.00), #2211 ($386.20) and #2212 ($2,075.00) and the 11/30 night-drop deposit of $3,184.75, so the adjusted bank and book balances agree at $42,089.95 after I entered the $30.00 service fee and $4.10 interest. Visa ...6630 is reconciled to the 11/25 statement balance of $4,286.90; the $63.00 difference Owen saw was the 11/14 Glendale Hardware charge entered as $81.40 instead of $18.40, which I corrected from the receipt. No adjustment entry was posted. I also found an October Mesa Camp Supply charge reconciled at $129.00 that the statement shows as $192.00. I have not changed October; please tell me how you want it corrected. I recorded the 11/30 Pinecrest payroll by journal entry (wages $10,000.00, employer taxes $847.00, net pay $7,815.00, liabilities $3,032.00, cleared by the tax impound), the $300.00 November insurance amortization, and the $412.60 electricity accrual, reversing 12/1. Still open: November depreciation (waiting for your figure), the October correction, and Owen's question about taxing repair labor. I have not set the closing date; Owen asked me to lock November today and I told him it happens after your review. Thank you.",
+       "rubric": [
+        "States both reconciliations tie to the statement balances and lists the outstanding items and the agreeing adjusted balance ($42,089.95)",
+        "Explains the $63.00 card difference and its fix, and confirms no forced adjustment was posted",
+        "Reports the reconciled October error without having changed it and asks Marisol how to correct it",
+        "Lists the payroll and adjusting entries posted, the open items (depreciation, sales tax question) and that the closing date waits for her approval"
+       ]
+      },
+      {
+       "q": "Reply to Owen's 7:52 a.m. text (Exhibit 5), in which he asks you to 'just hit Finish' on the card reconciliation and let QuickBooks add the $63 adjustment, and to un-reconcile October to fix the Mesa Camp charge. Explain what you will do instead and why, in plain language a busy owner will accept.",
+       "core": true,
+       "keys": [
+        [
+         "not letting QuickBooks post an adjustment",
+         "adjustment"
+        ],
+        [
+         "the real cause: $81.40 entered for $18.40",
+         "18.40",
+         "81.40",
+         "transpos"
+        ],
+        [
+         "leaving reconciled October alone",
+         "october",
+         "un-reconcil",
+         "unreconcil"
+        ],
+        [
+         "Marisol's decision and approval",
+         "marisol",
+         "approval",
+         "cpa"
+        ]
+       ],
+       "model": "Hi Owen, thanks for starting the card reconciliation. I found the $63: the 11/14 Glendale Hardware charge was entered as $81.40, but your receipt and the statement both say $18.40. I corrected it from the receipt, and November now ties to the statement exactly, so no adjustment was needed. I don't let QuickBooks post adjustments for differences, even small ones, because an adjustment hides the real mistake and Marisol would have to dig it out at year-end; it also needs her written approval. On the October Mesa Camp charge: October is already reconciled, and un-reconciling or editing it would change a month that has been proven against the bank and would throw off the starting balances. So I've documented it and sent it to Marisol, who will decide the right correction, usually an entry in the current month. Nothing for you to do; I'll let you know once she signs off on November.",
+       "rubric": [
+        "Declines to force the reconciliation or accept QuickBooks' adjustment, explaining that it hides the error and needs the CPA's approval",
+        "Identifies the real cause ($81.40 entered instead of $18.40, a $63.00 transposition) and the fix supported by the receipt",
+        "Declines to un-reconcile or edit the reconciled October transaction and routes it to Marisol",
+        "Uses a courteous, plain-language tone suited to the client and gives no tax or accounting advice beyond the procedure"
+       ]
+      }
+     ]
     },
     {
      "id": "d4-handouts",
@@ -424,7 +799,8 @@ window.LN_COURSE = {
      "sim": "bk5-sim",
      "title": "Practice Lab: The Whitfield File",
      "label": "Practice Lab",
-     "note": "Five activities on one client file at Brightline Bookkeeping Partners, about 10 minutes each, scored out of 100."
+     "offDeck": true,
+     "note": "Five assignments on one client file at Brightline Bookkeeping Partners, worked at your Brightline workstation in QuickBooks Online, about 10 minutes each, scored out of 100."
     },
     {
      "id": "d5-check",
@@ -433,6 +809,107 @@ window.LN_COURSE = {
      "title": "Knowledge Check",
      "label": "Knowledge Check",
      "note": "Twenty questions on today's lesson, scored out of 100, with feedback on every answer."
+    },
+    {
+     "id": "d5-written",
+     "kind": "questions",
+     "title": "Written Responses",
+     "label": "Written Responses",
+     "naming": "Day 5 - Written Responses - Last name, First name",
+     "autoGrade": true,
+     "note": "Two written responses on today's client file. Write them as you would on the job; they're graded automatically as you write, out of 100.",
+     "questions": [
+      {
+       "q": "Atty. Kwame Osei has asked you to pay December's $6,000 rent to Fairmont Tower Properties from the IOLTA trust account 'until the Castellan check clears' (Exhibit 7). Write your reply to him, and say who else you notify and what you tell them.",
+       "core": true,
+       "keys": [
+        [
+         "declining the trust payment",
+         "not able to pay",
+         "can't pay",
+         "cannot pay",
+         "won't pay",
+         "will not pay",
+         "decline",
+         "no payment"
+        ],
+        [
+         "firm bills only from operating",
+         "operating"
+        ],
+        [
+         "client money: no commingling",
+         "commingl",
+         "belongs to",
+         "client funds",
+         "client money",
+         "clients' money"
+        ],
+        [
+         "telling Atty. Whitfield (the trust approver)",
+         "whitfield"
+        ],
+        [
+         "documenting it in writing",
+         "in writing",
+         "written",
+         "document"
+        ]
+       ],
+       "model": "Reply to Atty. Osei: 'Thank you, Kwame. I'm not able to pay the rent from the client trust account. The money in IOLTA ...4417 belongs to the firm's clients, and firm expenses such as rent can only be paid from Operating ...2281, even for a few days and even if it is put back. Paying it from trust would be commingling and using client funds. I've let Atty. Whitfield know, since she approves every trust disbursement, and copied Marisol so she can help with the operating cash timing. Operating currently shows $84,260.00 as of November 30, so please let me know if you'd like me to schedule the rent from operating instead.' I would send this in writing, then email Atty. Whitfield and Marisol Vance with the request, the date and time, the amount, and my reply, noting that I made no payment from trust. I would keep the emails in the client file. I would not move any money either way without written approval.",
+       "rubric": [
+        "Declines clearly and politely, in writing, and makes no trust payment",
+        "Explains the rule: trust money belongs to clients; firm bills are paid only from operating; borrowing is not allowed even if repaid",
+        "Escalates to Atty. Whitfield (trust approver) and Marisol Vance with the facts of the request",
+        "Offers a lawful path (paying from operating with approval) and documents the exchange in the file"
+       ]
+      },
+      {
+       "q": "Write a short memo to Atty. Dana Whitfield and Marisol Vance reporting the November three-way reconciliation for IOLTA Client Trust ...4417 (Exhibits 8-10): the three numbers, the difference, its cause, and the correction you propose.",
+       "core": true,
+       "keys": [
+        [
+         "the adjusted bank balance, $52,700.00",
+         "52,700",
+         "52700"
+        ],
+        [
+         "the client ledgers' total, $54,000.00",
+         "54,000",
+         "54000"
+        ],
+        [
+         "the deposit in transit and outstanding checks",
+         "in transit",
+         "outstanding"
+        ],
+        [
+         "the cause: the $1,300.00 Ramos transfer with no customer",
+         "1,300",
+         "1300"
+        ],
+        [
+         "Ramos's ledger at $6,200.00",
+         "6,200",
+         "6200"
+        ],
+        [
+         "Atty. Whitfield's sign-off",
+         "sign-off",
+         "sign off",
+         "approval",
+         "approve"
+        ]
+       ],
+       "model": "To: Atty. Dana Whitfield; cc: Marisol Vance, CPA. Re: IOLTA Client Trust ...4417, three-way reconciliation as of November 30, 2026. (1) Bank statement balance $61,750.00, plus the 11/30 Patel deposit in transit $3,000.00, less outstanding checks #1088 ($9,850.00, Okafor) and #1090 ($2,200.00, Mercy Valley Medical lien) = adjusted bank balance $52,700.00. (2) QBO trust account balance: $52,700.00, which agrees. (3) Sum of client ledgers: Brennan Holdings $25,000.00, Okafor $18,500.00, Patel $3,000.00, Ramos $7,500.00 = $54,000.00, which is $1,300.00 higher. Cause: the 11/24 online transfer of $1,300.00 to operating for Ramos invoice #2047 (approved by you on 11/24) was recorded in QBO with no customer, so it never reduced Ramos's ledger. Proposed correction, with your approval: add Ramos, Elena as the customer on that line. Ramos's ledger then becomes $6,200.00, the ledgers total $52,700.00 and all three numbers agree. I'll document the correction, attach the bank statement and reports, and send you the corrected reconciliation for your sign-off. Going forward I will check every trust line for a customer name before month-end.",
+       "rubric": [
+        "States all three figures correctly: adjusted bank $52,700.00, QBO $52,700.00, client ledgers $54,000.00",
+        "Shows the adjusted bank calculation (deposit in transit $3,000.00, outstanding checks $12,050.00)",
+        "Identifies the cause: the $1,300.00 Ramos fee transfer recorded with no customer, so Ramos's ledger should be $6,200.00",
+        "Proposes the correction for approval, documents it, and routes the reconciliation to Atty. Whitfield for sign-off"
+       ]
+      }
+     ]
     },
     {
      "id": "d5-handouts",
