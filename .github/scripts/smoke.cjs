@@ -64,7 +64,9 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       await p.waitForSelector('.stage-agenda');
       const total = Number((await p.textContent('.step-count')).match(/of (\d+)/)[1]);
       await noSideScroll(p, `${tag} day ${day} agenda`);
-      for (let i = 2; i < total; i++) {
+      // 🏁 no Day Complete (wrap-up) step until every module of the day is done: the day ends on its last module
+      assert.equal(await p.evaluate(() => stepsOf(dayByNum(state.dayNum)).some((s) => s.type === 'done')), false, `day ${day}: no wrap-up step before the modules are done`);
+      for (let i = 2; i <= total; i++) {
         await p.click('.next-btn');
         await p.waitForSelector('.stage-module');
         assert.match(await p.textContent('.step-count'), new RegExp(`Step ${i} of ${total}`));

@@ -412,6 +412,15 @@ main.main-wide{max-width:1600px;}
   .qa-list.qa-side > li > textarea{flex:1;min-height:90px;resize:none;}
   .qa-list.qa-side > li > p{margin:0 0 4px;}
 }
+/* 📄 a long page, shown a page at a time (pageLong) */
+#app > main.pg-on{overflow:hidden;position:relative;}
+#app > main.pg-on > *{transform:translateY(var(--pg-y, 0px));}
+#app > main.pg-on{clip-path:inset(-12px -40px calc(100% - var(--pg-h, 100%)) -40px);}
+html:root body:not(#a):not(#b) #app > main.pg-on ~ .footer-note.lsh-foot{margin-top:0 !important;padding:8px 16px !important;}
+.pg-bar{display:flex;align-items:center;justify-content:center;gap:14px;height:42px;margin:4px auto;padding:0 10px;max-width:760px;border-radius:9999px;background:#F8FAFC;border:1.5px solid #CBD5E1;box-shadow:0 6px 18px -12px rgba(26,34,56,.6);}
+.pg-bar .pg-n{font-size:13px;font-weight:800;letter-spacing:.06em;color:#1A2238;font-variant-numeric:tabular-nums;}
+.pg-dots{display:flex;gap:6px;} .pg-dots i{width:9px;height:9px;border-radius:50%;background:#CBD5E1;cursor:pointer;} .pg-dots i.on{background:#E8B84B;width:22px;border-radius:9999px;}
+.pg-bar .btn:disabled{opacity:.4;cursor:default;}
 .qa-auto{font-weight:800;font-size:14px;color:#0E6A43;background:#E3F3EA;border-radius:999px;padding:5px 12px;}
 .qa-model{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#FBF6EE;border:1px solid #E8D9C2;color:var(--ink);font-size:14px;}
 .qa-model summary{cursor:pointer;font-weight:800;color:#7A4A1D;}
@@ -880,7 +889,9 @@ function stepsOf(d){
         title: `Module ${j + 1} · Slide ${k + 1} of ${deck.slides.length} · ${sl.title}` }));
       return [{ type: "module", module: mm, n: j + 1, title: `Module ${j + 1} · ${modLabel(m)}` }];
     }))
-    .concat([{ type: "done", title: "Day Complete" }]);
+    // 🏁 the Day Complete (wrap-up) step appears only once every module of the day is done (a trainer always sees it):
+    // an unfinished day ends on its last module, and Finish lists what's left
+    .concat(state.isAdmin || deckMods(d).every((m) => moduleDone(Object.assign({ day: d.day }, m))) ? [{ type: "done", title: "Day Complete" }] : []);
 }
 function dayProg(d, rec){ const dp = ((rec || state.trainee) || {}).dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
 function moduleDone(m, rec){ const p = dayProg(dayByNum(m.day), rec); return !!(p.modules && p.modules[m.id]); }
@@ -896,7 +907,7 @@ function recordStep(d, from, to){
   if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage))) p.modules[m.id] = true; }
   p.step = to;
   const was = !!p.done;
-  if(steps[to] && steps[to].type === "done" && deckMods(d).every((m) => p.modules[m.id])) p.done = true;
+  if(deckMods(d).every((m) => p.modules[m.id])) p.done = true;
   if(p.done && !was){ p.doneAt = new Date().toISOString(); toast(`Day ${d.day} completed. Nice work!`); }
   dp[d.day] = p;
   state.trainee.lastActive = new Date().toISOString();
@@ -1127,10 +1138,17 @@ function openDay(n){
   goto("player");
 }
 function stepTo(i){
-  const d = dayByNum(state.dayNum), steps = stepsOf(d);
-  i = Math.max(0, Math.min(steps.length - 1, i));
+  const d = dayByNum(state.dayNum);
   if(i === state.step) return;
-  recordStep(d, state.step, i);
+  const want = i;
+  recordStep(d, state.step, Math.max(0, i));
+  const steps = stepsOf(d);   // after recording: finishing the last module adds the Day Complete step
+  i = Math.max(0, Math.min(steps.length - 1, i));
+  if(want > steps.length - 1 && i === state.step){   // Finish on an unfinished day: say what's left, back to the dashboard
+    const left = deckMods(d).filter((m) => !moduleDone(Object.assign({ day: d.day }, m)));
+    if(left.length) toast(`Day ${d.day}: ${left.length} module${left.length === 1 ? "" : "s"} left to finish (${left.map((m) => modLabel(m)).join(", ")}).`);
+    goto("dashboard"); return;
+  }
   state.step = i;
   goto("player");
 }
@@ -1215,7 +1233,7 @@ function viewPlayer(){
         <span class="mono step-count">Step ${i + 1} of ${steps.length}</span>
         <button class="btn btn-ghost pb-full" onclick="stageFullScreen()">⛶ Full screen</button>
         <button class="btn btn-ghost pb-pres" onclick="openPresenter()">🖥 Presenter view</button>
-        ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : `<button class="btn btn-primary next-btn" onclick="goto('dashboard')">Finish →</button>`}
+        ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : `<button class="btn btn-primary next-btn" onclick="${s.type === "done" ? "goto('dashboard')" : `stepTo(${i + 1})`}">Finish →</button>`}
       </div>
     </div>
   </div>`;
@@ -1555,6 +1573,7 @@ function render(){
   app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" || state.view === "lab" ? "main-player" : state.view === "dashboard" || state.view === "labs" ? "main-dash" : ""}">${main}</main>` + footer();
   fitDayIntro();
   fitStage();
+  pageLong();
   if(window.CSPresenter) CSPresenter.refresh();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
@@ -1563,16 +1582,87 @@ function render(){
 // Training Agenda's focus panel, the Know Your Tools cards, the Day complete page ...) has its content zoomed down, step
 // by step to 55% at the least, until it fits, so nothing on a step scrolls. A phone keeps the normal flow.
 function fitStage(){
-  const stage = document.querySelector("main.main-player .stage"); if(!stage) return;
-  const boxes = [...stage.querySelectorAll(".stage-body, .stage-body *")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowY));
+  const stage = document.querySelector("main.main-player"); if(!stage) return;
+  const boxes = [...stage.querySelectorAll(".stage-body, .stage-body *, .obj-wrap")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowY));
   boxes.forEach((b) => [...b.children].forEach((c) => { c.style.zoom = ""; }));
   if(!window.matchMedia("(min-width: 1001px) and (min-height: 560px)").matches) return;
   boxes.forEach((b) => {
     for(let z = 1; b.scrollHeight > b.clientHeight + 1 && z > 0.56; ){ z -= 0.03; [...b.children].forEach((c) => { c.style.zoom = z.toFixed(2); }); }
   });
 }
+/* ---------- 📄 one screen for the long pages (the Scorecard, Admin, a day's Objectives page ...): pages, not scrolling ----------
+   On a laptop or desktop, a page taller than the window is shown one window at a time: it is cut into pages at whole rows,
+   sections and paragraphs (never through a line), and a "Page X of Y" bar with ‹ › turns them (so do the mouse wheel, Page
+   Up / Page Down and the arrow keys). Nothing is shrunk and nothing is hidden: every row is on a page. The page re-cuts
+   itself when its content changes (a tab, a filter, data arriving). A phone keeps the normal flow. The lesson player,
+   the dashboards and the labs already fit, so they are left alone. */
+const PG = { view: "", at: 0, pages: [[0, 0]], busy: false, wheelAt: 0, bonus: 0 };
+function pageLong(){
+  const main = document.querySelector("#app > main"), old = document.getElementById("pg-bar");
+  if(!main || /main-player|main-dash/.test(main.className) || !window.matchMedia("(min-width: 1001px) and (min-height: 560px)").matches || state.view === "login"){
+    if(old) old.remove(); if(main){ main.classList.remove("pg-on"); ["height", "min-height", "max-height", "--pg-y"].forEach((k) => main.style.removeProperty(k)); } return;
+  }
+  if(PG.busy) return; PG.busy = true;
+  if(PG.view !== state.view){ PG.view = state.view; PG.at = 0; }
+  main.classList.add("pg-on"); ["height", "min-height", "max-height", "--pg-h"].forEach((k) => main.style.removeProperty(k)); main.style.setProperty("--pg-y", "0px");
+  const foot = document.querySelector("#app > .footer-note"), top = main.getBoundingClientRect().top;
+  const total = main.scrollHeight, footH = foot ? foot.getBoundingClientRect().height : 0;
+  let room = Math.floor(innerHeight - top - footH);
+  if(total <= room + 1){ if(old) old.remove(); main.classList.remove("pg-on"); PG.pages = [[0, total]]; PG.busy = false; return; }
+  room -= 50 - (PG.bonus || 0);   // the page bar (and any room the footer was left with last time)
+  // where a page may break: the top of every row, section, heading, paragraph and card
+  const breaks = [...new Set([...main.querySelectorAll("tr, section, h2, h3, p, li, .lsc-hero, nav, .card, .module-card, [class*='-sec'], [class*='-row'], main > * > *")]
+    .map((e) => Math.round(e.getBoundingClientRect().top - top)).filter((y) => y > 0 && y < total))].sort((a, b) => a - b).concat(total);
+  const heads = [...main.querySelectorAll("h2, h3, .lsc-pt-h, .lsc-hero, thead")].map((e) => Math.round(e.getBoundingClientRect().top - top));
+  const pages = []; let start = 0;
+  while(start < total - 1){
+    let end = 0; for(const b of breaks){ if(b > start + 40 && b - start <= room) end = b; }
+    if(!end) end = Math.min(total, start + room);
+    // never leave a heading alone at the foot of a page: it goes over with what it heads
+    const head = heads.filter((h) => h > start + 40 && h < end && end - h < 110 && end < total).pop();
+    if(head) end = head;
+    pages.push([start, end]); start = end;
+  }
+  PG.pages = pages; PG.at = Math.max(0, Math.min(pages.length - 1, PG.at));
+  main.classList.add("pg-on"); showPage();
+  let bar = old; if(!bar){ bar = document.createElement("div"); bar.id = "pg-bar"; bar.className = "pg-bar"; main.after(bar); }
+  bar.innerHTML = `<button type="button" class="btn btn-ghost btn-sm" onclick="turnPage(-1)" aria-label="Previous page">‹ Previous</button>
+    <span class="pg-dots">${pages.map((_, i) => `<i class="${i === PG.at ? "on" : ""}" onclick="turnPage(${i - PG.at})"></i>`).join("")}</span>
+    <b class="pg-n mono">PAGE ${PG.at + 1} OF ${pages.length}</b>
+    <button type="button" class="btn btn-primary btn-sm" onclick="turnPage(1)" aria-label="Next page">Next ›</button>`;
+  bar.querySelector("button").disabled = PG.at === 0; bar.querySelector(".btn-primary").disabled = PG.at === pages.length - 1;
+  ["height", "min-height", "max-height"].forEach((k) => main.style.setProperty(k, room + "px", "important"));
+  // the footer took the slack: give it to the page, once
+  const grew = foot ? Math.floor(foot.getBoundingClientRect().height - footH) : 0;
+  if(grew > 6 && !PG.bonus){ PG.bonus = grew; PG.busy = false; return pageLong(); }
+  PG.bonus = 0;
+  setTimeout(() => { PG.busy = false; }, 0);
+}
+function showPage(){
+  const main = document.querySelector("#app > main.pg-on"); if(!main) return;
+  const [a, b] = PG.pages[PG.at];
+  main.style.setProperty("--pg-y", -a + "px"); main.style.setProperty("--pg-h", (b - a) + "px");
+}
+function turnPage(d){
+  const n = Math.max(0, Math.min(PG.pages.length - 1, PG.at + d)); if(n === PG.at) return;
+  PG.at = n; showPage(); const bar = document.getElementById("pg-bar");
+  if(bar){ bar.querySelectorAll(".pg-dots i").forEach((x, i) => { x.className = i === n ? "on" : ""; x.setAttribute("onclick", `turnPage(${i - n})`); });
+    bar.querySelector(".pg-n").textContent = `PAGE ${n + 1} OF ${PG.pages.length}`; bar.querySelector("button").disabled = n === 0; bar.querySelector(".btn-primary").disabled = n === PG.pages.length - 1; }
+}
+document.addEventListener("wheel", (e) => {
+  if(!document.querySelector("#app > main.pg-on") || e.target.closest("textarea, select, #overlay, .lecture-viewer, [data-scroll]")) return;
+  e.preventDefault(); if(Date.now() - PG.wheelAt < 450 || Math.abs(e.deltaY) < 8) return; PG.wheelAt = Date.now(); turnPage(e.deltaY > 0 ? 1 : -1);
+}, { passive: false });
+document.addEventListener("keydown", (e) => {
+  if(!document.querySelector("#app > main.pg-on") || e.target.closest("input, textarea, select, [contenteditable]") || document.getElementById("overlay")) return;
+  const d = { PageDown: 1, ArrowDown: 1, " ": 1, PageUp: -1, ArrowUp: -1 }[e.key]; if(d){ e.preventDefault(); turnPage(d); }
+});
+// the content changed under the page (a tab, a filter, the Admin data arriving): re-cut it
+let pageT = 0;
+new MutationObserver((ms) => { if(PG.busy || ms.every((m) => m.target.closest && m.target.closest("#pg-bar"))) return; clearTimeout(pageT); pageT = setTimeout(pageLong, 120); })
+  .observe(document.getElementById("app") || document.body, { childList: true, subtree: true });
 let fitStageT = 0;
-window.addEventListener("resize", () => { clearTimeout(fitStageT); fitStageT = setTimeout(fitStage, 90); });
+window.addEventListener("resize", () => { clearTimeout(fitStageT); fitStageT = setTimeout(() => { fitStage(); pageLong(); }, 90); });
 
 // The day's Objectives card is drawn as large as the room allows: if it is taller than the stage, it is zoomed down
 // (to 60% at the least) until it fits, so the whole card shows centered with no scrolling, as the EA / PA "Before you start" page.
