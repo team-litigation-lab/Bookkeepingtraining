@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=League+Spartan:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* The base tokens and building blocks are the CM course's (Case-Management-Training/index.html), so the two
    programs look the same; the classes keep their names there (.topbar, .card, .module-card, .page-hero). */
@@ -302,7 +302,7 @@ main.main-wide{max-width:1600px;}
 
 /* ---------- videos, as in the Legal VA Foundational Track: cards that play in the pop-out viewer (js/ln-viewer.js),
    and the action row under a deck or video (⛶ Full screen · ⧉ Pop out · Open ↗) ---------- */
-/* 📚 a lesson deck kept on this site (kind "slides"): the slide image fills the 16:9 frame, with ‹ › to page through it */
+/* 📚 a lesson deck kept on this site (kind "slides"): the slide image fills the 2:1 frame, with ‹ › to page through it */
 .slide-frame{background:#fff;}
 .slide-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
 .slide-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(31,36,64,.55);color:#fff;font-size:30px;font-weight:700;line-height:1;cursor:pointer;}
@@ -412,6 +412,19 @@ main.main-wide{max-width:1600px;}
   .qa-list.qa-side > li > textarea{flex:1;min-height:90px;resize:none;}
   .qa-list.qa-side > li > p{margin:0 0 4px;}
 }
+/* 📚 the lesson deck card (EA / PA): the blue-gold frame, the slim top row, a wide 2:1 slide and the LSH instructor */
+.stage.stage-deck{border:3px solid transparent !important;background:radial-gradient(900px 300px at 100% 100%,rgba(232,184,75,.16),transparent 70%) padding-box,linear-gradient(160deg,#1E2742,#1A2238) padding-box,linear-gradient(180deg,#2B3654 0%,#E8B84B 100%) border-box !important;padding-top:12px !important;}
+.deck-top{display:flex;align-items:center;gap:16px;padding:6px 10px;margin:0 0 8px;border-radius:10px;background:#1A2238;}
+.deck-topic{display:inline-flex;align-items:center;gap:10px;min-width:0;flex:1;font:700 13px/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#E8B84B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.deck-topic i{flex:0 0 auto;width:10px;height:10px;border-radius:3px;background:#D97724;transform:rotate(45deg);}
+.deck-prog{display:flex;gap:5px;padding:6px 10px;border-radius:9999px;background:rgba(255,255,255,.08);}
+.deck-prog b{width:22px;height:6px;border-radius:9999px;background:rgba(255,255,255,.22);}
+.deck-prog b.seen{background:#E8B84B;} .deck-prog b.on{width:44px;background:linear-gradient(90deg,#D97724,#E8B84B);}
+.deck-count{font-size:13px;font-weight:700;color:#CBD5E1;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:9999px;border:1px solid rgba(255,255,255,.3);}
+.stage .frame.slide-frame{aspect-ratio:2/1;width:min(100%, calc((100vh - 330px) * 2));}
+.stage.stage-deck{position:relative;}
+.deck-guide{position:absolute;right:-6px;bottom:-4px;height:135px;width:auto;pointer-events:none;z-index:4;filter:drop-shadow(0 8px 14px rgba(17,24,39,.45));}
+@media (max-width:1000px){ .deck-guide{height:90px;} .deck-prog{display:none;} }
 /* 📄 a long page, shown a page at a time (pageLong) */
 #app > main.pg-on{overflow:hidden;position:relative;}
 #app > main.pg-on > *{transform:translateY(var(--pg-y, 0px));}
@@ -521,6 +534,7 @@ body::before{opacity:.40;}
   .stage-agenda .stage-body,.stage-done .stage-body{overflow-y:auto;}
   .frame-box{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;}
   .stage .frame-box .frame{width:min(100cqw, calc(100cqh * 16 / 9));min-width:0;margin:0;}
+  .stage .frame-box .frame.slide-frame{width:min(100cqw, calc(100cqh * 2));}
   .doc-frame{flex:1;height:auto;min-height:0;}
   .qa-list,.guide,.lab-box{flex:1;max-height:none;min-height:0;}
   .stage-done .done-box{flex:1;max-height:none;min-height:0;}
@@ -674,6 +688,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/lsh-eapa.css?v=2026.12.03a">
 <link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-light">   <!-- 🔠 big and bold: the LSH type standard -->
 <link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.03c">   <!-- 🧪 the Practice Lab page and the workstation -->
+<link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">   <!-- ✨ LSH Nexus: the master design layer (visual only) -->
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.12.03a"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
@@ -1137,6 +1152,17 @@ function openDay(n){
   state.step = !state.isAdmin && p.step && !p.done ? Math.min(p.step, last) : 0;
   goto("player");
 }
+/* 📚 the lesson deck card, as the EA / PA deck: in place of the big title, one slim row: the Topic Bar (the slide's
+   section, with an orange marker), the progress pill (a segment per section: the ones already seen in gold, the
+   current one an orange-to-gold bar) and the slide counter. The slide itself takes the room. */
+function deckTopBar(d, s){
+  const deck = deckOf(s.module); if(!deck) return "";
+  const secs = []; deck.slides.forEach((sl) => { const t = sl.section || "Overview"; if(secs[secs.length - 1] !== t) secs.push(t); });
+  const cur = (deck.slides[s.slide] || {}).section || "Overview", at = secs.indexOf(cur);
+  return `<div class="deck-top"><span class="deck-topic"><i></i>Day ${d.day} · Section ${at + 1} of ${secs.length} · ${esc(cur)}</span>
+    <span class="deck-prog" aria-hidden="true">${secs.map((x, k) => `<b class="${k < at ? "seen" : k === at ? "on" : ""}"></b>`).join("")}</span>
+    <span class="deck-count mono">Slide ${s.slide + 1} / ${deck.slides.length}</span></div>`;
+}
 function stepTo(i){
   const d = dayByNum(state.dayNum);
   if(i === state.step) return;
@@ -1217,14 +1243,16 @@ function viewPlayer(){
       <div class="done-actions"><button class="btn btn-ghost" onclick="goto('dashboard')">Back to the Dashboard</button>${next ? `<button class="btn btn-primary" onclick="goto('day',${next.day})">Day ${next.day} →</button>` : ""}</div>
     </div>`;
   }
+  const deckBar = s.type === "module" && s.slide != null ? deckTopBar(d, s) : "";
   return `<div class="player">
     <div class="player-main">
-      <section class="stage stage-${s.type}">
+      <section class="stage stage-${s.type}${deckBar ? " stage-deck" : ""}">
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <h1 class="stage-title" title="${esc(head)}">${esc(head)}</h1>
+        ${deckBar || `<h1 class="stage-title" title="${esc(head)}">${esc(head)}</h1>
         <div class="stage-banner">${esc(banner)}</div>
-        <div class="stage-chiprow"><span class="stage-chip">${esc(chip)}</span>${chipExtra}</div>
+        <div class="stage-chiprow"><span class="stage-chip">${esc(chip)}</span>${chipExtra}</div>`}
         <div class="stage-body">${body}</div>
+        ${deckBar ? `<img class="deck-guide" src="/img/presenter.webp" alt="" aria-hidden="true">` : ""}
       </section>
       <div class="player-bar">
         <button class="btn btn-ghost" ${i === 0 ? "disabled" : ""} onclick="stepTo(${i - 1})">← Previous</button>

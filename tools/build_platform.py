@@ -4,7 +4,7 @@
 content/dayN.json is the one place each day is written (slides, sections, objectives, legal updates,
 Practice Lab, Knowledge Check). This script writes what the site loads:
 
-  decks/bk-dayN/NN.webp, text.json, notes.json, deck.json   the lesson deck (1280x720, from assets/slides/dayN,
+  decks/bk-dayN/NN.webp, text.json, notes.json, deck.json   the lesson deck (1600x800, from assets/slides/dayN,
                                                             which already carry the legal-review corrections)
   handouts/bk-dayN.pdf                                      the full deck as a PDF handout
   js/cs-course.js                                           days, objectives, topics and modules (LN_COURSE)
@@ -71,7 +71,7 @@ def write_deck(d):
         for old in out.glob("*.webp"):
             old.unlink()
         for s in slides:
-            im = Image.open(ROOT / f"assets/slides/day{n}/{s['n']}.webp").convert("RGB").resize((1280, 720), Image.LANCZOS)
+            im = Image.open(ROOT / f"assets/slides/day{n}/{s['n']}.webp").convert("RGB").resize((1600, 800), Image.LANCZOS)
             im.save(out / f"{s['n']:02d}.webp", "WEBP", quality=86, method=6)
     sec_of = lambda k: next((x["title"] for x in d["sections"] if x["start"] <= k <= x["end"]), "")
     texts = [f"{s['title']}\n{s['text']}" for s in slides]
@@ -90,7 +90,7 @@ def write_deck(d):
     (out / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "deck.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     if not NO_IMAGES:
-        pages = [Image.open(ROOT / f"assets/slides/day{n}/{s['n']}.webp").convert("RGB").resize((1280, 720), Image.LANCZOS) for s in slides]
+        pages = [Image.open(ROOT / f"assets/slides/day{n}/{s['n']}.webp").convert("RGB").resize((1600, 800), Image.LANCZOS) for s in slides]
         (ROOT / "handouts").mkdir(exist_ok=True)
         pages[0].save(ROOT / f"handouts/{deck}.pdf", "PDF", save_all=True, append_images=pages[1:], resolution=96, quality=72)
     return deck

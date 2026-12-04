@@ -1,0 +1,52 @@
+/* ✨ LSH Nexus: the master design layer, loaded last. Visual only: colours, type, radii and pills.
+   No route, handler, key or markup depends on anything here; delete this file and the site works as before. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Merriweather:wght@700;900&display=swap');
+
+:root{
+  --nx-navy:#1A2238; --nx-navy-2:#1E2742; --nx-slate:#253052; --nx-slate-2:#2B3654;
+  --nx-canvas:#F4F6F9; --nx-orange:#D97724; --nx-gold:#E8B84B;
+  --nx-gold-grad:linear-gradient(135deg,#E8B84B 0%,#D49A2A 100%);
+  --nx-ink:#1A2238; --nx-ink-2:#1E293B; --nx-muted:#64748B; --nx-on-dark:#FFFFFF; --nx-on-dark-2:#CBD5E1;
+  --font-ui:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+/* 🔠 type: Plus Jakarta Sans across the UI, Merriweather for the module hero, the Knowledge Check and the batch sheet */
+html:root body:not(#nx1){font-family:var(--font-ui);}
+html:root body:not(#nx1) :is(button,input,select,textarea,.btn,.nav a,.nav button){font-family:var(--font-ui);}
+html:root body:not(#nx1):not(#nx2) .dash-hero h1,
+html:root body:not(#nx1):not(#nx2) .dash-hero h1 .hl,
+html:root body:not(#nx1):not(#nx2) .stage-module:has(.px-box) .stage-title,
+html:root body:not(#nx1):not(#nx2) .ad-files h2{font-family:'Merriweather',Georgia,serif !important;font-weight:700 !important;letter-spacing:0 !important;}
+html:root body:not(#nx1) :is(.mono,.step-count,.deck-count,.qa-count,td.num,.num,.score,.pct){font-variant-numeric:tabular-nums;}
+
+/* 🏷 eyebrows: 11–12px, 700, uppercase, .08em, gold */
+html:root body:not(#nx1):not(#nx2) :is(.dash-top,.page-hero) .eyebrow{font-size:12px !important;font-weight:700 !important;letter-spacing:.08em !important;text-transform:uppercase !important;color:var(--nx-gold) !important;background:rgba(232,184,75,.12) !important;border-color:rgba(232,184,75,.45) !important;border-radius:9999px !important;}
+
+/* 🧭 the canvas: light slate, over the low flag watermark the page already draws */
+html:root body:not(#nx1){background-color:var(--nx-canvas);}
+
+/* 🟦 navy surfaces: the top bar, the hero, the stage */
+html:root body:not(#nx1):not(#nx2) .topbar{background:linear-gradient(180deg,var(--nx-navy-2),var(--nx-navy)) !important;}
+html:root body:not(#nx1):not(#nx2) .topbar .brand-text b{color:var(--nx-gold) !important;}
+
+/* 📐 radii: 14px outer cards, 12px directory and lesson cards, 8px inner bars and fields, 9999px pills */
+html:root body:not(#nx1):not(#nx2) :is(.dash-top,.kt-card,.stage,.player-bar,.page-hero){border-radius:14px !important;}
+html:root body:not(#nx1):not(#nx2) :is(.module-card,.day-card,.lab-card,.tool-card,.vcard){border-radius:12px !important;}
+html:root body:not(#nx1):not(#nx2) :is(textarea,input[type=text],input[type=search],select){border-radius:8px !important;}
+html:root body:not(#nx1):not(#nx2) :is(.pill,.stage-chip,.deck-count,.deck-prog){border-radius:9999px !important;}
+
+/* 💊 status pills */
+html:root body:not(#nx1):not(#nx2) .pill.pill-done{background:#DCFCE7 !important;color:#15803D !important;border:1px solid rgba(21,128,61,.28) !important;}
+html:root body:not(#nx1):not(#nx2) .pill.pill-new{background:#F1F5F9 !important;color:#64748B !important;border:1px solid rgba(100,116,139,.28) !important;}
+html:root body:not(#nx1):not(#nx2) .pill.pill-open{background:#FEF3C7 !important;color:#B45309 !important;border:1px solid rgba(180,83,9,.28) !important;}
+
+/* 💡 callouts: coaching (amber) and reference (blue) */
+html:root body:not(#nx1):not(#nx2) :is(.sc-note,.qa-auto){background:#FFFBEB !important;border:1px solid #FDE68A !important;border-radius:12px !important;color:var(--nx-ink-2) !important;}
+
+/* 🟨 primary actions in the gold gradient */
+html:root body:not(#nx1):not(#nx2) :is(.btn-primary,.dash-resume-btn){background:var(--nx-gold-grad) !important;color:var(--nx-navy) !important;border-color:#D49A2A !important;}
+
+/* 🔠 the lesson content's standard font: League Spartan (the slides, the lesson stage, its objectives and written work);
+   numbers and code keep the mono face */
+html:root body:not(#nx1):not(#nx2) main.main-player :is(.stage,.stage *,.player-bar,.player-bar *,.obj-wrap,.obj-wrap *):not(.mono):not(code):not(.deck-topic):not(.deck-count):not(.step-count){font-family:'League Spartan','Plus Jakarta Sans',sans-serif !important;}
+html:root body:not(#nx1):not(#nx2) main.main-player .stage-module:has(.px-box) .stage-title{font-family:'Merriweather',Georgia,serif !important;}

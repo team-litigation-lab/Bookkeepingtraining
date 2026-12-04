@@ -27,6 +27,15 @@ Inside the course, a trainee goes from the Day cards to the day's **Before you s
 
   Re-check tax figures and QuickBooks menu names before each new cohort.
 
+### Design and layout
+- **LSH Nexus design layer** (`css/lsh-nexus.css`, loaded last): navy / slate surfaces, the gold gradient, Plus Jakarta Sans for the UI, Merriweather for the hero, Knowledge Check and batch titles, the standard radii and status pills. It is visual only; removing it changes no route, key or handler.
+- **Lesson content font:** League Spartan, the standard for lesson content: every slide, and the lesson stage, its objectives and written work.
+- **Lesson decks:** wide 2:1 slides (2160×1080 source, 1600×800 on the site), a large LSH logo, and QuickBooks practice-view screens with numbered click markers on the QuickBooks lesson slides. On a slide step the stage is the EA / PA deck card: a slim row with the section, a progress pill and the slide counter, and the LSH instructor at the bottom right.
+- **Practice Lab page** (🧪 in the top bar): the five labs off the deck, each opened at the workstation (`js/bk-sim.js`, `css/bk-sim.css`).
+- **Written Responses:** graded automatically as the trainee writes (key-concept matching), counted on the Scorecard.
+- **One screen, no scrolling:** long pages (Scorecard, Admin) are shown a page at a time with a page bar; lesson steps shrink to fit.
+- **Day Complete** appears only when every module of the day is finished.
+
 ## Edit content
 - **Slides:** `slides/dayN.json` (layouts in `slides/README.md`), drawn in the Elite design by `tools/render_deck.js`.
 - **Everything else:** objectives, glossary, Practice Lab, Knowledge Check and takeaways are in `content/dayN.json`.
