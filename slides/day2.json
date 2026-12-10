@@ -32,11 +32,11 @@
     "The sales cycle",
     "Deposits & processor fees",
     "Recurring work & your routine",
+    "Bookkeeping in a law firm",
     "Wrap-up",
-    "Practice Lab: The Nakamura File",
-    "Knowledge Check"
+    "Nakamura Lab & Knowledge Check"
    ],
-   "notes": "Six teaching sections, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
+   "notes": "Seven teaching sections, the last one in a law firm,, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
   },
   {
    "layout": "section",
@@ -858,15 +858,103 @@
   },
   {
    "layout": "section",
+   "kicker": "Section 7",
+   "title": "Bookkeeping in a Law Firm",
+   "subtitle": "Whose money is it? Operating or client trust",
+   "summary": "Law firms add one question to every deposit: whose money is it? Brightline also keeps the books for Whitfield & Osei Law, P.C. An earned fee paid on an invoice is the firm's money and goes to Operating Checking. An advance fee (retainer) or a settlement belongs to the client: it goes to the IOLTA Client Trust account and is recorded to Client Trust Liability for that client, never as income. Trust lines are worked by hand, never by an auto-add rule, and invoices synced from practice-management software are matched, never entered twice.",
+   "keyPoints": [
+    "Earned fees go to operating; advance fees and settlements go to trust",
+    "Trust money is a liability (Client Trust Liability: client), never income",
+    "Never auto-add a trust deposit; name the client on every trust line",
+    "Match invoices and payments synced from practice software; never re-enter them"
+   ],
+   "notes": "Many of our trainees support law firms, so today we bring the daily routine into a law firm's books. Day 5 goes deeper into trust accounting and the three-way reconciliation."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "Where a Law Firm's Money Lands",
+   "lead": "Whitfield & Osei Law, P.C.: every deposit has one right home.",
+   "head": [
+    "Money in",
+    "Bank account",
+    "Recorded to"
+   ],
+   "rows": [
+    [
+     "Payment of an earned-fee invoice",
+     "Operating ...2281",
+     "A/R (income was on the invoice)"
+    ],
+    [
+     "Advance fee (retainer)",
+     "IOLTA trust ...4417",
+     "Client Trust Liability: client"
+    ],
+    [
+     "Settlement from an insurer",
+     "IOLTA trust ...4417",
+     "Client Trust Liability: client"
+    ],
+    [
+     "Client repays costs advanced",
+     "Operating ...2281",
+     "Advanced Client Costs"
+    ]
+   ],
+   "note": "Money held for a client is a **liability**, never income.",
+   "notes": "Ask whose money it is before you pick a category. Only a fee the firm has earned and billed is the firm's money; a retainer or a settlement is held for the client until the attorney approves moving it."
+  },
+  {
+   "layout": "callout",
+   "tone": "warn",
+   "qb": true,
+   "title": "The Trust Account's Bank Feed",
+   "text": "Trust lines are worked by hand: no bank rule auto-adds a trust deposit, and no trust deposit is ever income.",
+   "bullets": [
+    "Name the client on every trust line",
+    "Category: **Client Trust Liability: client**",
+    "Never Legal Fee Income or Uncategorized Income",
+    "Unsure whose money it is? Ask Atty. Whitfield"
+   ],
+   "notes": "A trust deposit added as income overstates the firm's income and hides the client's balance. One client's money can never cover another's, so every line needs its client."
+  },
+  {
+   "layout": "two",
+   "qb": true,
+   "title": "Invoices From Practice Software",
+   "lead": "Many firms bill in practice-management software (for example Clio) that can sync to QBO.",
+   "left": {
+    "h": "Synced invoice",
+    "bullets": [
+     "Billed in the practice software",
+     "Invoice and payment already in QBO",
+     "**Match** the deposit; never re-enter"
+    ]
+   },
+   "right": {
+    "h": "Not synced",
+    "bullets": [
+     "Billed outside the sync",
+     "Create the invoice in QBO once",
+     "Receive payment, then deposit"
+    ]
+   },
+   "note": "Entering a synced invoice again counts the firm's fees twice.",
+   "notes": "Ask the firm which invoices the software sends to QBO before you enter any. A synced invoice entered by hand is the same double-counted income trap you saw with deposits."
+  },
+  {
+   "layout": "section",
    "kicker": "Wrap-Up",
    "title": "Wrap-Up",
    "subtitle": "What you learned, the words to know, and what comes next",
-   "summary": "Day 2 covered the daily work of a bookkeeping assistant in QuickBooks Online: clean lists, a bank feed reviewed with match-first discipline, narrow and tested bank rules, attached receipts, the full sales cycle through Payments to deposit, processor deposits recorded gross with fees, recurring transactions and a daily and weekly routine.",
+   "summary": "Day 2 covered the daily work of a bookkeeping assistant in QuickBooks Online: clean lists, a bank feed reviewed with match-first discipline, narrow and tested bank rules, attached receipts, the full sales cycle through Payments to deposit, processor deposits recorded gross with fees, recurring transactions and a daily and weekly routine. It closed in a law firm's books: earned fees in operating, retainers and settlements in trust as a client liability.",
    "keyPoints": [
     "Match before you add; transfers and card payments are not expenses",
     "Income is recorded once: on the invoice or sales receipt, never again on the deposit",
     "Gross sales − processor fee = net deposit, to the penny",
-    "Flag owner activity and closed-period changes to Marisol"
+    "Flag owner activity and closed-period changes to Marisol",
+    "In a law firm: retainers and settlements go to trust as a client liability, never income"
    ],
    "notes": "Pull the day together before the lab."
   },

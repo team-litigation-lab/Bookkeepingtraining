@@ -37,6 +37,7 @@ Inside the course, a trainee goes from the Day cards to the day's **Before you s
   - **Practice Lab:** the breadcrumb (← Back to Day N · Practice Lab · Day N · Activity X of Y), the day's activities (25%) and the activity (75%): navy header with Skill Activity and 💡 Tips, the Your Case banner, What to do, the work beside the open document, and the case files as navy buttons.
   - The Ranking tile shows the trainee's own standing (Gold / Silver / Bronze from their average): trainees can't read each other's records, so a batch rank shows only on the trainer's Batch Sheet.
   - **Batch Sheet (the trainer's 🏅 Scorecards, View 5):** `js/lsh-scorecard.js` with `layout: "academy"` (set in `js/cs-scorecard-setup.js`; every other course keeps the standard page). A navy header with ⬇ Download (the CSV), ↻ Refresh (reads again in the background) and the gold ★ Update all scores (reads every trainee's records again and recomputes every score); the Batch and Trainee pickers; summary pills (Overall, Assessment = the average of the graded Knowledge Checks, Daily compliance = the graded pieces done, Days passed, Result); tabs: *Daily Outputs & Day Scores* (a collapsible row per day, a red callout for each missed piece or score under the pass mark, then the why-this-score table and the trainer's feedback box), *Task Tracker Evaluation*, *Knowledge Checks*, *Rubric Profile* and *Weekly Progress & Ranking* (the colour-coded cohort matrix, a narrative block per trainee and the Excel-style Weekly Ranking). Same records, keys and handlers as before; long tabs page like every long view.
+  - **Law-firm bookkeeping on the Batch Sheet:** the rubric is the law-firm one (`js/cs-scorecard-setup.js`: ⚖️ Trust Accounting & Client Funds, 🔁 Reconciliation & Accuracy, 🧾 Recording Transactions in QBO, ✉️ Reporting & Communication to the Firm); a **Law-firm readiness** pill and ranking column (the Trust Accounting & Client Funds average); a "⚖ In a law firm" line under each day; the trainee's own Scorecard shows the same rubric.
 - **LSH Nexus design layer** (`css/lsh-nexus.css`, loaded last): navy / slate surfaces, the gold gradient, Plus Jakarta Sans for the UI, Merriweather for the hero, Knowledge Check and batch titles, the standard radii and status pills. It is visual only; removing it changes no route, key or handler.
 - **Lesson content font:** League Spartan, the standard for lesson content: every slide, and the lesson stage, its objectives and written work.
 - **Lesson decks:** wide 2:1 slides (2160×1080 source, 1600×800 on the site), a large LSH logo, and QuickBooks practice-view screens with numbered click markers on the QuickBooks lesson slides. On a slide step the stage is the EA / PA deck card: a slim row with the section, a progress pill and the slide counter, and the LSH instructor at the bottom right.
@@ -72,3 +73,21 @@ After any edit, rebuild:
 
     MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal node .github/scripts/server.mjs 8787 &
     node .github/scripts/smoke.cjs http://localhost:8787/
+
+## Law-firm bookkeeping in every day
+
+Every day connects to bookkeeping in a law firm through one client, **Whitfield & Osei Law, P.C.** (the Day 5 Practice Lab
+firm), with the same accounts throughout: `Operating Checking ...2281`, `IOLTA Client Trust ...4417`, `Client Trust Liability`
+(a sub-account per client), `Advanced Client Costs` and `Legal Fee Income`.
+
+| Day | Law-firm section (4 slides before Wrap-Up) | Practice Lab task | Knowledge Check |
+|---|---|---|---|
+| 1 | Bookkeeping in a Law Firm: law firms as clients, the chart of accounts, advancing a filing fee | Journal: trust balances at take-over (never Opening Balance Equity) | 2 law-firm questions |
+| 2 | Bookkeeping in a Law Firm: where the money lands, the trust bank feed, synced practice-software invoices | Bank feed: the IOLTA feed (settlement, retainer, match, duplicate) | 2 law-firm questions |
+| 3 | AP & AR in a Law Firm: firm expense or client cost, a client cost entry, retainers and attorney 1099s | Bill form: an expert's invoice to Advanced Client Costs, billable to the client | 2 law-firm questions |
+| 4 | The Law Firm Month-End: reconcile both accounts, when trust is off, the month-end checklist | Reconcile: the IOLTA account for November | 2 law-firm questions |
+| 5 | Law Firm Trust Accounting and Trust Accounting in QBO (the full three-way reconciliation) | The Whitfield File | (law-firm throughout) |
+
+`tools/shift_refs.py N AT COUNT` moves a day's slide references after slides are inserted (run it before `tools/build_slides.py N`).
+The LSH Atlas has a **Law Firm** category.
+

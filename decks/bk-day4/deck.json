@@ -38,7 +38,12 @@
   ],
   [
    38,
-   40,
+   41,
+   "The Law Firm Month-End"
+  ],
+  [
+   42,
+   44,
    "Wrap-Up"
   ]
  ],
@@ -202,6 +207,22 @@
   {
    "src": "bk-day4",
    "n": 40
+  },
+  {
+   "src": "bk-day4",
+   "n": 41
+  },
+  {
+   "src": "bk-day4",
+   "n": 42
+  },
+  {
+   "src": "bk-day4",
+   "n": 43
+  },
+  {
+   "src": "bk-day4",
+   "n": 44
   }
  ],
  "titles": [
@@ -242,6 +263,10 @@
   "Adjusting Entry: Accrued Expense",
   "Review and Send the Package",
   "Close the Books",
+  "The Law Firm Month-End",
+  "Reconcile Both Accounts",
+  "When the Trust Account Is Off",
+  "The Law Firm Month-End Checklist",
   "Wrap-Up",
   "Recap and What's Next",
   "Key Terms"

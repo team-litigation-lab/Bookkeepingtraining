@@ -39,6 +39,11 @@
   [
    37,
    40,
+   "AP & AR in a Law Firm"
+  ],
+  [
+   41,
+   44,
    "Wrap-Up"
   ]
  ],
@@ -202,6 +207,22 @@
   {
    "src": "bk-day3",
    "n": 40
+  },
+  {
+   "src": "bk-day3",
+   "n": 41
+  },
+  {
+   "src": "bk-day3",
+   "n": 42
+  },
+  {
+   "src": "bk-day3",
+   "n": 43
+  },
+  {
+   "src": "bk-day3",
+   "n": 44
   }
  ],
  "titles": [
@@ -241,6 +262,10 @@
   "The 2026 Rules to Remember",
   "Setting Up a 1099 Contractor",
   "Preparing 1099s in QBO",
+  "AP & AR in a Law Firm",
+  "Firm Expense or Client Cost?",
+  "Worked Entry: A Client Cost",
+  "Retainers, Invoices & Attorney 1099s",
   "Wrap-Up",
   "Day 3 Recap",
   "Key Terms",

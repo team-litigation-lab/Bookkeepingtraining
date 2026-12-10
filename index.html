@@ -691,17 +691,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">   <!-- ✨ LSH Nexus: the master design layer (visual only) -->
 <link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.09c">   <!-- 🏛 LSH Academy: the locked UI architecture -->
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
-<script src="/js/cs-decks.js?v=2026.12.03a"></script>
+<script src="/js/cs-decks.js?v=2026.12.10law"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
-<script src="/js/bk-practice.js?v=2026.12.03b"></script>
+<script src="/js/bk-practice.js?v=2026.12.10law"></script>
 <script src="/js/bk-sim.js?v=2026.12.09a"></script>   <!-- 🖥 the Brightline workstation: every Practice Lab -->
 <script src="/js/cs-presenter.js?v=2026.11.27h-gold"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.03-re"></script>
-<script src="/js/cs-course.js?v=2026.12.03a"></script>
-<script src="/js/lsh-scorecard.js?v=2026.12.10-acad"></script>   <!-- 🏅 the standard LSH Scorecard (EA / PA) -->
+<script src="/js/cs-course.js?v=2026.12.10law"></script>
+<script src="/js/lsh-scorecard.js?v=2026.12.10-law"></script>   <!-- 🏅 the standard LSH Scorecard (EA / PA) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.03a"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-scorecard-setup.js?v=2026.12.10-acad"></script>
+<script src="/js/cs-scorecard-setup.js?v=2026.12.10-law"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
@@ -1059,7 +1059,8 @@ const AC_ATLAS = [
   ["Sales & A/R", "#047857", /invoice|payment|sales|receivable|deposit|estimate|customer|statement|credit memo|undeposited/i],
   ["Bills & A/P", "#B45309", /bill|vendor|payable|1099|expense|check|w-9|purchase/i],
   ["Payroll & Tax", "#7C3AED", /payroll|tax|w-2|941|940|cdtfa|edd|withhold|wage/i],
-  ["Close & Reports", "#BE123C", /reconcil|close|report|p&l|profit|balance sheet|year-end|trust|iolta|ctapp|1\.15|adjust|audit/i]
+  ["Close & Reports", "#BE123C", /reconcil|close|report|p&l|profit|balance sheet|year-end|trust|iolta|ctapp|1\.15|adjust|audit/i],
+  ["Law Firm", "#1E3A8A", /law firm|attorney|iolta|trust|retainer|advance fee|client cost|client ledger|settlement|whitfield|three-way|1\.15|ctapp|commingl/i]
 ];
 function acAtlasCard(){
   return `<article class="ac-card ac-extra ac-atlas" id="ac-atlas-card">

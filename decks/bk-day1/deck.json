@@ -39,6 +39,11 @@
   [
    37,
    40,
+   "Bookkeeping in a Law Firm"
+  ],
+  [
+   41,
+   44,
    "Wrap-Up"
   ]
  ],
@@ -202,6 +207,22 @@
   {
    "src": "bk-day1",
    "n": 40
+  },
+  {
+   "src": "bk-day1",
+   "n": 41
+  },
+  {
+   "src": "bk-day1",
+   "n": 42
+  },
+  {
+   "src": "bk-day1",
+   "n": 43
+  },
+  {
+   "src": "bk-day1",
+   "n": 44
   }
  ],
  "titles": [
@@ -241,6 +262,10 @@
   "Connecting Bank and Card Feeds",
   "Entering a Bank Opening Balance",
   "Other Opening Balances by JE",
+  "Bookkeeping in a Law Firm",
+  "Law Firms as Clients",
+  "A Law Firm's Chart of Accounts",
+  "Advancing a Client's Filing Fee",
   "Wrap-Up",
   "Day 1 Recap",
   "Key Terms",

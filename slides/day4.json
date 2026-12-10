@@ -31,10 +31,11 @@
     "Payroll in QuickBooks Online",
     "Sales tax",
     "The month-end close",
+    "The law firm month-end",
     "Wrap-up and key terms",
     "Practice Lab: The Brennan File"
    ],
-   "notes": "Six teaching sections, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale."
+   "notes": "Seven teaching sections, the last on a law firm's month-end,, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale."
   },
   {
    "layout": "section",
@@ -90,13 +91,43 @@
   {
    "layout": "table",
    "title": "Worked Reconciliation: Oct 31",
-   "head": ["Bank side", "Amount", "Book side", "Amount"],
+   "head": [
+    "Bank side",
+    "Amount",
+    "Book side",
+    "Amount"
+   ],
    "rows": [
-    ["Statement balance", "$18,450.00", "Book balance", "$18,958.00"],
-    ["+ Deposit in transit", "$2,300.00", "− Service fee", "($25.00)"],
-    ["− Check #1042", "($640.00)", "+ Interest earned", "$12.00"],
-    ["− Check #1045", "($1,210.00)", "− Check #1040 error", "($45.00)"],
-    ["**Adjusted bank**", "**$18,900.00**", "**Adjusted book**", "**$18,900.00**"]
+    [
+     "Statement balance",
+     "$18,450.00",
+     "Book balance",
+     "$18,958.00"
+    ],
+    [
+     "+ Deposit in transit",
+     "$2,300.00",
+     "− Service fee",
+     "($25.00)"
+    ],
+    [
+     "− Check #1042",
+     "($640.00)",
+     "+ Interest earned",
+     "$12.00"
+    ],
+    [
+     "− Check #1045",
+     "($1,210.00)",
+     "− Check #1040 error",
+     "($45.00)"
+    ],
+    [
+     "**Adjusted bank**",
+     "**$18,900.00**",
+     "**Adjusted book**",
+     "**$18,900.00**"
+    ]
    ],
    "note": "Check #1040 was entered as $460.00; the bank paid the correct $505.00. Both sides: $18,900.00.",
    "notes": "Walk the bank side: 18,450 plus 2,300 minus 640 minus 1,210 is 18,900. Now the book side: 18,958 minus 25, plus 12, minus the 45 dollar entry error, is also 18,900. They agree, so the reconciliation is done."
@@ -123,14 +154,38 @@
    "path": "⚙ Settings → Reconcile",
    "screen": "Reconcile an account",
    "fields": [
-    ["Account", "Checking ...4417"],
-    ["Beginning balance (from QBO)", "$21,530.00"],
-    ["Ending date", "10/31/2026"],
-    ["Ending balance", "$18,450.00"],
-    ["Service charge", "$25.00"],
-    ["Expense account", "Bank Service Charges"],
-    ["Interest earned", "$12.00"],
-    ["Income account", "Interest Earned"]
+    [
+     "Account",
+     "Checking ...4417"
+    ],
+    [
+     "Beginning balance (from QBO)",
+     "$21,530.00"
+    ],
+    [
+     "Ending date",
+     "10/31/2026"
+    ],
+    [
+     "Ending balance",
+     "$18,450.00"
+    ],
+    [
+     "Service charge",
+     "$25.00"
+    ],
+    [
+     "Expense account",
+     "Bank Service Charges"
+    ],
+    [
+     "Interest earned",
+     "$12.00"
+    ],
+    [
+     "Income account",
+     "Interest Earned"
+    ]
    ],
    "note": "Copy the ending date and balance from the statement exactly. Then click Start reconciling.",
    "notes": "Pick the account, then type the statement's ending date and ending balance. The beginning balance comes from last month's reconciliation; if it doesn't match the statement's opening balance, stop and investigate. Fees and interest can be entered right here."
@@ -167,13 +222,37 @@
    "layout": "table",
    "qb": true,
    "title": "When the Difference Isn't $0",
-   "head": ["Clue", "Likely cause", "Check"],
+   "head": [
+    "Clue",
+    "Likely cause",
+    "Check"
+   ],
    "rows": [
-    ["Equals one item", "Item missed or ticked twice", "Statement line by line"],
-    ["Twice one item", "Entered with wrong sign", "Deposits vs. payments"],
-    ["Divisible by 9", "Transposed digits (45 vs. 54)", "Amounts of ticked items"],
-    ["Beginning balance off", "A reconciled item changed", "History / change report"],
-    ["Fee or interest size", "Not entered yet", "Statement charges"]
+    [
+     "Equals one item",
+     "Item missed or ticked twice",
+     "Statement line by line"
+    ],
+    [
+     "Twice one item",
+     "Entered with wrong sign",
+     "Deposits vs. payments"
+    ],
+    [
+     "Divisible by 9",
+     "Transposed digits (45 vs. 54)",
+     "Amounts of ticked items"
+    ],
+    [
+     "Beginning balance off",
+     "A reconciled item changed",
+     "History / change report"
+    ],
+    [
+     "Fee or interest size",
+     "Not entered yet",
+     "Statement charges"
+    ]
    ],
    "note": "Find the cause, fix the real transaction, and the difference closes on its own.",
    "notes": "These clues solve most reconciliations. A difference divisible by nine usually means two digits were swapped. A difference equal to twice an item usually means it was entered as a deposit instead of a payment."
@@ -249,14 +328,42 @@
    "layout": "table",
    "title": "Gross to Net: A Worked Example",
    "lead": "Biweekly paycheck: 80 hours × $25.00",
-   "head": ["Line", "Rate", "Amount"],
+   "head": [
+    "Line",
+    "Rate",
+    "Amount"
+   ],
    "rows": [
-    ["Gross pay", "—", "$2,000.00"],
-    ["Social Security", "6.2%", "($124.00)"],
-    ["Medicare", "1.45%", "($29.00)"],
-    ["Federal income tax (example)", "Per W-4", "($160.00)"],
-    ["State withholding (example)", "Per DE 4", "($55.00)"],
-    ["**Net pay**", "—", "**$1,632.00**"]
+    [
+     "Gross pay",
+     "—",
+     "$2,000.00"
+    ],
+    [
+     "Social Security",
+     "6.2%",
+     "($124.00)"
+    ],
+    [
+     "Medicare",
+     "1.45%",
+     "($29.00)"
+    ],
+    [
+     "Federal income tax (example)",
+     "Per W-4",
+     "($160.00)"
+    ],
+    [
+     "State withholding (example)",
+     "Per DE 4",
+     "($55.00)"
+    ],
+    [
+     "**Net pay**",
+     "—",
+     "**$1,632.00**"
+    ]
    ],
    "notes": "Gross pay is 2,000. Social Security is 6.2 percent, 124 dollars; Medicare is 1.45 percent, 29 dollars. Income tax withholding comes from the W-4 and the payroll tables; here we use example figures. Net pay is 1,632 dollars."
   },
@@ -264,13 +371,37 @@
    "layout": "table",
    "title": "Employer Payroll Taxes",
    "lead": "Paid by the employer on top of gross pay (2026):",
-   "head": ["Tax", "Rate", "Wage base"],
+   "head": [
+    "Tax",
+    "Rate",
+    "Wage base"
+   ],
    "rows": [
-    ["Social Security match", "6.2%", "First $184,500"],
-    ["Medicare match", "1.45%", "No cap"],
-    ["FUTA", "6.0% (0.6% net)", "First $7,000"],
-    ["CA UI and ETT", "Set by EDD", "First $7,000"],
-    ["Addl. Medicare (employee)", "0.9%", "Over $200,000"]
+    [
+     "Social Security match",
+     "6.2%",
+     "First $184,500"
+    ],
+    [
+     "Medicare match",
+     "1.45%",
+     "No cap"
+    ],
+    [
+     "FUTA",
+     "6.0% (0.6% net)",
+     "First $7,000"
+    ],
+    [
+     "CA UI and ETT",
+     "Set by EDD",
+     "First $7,000"
+    ],
+    [
+     "Addl. Medicare (employee)",
+     "0.9%",
+     "Over $200,000"
+    ]
    ],
    "note": "On the $2,000 check: $124.00 + $29.00 + $12.00 FUTA, plus CA UI and ETT.",
    "notes": "The employer matches Social Security and Medicare, and alone pays FUTA and state unemployment. FUTA is 6 percent on the first 7,000 dollars, usually 0.6 percent after the state credit. Additional Medicare is withheld from the employee only, on wages over 200,000."
@@ -278,12 +409,32 @@
   {
    "layout": "table",
    "title": "Payroll Forms and Deadlines",
-   "head": ["Form", "What it reports", "Due"],
+   "head": [
+    "Form",
+    "What it reports",
+    "Due"
+   ],
    "rows": [
-    ["Form 941", "Federal withholding, SS, Medicare", "Apr 30, Jul 31, Oct 31, Jan 31"],
-    ["Form 940", "Annual FUTA", "Jan 31"],
-    ["Form W-2 / W-3", "Wages to employee and SSA", "Jan 31"],
-    ["DE 9 and DE 9C (CA)", "State payroll taxes and wages", "Month after quarter end"]
+    [
+     "Form 941",
+     "Federal withholding, SS, Medicare",
+     "Apr 30, Jul 31, Oct 31, Jan 31"
+    ],
+    [
+     "Form 940",
+     "Annual FUTA",
+     "Jan 31"
+    ],
+    [
+     "Form W-2 / W-3",
+     "Wages to employee and SSA",
+     "Jan 31"
+    ],
+    [
+     "DE 9 and DE 9C (CA)",
+     "State payroll taxes and wages",
+     "Month after quarter end"
+    ]
    ],
    "note": "Tax deposits run on their own schedule. Keep employment tax records at least 4 years.",
    "notes": "Form 941 is due the last day of the month after each quarter. Form 940 and the W-2s are due January 31. In California the EDD gets the DE 9 and DE 9C each quarter. Marisol confirms every deadline."
@@ -309,14 +460,38 @@
    "path": "Payroll → Employees → Add an employee",
    "screen": "New employee",
    "fields": [
-    ["Name", "Dana Whitfield"],
-    ["Hire date", "11/02/2026"],
-    ["Pay type", "Hourly · $25.00/hr"],
-    ["Pay schedule", "Every other Friday"],
-    ["Federal W-4", "Single · no adjustments"],
-    ["California DE 4", "Single · 1 allowance"],
-    ["Payment method", "Direct deposit ...7731"],
-    ["Work location", "Glendale, CA"]
+    [
+     "Name",
+     "Dana Whitfield"
+    ],
+    [
+     "Hire date",
+     "11/02/2026"
+    ],
+    [
+     "Pay type",
+     "Hourly · $25.00/hr"
+    ],
+    [
+     "Pay schedule",
+     "Every other Friday"
+    ],
+    [
+     "Federal W-4",
+     "Single · no adjustments"
+    ],
+    [
+     "California DE 4",
+     "Single · 1 allowance"
+    ],
+    [
+     "Payment method",
+     "Direct deposit ...7731"
+    ],
+    [
+     "Work location",
+     "Glendale, CA"
+    ]
    ],
    "note": "Enter withholding exactly as the signed W-4 and DE 4 say. Never guess.",
    "notes": "Every field here comes from a signed document: the offer letter, the W-4, the DE 4 and the direct deposit form. If something is missing, ask the client for the form rather than guessing."
@@ -339,14 +514,42 @@
    "layout": "table",
    "title": "Payroll Liability Accounts",
    "lead": "Money withheld or owed, held until it is paid:",
-   "head": ["Account", "Type", "Holds"],
+   "head": [
+    "Account",
+    "Type",
+    "Holds"
+   ],
    "rows": [
-    ["Federal Taxes (941)", "Liability", "FIT, SS, Medicare (both shares)"],
-    ["Federal Unemployment (940)", "Liability", "FUTA owed"],
-    ["CA PIT / SDI", "Liability", "State tax withheld from pay"],
-    ["CA UI / ETT", "Liability", "Employer state unemployment"],
-    ["Payroll Expenses: Wages", "Expense", "Gross pay"],
-    ["Payroll Expenses: Taxes", "Expense", "Employer taxes only"]
+    [
+     "Federal Taxes (941)",
+     "Liability",
+     "FIT, SS, Medicare (both shares)"
+    ],
+    [
+     "Federal Unemployment (940)",
+     "Liability",
+     "FUTA owed"
+    ],
+    [
+     "CA PIT / SDI",
+     "Liability",
+     "State tax withheld from pay"
+    ],
+    [
+     "CA UI / ETT",
+     "Liability",
+     "Employer state unemployment"
+    ],
+    [
+     "Payroll Expenses: Wages",
+     "Expense",
+     "Gross pay"
+    ],
+    [
+     "Payroll Expenses: Taxes",
+     "Expense",
+     "Employer taxes only"
+    ]
    ],
    "notes": "Withholdings are not the business's money; they are owed to the government, so they sit in liability accounts. Only the employer's share of taxes is an expense, along with gross wages."
   },
@@ -369,10 +572,22 @@
    "title": "Recording a Provider's Payroll",
    "date": "10/31/2026",
    "lines": [
-    {"account": "Payroll Expenses: Wages", "debit": "$8,000.00"},
-    {"account": "Payroll Expenses: Taxes", "debit": "$700.00"},
-    {"account": "Checking (net pay)", "credit": "$6,428.00"},
-    {"account": "Payroll Liabilities", "credit": "$2,272.00"}
+    {
+     "account": "Payroll Expenses: Wages",
+     "debit": "$8,000.00"
+    },
+    {
+     "account": "Payroll Expenses: Taxes",
+     "debit": "$700.00"
+    },
+    {
+     "account": "Checking (net pay)",
+     "credit": "$6,428.00"
+    },
+    {
+     "account": "Payroll Liabilities",
+     "credit": "$2,272.00"
+    }
    ],
    "memo": "Provider summary: gross $8,000; withheld $1,572; employer taxes $700; net $6,428.",
    "note": "Match the bank's tax debit to Payroll Liabilities, not to expense.",
@@ -422,13 +637,37 @@
    "layout": "table",
    "title": "Taxable vs. Non-Taxable",
    "lead": "California, general rule (the CPA confirms edge cases):",
-   "head": ["Item", "Generally", "Why"],
+   "head": [
+    "Item",
+    "Generally",
+    "Why"
+   ],
    "rows": [
-    ["Merchandise sold", "Taxable", "Tangible goods"],
-    ["Parts used in a repair", "Taxable", "Goods transferred"],
-    ["Repair labor, separately stated", "Non-taxable", "A service"],
-    ["Sale for resale (certificate)", "Exempt", "Buyer collects later"],
-    ["Shipping", "It depends", "Ask Marisol"]
+    [
+     "Merchandise sold",
+     "Taxable",
+     "Tangible goods"
+    ],
+    [
+     "Parts used in a repair",
+     "Taxable",
+     "Goods transferred"
+    ],
+    [
+     "Repair labor, separately stated",
+     "Non-taxable",
+     "A service"
+    ],
+    [
+     "Sale for resale (certificate)",
+     "Exempt",
+     "Buyer collects later"
+    ],
+    [
+     "Shipping",
+     "It depends",
+     "Ask Marisol"
+    ]
    ],
    "note": "Example: $300.00 goods + $80.00 labor at a 9.5% example rate = $28.50 tax.",
    "notes": "Goods are taxable, including the parts used in a repair. Labor is generally not taxable when it is separately stated on the invoice. Anything unusual, like shipping or exempt customers, goes to Marisol."
@@ -438,10 +677,22 @@
    "title": "A Mixed Sale, Recorded",
    "date": "10/14/2026",
    "lines": [
-    {"account": "Payments to deposit", "debit": "$408.50"},
-    {"account": "Sales: Merchandise", "credit": "$300.00"},
-    {"account": "Repair Labor Income", "credit": "$80.00"},
-    {"account": "Sales Tax Payable", "credit": "$28.50"}
+    {
+     "account": "Payments to deposit",
+     "debit": "$408.50"
+    },
+    {
+     "account": "Sales: Merchandise",
+     "credit": "$300.00"
+    },
+    {
+     "account": "Repair Labor Income",
+     "credit": "$80.00"
+    },
+    {
+     "account": "Sales Tax Payable",
+     "credit": "$28.50"
+    }
    ],
    "memo": "Sales receipt: goods $300 taxable; labor $80 non-taxable; 9.5% example rate.",
    "note": "Tax is charged only on the taxable $300.00: $300.00 × 9.5% = $28.50.",
@@ -493,8 +744,14 @@
    "title": "Adjusting Entry: Prepaid Insurance",
    "date": "10/31/2026",
    "lines": [
-    {"account": "Insurance Expense", "debit": "$200.00"},
-    {"account": "Prepaid Insurance", "credit": "$200.00"}
+    {
+     "account": "Insurance Expense",
+     "debit": "$200.00"
+    },
+    {
+     "account": "Prepaid Insurance",
+     "credit": "$200.00"
+    }
    ],
    "memo": "12-month policy paid 1/1/2026 for $2,400 → $200 per month.",
    "note": "Prepaid is an asset; each month moves one month's share to expense.",
@@ -505,8 +762,14 @@
    "title": "Adjusting Entry: Accrued Expense",
    "date": "10/31/2026",
    "lines": [
-    {"account": "Utilities Expense", "debit": "$380.00"},
-    {"account": "Accrued Liabilities", "credit": "$380.00"}
+    {
+     "account": "Utilities Expense",
+     "debit": "$380.00"
+    },
+    {
+     "account": "Accrued Liabilities",
+     "credit": "$380.00"
+    }
    ],
    "memo": "October electric service; bill arrives Nov 8. Reverse on 11/1.",
    "note": "Accrual basis: the expense belongs to the month the service was used.",
@@ -540,6 +803,100 @@
     "The **Audit log** shows any later change to a closed period"
    ],
    "notes": "The closing date protects reported numbers. Never change a closed period without Marisol's approval, even if the client asks."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 7",
+   "title": "The Law Firm Month-End",
+   "subtitle": "Two accounts, two reconciliations: client money stays whole",
+   "summary": "A law firm closes its month like any business, with one addition: it keeps clients' money in an IOLTA trust account that is reconciled every month, not only to the bank but to the client ledgers. Whitfield & Osei Law, P.C. reconciles Operating Checking ...2281 in QBO as usual, then ties IOLTA Client Trust ...4417 three ways. Any trust difference is a stop-and-tell for the trust account attorney, never an adjustment. Payroll is paid from operating, never trust.",
+   "keyPoints": [
+    "Reconcile operating and IOLTA trust every month",
+    "Trust: bank = QBO trust balance = sum of client ledgers",
+    "A trust difference goes to the trust account attorney, never an adjustment",
+    "Payroll and firm bills come from operating, never trust",
+    "Legal services are generally not taxed; a few states tax some, so ask Marisol"
+   ],
+   "notes": "Brightline keeps the books for a law firm too: Whitfield & Osei Law, the firm you will work on in Day 5's Practice Lab. Everything you learned today applies, plus one more account that must always tie."
+  },
+  {
+   "layout": "two",
+   "qb": true,
+   "title": "Reconcile Both Accounts",
+   "lead": "Whitfield & Osei Law, P.C. reconciles two banks every month.",
+   "left": {
+    "h": "Operating Checking ...2281",
+    "bullets": [
+     "The firm's own money",
+     "Fees earned, payroll, rent, vendors",
+     "QBO Reconcile to a $0.00 difference",
+     "The same steps as any business"
+    ]
+   },
+   "right": {
+    "h": "IOLTA Client Trust ...4417",
+    "bullets": [
+     "Clients' money: a **liability**",
+     "QBO Reconcile to $0.00 first",
+     "Then tie it to every client ledger",
+     "The three-way, step by step: Day 5"
+    ]
+   },
+   "note": "Operating closes like any client. Trust needs one more tie: the client ledgers.",
+   "notes": "Operating is reconciled exactly as you learned this morning. The trust account is reconciled in QBO the same way, but that is only the first of three numbers that must agree. On Day 5 you will do the full three-way reconciliation step by step."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "When the Trust Account Is Off",
+   "head": [
+    "Clue",
+    "Likely cause",
+    "What you do"
+   ],
+   "rows": [
+    [
+     "Bank ≠ QBO trust",
+     "A missed or wrong entry",
+     "Find it; fix the real entry"
+    ],
+    [
+     "QBO ≠ client ledgers",
+     "A line with no client named",
+     "Name the client; tie again"
+    ],
+    [
+     "A ledger below $0",
+     "One client paid with another's money",
+     "Stop: tell Atty. Whitfield"
+    ],
+    [
+     "Firm money in trust",
+     "Commingling",
+     "Stop: tell Atty. Whitfield"
+    ],
+    [
+     "Can't explain it",
+     "Unknown",
+     "No adjustment: attorney + Marisol"
+    ]
+   ],
+   "note": "A trust difference is never forced, plugged or adjusted away.",
+   "notes": "On an operating account a small difference is an annoyance. On a trust account it may mean a client's money was used for someone else, which is a serious ethics problem for the attorney. You find and fix real entries, and anything else goes straight to the trust account attorney and Marisol, in writing."
+  },
+  {
+   "layout": "steps",
+   "title": "The Law Firm Month-End Checklist",
+   "steps": [
+    "Clear both bank feeds; name the client on every trust line",
+    "Reconcile **Operating Checking ...2281** to a $0.00 difference",
+    "Reconcile **IOLTA ...4417** and tie it to the client ledgers",
+    "Bill **Advanced Client Costs** to each matter; review A/R aging by client",
+    "Confirm payroll ran from operating, never trust; post adjusting entries",
+    "Send the package to Marisol; close the books after she approves"
+   ],
+   "note": "Sales tax: legal services generally aren't taxed in most states, but a few tax some. Ask Marisol.",
+   "notes": "This is the same close order you saw for any business, with the trust tie added. The paralegal, receptionist and associate are W-2 employees paid from operating, never from trust. And before charging sales tax on anything, ask Marisol: most states don't tax legal services, a few tax some."
   },
   {
    "layout": "section",
@@ -582,11 +939,26 @@
    "layout": "terms",
    "title": "Key Terms",
    "items": [
-    {"term": "Outstanding check", "def": "A check recorded in the books that has not yet cleared the bank."},
-    {"term": "Deposit in transit", "def": "A deposit recorded in the books that the bank has not yet posted."},
-    {"term": "Net pay", "def": "Gross pay minus taxes withheld and other deductions."},
-    {"term": "Sales Tax Payable", "def": "The liability for sales tax collected and owed to the state."},
-    {"term": "Closing date", "def": "The date through which QuickBooks locks the books against changes."}
+    {
+     "term": "Outstanding check",
+     "def": "A check recorded in the books that has not yet cleared the bank."
+    },
+    {
+     "term": "Deposit in transit",
+     "def": "A deposit recorded in the books that the bank has not yet posted."
+    },
+    {
+     "term": "Net pay",
+     "def": "Gross pay minus taxes withheld and other deductions."
+    },
+    {
+     "term": "Sales Tax Payable",
+     "def": "The liability for sales tax collected and owed to the state."
+    },
+    {
+     "term": "Closing date",
+     "def": "The date through which QuickBooks locks the books against changes."
+    }
    ],
    "notes": "Five terms to own today. The full glossary is in your course materials."
   }

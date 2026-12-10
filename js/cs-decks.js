@@ -35,11 +35,11 @@ window.CS_DECKS = {
     "title": "Today's Agenda",
     "section": "Overview",
     "text": [
-     "The bookkeeper's role and limits; Entity types and owner pay; The equation, debits and credits; Chart of accounts and basis; QBO tour, settings and users; QBO chart, items, feeds, balances; Wrap-up and key terms; Practice Lab: The Calloway File."
+     "The bookkeeper's role and limits; Entity types and owner pay; The equation, debits and credits; Chart of accounts and basis; QBO tour, settings and users; QBO chart, items, feeds, balances; Bookkeeping in a law firm; Wrap-up and key terms; Practice Lab: The Calloway File."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 1, slide 3",
     "handout": "/handouts/bk-day1.pdf",
-    "notes": "Six teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
+    "notes": "Seven teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
    },
    {
     "n": 4,
@@ -440,48 +440,96 @@ window.CS_DECKS = {
    {
     "n": 37,
     "img": "/decks/bk-day1/37.webp",
-    "title": "Wrap-Up",
-    "section": "Wrap-Up",
+    "title": "Bookkeeping in a Law Firm",
+    "section": "Bookkeeping in a Law Firm",
     "text": [
-     "Section 7. Recap, key terms and what comes next."
+     "Section 7. Firm money, client money, confidential files."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 1, slide 37",
     "handout": "/handouts/bk-day1.pdf",
-    "notes": "Pull the day together before the lab."
+    "notes": "Law firms are a large share of LSH's work, so today we set one up the right way. You will see this firm, Whitfield & Osei Law, every day this week, and on Day 5 you run its trust account in full."
    },
    {
     "n": 38,
     "img": "/decks/bk-day1/38.webp",
+    "title": "Law Firms as Clients",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "The same bookkeeping, with two extra rules. How they are set up: Sole practitioner (Schedule C); Professional corp. (P.C.) or PLLC; Limited liability partnership (LLP); Owner pay: the CPA decides. What is different: Two banks: operating and IOLTA; Client money is a liability; Costs advanced, billed back; Client files are confidential. ABA Model Rule 1.15: keep client money safe and separate. Rule 1.6: keep it confidential."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 38",
+    "handout": "/handouts/bk-day1.pdf",
+    "notes": "A law firm picks its entity like any business, and the CPA decides how the attorneys are paid. The difference is that a law firm holds other people's money, and every detail about its clients is confidential."
+   },
+   {
+    "n": 39,
+    "img": "/decks/bk-day1/39.webp",
+    "title": "A Law Firm's Chart of Accounts",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "Whitfield & Osei Law, P.C., set up in QBO. Account | Type | Holds. Operating Checking ...2281 | Bank | The firm's own money. IOLTA Client Trust ...4417 | Bank | Clients' money, held. Client Trust Liability | Other current liability | What the firm owes clients. Advanced Client Costs | Other current asset | Costs to bill back. Legal Fee Income | Income | Fees earned and billed. A sub-account per client (Client Trust Liability: Lin, Grace) keeps each client's ledger."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 39",
+    "handout": "/handouts/bk-day1.pdf",
+    "notes": "These five accounts are the backbone of every law firm file. Notice that trust money has two sides: the bank account and the liability. It never touches Legal Fee Income until a fee is earned, billed and approved."
+   },
+   {
+    "n": 40,
+    "img": "/decks/bk-day1/40.webp",
+    "title": "Advancing a Client's Filing Fee",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "Journal entry 12/03/2026: Advanced Client Costs: Park, Daniel Dr $435.00; Operating Checking ...2281 Cr $435.00. Memo: Court filing fee paid for the client from operating; billed back on the next invoice. Paid from operating, never from trust without the attorney's written approval. Day 5 covers trust in full."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 40",
+    "handout": "/handouts/bk-day1.pdf",
+    "notes": "The firm pays a court filing fee for its client. It is not the firm's expense: it is an asset, money the client owes back, so it goes to Advanced Client Costs and appears on the client's next invoice."
+   },
+   {
+    "n": 41,
+    "img": "/decks/bk-day1/41.webp",
+    "title": "Wrap-Up",
+    "section": "Wrap-Up",
+    "text": [
+     "Section 8. Recap, key terms and what comes next."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 41",
+    "handout": "/handouts/bk-day1.pdf",
+    "notes": "Pull the day together before the lab."
+   },
+   {
+    "n": 42,
+    "img": "/decks/bk-day1/42.webp",
     "title": "Day 1 Recap",
     "section": "Wrap-Up",
     "text": [
      "You record and flag; Marisol makes the judgment calls; Own login, MFA, invitations: never a shared password; Draws for sole props and LLCs; payroll for corporate owners; Assets = Liabilities + Equity; debits always equal credits; Five account types, a clean chart, the CPA's chosen basis; Opening balances post to Opening Balance Equity for review."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 38",
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 42",
     "handout": "/handouts/bk-day1.pdf",
     "notes": "Ask trainees which of the six they feel least sure about, and revisit that slide before the lab."
    },
    {
-    "n": 39,
-    "img": "/decks/bk-day1/39.webp",
+    "n": 43,
+    "img": "/decks/bk-day1/43.webp",
     "title": "Key Terms",
     "section": "Wrap-Up",
     "text": [
      "Double-entry: Every transaction has equal debits and credits, so the equation stays in balance. Normal balance: The side that increases an account: debit for assets, expenses, draws. Owner's draw: Money a sole proprietor or LLC owner takes out. It reduces equity; it is not an expense. Opening Balance Equity: QBO's holding account for opening balances; the CPA reviews and clears it. Accrual basis: Income when earned and expenses when incurred, no matter when the cash moves."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 39",
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 43",
     "handout": "/handouts/bk-day1.pdf",
     "notes": "The full glossary is in the day's handout."
    },
    {
-    "n": 40,
-    "img": "/decks/bk-day1/40.webp",
+    "n": 44,
+    "img": "/decks/bk-day1/44.webp",
     "title": "What's Next: Day 2",
     "section": "Wrap-Up",
     "text": [
      "Day 2 works the bank feed in depth and records the daily transactions: sales, expenses and deposits in QBO. Finish the Practice Lab: The Calloway File. Take the Day 1 Knowledge Check (pass mark 80). Review the debit and credit table once more."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 40",
+    "from": "Bookkeeping & QuickBooks Training · Day 1, slide 44",
     "handout": "/handouts/bk-day1.pdf",
     "notes": "Close by reminding trainees that tomorrow builds directly on today's chart of accounts and bank connections."
    }
@@ -520,11 +568,11 @@ window.CS_DECKS = {
     "title": "Today's Agenda",
     "section": "Overview",
     "text": [
-     "Customers, vendors & products; The bank feed; Bank rules & receipts; The sales cycle; Deposits & processor fees; Recurring work & your routine; Wrap-up; Practice Lab: The Nakamura File; Knowledge Check."
+     "Customers, vendors & products; The bank feed; Bank rules & receipts; The sales cycle; Deposits & processor fees; Recurring work & your routine; Bookkeeping in a law firm; Wrap-up; Nakamura Lab & Knowledge Check."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 2, slide 3",
     "handout": "/handouts/bk-day2.pdf",
-    "notes": "Six teaching sections, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
+    "notes": "Seven teaching sections, the last one in a law firm,, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
    },
    {
     "n": 4,
@@ -925,48 +973,96 @@ window.CS_DECKS = {
    {
     "n": 37,
     "img": "/decks/bk-day2/37.webp",
+    "title": "Bookkeeping in a Law Firm",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "Section 7. Whose money is it? Operating or client trust."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 37",
+    "handout": "/handouts/bk-day2.pdf",
+    "notes": "Many of our trainees support law firms, so today we bring the daily routine into a law firm's books. Day 5 goes deeper into trust accounting and the three-way reconciliation."
+   },
+   {
+    "n": 38,
+    "img": "/decks/bk-day2/38.webp",
+    "title": "Where a Law Firm's Money Lands",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "Whitfield & Osei Law, P.C.: every deposit has one right home. Money in | Bank account | Recorded to. Payment of an earned-fee invoice | Operating ...2281 | A/R (income was on the invoice). Advance fee (retainer) | IOLTA trust ...4417 | Client Trust Liability: client. Settlement from an insurer | IOLTA trust ...4417 | Client Trust Liability: client. Client repays costs advanced | Operating ...2281 | Advanced Client Costs. Money held for a client is a liability, never income."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 38",
+    "handout": "/handouts/bk-day2.pdf",
+    "notes": "Ask whose money it is before you pick a category. Only a fee the firm has earned and billed is the firm's money; a retainer or a settlement is held for the client until the attorney approves moving it."
+   },
+   {
+    "n": 39,
+    "img": "/decks/bk-day2/39.webp",
+    "title": "The Trust Account's Bank Feed",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "Trust lines are worked by hand: no bank rule auto-adds a trust deposit, and no trust deposit is ever income. Name the client on every trust line. Category: Client Trust Liability: client. Never Legal Fee Income or Uncategorized Income. Unsure whose money it is? Ask Atty. Whitfield."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 39",
+    "handout": "/handouts/bk-day2.pdf",
+    "notes": "A trust deposit added as income overstates the firm's income and hides the client's balance. One client's money can never cover another's, so every line needs its client."
+   },
+   {
+    "n": 40,
+    "img": "/decks/bk-day2/40.webp",
+    "title": "Invoices From Practice Software",
+    "section": "Bookkeeping in a Law Firm",
+    "text": [
+     "Many firms bill in practice-management software (for example Clio) that can sync to QBO. Synced invoice: Billed in the practice software; Invoice and payment already in QBO; Match the deposit; never re-enter. Not synced: Billed outside the sync; Create the invoice in QBO once; Receive payment, then deposit. Entering a synced invoice again counts the firm's fees twice."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 40",
+    "handout": "/handouts/bk-day2.pdf",
+    "notes": "Ask the firm which invoices the software sends to QBO before you enter any. A synced invoice entered by hand is the same double-counted income trap you saw with deposits."
+   },
+   {
+    "n": 41,
+    "img": "/decks/bk-day2/41.webp",
     "title": "Wrap-Up",
     "section": "Wrap-Up",
     "text": [
      "Wrap-Up. What you learned, the words to know, and what comes next."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 37",
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 41",
     "handout": "/handouts/bk-day2.pdf",
     "notes": "Pull the day together before the lab."
    },
    {
-    "n": 38,
-    "img": "/decks/bk-day2/38.webp",
+    "n": 42,
+    "img": "/decks/bk-day2/42.webp",
     "title": "Recap",
     "section": "Wrap-Up",
     "text": [
      "Lists first: customers, vendors (with W-9), products mapped to income; Bank feed: Match before Add; transfers are not expenses; Rules: narrow, tested, auto-add only for fixed bills; Sales: estimate → invoice → payment → Payments to deposit → deposit; Processor deposits: gross − fee = net, fee to Merchant Fees; Routine: daily feed, weekly checks, questions to Marisol."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 38",
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 42",
     "handout": "/handouts/bk-day2.pdf",
     "notes": "Ask trainees to say which of these they think is easiest to get wrong. Usually it is match versus add."
    },
    {
-    "n": 39,
-    "img": "/decks/bk-day2/39.webp",
+    "n": 43,
+    "img": "/decks/bk-day2/43.webp",
     "title": "Key Terms",
     "section": "Wrap-Up",
     "text": [
      "Bank feed: Downloaded bank and card lines awaiting review in QBO. Match: Link a bank line to a transaction already in QBO, so it is not recorded twice. Payments to deposit: Holding account for payments received but not yet deposited (was Undeposited Funds). Bank rule: Instructions that categorize bank lines that meet set conditions. Merchant fees: Processor charges deducted from card sales before the net deposit."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 39",
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 43",
     "handout": "/handouts/bk-day2.pdf",
     "notes": "These five terms carry the day. The full glossary is in the course."
    },
    {
-    "n": 40,
-    "img": "/decks/bk-day2/40.webp",
+    "n": 44,
+    "img": "/decks/bk-day2/44.webp",
     "title": "What's Next",
     "section": "Wrap-Up",
     "text": [
      "Now apply it: The Nakamura File. Practice Lab: a bakery with a six-week bank-feed backlog; Knowledge Check: 20 questions, pass mark 80; Day 3: bills, collections and 1099 contractors; Bring your questions list: every assistant keeps one."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 40",
+    "from": "Bookkeeping & QuickBooks Training · Day 2, slide 44",
     "handout": "/handouts/bk-day2.pdf",
     "notes": "Send trainees into the lab. Remind them the arithmetic must tie to the penny."
    }
@@ -1005,11 +1101,11 @@ window.CS_DECKS = {
     "title": "Day 3 Agenda",
     "section": "Overview",
     "text": [
-     "The accounts payable workflow; Paying bills, credits & discounts; AP controls: aging, duplicates, fraud; Invoices & accounts receivable; Collections, credits & write-offs; 1099 contractors; Practice Lab: The Delacroix File; Knowledge Check & takeaways."
+     "The accounts payable workflow; Paying bills, credits & discounts; AP controls: aging, duplicates, fraud; Invoices & accounts receivable; Collections, credits & write-offs; 1099 contractors; AP & AR in a law firm; Practice Lab: The Delacroix File; Knowledge Check & takeaways."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 3, slide 3",
     "handout": "/handouts/bk-day3.pdf",
-    "notes": "Six teaching sections, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
+    "notes": "Seven teaching sections, the last on AP and AR in a law firm,, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
    },
    {
     "n": 4,
@@ -1410,48 +1506,96 @@ window.CS_DECKS = {
    {
     "n": 37,
     "img": "/decks/bk-day3/37.webp",
+    "title": "AP & AR in a Law Firm",
+    "section": "AP & AR in a Law Firm",
+    "text": [
+     "Section 7. Firm expense or client cost, retainers and attorney 1099s."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 37",
+    "handout": "/handouts/bk-day3.pdf",
+    "notes": "Many of you will keep books for law firms. Today's AP and AR skills apply directly, with three law-firm twists: client costs, retainers held in trust, and attorneys on the 1099 list."
+   },
+   {
+    "n": 38,
+    "img": "/decks/bk-day3/38.webp",
+    "title": "Firm Expense or Client Cost?",
+    "section": "AP & AR in a Law Firm",
+    "text": [
+     "Whitfield & Osei Law, P.C.: where each bill is posted. Bill | Post to | Billed back?. Court filing fee, Chen case | Advanced Client Costs | Yes, to Chen. Expert witness report | Advanced Client Costs | Yes, to the client. Process server, transcripts | Advanced Client Costs | Yes, to the client. Office rent | Rent Expense | No. Bar dues, malpractice insurance | Firm expenses | No. Every bill is paid from Operating Checking ...2281. Firm bills are never paid from trust."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 38",
+    "handout": "/handouts/bk-day3.pdf",
+    "notes": "A client cost is money the firm advances on a client's case and expects back, so it is an asset, not an expense, and it carries the client's name. Rent, bar dues and insurance are the firm's own costs of doing business."
+   },
+   {
+    "n": 39,
+    "img": "/decks/bk-day3/39.webp",
+    "title": "Worked Entry: A Client Cost",
+    "section": "AP & AR in a Law Firm",
+    "text": [
+     "Journal entry 11/20/2026: Advanced Client Costs Dr $435.00; Accounts Payable Cr $435.00. Memo: Superior Court filing fee, Chen, Marcus matter. Billable to the client. In QBO: + New → Bill, category Advanced Client Costs, customer Chen, Marcus, Billable ticked."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 39",
+    "handout": "/handouts/bk-day3.pdf",
+    "notes": "The bill is entered like any other, but the category is the asset account Advanced Client Costs and the line names the client, so the cost shows on the client's next invoice and the asset clears when the client repays it."
+   },
+   {
+    "n": 40,
+    "img": "/decks/bk-day3/40.webp",
+    "title": "Retainers, Invoices & Attorney 1099s",
+    "section": "AP & AR in a Law Firm",
+    "text": [
+     "A retainer held in trust pays an invoice only when the fee is earned and billed, per the fee agreement, and the trust account attorney approves. Invoice by client and matter; work AR aging by client. The earned fee moves trust → operating: never more. Fees paid to attorneys: 1099 even if a corporation. Settlement paid to an attorney: 1099-MISC box 10. The CPA decides the form; you flag and prepare."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 40",
+    "handout": "/handouts/bk-day3.pdf",
+    "notes": "Never move the whole retainer because an invoice went out: only the earned, billed amount, with Atty. Whitfield's written approval. On the 1099 side, attorneys are the big exception to the corporation rule, and gross proceeds paid to an attorney have their own box. Marisol decides which form applies."
+   },
+   {
+    "n": 41,
+    "img": "/decks/bk-day3/41.webp",
     "title": "Wrap-Up",
     "section": "Wrap-Up",
     "text": [
      "Wrap-Up. What you can do now, and what's next."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 37",
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 41",
     "handout": "/handouts/bk-day3.pdf",
     "notes": "Let's pull the day together before the Practice Lab."
    },
    {
-    "n": 38,
-    "img": "/decks/bk-day3/38.webp",
+    "n": 42,
+    "img": "/decks/bk-day3/42.webp",
     "title": "Day 3 Recap",
     "section": "Wrap-Up",
     "text": [
      "Match PO, receipt and invoice; pay with Pay bills; Take 2/10 net 30 discounts when cash allows; Verify bank changes by phone on a known number; Work the AR aging with polite, logged collections; Credit memos and write-offs need approval; 1099-NEC: $2,000+ in 2026, due Jan 31, 2027."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 38",
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 42",
     "handout": "/handouts/bk-day3.pdf",
     "notes": "If you remember one thing per section, make it these six lines."
    },
    {
-    "n": 39,
-    "img": "/decks/bk-day3/39.webp",
+    "n": 43,
+    "img": "/decks/bk-day3/43.webp",
     "title": "Key Terms",
     "section": "Wrap-Up",
     "text": [
      "Three-way match: PO, receiving slip and vendor invoice agree before a bill is approved. 2/10 net 30: 2% discount if paid within 10 days; full amount due in 30 days. Credit memo: Reduces what a customer owes: an invoice in reverse. AR aging: Report of customer balances by days past due. Form W-9: The payee's legal name, entity type and TIN, collected before paying."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 39",
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 43",
     "handout": "/handouts/bk-day3.pdf",
     "notes": "The full glossary is in the course materials; these five come up in almost every lab task."
    },
    {
-    "n": 40,
-    "img": "/decks/bk-day3/40.webp",
+    "n": 44,
+    "img": "/decks/bk-day3/44.webp",
     "title": "What's Next",
     "section": "Wrap-Up",
     "text": [
      "Practice Lab: The Delacroix File, five activities; Knowledge Check: 20 questions; Takeaways: two short written responses; Day 4: reconciliations, payroll, sales tax and the month-end close."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 40",
+    "from": "Bookkeeping & QuickBooks Training · Day 3, slide 44",
     "handout": "/handouts/bk-day3.pdf",
     "notes": "Open the Practice Lab next. Delacroix Landscape Design Co. has a messy AP pile, overdue customers and a year-end 1099 review waiting for you."
    }
@@ -1490,11 +1634,11 @@ window.CS_DECKS = {
     "title": "Today's Agenda",
     "section": "Overview",
     "text": [
-     "Bank reconciliation concepts; Reconciling in QuickBooks Online; Payroll basics; Payroll in QuickBooks Online; Sales tax; The month-end close; Wrap-up and key terms; Practice Lab: The Brennan File."
+     "Bank reconciliation concepts; Reconciling in QuickBooks Online; Payroll basics; Payroll in QuickBooks Online; Sales tax; The month-end close; The law firm month-end; Wrap-up and key terms; Practice Lab: The Brennan File."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 4, slide 3",
     "handout": "/handouts/bk-day4.pdf",
-    "notes": "Six teaching sections, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale."
+    "notes": "Seven teaching sections, the last on a law firm's month-end,, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale."
    },
    {
     "n": 4,
@@ -1907,36 +2051,84 @@ window.CS_DECKS = {
    {
     "n": 38,
     "img": "/decks/bk-day4/38.webp",
+    "title": "The Law Firm Month-End",
+    "section": "The Law Firm Month-End",
+    "text": [
+     "Section 7. Two accounts, two reconciliations: client money stays whole."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 38",
+    "handout": "/handouts/bk-day4.pdf",
+    "notes": "Brightline keeps the books for a law firm too: Whitfield & Osei Law, the firm you will work on in Day 5's Practice Lab. Everything you learned today applies, plus one more account that must always tie."
+   },
+   {
+    "n": 39,
+    "img": "/decks/bk-day4/39.webp",
+    "title": "Reconcile Both Accounts",
+    "section": "The Law Firm Month-End",
+    "text": [
+     "Whitfield & Osei Law, P.C. reconciles two banks every month. Operating Checking ...2281: The firm's own money; Fees earned, payroll, rent, vendors; QBO Reconcile to a $0.00 difference; The same steps as any business. IOLTA Client Trust ...4417: Clients' money: a liability; QBO Reconcile to $0.00 first; Then tie it to every client ledger; The three-way, step by step: Day 5. Operating closes like any client. Trust needs one more tie: the client ledgers."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 39",
+    "handout": "/handouts/bk-day4.pdf",
+    "notes": "Operating is reconciled exactly as you learned this morning. The trust account is reconciled in QBO the same way, but that is only the first of three numbers that must agree. On Day 5 you will do the full three-way reconciliation step by step."
+   },
+   {
+    "n": 40,
+    "img": "/decks/bk-day4/40.webp",
+    "title": "When the Trust Account Is Off",
+    "section": "The Law Firm Month-End",
+    "text": [
+     "Clue | Likely cause | What you do. Bank ≠ QBO trust | A missed or wrong entry | Find it; fix the real entry. QBO ≠ client ledgers | A line with no client named | Name the client; tie again. A ledger below $0 | One client paid with another's money | Stop: tell Atty. Whitfield. Firm money in trust | Commingling | Stop: tell Atty. Whitfield. Can't explain it | Unknown | No adjustment: attorney + Marisol. A trust difference is never forced, plugged or adjusted away."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 40",
+    "handout": "/handouts/bk-day4.pdf",
+    "notes": "On an operating account a small difference is an annoyance. On a trust account it may mean a client's money was used for someone else, which is a serious ethics problem for the attorney. You find and fix real entries, and anything else goes straight to the trust account attorney and Marisol, in writing."
+   },
+   {
+    "n": 41,
+    "img": "/decks/bk-day4/41.webp",
+    "title": "The Law Firm Month-End Checklist",
+    "section": "The Law Firm Month-End",
+    "text": [
+     "1. Clear both bank feeds; name the client on every trust line. 2. Reconcile Operating Checking ...2281 to a $0.00 difference. 3. Reconcile IOLTA ...4417 and tie it to the client ledgers. 4. Bill Advanced Client Costs to each matter; review A/R aging by client. 5. Confirm payroll ran from operating, never trust; post adjusting entries. 6. Send the package to Marisol; close the books after she approves. Sales tax: legal services generally aren't taxed in most states, but a few tax some. Ask Marisol."
+    ],
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 41",
+    "handout": "/handouts/bk-day4.pdf",
+    "notes": "This is the same close order you saw for any business, with the trust tie added. The paralegal, receptionist and associate are W-2 employees paid from operating, never from trust. And before charging sales tax on anything, ask Marisol: most states don't tax legal services, a few tax some."
+   },
+   {
+    "n": 42,
+    "img": "/decks/bk-day4/42.webp",
     "title": "Wrap-Up",
     "section": "Wrap-Up",
     "text": [
      "Wrap-Up. Prove it, record it, close it."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 38",
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 42",
     "handout": "/handouts/bk-day4.pdf",
     "notes": "Let's pull the day together before the Practice Lab."
    },
    {
-    "n": 39,
-    "img": "/decks/bk-day4/39.webp",
+    "n": 43,
+    "img": "/decks/bk-day4/43.webp",
     "title": "Recap and What's Next",
     "section": "Wrap-Up",
     "text": [
      "Today: Reconcile to $0.00, never force; Gross − withholdings = net pay; Taxes withheld are liabilities; Sales tax collected is a liability; Close in order; lock with approval. Next: Day 5: Reconciliation, applied to trust money; Law-firm client trust accounts (IOLTA); The three-way reconciliation; Practice Lab now: The Brennan File."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 39",
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 43",
     "handout": "/handouts/bk-day4.pdf",
     "notes": "Today's reconciliation skills carry straight into Day 5, where we apply them to law-firm trust accounts. First, the Brennan File."
    },
    {
-    "n": 40,
-    "img": "/decks/bk-day4/40.webp",
+    "n": 44,
+    "img": "/decks/bk-day4/44.webp",
     "title": "Key Terms",
     "section": "Wrap-Up",
     "text": [
      "Outstanding check: A check recorded in the books that has not yet cleared the bank. Deposit in transit: A deposit recorded in the books that the bank has not yet posted. Net pay: Gross pay minus taxes withheld and other deductions. Sales Tax Payable: The liability for sales tax collected and owed to the state. Closing date: The date through which QuickBooks locks the books against changes."
     ],
-    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 40",
+    "from": "Bookkeeping & QuickBooks Training · Day 4, slide 44",
     "handout": "/handouts/bk-day4.pdf",
     "notes": "Five terms to own today. The full glossary is in your course materials."
    }

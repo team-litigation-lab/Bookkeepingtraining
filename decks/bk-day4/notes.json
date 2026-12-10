@@ -1,7 +1,7 @@
 [
  "Welcome to Day 4. Today we take everything you have recorded so far and prove it: we reconcile, we record payroll and sales tax correctly, and we close the month so Marisol can rely on the numbers.",
  "These five skills are the heart of monthly bookkeeping work. Notice the note at the bottom: you do the preparation, and the CPA makes the judgment calls.",
- "Six teaching sections, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale.",
+ "Seven teaching sections, the last on a law firm's month-end,, then the wrap-up. In the Practice Lab you will close November 2026 for Brennan Trail Outfitters, an outdoor gear shop in Glendale.",
  "Before we touch QuickBooks, let's understand what a reconciliation actually proves.",
  "The two balances almost never match on their own. Our job is not to make them match by force; it is to explain each difference with a real item.",
  "A deposit in transit is something the books know about but the bank doesn't yet, so it adjusts the bank side. A service fee is something the bank knows about but the books don't, so we record it in QuickBooks.",
@@ -36,6 +36,10 @@
  "October's electricity was used in October, but the bill comes in November. On the accrual basis, we record the expense in October with a liability, and reverse it when the bill is entered. Marisol decides which accruals a client needs.",
  "The close package is your proof of work: reconciliation reports, aging reports, the P&L and balance sheet, and a short list of questions. Marisol reviews it before the period is locked.",
  "The closing date protects reported numbers. Never change a closed period without Marisol's approval, even if the client asks.",
+ "Brightline keeps the books for a law firm too: Whitfield & Osei Law, the firm you will work on in Day 5's Practice Lab. Everything you learned today applies, plus one more account that must always tie.",
+ "Operating is reconciled exactly as you learned this morning. The trust account is reconciled in QBO the same way, but that is only the first of three numbers that must agree. On Day 5 you will do the full three-way reconciliation step by step.",
+ "On an operating account a small difference is an annoyance. On a trust account it may mean a client's money was used for someone else, which is a serious ethics problem for the attorney. You find and fix real entries, and anything else goes straight to the trust account attorney and Marisol, in writing.",
+ "This is the same close order you saw for any business, with the trust tie added. The paralegal, receptionist and associate are W-2 employees paid from operating, never from trust. And before charging sales tax on anything, ask Marisol: most states don't tax legal services, a few tax some.",
  "Let's pull the day together before the Practice Lab.",
  "Today's reconciliation skills carry straight into Day 5, where we apply them to law-firm trust accounts. First, the Brennan File.",
  "Five terms to own today. The full glossary is in your course materials."

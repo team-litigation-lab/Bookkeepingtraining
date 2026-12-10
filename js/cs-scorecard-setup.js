@@ -37,13 +37,36 @@ function stepsLine(d, t){
   const ms = d.modules.filter((m) => m.kind !== "video" && m.kind !== "videos"), done = ms.filter((m) => dp.modules && dp.modules[m.id]).length;
   return `📚 Steps ${dp.done ? ms.length : done} / ${ms.length}`;
 }
+// ⚖ the law-firm bookkeeping rubric: what each graded piece shows about a bookkeeper a law firm can trust with its books.
+// Every day's Practice Lab has a Whitfield & Osei Law task (client funds, trust and client costs); Day 5 is trust accounting.
+const LAW_DIMS = [
+  { id: "ta", icon: "⚖️", label: "Trust Accounting & Client Funds" },
+  { id: "rc", icon: "🔁", label: "Reconciliation & Accuracy" },
+  { id: "tx", icon: "🧾", label: "Recording Transactions in QBO" },
+  { id: "cm", icon: "✉️", label: "Reporting & Communication to the Firm" }
+];
+function dimsFor(day, name){
+  const n = Number(day), t = String(name || "");
+  if(/written/i.test(t)) return n === 5 ? ["cm", "ta"] : ["cm"];
+  if(/knowledge check/i.test(t)) return n === 5 ? ["ta"] : n === 4 ? ["rc"] : ["tx"];
+  if(/practice lab/i.test(t)) return n === 5 ? ["ta", "rc"] : n === 4 ? ["rc", "ta"] : ["tx", "ta"];
+  return ["tx"];
+}
+// ⚖ where each day meets a law firm's books (the Batch Sheet shows it under the day)
+const LAW_DAY = {
+  1: "A law firm's books: operating vs. IOLTA trust accounts, Client Trust Liability, Advanced Client Costs, client confidentiality",
+  2: "A law firm's money in: earned fees to operating, retainers and settlements to trust, never auto-add a trust deposit",
+  3: "A law firm's bills: client costs advanced and billed back, retainers applied with approval, attorneys and 1099s",
+  4: "A law firm's month-end: reconcile operating and trust, client ledgers never below $0, payroll from operating only",
+  5: "Law firm trust accounting: client ledgers, earned-fee transfers and the monthly three-way reconciliation"
+};
 // CSScore's card, in the standard's shape
 function compute(rec, extra){
   const id = rec.id, t = asObj((extra || {})["trainee:" + id]) || rec, prog = asObj((extra || {})["progress:" + id]) || {};
   const s = CSScore.compute(t, prog);
   return {
     days: s.days.map((x, i) => ({ n: x.day, score: x.score, result: x.result, remark: x.remark, progress: stepsLine(COURSE().days[i], t),
-      pieces: CSScore.rowsOf(COURSE().days[i], t, prog).map((p) => ({ name: p.name, sub: p.sub, score: p.score, why: p.why, great: p.great, wrong: p.wrong, better: p.better })) })),
+      pieces: CSScore.rowsOf(COURSE().days[i], t, prog).map((p) => ({ name: p.name, sub: p.sub, score: p.score, why: p.why, great: p.great, wrong: p.wrong, better: p.better, dims: dimsFor(x.day, p.name) })) })),
     overall: s.average, result: s.result
   };
 }
@@ -52,7 +75,10 @@ window.CSScoreSetup = { compute };
 LSHScorecard.setup({
   course: COURSE().title,
   pass: CSScore.PASS,
-  days: () => COURSE().days.map((d) => ({ n: d.day, title: d.title })),
+  days: () => COURSE().days.map((d) => ({ n: d.day, title: d.title, law: LAW_DAY[d.day] || "" })),
+  dims: LAW_DIMS,
+  focus: { id: "ta", label: "Law-firm readiness", note: "the Trust Accounting & Client Funds average" },
+  kicker: "Bookkeeping for Law Firms",
   keys: (id) => ["progress:" + id],
   compute,
   list: (prefix) => SRC.list(prefix),

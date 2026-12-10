@@ -35,6 +35,8 @@
      (optional) set: (key, obj) => Promise         saves a record (the trainer's feedback); else sharedSet, else api()
      (optional) dims: [{id, icon, label}]          the rubric's dimensions (default: the Case Management rubric's four)
      (optional) dimsOf: piece => ["pc", …]         a piece's dimensions (default: piece.dims, else read from its name)
+     (optional) focus: {id, label, note}           a rubric dimension shown as its own pill and ranking column (Academy layout);
+                                                  kicker: "…" a line after the course in the header; a day may carry `law` (a line under it)
      (optional) layout: "academy"                 the trainer's page as the LSH Academy Batch Sheet (header actions, pickers,
                                                   summary pills, tabs, collapsible days, the cohort ranking); onTab: t => … on a tab change
      (optional) show: v => "4.5", unit: "1–5", passText: "3.5 / 5"   how a 0–100 score is shown, its column label and the
@@ -241,7 +243,8 @@ const avgOf = a => (a = a.filter(fin)).length ? a.reduce((x, y) => x + y, 0) / a
 function sumOf(r){
   const ps = []; r.c.days.forEach(d => (d.pieces || []).forEach(p => ps.push(Object.assign({day: d.n}, p))));
   const done = ps.filter(p => fin(p.score)).length;
-  return {ps, done, assess: avgOf(ps.filter(isKC).map(p => p.score)), comply: ps.length ? done / ps.length * 100 : null,
+  const fid = C.focus && C.focus.id, focus = fid ? avgOf(ps.filter(p => dimsOf(p).includes(fid)).map(p => p.score)) : null;
+  return {ps, done, focus, assess: avgOf(ps.filter(isKC).map(p => p.score)), comply: ps.length ? done / ps.length * 100 : null,
     passed: r.c.days.filter(d => d.result === "Passed").length};
 }
 const AC_TABS = [["days", "Daily Outputs & Day Scores"], ["tasks", "Task Tracker Evaluation"], ["kc", "Knowledge Checks"], ["rubric", "Rubric Profile"], ["cohort", "Weekly Progress & Ranking"]];
@@ -257,7 +260,7 @@ function acDays(r){
       <summary><span class="lsc-ac-dn">Day ${E(d.n)}</span><span class="lsc-ac-dt">${E(d.title || "")}</span>
         <span class="lsc-ac-meta">${x.progress ? `<span>${E(x.progress)}</span>` : ""}<span>🧩 ${done} / ${ps.length} done</span>${started && (miss.length || low.length) ? `<span class="lsc-ac-flag">⚠ ${miss.length + low.length}</span>` : ""}</span>
         <b class="lsc-sbox lsc-v-${tierOf(x.score)}">${pct(x.score)}</b>${resPill(x.result || "Not started")}<span class="lsc-ac-chev" aria-hidden="true"></span></summary>
-      <div class="lsc-ac-body">${x.remark ? `<p class="lsc-remark">${E(x.remark)}</p>` : ""}${alert}${ps.length ? whyTable(r, x.n != null ? x : d, ps, false) : `<p class="lsc-remark">Nothing graded on this day yet.</p>`}</div></details>`; }).join("");
+      <div class="lsc-ac-body">${d.law ? `<p class="lsc-ac-law"><b>⚖ In a law firm</b>${E(d.law)}</p>` : ""}${x.remark ? `<p class="lsc-remark">${E(x.remark)}</p>` : ""}${alert}${ps.length ? whyTable(r, x.n != null ? x : d, ps, false) : `<p class="lsc-remark">Nothing graded on this day yet.</p>`}</div></details>`; }).join("");
 }
 function acTasks(r, s){
   if(!s.ps.length) return `<p class="lsc-ac-empty">No graded task yet.</p>`;
@@ -271,7 +274,7 @@ function acKC(r, s){
   const k = s.ps.filter(isKC);
   if(!k.length) return `<p class="lsc-ac-empty">No Knowledge Check graded yet.</p>`;
   return `<div class="lsc-ac-kcs">${k.map(p => `<div class="lsc-ac-kc lsc-ac-${tierOf(p.score)}"><small>Day ${E(p.day)}</small><b>${pct(p.score)}</b><span>${E(p.name)}</span>${fin(p.score) ? resPill(p.score >= (C.pass || 80) ? "Passed" : "Needs work") : resPill("Not started")}</div>`).join("")}</div>
-    <p class="lsc-key">Assessment = the average of the graded Knowledge Checks: <b>${pct(s.assess)}</b>. ${E(passTxt())} passes.</p>`;
+    <p class="lsc-key">Assessment = the average of the graded Knowledge Checks: <b>${pct(s.assess)}</b>. ${E(passTxt())} passes.${C.focus ? ` ${E(C.focus.label)} = ${E(C.focus.note || "")}: <b>${pct(s.focus)}</b>.` : ""}</p>`;
 }
 function acNarr(r, s){
   const ds = r.c.days.filter(d => fin(d.score)), best = ds.slice().sort((a, b) => b.score - a.score)[0], worst = ds.slice().sort((a, b) => a.score - b.score)[0];
@@ -282,27 +285,27 @@ function acNarr(r, s){
 }
 function acCohort(rows){
   const rk = rows.map(r => ({r, s: sumOf(r)}));
-  const letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I"].slice(0, C.focus ? 9 : 8);
   return `${scoresHtml(rows, false)}
     <section class="lsc-sec lsc-ac-sec"><h3>📝 Narrative feedback <span>a line per trainee, from their scores and the trainer's latest note</span></h3><div class="lsc-ac-nars">${rk.map(x => acNarr(x.r, x.s)).join("") || `<p class="lsc-ac-empty">No approved trainee in this batch yet.</p>`}</div></section>
     <section class="lsc-sec lsc-ac-sec" id="lsc-ac-rank"><h3>🏆 Weekly Ranking <span>best first</span></h3><div class="lsc-wrap"><table class="lsc-t lsc-sheet lsc-ac-rank">
       <thead><tr class="lsc-letters">${letters.map((l, i) => `<th${i === 1 ? ` class="lsc-name"` : ""}>${l}</th>`).join("")}</tr>
-      <tr class="lsc-head"><th>Rank</th><th class="lsc-name">Trainee</th><th>Batch</th><th>Overall ${E(unit())}</th><th>Assessment</th><th>Daily compliance</th><th>Days passed</th><th>Result</th></tr></thead>
+      <tr class="lsc-head"><th>Rank</th><th class="lsc-name">Trainee</th><th>Batch</th><th>Overall ${E(unit())}</th><th>Assessment</th><th>Daily compliance</th>${C.focus ? `<th>${E(C.focus.label)}</th>` : ""}<th>Days passed</th><th>Result</th></tr></thead>
       <tbody>${rk.map((x, i) => `<tr tabindex="0" onclick="LSHScorecard.pick('${E(x.r.id)}')" onkeydown="if(event.key==='Enter')LSHScorecard.pick('${E(x.r.id)}')"><td class="lsc-n lsc-ac-rk">${fin(x.r.c.overall) ? ["🥇", "🥈", "🥉"][i] || i + 1 : "—"}</td><td class="lsc-name">${E(x.r.name)}</td><td class="lsc-n">${E(x.r.batch)}</td>
-        <td class="lsc-n lsc-c lsc-v-${tierOf(x.r.c.overall)}"><b>${pct(x.r.c.overall)}</b></td><td class="lsc-n lsc-c lsc-v-${tierOf(x.s.assess)}">${pct(x.s.assess)}</td><td class="lsc-n lsc-c lsc-v-${tierOf(x.s.comply)}">${fin(x.s.comply) ? Math.round(x.s.comply) + "%" : "—"}</td>
-        <td class="lsc-n">${x.s.passed} / ${days().length}</td><td class="lsc-resc">${resPill(x.r.c.result)}</td></tr>`).join("") || `<tr><td colspan="8" class="lsc-none">No approved trainee in this batch yet.</td></tr>`}</tbody></table></div></section>`;
+        <td class="lsc-n lsc-c lsc-v-${tierOf(x.r.c.overall)}"><b>${pct(x.r.c.overall)}</b></td><td class="lsc-n lsc-c lsc-v-${tierOf(x.s.assess)}">${pct(x.s.assess)}</td><td class="lsc-n lsc-c lsc-v-${tierOf(x.s.comply)}">${fin(x.s.comply) ? Math.round(x.s.comply) + "%" : "—"}</td>${C.focus ? `<td class="lsc-n lsc-c lsc-v-${tierOf(x.s.focus)}">${pct(x.s.focus)}</td>` : ""}
+        <td class="lsc-n">${x.s.passed} / ${days().length}</td><td class="lsc-resc">${resPill(x.r.c.result)}</td></tr>`).join("") || `<tr><td colspan="${letters.length}" class="lsc-none">No approved trainee in this batch yet.</td></tr>`}</tbody></table></div></section>`;
 }
 function academyHtml(rows, on, batches){
   const tab = AC_TABS.some(t => t[0] === S.tab) ? S.tab : "days";
   const s = on ? sumOf(on) : null;
-  const head = `<header class="lsc-ac-head"><div class="lsc-ac-ht"><p class="lsc-ac-k">LSH Academy · ${E(C.course || "Training")}</p><h2>Batch Sheet</h2>
+  const head = `<header class="lsc-ac-head"><div class="lsc-ac-ht"><p class="lsc-ac-k">LSH Academy · ${E(C.course || "Training")}${C.kicker ? ` · ${E(C.kicker)}` : ""}</p><h2>Batch Sheet</h2>
       <p class="lsc-ac-sub">${tab === "cohort" ? "Cohort view" : "Individual trainee view"} · ${S.batch ? `Batch <b>${E(S.batch)}</b>` : "All batches"} · ${rows.length} trainee${rows.length === 1 ? "" : "s"}, ${rows.filter(r => /pass|ready|certif/i.test(r.c.result || "")).length} passing</p></div>
     <div class="lsc-ac-acts"><button type="button" class="lsc-ac-b" onclick="LSHScorecard.csv()">⬇ Download</button><button type="button" class="lsc-ac-b" onclick="LSHScorecard.reload()">↻ Refresh</button>
       <button type="button" class="lsc-ac-b lsc-ac-gold" onclick="LSHScorecard.refresh()" title="Read every trainee's records again and recompute every score">★ Update all scores</button></div></header>`;
   const bar = `<div class="lsc-ac-bar"><label class="lsc-pick lsc-ac-sel"><small>Batch</small><select onchange="LSHScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option value="${E(b)}"${b === S.batch ? " selected" : ""}>${E(b)}</option>`).join("")}</select></label>
     ${rows.length ? `<label class="lsc-pick lsc-ac-sel"><small>Trainee</small><select onchange="LSHScorecard.pick(this.value)">${rows.map(r => `<option value="${E(r.id)}"${on && r.id === on.id ? " selected" : ""}>${E(r.name)}</option>`).join("")}</select></label>` : ""}
     ${on ? `<div class="lsc-ac-pills">${acPill("Overall", pct(on.c.overall), on.c.overall)}${acPill("Assessment", pct(s.assess), s.assess)}${acPill("Daily compliance", fin(s.comply) ? Math.round(s.comply) + "%" : "—", s.comply)}
-      <span class="lsc-ac-pill lsc-ac-plain"><small>Days passed</small><b>${s.passed} / ${days().length}</b></span>${resPill(on.c.result)}</div>` : ""}</div>`;
+      ${C.focus ? acPill(C.focus.label, pct(s.focus), s.focus) : ""}<span class="lsc-ac-pill lsc-ac-plain"><small>Days passed</small><b>${s.passed} / ${days().length}</b></span>${resPill(on.c.result)}</div>` : ""}</div>`;
   const tabs = `<nav class="lsc-ac-tabs" role="tablist">${AC_TABS.map(([id, l]) => `<button type="button" role="tab" aria-selected="${id === tab}" class="lsc-ac-tab${id === tab ? " on" : ""}" onclick="LSHScorecard.tab('${id}')">${E(l)}</button>`).join("")}</nav>`;
   let body;
   if(tab === "cohort") body = acCohort(rows);
@@ -521,6 +524,8 @@ td.lsc-none{text-align:center;font-style:italic;}
 .lsc-ac-day > summary .lsc-sbox{min-width:58px;font-size:16px;}
 .lsc-ac-chev::before{content:"▾";display:inline-block;font-size:18px;transition:transform .2s;transform:rotate(-90deg);} .lsc-ac-day[open] .lsc-ac-chev::before{transform:none;}
 .lsc-ac-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;} .lsc-ac-body .lsc-remark{margin:0;}
+.lsc-ac-law{margin:0;padding:8px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;border-left:5px solid #1E293B;font:600 14.5px/1.45 'Inter',sans-serif;color:#0F172A;}
+.lsc-ac-law b{display:inline-block;margin-right:8px;font:800 12.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1E3A8A;}
 .lsc-ac-alert{border:1px solid #FCA5A5;border-left:5px solid #EF4444;background:#FEF2F2;border-radius:10px;padding:8px 12px;color:#7F1D1D;}
 .lsc-ac-alert b{font:800 15px/1.3 'Inter',sans-serif;color:#991B1B;} .lsc-ac-alert ul{margin:4px 0 0;padding-left:20px;font:600 14.5px/1.45 'Inter',sans-serif;} .lsc-ac-alert li b{font-size:14.5px;}
 .lsc-ac-tt td small{display:block;font:600 13px/1.3 'Inter',sans-serif;color:#475569;} .lsc-ac-tt .lsc-name{min-width:220px;white-space:normal;}

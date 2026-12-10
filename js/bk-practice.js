@@ -496,12 +496,12 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Recording the Opening Balances",
     "brief": [
-     "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance."
+     "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance. Then do the same for a law firm Brightline also keeps the books for: Whitfield & Osei Law, P.C."
     ],
     "mail": {
      "from": "Marisol Vance, CPA",
      "subject": "Recording the Opening Balances",
-     "body": "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance."
+     "body": "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance. Then do the same for a law firm Brightline also keeps the books for: Whitfield & Osei Law, P.C."
     },
     "docs": [
      {
@@ -515,6 +515,10 @@ Object.assign(window.CS_PRACTICE, {
      {
       "label": "Exhibit 8 - Valley Crest Auto Finance loan statement",
       "content": "VALLEY CREST AUTO FINANCE - LOAN STATEMENT\nLoan ending 0619 - Borrower: Renee Calloway\nCollateral: 2021 grooming van\n\nPayoff balance as of 11/30/2026      $11,600.00\nMonthly payment                         $412.00\nNext payment due                     12/15/2026"
+     },
+     {
+      "label": "Exhibit 8A - Whitfield & Osei Law: trust account at take-over",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 1:45 p.m.\nRe: Whitfield & Osei Law, P.C. - trust opening balance (QBO start date 7/1/2026)\n\nBrightline took over Whitfield & Osei's books as of 7/1/2026. The prior bookkeeper never entered the trust account's opening balance. Atty. Dana Whitfield (trust account attorney) signed off the June 30 client ledgers below; they agree to the bank.\n\nHarborview Community Bank - IOLTA Client Trust ...4417\nStatement balance 06/30/2026 ............ $18,500.00 (no items in transit)\n\nClient trust ledgers at 06/30/2026 (signed off by Atty. Whitfield)\n  Park, Daniel ......................... $7,250.00\n  Alvarez, Rosa ........................ $11,250.00\n  Total ................................ $18,500.00\n\nPlease record the trust opening balance as of 7/1/2026 by journal entry, a line per client. Trust money is the clients', so none of it goes to Opening Balance Equity or income. - M."
      }
     ],
     "steps": [
@@ -645,6 +649,37 @@ Object.assign(window.CS_PRACTICE, {
         "fb": "Not quite. Opening balances are offset to Opening Balance Equity, a temporary equity account, not income. The CPA reviews it and reclassifies it, so it ends at zero; Marisol told you not to reclassify it yourself. Downloading transactions that are already inside an opening balance double counts them."
        }
       ]
+     },
+     {
+      "date": "07/01/2026",
+      "accounts": [
+       "IOLTA Client Trust ...4417",
+       "Client Trust Liability: Park, Daniel",
+       "Client Trust Liability: Alvarez, Rosa",
+       "Opening Balance Equity",
+       "Legal Fee Income",
+       "Operating Checking ...2281",
+       "Advanced Client Costs",
+       "Owner's Investment"
+      ],
+      "lines": [
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "debit": 18500
+       },
+       {
+        "account": "Client Trust Liability: Park, Daniel",
+        "credit": 7250
+       },
+       {
+        "account": "Client Trust Liability: Alvarez, Rosa",
+        "credit": 11250
+       }
+      ],
+      "memo": "Opening balance 7/1/2026: IOLTA ...4417 per 6/30 statement; client ledgers signed off by Atty. Whitfield",
+      "t": "journal",
+      "q": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Record the trust account's opening balance as Marisol asks in Exhibit 8A: a line per client.",
+      "fb": "Debit IOLTA Client Trust ...4417 $18,500.00, the June 30 statement balance; credit each client's trust liability, Park, Daniel $7,250.00 and Alvarez, Rosa $11,250.00, which total $18,500.00, so the entry balances and the bank equals the sum of the client ledgers. Unlike the Calloway checking balance, trust money is not the firm's equity: Opening Balance Equity, Owner's Investment and Legal Fee Income are all wrong, because the money belongs to the clients."
      }
     ]
    },
@@ -1029,24 +1064,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "A business credit card balance belongs to which of the five account types?",
+      "q": "A law firm receives a $5,000 retainer from a new client and deposits it into its IOLTA client trust account. What is the money in the firm's books?",
       "options": [
        {
-        "a": "Asset",
-        "fb": "Not quite. A credit card balance is money the business owes, so it is a liability with a normal credit balance. The purchases charged to it are expenses or assets."
+        "a": "Legal Fee Income, because the client paid it",
+        "fb": "Not quite. Money held in trust belongs to the client. It is recorded in the IOLTA bank account and balanced by Client Trust Liability (a sub-account for the client). It becomes income only when a fee is earned, billed and the attorney approves moving it to operating."
        },
        {
-        "a": "Liability",
+        "a": "A liability: Client Trust Liability for that client, until the fee is earned, billed and approved",
         "ok": true,
-        "fb": "Right. A credit card balance is money the business owes, so it is a liability with a normal credit balance. The purchases charged to it are expenses or assets."
+        "fb": "Right. Money held in trust belongs to the client. It is recorded in the IOLTA bank account and balanced by Client Trust Liability (a sub-account for the client). It becomes income only when a fee is earned, billed and the attorney approves moving it to operating."
        },
        {
-        "a": "Expense",
-        "fb": "Not quite. A credit card balance is money the business owes, so it is a liability with a normal credit balance. The purchases charged to it are expenses or assets."
+        "a": "Owner's equity of the trust account attorney",
+        "fb": "Not quite. Money held in trust belongs to the client. It is recorded in the IOLTA bank account and balanced by Client Trust Liability (a sub-account for the client). It becomes income only when a fee is earned, billed and the attorney approves moving it to operating."
        },
        {
-        "a": "Equity",
-        "fb": "Not quite. A credit card balance is money the business owes, so it is a liability with a normal credit balance. The purchases charged to it are expenses or assets."
+        "a": "Opening Balance Equity, for the CPA to reclassify",
+        "fb": "Not quite. Money held in trust belongs to the client. It is recorded in the IOLTA bank account and balanced by Client Trust Liability (a sub-account for the client). It becomes income only when a fee is earned, billed and the attorney approves moving it to operating."
        }
       ]
      },
@@ -1190,24 +1225,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "What does Close the books do in QuickBooks Online?",
+      "q": "In QuickBooks Online, you pay a $435.00 court filing fee for a law firm's client from Operating Checking ...2281; the firm will bill it back. Which entry is right?",
       "options": [
        {
-        "a": "Deletes all transactions older than the closing date",
-        "fb": "Not quite. Close the books (Advanced → Accounting) sets a closing date and password so the closed period cannot be changed without them. The CPA sets it, and you never change a closed period without approval."
+        "a": "Debit Legal Fee Income $435.00; credit Operating Checking ...2281 $435.00",
+        "fb": "Not quite. A cost advanced for a client is not the firm's expense: the client owes it back, so it is an asset, Advanced Client Costs (other current asset), paid from operating. Trust money is never used for it without the trust account attorney's written approval."
        },
        {
-        "a": "Closes the client's bank accounts at year-end",
-        "fb": "Not quite. Close the books (Advanced → Accounting) sets a closing date and password so the closed period cannot be changed without them. The CPA sets it, and you never change a closed period without approval."
+        "a": "Debit Client Trust Liability $435.00; credit IOLTA Client Trust ...4417 $435.00",
+        "fb": "Not quite. A cost advanced for a client is not the firm's expense: the client owes it back, so it is an asset, Advanced Client Costs (other current asset), paid from operating. Trust money is never used for it without the trust account attorney's written approval."
        },
        {
-        "a": "Emails the year's reports to the CPA",
-        "fb": "Not quite. Close the books (Advanced → Accounting) sets a closing date and password so the closed period cannot be changed without them. The CPA sets it, and you never change a closed period without approval."
+        "a": "Debit Office Expense $435.00; credit Operating Checking ...2281 $435.00",
+        "fb": "Not quite. A cost advanced for a client is not the firm's expense: the client owes it back, so it is an asset, Advanced Client Costs (other current asset), paid from operating. Trust money is never used for it without the trust account attorney's written approval."
        },
        {
-        "a": "Locks transactions dated on or before a closing date, protected by a password",
+        "a": "Debit Advanced Client Costs $435.00; credit Operating Checking ...2281 $435.00",
         "ok": true,
-        "fb": "Right. Close the books (Advanced → Accounting) sets a closing date and password so the closed period cannot be changed without them. The CPA sets it, and you never change a closed period without approval."
+        "fb": "Right. A cost advanced for a client is not the firm's expense: the client owes it back, so it is an asset, Advanced Client Costs (other current asset), paid from operating. Trust money is never used for it without the trust account attorney's written approval."
        }
       ]
      },
@@ -1901,6 +1936,10 @@ Object.assign(window.CS_PRACTICE, {
      {
       "label": "Exhibit 10 - Payments to deposit, open items (as of 12/02/2026, excerpt)",
       "content": "Date        Type            Name / memo                                   Amount\n11/06/2026  Payment         Villa Park Book Club, check #1187, Inv. 1049   $450.00\n11/22/2026  Sales receipt   Daily card sales                               $2,019.80\n\nNote: Invoice 1049 shows as paid. The bank shows no other deposit of $450.00 in November."
+     },
+     {
+      "label": "Exhibit 11 - Whitfield & Osei Law: IOLTA trust bank feed, For review",
+      "content": "WHITFIELD & OSEI LAW, P.C. - BANK TRANSACTIONS - FOR REVIEW\nAccount: IOLTA Client Trust ...4417     Sorted: oldest first\nNo bank rules run on this account (firm policy).\n\nLine  Date        Bank description                          Amount       QBO suggestion\nT1    11/16/2026  WIRE IN PACIFIC MUTUAL INS CLM 77-1043   +25,000.00   Uncategorized Income\nT2    11/18/2026  MOBILE DEPOSIT NOVAK PETER                +3,500.00   Uncategorized Income\nT3    11/20/2026  DEPOSIT OKAFOR GRACE                      +2,000.00   Match: Deposit 11/20/2026 $2,000.00\nT4    11/23/2026  CHECK 1052 ALVAREZ ROSA                  -16,250.00   Match: Check 1052, 11/23/2026\nT5    11/23/2026  CHECK 1052 ALVAREZ ROSA (CSV import)     -16,250.00   Uncategorized Expense\n\nNotes from Atty. Dana Whitfield (trust account attorney), 12/02/2026:\n- T1 is the insurer's settlement for our client Rosa Alvarez. It stays in trust until I approve each payment.\n- T2 is Peter Novak's advance fee under his fee agreement signed 11/17. Nothing is earned yet.\n- I entered Grace Okafor's 11/20 advance fee deposit in QBO myself (Client Trust Liability: Okafor, Grace).\n- I wrote check 1052 to Rosa Alvarez for her share of the settlement on 11/23, approved, and entered it in QBO.\n- The CSV upload on 11/25 brought check 1052 in a second time."
      }
     ],
     "steps": [
@@ -2016,6 +2055,68 @@ Object.assign(window.CS_PRACTICE, {
         "fb": "Not quite. Match-first discipline, no auto-add for deposits, and a weekly Payments to deposit check catch this early. Excluding deposits would leave real cash out of the books; booking only net deposits understates sales and hides the fees (and is a policy change for Marisol); deleting open items destroys the record of real sales and payments."
        }
       ]
+     },
+     {
+      "bank": "IOLTA Client Trust ...4417",
+      "categories": [
+       "Legal Fee Income",
+       "Uncategorized Income",
+       "Client Trust Liability: Alvarez, Rosa",
+       "Client Trust Liability: Novak, Peter",
+       "Client Trust Liability: Okafor, Grace",
+       "Advanced Client Costs"
+      ],
+      "transferTo": [
+       "Operating Checking ...2281"
+      ],
+      "matches": [
+       "Deposit · 11/20/2026 · Okafor, Grace advance fee · $2,000.00",
+       "Check 1052 · Alvarez, Rosa · 11/23/2026 · $16,250.00"
+      ],
+      "rows": [
+       {
+        "date": "11/16/2026",
+        "desc": "WIRE IN PACIFIC MUTUAL INS CLM 77-1043",
+        "amount": 25000.0,
+        "action": "Add",
+        "category": "Client Trust Liability: Alvarez, Rosa",
+        "why": "Settlement money held for Rosa Alvarez: the firm owes it to her, so it is a liability on her ledger, never income."
+       },
+       {
+        "date": "11/18/2026",
+        "desc": "MOBILE DEPOSIT NOVAK PETER",
+        "amount": 3500.0,
+        "action": "Add",
+        "category": "Client Trust Liability: Novak, Peter",
+        "why": "An advance fee, not yet earned: it is Peter Novak's money in trust, recorded to his ledger, not Legal Fee Income."
+       },
+       {
+        "date": "11/20/2026",
+        "desc": "DEPOSIT OKAFOR GRACE",
+        "amount": 2000.0,
+        "action": "Match",
+        "category": "Deposit · 11/20/2026 · Okafor, Grace advance fee · $2,000.00",
+        "why": "Atty. Whitfield already entered this deposit to Grace Okafor's ledger: same date and amount. Adding it would record it twice."
+       },
+       {
+        "date": "11/23/2026",
+        "desc": "CHECK 1052 ALVAREZ ROSA",
+        "amount": -16250.0,
+        "action": "Match",
+        "category": "Check 1052 · Alvarez, Rosa · 11/23/2026 · $16,250.00",
+        "why": "The approved check to Rosa Alvarez for her share is already in QBO: same payee, number and amount."
+       },
+       {
+        "date": "11/23/2026",
+        "desc": "CHECK 1052 ALVAREZ ROSA (CSV import)",
+        "amount": -16250.0,
+        "action": "Exclude",
+        "why": "The same check brought in a second time by the CSV upload. The real line (T4) is matched, so this duplicate is excluded."
+       }
+      ],
+      "t": "feed",
+      "q": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Work the five lines of its trust account bank feed in Exhibit 11. Choose Add, Match, Transfer or Exclude for each, with its category, match or transfer account.",
+      "fb": "Trust deposits are the clients' money: the settlement (T1) and the advance fee (T2) go to each client's Client Trust Liability, never to income, and the client is named on every line. Match what the attorney already entered (T3, T4) and exclude the duplicate import (T5). Rosa Alvarez's ledger: $25,000.00 in, $16,250.00 out, $8,750.00 still held for her."
      }
     ]
    }
@@ -2194,24 +2295,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "Which journal entry records a $2,350.00 payment on the business credit card from checking?",
+      "q": "Whitfield & Osei Law bills in practice-management software that syncs to QBO. Invoice #2088 and its $2,400.00 payment are already in QBO, and the bank feed for Operating ...2281 shows the $2,400.00 deposit. What do you do?",
       "options": [
        {
-        "a": "Dr Office Expense $2,350.00; Cr Checking $2,350.00",
-        "fb": "Not quite. The amount owed on the card (a liability) goes down, so it is debited, and cash goes down, so Checking is credited. No expense account appears."
+        "a": "Create invoice #2088 again in QBO so it is recorded",
+        "fb": "Not quite. The sync already recorded the invoice (income) and the payment. The deposit is matched to it. Re-entering the invoice or adding the deposit as income counts the fee twice; excluding it leaves the payment undeposited."
        },
        {
-        "a": "Dr Checking $2,350.00; Cr Credit Card $2,350.00",
-        "fb": "Not quite. The amount owed on the card (a liability) goes down, so it is debited, and cash goes down, so Checking is credited. No expense account appears."
+        "a": "Add the deposit as Legal Fee Income",
+        "fb": "Not quite. The sync already recorded the invoice (income) and the payment. The deposit is matched to it. Re-entering the invoice or adding the deposit as income counts the fee twice; excluding it leaves the payment undeposited."
        },
        {
-        "a": "Dr Credit Card (liability) $2,350.00; Cr Checking $2,350.00",
+        "a": "Match the deposit to the payment already in QBO",
         "ok": true,
-        "fb": "Right. The amount owed on the card (a liability) goes down, so it is debited, and cash goes down, so Checking is credited. No expense account appears."
+        "fb": "Right. The sync already recorded the invoice (income) and the payment. The deposit is matched to it. Re-entering the invoice or adding the deposit as income counts the fee twice; excluding it leaves the payment undeposited."
        },
        {
-        "a": "Dr Credit Card $2,350.00; Cr Accounts Payable $2,350.00",
-        "fb": "Not quite. The amount owed on the card (a liability) goes down, so it is debited, and cash goes down, so Checking is credited. No expense account appears."
+        "a": "Exclude the deposit because the invoice is in the practice software",
+        "fb": "Not quite. The sync already recorded the invoice (income) and the payment. The deposit is matched to it. Re-entering the invoice or adding the deposit as income counts the fee twice; excluding it leaves the payment undeposited."
        }
       ]
      },
@@ -2240,24 +2341,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "Which kind of bank line should never be auto-added by a bank rule?",
+      "q": "In the bank feed for Whitfield & Osei's IOLTA Client Trust ...4417, a $3,500.00 deposit from client Peter Novak is an advance fee. How is it recorded?",
       "options": [
        {
-        "a": "A same-amount monthly software subscription",
-        "fb": "Not quite. Processor and customer deposits must be matched to what is already in Payments to deposit. Auto-adding them as sales double-counts income. Transfers, owner activity and mixed-category vendors are also never auto-added."
+        "a": "Legal Fee Income, because the client paid the firm",
+        "fb": "Not quite. An advance fee is the client's money held in trust: a liability for that client, not income. It becomes the firm's fee only when earned, billed and moved with the attorney's approval. Trust deposits are never auto-added by a rule."
        },
        {
-        "a": "A card-processor deposit that should match sales already in Payments to deposit",
+        "a": "Client Trust Liability: Novak, Peter",
         "ok": true,
-        "fb": "Right. Processor and customer deposits must be matched to what is already in Payments to deposit. Auto-adding them as sales double-counts income. Transfers, owner activity and mixed-category vendors are also never auto-added."
+        "fb": "Right. An advance fee is the client's money held in trust: a liability for that client, not income. It becomes the firm's fee only when earned, billed and moved with the attorney's approval. Trust deposits are never auto-added by a rule."
        },
        {
-        "a": "A fixed monthly utility autopay, after testing",
-        "fb": "Not quite. Processor and customer deposits must be matched to what is already in Payments to deposit. Auto-adding them as sales double-counts income. Transfers, owner activity and mixed-category vendors are also never auto-added."
+        "a": "Uncategorized Income until the work is done",
+        "fb": "Not quite. An advance fee is the client's money held in trust: a liability for that client, not income. It becomes the firm's fee only when earned, billed and moved with the attorney's approval. Trust deposits are never auto-added by a rule."
        },
        {
-        "a": "A monthly bank service fee with one category",
-        "fb": "Not quite. Processor and customer deposits must be matched to what is already in Payments to deposit. Auto-adding them as sales double-counts income. Transfers, owner activity and mixed-category vendors are also never auto-added."
+        "a": "Auto-added by a bank rule for all trust deposits",
+        "fb": "Not quite. An advance fee is the client's money held in trust: a liability for that client, not income. It becomes the firm's fee only when earned, billed and moved with the attorney's approval. Trust deposits are never auto-added by a rule."
        }
       ]
      },
@@ -3189,12 +3290,12 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "The 2026 1099 Review",
     "brief": [
-     "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision."
+     "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision. Then enter one bill for Brightline's law-firm client, Whitfield & Osei Law, P.C. (Exhibit 12)."
     ],
     "mail": {
      "from": "Marisol Vance, CPA",
      "subject": "The 2026 1099 Review",
-     "body": "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision."
+     "body": "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision. Then enter one bill for Brightline's law-firm client, Whitfield & Osei Law, P.C. (Exhibit 12)."
     },
     "docs": [
      {
@@ -3204,6 +3305,10 @@ Object.assign(window.CS_PRACTICE, {
      {
       "label": "Exhibit 11 - Notes for the 1099 review",
       "content": "From Simone (email, 12/02/2026):\n- 'Amara did the photos for our website portfolio. She keeps saying she'll\n   send the W-9. We already asked twice, in October and November.'\n- 'Kenji works Monday to Friday, 7 to 3, on Marcus's crews. He drives our\n   trucks, uses our tools, and Marcus tells him what to do each day. We just\n   call him a contractor and pay him by check.'\n- 'Marcus asked whether he needs a 1099 for his guaranteed payments.'\n\nFrom QBO (Payroll → Contractors): only Ray Okafor and Diego Fuentes are\ncurrently marked 'Track payments for 1099'.\n\nQBO expense accounts these payees are paid from:\n  Contract Labor               - Ray Okafor, Diego Fuentes, Coastal Tree Care,\n                                 Amara Wells, Kenji Mori\n  Legal & Professional Fees    - Morrow & Pike LLP, Tessa Lindqvist\n  Job Materials (COGS)         - Harbor Nursery Wholesale"
+     },
+     {
+      "label": "Exhibit 12 - Whitfield & Osei Law: an expert's invoice and Atty. Osei's note",
+      "content": "Brightline also keeps the books for Whitfield & Osei Law, P.C. (Los Angeles).\n\nINVOICE  WR-2026-114                         Date: 11/30/2026\nFrom: Helen Ward Engineering Consulting (Helen Ward, sole proprietor;\n      W-9 on file, SSN)\nTo:   Whitfield & Osei Law, P.C.\nRe:   Chen, Marcus (personal injury) - accident site inspection\n      and expert report\n      14.5 hours x $250.00/hour                         $3,625.00\nTerms: Net 30                              Amount due: $3,625.00\n\nNote from Atty. Kwame Osei (email, 12/02/2026 4:15 p.m.):\n'Ward's report is a case cost for the Chen matter. We advance it\n and bill it back to Marcus. Pay it from operating on the due date,\n not from his trust money. Please mark her for 1099 tracking.'\n\nWhitfield & Osei chart of accounts (extract):\n  Operating Checking ...2281        Bank\n  IOLTA Client Trust ...4417        Bank\n  Advanced Client Costs             Other current asset\n  Client Trust Liability            Other current liability\n  Legal Fee Income                  Income\n  Legal & Professional Fees         Expense"
      }
     ],
     "steps": [
@@ -3277,28 +3382,66 @@ Object.assign(window.CS_PRACTICE, {
       "fb": "Contract Labor and Legal & Professional Fees both hold payments for services, so both map to 1099-NEC box 1 (attorneys' fees for services go there whatever the firm's entity type). Box 1 counts only check and ACH payments: Ray $6,240.00 + $2,400.00 = $8,640.00 (his $480.00 Visa payment is excluded because the processor reports it on 1099-K), Morrow & Pike $3,500.00, and Amara $1,400.00 + $900.00 = $2,300.00. Tessa's card payments drop out the same way. Amara's W-9 is still missing, so flag it to Marisol before anything is filed."
      },
      {
-      "t": "choice",
-      "q": "Diego Fuentes got a 1099 from us last year. Why isn't he on your 2026 list?",
-      "options": [
+      "screen": "Bill",
+      "path": "+ New → Bill",
+      "fields": [
        {
-        "a": "Stone masons are exempt from 1099 reporting",
-        "fb": "Not quite. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
+        "label": "Vendor",
+        "kind": "select",
+        "options": [
+         "Helen Ward Engineering Consulting",
+         "Whitfield & Osei Law, P.C.",
+         "Chen, Marcus",
+         "Harborview Community Bank"
+        ],
+        "answer": "Helen Ward Engineering Consulting"
        },
        {
-        "a": "Sole proprietors never receive a 1099-NEC",
-        "fb": "Not quite. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
+        "label": "Bill date",
+        "kind": "date",
+        "answer": "11/30/2026"
        },
        {
-        "a": "His 2026 total of $1,850.00 is below the $2,000 threshold that applies to payments made in 2026; the threshold was $600 through 2025",
-        "ok": true,
-        "fb": "Right. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
+        "label": "Due date",
+        "kind": "date",
+        "answer": "12/30/2026"
        },
        {
-        "a": "He was paid by check, and check payments are reported on 1099-K",
-        "fb": "Not quite. Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments."
+        "label": "Bill no.",
+        "kind": "text",
+        "answer": "WR-2026-114"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Advanced Client Costs",
+         "Legal & Professional Fees",
+         "Client Trust Liability",
+         "Legal Fee Income"
+        ],
+        "answer": "Advanced Client Costs"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 3625.0
+       },
+       {
+        "label": "Customer (billable to)",
+        "kind": "select",
+        "options": [
+         "Chen, Marcus",
+         "Lin, Grace",
+         "Whitfield & Osei Law, P.C.",
+         "None: not billable"
+        ],
+        "answer": "Chen, Marcus"
        }
       ],
-      "from": "Simone Delacroix (client)"
+      "t": "form",
+      "q": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Enter Helen Ward's invoice WR-2026-114 (Exhibit 12) in the firm's QuickBooks Online as a bill, set up the way Atty. Osei asks.",
+      "fb": "The bill copies the expert's invoice: Helen Ward Engineering Consulting, WR-2026-114, dated 11/30/2026, Net 30, so it is due 12/30/2026, for 14.5 hours x $250.00 = $3,625.00. It is a cost the firm advances on the Chen case and will bill back, so it goes to Advanced Client Costs (an asset, not an expense, and never income), with Chen, Marcus as the billable customer so it lands on his next invoice. It is paid from Operating Checking ...2281 on the due date: the firm's bill is never paid with the client's trust money. Helen Ward is a sole proprietor, so mark her 'Track payments for 1099'; Marisol confirms the 1099 list."
      },
      {
       "t": "choice",
@@ -3488,24 +3631,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "A vendor issues a $420.00 credit for defective valves that were returned. Which entry does the vendor credit record?",
+      "q": "Brightline also keeps the books for Whitfield & Osei Law, P.C. The firm pays a $435.00 Superior Court filing fee for its client Marcus Chen and will bill it back to him. How do you enter the bill in QuickBooks Online?",
       "options": [
        {
-        "a": "Debit Accounts Payable $420.00; credit Job Materials (COGS) $420.00",
+        "a": "Category Advanced Client Costs, customer Chen, Marcus, Billable ticked, paid later from Operating Checking ...2281",
         "ok": true,
-        "fb": "Right. A vendor credit is a bill in reverse: it reduces what the business owes (debit AP) and reduces the cost that was recorded (credit the cost account)."
+        "fb": "Right. A cost the firm advances on a client's case and expects back is an asset, Advanced Client Costs, tagged to the client and marked billable so it lands on his next invoice. It is not income (nothing was earned), not a trust liability (the firm's own money paid it), and firm bills are paid from operating, never from trust."
        },
        {
-        "a": "Debit Job Materials $420.00; credit Accounts Payable $420.00",
-        "fb": "Not quite. A vendor credit is a bill in reverse: it reduces what the business owes (debit AP) and reduces the cost that was recorded (credit the cost account)."
+        "a": "Category Legal Fee Income, because the client will repay it",
+        "fb": "Not quite. A cost the firm advances on a client's case and expects back is an asset, Advanced Client Costs, tagged to the client and marked billable so it lands on his next invoice. It is not income (nothing was earned), not a trust liability (the firm's own money paid it), and firm bills are paid from operating, never from trust."
        },
        {
-        "a": "Debit Checking $420.00; credit Accounts Payable $420.00",
-        "fb": "Not quite. A vendor credit is a bill in reverse: it reduces what the business owes (debit AP) and reduces the cost that was recorded (credit the cost account)."
+        "a": "Category Client Trust Liability: Chen, Marcus, paid from the IOLTA trust account",
+        "fb": "Not quite. A cost the firm advances on a client's case and expects back is an asset, Advanced Client Costs, tagged to the client and marked billable so it lands on his next invoice. It is not income (nothing was earned), not a trust liability (the firm's own money paid it), and firm bills are paid from operating, never from trust."
        },
        {
-        "a": "Debit Accounts Receivable $420.00; credit Sales $420.00",
-        "fb": "Not quite. A vendor credit is a bill in reverse: it reduces what the business owes (debit AP) and reduces the cost that was recorded (credit the cost account)."
+        "a": "Category Rent Expense, since every firm cost is an expense",
+        "fb": "Not quite. A cost the firm advances on a client's case and expects back is an asset, Advanced Client Costs, tagged to the client and marked billable so it lands on his next invoice. It is not income (nothing was earned), not a trust liability (the firm's own money paid it), and firm bills are paid from operating, never from trust."
        }
       ]
      },
@@ -3649,24 +3792,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "A customer's invoice is about 35 days past due and a friendly reminder and a statement have gone unanswered. What is the next step in the training's collections sequence?",
+      "q": "Grace Lin's $5,000.00 retainer is held in the IOLTA Client Trust ...4417 account. Today Whitfield & Osei sent her a $1,800.00 invoice for work done. What has to be true before $1,800.00 moves from trust to operating?",
       "options": [
        {
-        "a": "Write the invoice off",
-        "fb": "Not quite. At 31-60 days the sequence calls for a polite phone call, logged in the file. Final notices are approved by the owner, and threats, collections and write-offs are decisions for the owner and the CPA."
+        "a": "Nothing: a retainer is firm income the day it is received",
+        "fb": "Not quite. Retainer money stays the client's, a liability in trust, until the fee is earned and billed. Only the earned, billed amount ($1,800.00) moves, under the fee agreement and with Atty. Dana Whitfield's approval; the other $3,200.00 stays in trust. Firm bills such as rent are never paid from trust."
        },
        {
-        "a": "Send a letter threatening legal action",
-        "fb": "Not quite. At 31-60 days the sequence calls for a polite phone call, logged in the file. Final notices are approved by the owner, and threats, collections and write-offs are decisions for the owner and the CPA."
+        "a": "Move the whole $5,000.00 to operating now, so the invoice is covered",
+        "fb": "Not quite. Retainer money stays the client's, a liability in trust, until the fee is earned and billed. Only the earned, billed amount ($1,800.00) moves, under the fee agreement and with Atty. Dana Whitfield's approval; the other $3,200.00 stays in trust. Firm bills such as rent are never paid from trust."
        },
        {
-        "a": "Stop sending invoices to the customer",
-        "fb": "Not quite. At 31-60 days the sequence calls for a polite phone call, logged in the file. Final notices are approved by the owner, and threats, collections and write-offs are decisions for the owner and the CPA."
+        "a": "Pay the firm's December rent from trust first and bill Grace for it later",
+        "fb": "Not quite. Retainer money stays the client's, a liability in trust, until the fee is earned and billed. Only the earned, billed amount ($1,800.00) moves, under the fee agreement and with Atty. Dana Whitfield's approval; the other $3,200.00 stays in trust. Firm bills such as rent are never paid from trust."
        },
        {
-        "a": "Call the customer's AP contact and log any promise to pay",
+        "a": "The fee is earned and billed per the fee agreement, and the trust account attorney approves the transfer",
         "ok": true,
-        "fb": "Right. At 31-60 days the sequence calls for a polite phone call, logged in the file. Final notices are approved by the owner, and threats, collections and write-offs are decisions for the owner and the CPA."
+        "fb": "Right. Retainer money stays the client's, a liability in trust, until the fee is earned and billed. Only the earned, billed amount ($1,800.00) moves, under the fee agreement and with Atty. Dana Whitfield's approval; the other $3,200.00 stays in trust. Firm bills such as rent are never paid from trust."
        }
       ]
      },
@@ -4458,12 +4601,12 @@ Object.assign(window.CS_PRACTICE, {
    {
     "title": "Closing November",
     "brief": [
-     "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date."
+     "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date. Then reconcile November's IOLTA trust account for Brightline's law firm client, Whitfield & Osei Law, P.C."
     ],
     "mail": {
      "from": "Marisol Vance, CPA",
      "subject": "Closing November",
-     "body": "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date."
+     "body": "With the reconciliations and payroll done, finish the November close. Put the checklist in order, prepare the two adjusting entries Marisol asked for, and handle Owen's request about the closing date. Then reconcile November's IOLTA trust account for Brightline's law firm client, Whitfield & Osei Law, P.C."
     },
     "docs": [
      {
@@ -4473,6 +4616,10 @@ Object.assign(window.CS_PRACTICE, {
      {
       "label": "Exhibit 11 - Text from Owen and the to-do list",
       "content": "From: Owen Brennan, 12/03/2026 9:05 a.m.\n\"Can you lock November today so nobody messes with it? I'll give you the password.\"\n\nYour November to-do list (unsorted):\n- Review A/R and A/P aging\n- Set the closing date to 11/30/2026\n- Post adjusting entries (insurance, electricity, depreciation from Marisol)\n- Clear the bank feed (12 items still in For review)\n- Review the P&L and balance sheet for oddities\n- Reconcile checking ...2281 and Visa ...6630"
+     },
+     {
+      "label": "Exhibit 12 - Whitfield & Osei Law: IOLTA statement and register",
+      "content": "Whitfield & Osei Law, P.C. · IOLTA Client Trust ...4417 · Harborview Community Bank\nStatement period 11/01/2026 - 11/30/2026\n\nBeginning balance (10/31/2026)          $31,400.00\nDeposits and credits (2)                $23,000.00\nChecks and debits (3)                  ($13,550.00)\nEnding balance (11/30/2026)             $40,850.00\n\nOn the statement:\n11/04  Deposit  Lin, Grace - advance fee              $5,000.00\n11/09  Check #1187  Coastline Medical Records (Ruiz)   ($350.00)\n11/16  Deposit  Patel, Ravi - settlement             $18,000.00\n11/20  Transfer to Operating ...2281 (Lin, inv. #2068) ($1,200.00)\n11/24  Check #1188  Ravi Patel - client share         ($12,000.00)\n\nIn the QBO trust register but not on the statement:\n11/30  Check #1189  Valley Medical Group - Patel lien   ($1,800.00)\n11/30  Deposit  Okafor, Ngozi - advance fee             $2,500.00\n\nAtty. Dana Whitfield approved every disbursement and the 11/20 transfer in writing."
      }
     ],
     "steps": [
@@ -4560,6 +4707,66 @@ Object.assign(window.CS_PRACTICE, {
        }
       ],
       "from": "Owen Brennan (client)"
+     },
+     {
+      "account": "IOLTA Client Trust ...4417",
+      "statementEnding": "11/30/2026",
+      "beginning": 31400.0,
+      "ending": 40850.0,
+      "items": [
+       {
+        "date": "11/04/2026",
+        "ref": "Dep",
+        "payee": "Lin, Grace - advance fee",
+        "amount": 5000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/09/2026",
+        "ref": "1187",
+        "payee": "Coastline Medical Records (Ruiz, Mateo)",
+        "amount": -350.0,
+        "cleared": true
+       },
+       {
+        "date": "11/16/2026",
+        "ref": "Dep",
+        "payee": "Patel, Ravi - settlement",
+        "amount": 18000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/20/2026",
+        "ref": "Xfer",
+        "payee": "Transfer to Operating ...2281 (Lin, inv. #2068)",
+        "amount": -1200.0,
+        "cleared": true
+       },
+       {
+        "date": "11/24/2026",
+        "ref": "1188",
+        "payee": "Ravi Patel - client share",
+        "amount": -12000.0,
+        "cleared": true
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "1189",
+        "payee": "Valley Medical Group - Patel lien",
+        "amount": -1800.0,
+        "cleared": false
+       },
+       {
+        "date": "11/30/2026",
+        "ref": "Dep",
+        "payee": "Okafor, Ngozi - advance fee",
+        "amount": 2500.0,
+        "cleared": false
+       }
+      ],
+      "t": "reconcile",
+      "q": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Reconcile its IOLTA Client Trust ...4417 for November (Exhibit 12): tick only what the bank shows and finish at a $0.00 difference. (Tying the trust balance to the client ledgers, the three-way, comes on Day 5.)",
+      "fb": "Tick the five items on the statement: $31,400.00 + $5,000.00 − $350.00 + $18,000.00 − $1,200.00 − $12,000.00 = $40,850.00, the statement's ending balance, so the difference is $0.00. Check #1189 ($1,800.00) and the Okafor deposit ($2,500.00) stay unticked: they clear in December. A trust account that won't reach $0.00 is never forced or adjusted: tell Atty. Whitfield and Marisol."
      }
     ]
    }
@@ -4830,24 +5037,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "After the usual state credit, what is the most FUTA an employer pays for one employee in a year?",
+      "q": "Whitfield & Osei Law's IOLTA trust account reconciles to a $0.00 difference in QuickBooks Online, but the client ledgers total $150.00 less than the QBO trust balance. What do you do?",
       "options": [
        {
-        "a": "$420.00",
-        "fb": "Not quite. FUTA is 6.0% on the first $7,000 of wages, usually 0.6% after the state credit: 0.6% × $7,000 = $42.00 per employee. It is paid by the employer only."
+        "a": "Post a $150.00 adjustment to Legal Fee Income so the numbers agree",
+        "fb": "Not quite. A trust account must tie three ways: bank, QBO trust balance and the sum of the client ledgers. A gap between QBO and the ledgers usually means a trust line with no client or the wrong client. Fix the real entry; anything you can't explain goes to the trust account attorney. Never plug it with an adjustment or firm money (that is commingling)."
        },
        {
-        "a": "$7,000.00",
-        "fb": "Not quite. FUTA is 6.0% on the first $7,000 of wages, usually 0.6% after the state credit: 0.6% × $7,000 = $42.00 per employee. It is paid by the employer only."
+        "a": "Nothing: the bank reconciliation is finished",
+        "fb": "Not quite. A trust account must tie three ways: bank, QBO trust balance and the sum of the client ledgers. A gap between QBO and the ledgers usually means a trust line with no client or the wrong client. Fix the real entry; anything you can't explain goes to the trust account attorney. Never plug it with an adjustment or firm money (that is commingling)."
        },
        {
-        "a": "$42.00",
+        "a": "Find the trust line with no client named (or the wrong client), fix it, and tell Atty. Whitfield if it still doesn't tie",
         "ok": true,
-        "fb": "Right. FUTA is 6.0% on the first $7,000 of wages, usually 0.6% after the state credit: 0.6% × $7,000 = $42.00 per employee. It is paid by the employer only."
+        "fb": "Right. A trust account must tie three ways: bank, QBO trust balance and the sum of the client ledgers. A gap between QBO and the ledgers usually means a trust line with no client or the wrong client. Fix the real entry; anything you can't explain goes to the trust account attorney. Never plug it with an adjustment or firm money (that is commingling)."
        },
        {
-        "a": "$11,438.00",
-        "fb": "Not quite. FUTA is 6.0% on the first $7,000 of wages, usually 0.6% after the state credit: 0.6% × $7,000 = $42.00 per employee. It is paid by the employer only."
+        "a": "Transfer $150.00 from operating into trust to cover it",
+        "fb": "Not quite. A trust account must tie three ways: bank, QBO trust balance and the sum of the client ledgers. A gap between QBO and the ledgers usually means a trust line with no client or the wrong client. Fix the real entry; anything you can't explain goes to the trust account attorney. Never plug it with an adjustment or firm money (that is commingling)."
        }
       ]
      },
@@ -4876,24 +5083,24 @@ Object.assign(window.CS_PRACTICE, {
      },
      {
       "t": "choice",
-      "q": "A California employer files which quarterly payroll reports with the state's EDD?",
+      "q": "During a law firm's month-end close, which account pays the paralegal's payroll?",
       "options": [
        {
-        "a": "Form 940 and Form W-3",
-        "fb": "Not quite. California employers report state payroll taxes and employee wage detail to the EDD each quarter on the DE 9 and DE 9C, in addition to the federal filings."
+        "a": "IOLTA Client Trust ...4417, when operating is short",
+        "fb": "Not quite. Payroll is a firm expense, so it is always paid from the operating account. Trust money belongs to clients and may never pay firm bills, even 'just until Friday'."
        },
        {
-        "a": "Form 1099-NEC",
-        "fb": "Not quite. California employers report state payroll taxes and employee wage detail to the EDD each quarter on the DE 9 and DE 9C, in addition to the federal filings."
+        "a": "Either account, as long as the entry is recorded",
+        "fb": "Not quite. Payroll is a firm expense, so it is always paid from the operating account. Trust money belongs to clients and may never pay firm bills, even 'just until Friday'."
        },
        {
-        "a": "Form 941 only",
-        "fb": "Not quite. California employers report state payroll taxes and employee wage detail to the EDD each quarter on the DE 9 and DE 9C, in addition to the federal filings."
+        "a": "Client Trust Liability",
+        "fb": "Not quite. Payroll is a firm expense, so it is always paid from the operating account. Trust money belongs to clients and may never pay firm bills, even 'just until Friday'."
        },
        {
-        "a": "DE 9 and DE 9C",
+        "a": "Operating Checking ...2281, always",
         "ok": true,
-        "fb": "Right. California employers report state payroll taxes and employee wage detail to the EDD each quarter on the DE 9 and DE 9C, in addition to the federal filings."
+        "fb": "Right. Payroll is a firm expense, so it is always paid from the operating account. Trust money belongs to clients and may never pay firm bills, even 'just until Friday'."
        }
       ]
      },

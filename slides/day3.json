@@ -31,10 +31,11 @@
     "Invoices & accounts receivable",
     "Collections, credits & write-offs",
     "1099 contractors",
+    "AP & AR in a law firm",
     "Practice Lab: The Delacroix File",
     "Knowledge Check & takeaways"
    ],
-   "notes": "Six teaching sections, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
+   "notes": "Seven teaching sections, the last on AP and AR in a law firm,, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
   },
   {
    "layout": "section",
@@ -744,15 +745,102 @@
   },
   {
    "layout": "section",
+   "kicker": "Section 7",
+   "title": "AP & AR in a Law Firm",
+   "subtitle": "Firm expense or client cost, retainers and attorney 1099s",
+   "summary": "Brightline also keeps the books for Whitfield & Osei Law, P.C. A law firm's payables split in two: its own expenses (rent, bar dues, malpractice insurance), paid from operating, and costs it advances for a client's case (filing fees, experts, process servers, transcripts), recorded to Advanced Client Costs, tagged to the client and billed back. Invoices go out by client and matter; a retainer held in trust pays an invoice only when the fee is earned and billed and the trust account attorney approves the transfer. Fees paid to attorneys are reported on Form 1099 even when the attorney's firm is a corporation; the CPA decides the form.",
+   "keyPoints": [
+    "Firm expenses are paid from Operating Checking ...2281, never from trust",
+    "Client costs go to Advanced Client Costs, tagged to the client and billed back",
+    "A trust retainer pays an invoice only when earned, billed and approved by the trust account attorney",
+    "Attorneys' fees are reported on 1099 regardless of entity type; the CPA decides the form"
+   ],
+   "notes": "Many of you will keep books for law firms. Today's AP and AR skills apply directly, with three law-firm twists: client costs, retainers held in trust, and attorneys on the 1099 list."
+  },
+  {
+   "layout": "table",
+   "title": "Firm Expense or Client Cost?",
+   "lead": "Whitfield & Osei Law, P.C.: where each bill is posted",
+   "head": [
+    "Bill",
+    "Post to",
+    "Billed back?"
+   ],
+   "rows": [
+    [
+     "Court filing fee, Chen case",
+     "Advanced Client Costs",
+     "Yes, to Chen"
+    ],
+    [
+     "Expert witness report",
+     "Advanced Client Costs",
+     "Yes, to the client"
+    ],
+    [
+     "Process server, transcripts",
+     "Advanced Client Costs",
+     "Yes, to the client"
+    ],
+    [
+     "Office rent",
+     "Rent Expense",
+     "No"
+    ],
+    [
+     "Bar dues, malpractice insurance",
+     "Firm expenses",
+     "No"
+    ]
+   ],
+   "note": "Every bill is paid from **Operating Checking ...2281**. Firm bills are never paid from trust.",
+   "notes": "A client cost is money the firm advances on a client's case and expects back, so it is an asset, not an expense, and it carries the client's name. Rent, bar dues and insurance are the firm's own costs of doing business."
+  },
+  {
+   "layout": "journal",
+   "qb": true,
+   "title": "Worked Entry: A Client Cost",
+   "date": "11/20/2026",
+   "lines": [
+    {
+     "account": "Advanced Client Costs",
+     "debit": "$435.00"
+    },
+    {
+     "account": "Accounts Payable",
+     "credit": "$435.00"
+    }
+   ],
+   "memo": "Superior Court filing fee, Chen, Marcus matter. Billable to the client.",
+   "note": "In QBO: **+ New → Bill**, category **Advanced Client Costs**, customer **Chen, Marcus**, Billable ticked.",
+   "notes": "The bill is entered like any other, but the category is the asset account Advanced Client Costs and the line names the client, so the cost shows on the client's next invoice and the asset clears when the client repays it."
+  },
+  {
+   "layout": "callout",
+   "tone": "rule",
+   "title": "Retainers, Invoices & Attorney 1099s",
+   "text": "A retainer held in trust pays an invoice only when the fee is earned and billed, per the fee agreement, and the trust account attorney approves.",
+   "bullets": [
+    "Invoice by client and matter; work AR aging by client",
+    "The earned fee moves trust → operating: never more",
+    "Fees paid to attorneys: 1099 even if a corporation",
+    "Settlement paid to an attorney: 1099-MISC box 10",
+    "The CPA decides the form; you flag and prepare"
+   ],
+   "notes": "Never move the whole retainer because an invoice went out: only the earned, billed amount, with Atty. Whitfield's written approval. On the 1099 side, attorneys are the big exception to the corporation rule, and gross proceeds paid to an attorney have their own box. Marisol decides which form applies."
+  },
+  {
+   "layout": "section",
    "kicker": "Wrap-Up",
    "title": "Wrap-Up",
    "subtitle": "What you can do now, and what's next",
-   "summary": "Day 3 covered the full accounts payable workflow, AP controls against duplicates and fraud, invoicing and accounts receivable, collections, credits and write-offs, and 1099 contractor tracking and review for 2026.",
+   "summary": "Day 3 covered the full accounts payable workflow, AP controls against duplicates and fraud, invoicing and accounts receivable, collections, credits and write-offs, and 1099 contractor tracking and review for 2026, with the law-firm twists: client costs, retainers held in trust and attorneys on the 1099 list.",
    "keyPoints": [
     "Bills are matched, approved, entered and paid through Pay bills",
     "Bank changes are verified by phone on a known number",
     "AR is worked from the aging with a polite, logged collections sequence",
-    "1099-NEC for 2026: $2,000 threshold, due January 31, 2027, CPA approves"
+    "1099-NEC for 2026: $2,000 threshold, due January 31, 2027, CPA approves",
+    "In a law firm, client costs go to Advanced Client Costs and trust retainers move only with the attorney's approval"
    ],
    "notes": "Let's pull the day together before the Practice Lab."
   },

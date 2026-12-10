@@ -1,12 +1,12 @@
 {
  "day": 2,
  "title": "Daily Transactions, Bank Feeds & Sales in QuickBooks Online",
- "subtitle": "The daily work of a bookkeeping assistant in QuickBooks Online: setting up customers, vendors and products and services, reviewing the bank feed (add, match, transfer or exclude), writing and testing bank rules, capturing receipts, running the sales cycle from estimate to invoice to payment to deposit, recording card-processor deposits net of fees, recurring transactions and a daily and weekly bookkeeping routine.",
- "objective": "The goal is to keep a small business's books current, day by day, in QuickBooks Online. Participants will set up clean customer, vendor and product lists, clear the bank feed with match-first discipline so nothing is recorded twice, treat transfers and credit card payments as transfers rather than expenses, write narrow and tested bank rules, attach source documents, and follow the sales cycle from estimate and invoice through Payments to deposit to the bank deposit. They will record card-processor deposits at gross with the fee as an expense so the books tie to the bank to the penny, recognize and correct double-counted income, and follow a routine that sends every judgment call to the supervising CPA.",
+ "subtitle": "The daily work of a bookkeeping assistant in QuickBooks Online: setting up customers, vendors and products and services, reviewing the bank feed (add, match, transfer or exclude), writing and testing bank rules, capturing receipts, running the sales cycle from estimate to invoice to payment to deposit, recording card-processor deposits net of fees, recurring transactions and a daily and weekly bookkeeping routine, and the same daily work in a law firm's operating and client trust accounts.",
+ "objective": "The goal is to keep a small business's books current, day by day, in QuickBooks Online. Participants will set up clean customer, vendor and product lists, clear the bank feed with match-first discipline so nothing is recorded twice, treat transfers and credit card payments as transfers rather than expenses, write narrow and tested bank rules, attach source documents, and follow the sales cycle from estimate and invoice through Payments to deposit to the bank deposit. They will record card-processor deposits at gross with the fee as an expense so the books tie to the bank to the penny, recognize and correct double-counted income, and follow a routine that sends every judgment call to the supervising CPA. They will also apply the routine in a law firm, Whitfield & Osei Law, P.C., recording earned fees to operating and advance fees and settlements to the client trust account as a client liability, never as income.",
  "learningOutcomes": [
   "Set up customers, vendors (with a Form W-9 collected before the first payment) and products and services mapped to the right income accounts",
   "Review the bank feed and choose correctly between Add, Match, Transfer and Exclude, avoiding duplicate entries",
-  "Record transfers between accounts and credit card payments as transfers, not expenses",
+  "Record transfers and credit card payments as transfers, not expenses, and in a law firm record advance fees and settlements to trust as a client liability, never income",
   "Create, test and safely limit bank rules, and capture and attach receipts and other source documents",
   "Run the QBO sales cycle: estimate, invoice with terms and due date, full or partial payment, Payments to deposit and bank deposit, and choose a sales receipt for paid-on-the-spot sales",
   "Record a card-processor deposit as gross sales less the processor fee so the deposit equals the bank line, and write the journal entries for an invoice, a payment and a deposit with fees",
@@ -94,27 +94,32 @@
    ]
   },
   {
-   "title": "Wrap-Up",
+   "title": "Bookkeeping in a Law Firm",
    "start": 37,
    "end": 40,
-   "summary": "Day 2 covered the daily work of a bookkeeping assistant in QuickBooks Online: clean lists, a bank feed reviewed with match-first discipline, narrow and tested bank rules, attached receipts, the full sales cycle through Payments to deposit, processor deposits recorded gross with fees, recurring transactions and a daily and weekly routine.",
+   "summary": "Law firms add one question to every deposit: whose money is it? Brightline also keeps the books for Whitfield & Osei Law, P.C. An earned fee paid on an invoice is the firm's money and goes to Operating Checking. An advance fee (retainer) or a settlement belongs to the client: it goes to the IOLTA Client Trust account and is recorded to Client Trust Liability for that client, never as income. Trust lines are worked by hand, never by an auto-add rule, and invoices synced from practice-management software are matched, never entered twice.",
+   "keyPoints": [
+    "Earned fees go to operating; advance fees and settlements go to trust",
+    "Trust money is a liability (Client Trust Liability: client), never income",
+    "Never auto-add a trust deposit; name the client on every trust line",
+    "Match invoices and payments synced from practice software; never re-enter them"
+   ]
+  },
+  {
+   "title": "Wrap-Up",
+   "start": 41,
+   "end": 44,
+   "summary": "Day 2 covered the daily work of a bookkeeping assistant in QuickBooks Online: clean lists, a bank feed reviewed with match-first discipline, narrow and tested bank rules, attached receipts, the full sales cycle through Payments to deposit, processor deposits recorded gross with fees, recurring transactions and a daily and weekly routine. It closed in a law firm's books: earned fees in operating, retainers and settlements in trust as a client liability.",
    "keyPoints": [
     "Match before you add; transfers and card payments are not expenses",
     "Income is recorded once: on the invoice or sales receipt, never again on the deposit",
     "Gross sales − processor fee = net deposit, to the penny",
-    "Flag owner activity and closed-period changes to Marisol"
+    "Flag owner activity and closed-period changes to Marisol",
+    "In a law firm: retainers and settlements go to trust as a client liability, never income"
    ]
   }
  ],
  "glossary": [
-  {
-   "term": "Customer list",
-   "definition": "The QBO list of everyone the business sells to (Sales, then Customers). Each record holds the display name, contact, email, billing address and default payment terms used on every invoice."
-  },
-  {
-   "term": "Vendor list",
-   "definition": "The QBO list of everyone the business buys from (Expenses, then Vendors). Each record holds the legal name, address, default category, terms and, from Form W-9, the taxpayer ID used for 1099 reporting."
-  },
   {
    "term": "Form W-9",
    "definition": "The IRS form a vendor completes to give its legal name, entity type and taxpayer identification number. Collect it before the first payment; the CPA decides whether the vendor needs a 1099."
@@ -186,6 +191,14 @@
   {
    "term": "Recurring transaction",
    "definition": "A saved QBO template (⚙ Settings, then Recurring transactions) that is Scheduled (created automatically), Reminder (created after you confirm) or Unscheduled, for entries such as monthly rent."
+  },
+  {
+   "term": "Advance fee (retainer)",
+   "definition": "Money a law firm's client pays before the work is done. It is held in the client trust account as a liability (Client Trust Liability for that client) and becomes the firm's income only when earned, billed and moved with the attorney's approval."
+  },
+  {
+   "term": "IOLTA (client trust account)",
+   "definition": "Interest on Lawyers' Trust Accounts: the bank account where a law firm holds clients' money, kept apart from the firm's operating account. Its balance is owed to clients, so it is never income."
   }
  ],
  "slides": [
@@ -204,8 +217,8 @@
   {
    "n": 3,
    "title": "Today's Agenda",
-   "text": "Customers, vendors & products; The bank feed; Bank rules & receipts; The sales cycle; Deposits & processor fees; Recurring work & your routine; Wrap-up; Practice Lab: The Nakamura File; Knowledge Check.",
-   "notes": "Six teaching sections, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
+   "text": "Customers, vendors & products; The bank feed; Bank rules & receipts; The sales cycle; Deposits & processor fees; Recurring work & your routine; Bookkeeping in a law firm; Wrap-up; Nakamura Lab & Knowledge Check.",
+   "notes": "Seven teaching sections, the last one in a law firm,, then the wrap-up. The Practice Lab puts all of it to work on a bakery with a six-week backlog."
   },
   {
    "n": 4,
@@ -420,24 +433,51 @@
   },
   {
    "n": 37,
+   "title": "Bookkeeping in a Law Firm",
+   "text": "Section 7. Whose money is it? Operating or client trust.",
+   "notes": "Many of our trainees support law firms, so today we bring the daily routine into a law firm's books. Day 5 goes deeper into trust accounting and the three-way reconciliation."
+  },
+  {
+   "n": 38,
+   "title": "Where a Law Firm's Money Lands",
+   "text": "Whitfield & Osei Law, P.C.: every deposit has one right home. Money in | Bank account | Recorded to. Payment of an earned-fee invoice | Operating ...2281 | A/R (income was on the invoice). Advance fee (retainer) | IOLTA trust ...4417 | Client Trust Liability: client. Settlement from an insurer | IOLTA trust ...4417 | Client Trust Liability: client. Client repays costs advanced | Operating ...2281 | Advanced Client Costs. Money held for a client is a liability, never income.",
+   "notes": "Ask whose money it is before you pick a category. Only a fee the firm has earned and billed is the firm's money; a retainer or a settlement is held for the client until the attorney approves moving it.",
+   "qb": true
+  },
+  {
+   "n": 39,
+   "title": "The Trust Account's Bank Feed",
+   "text": "Trust lines are worked by hand: no bank rule auto-adds a trust deposit, and no trust deposit is ever income. Name the client on every trust line. Category: Client Trust Liability: client. Never Legal Fee Income or Uncategorized Income. Unsure whose money it is? Ask Atty. Whitfield.",
+   "notes": "A trust deposit added as income overstates the firm's income and hides the client's balance. One client's money can never cover another's, so every line needs its client.",
+   "qb": true
+  },
+  {
+   "n": 40,
+   "title": "Invoices From Practice Software",
+   "text": "Many firms bill in practice-management software (for example Clio) that can sync to QBO. Synced invoice: Billed in the practice software; Invoice and payment already in QBO; Match the deposit; never re-enter. Not synced: Billed outside the sync; Create the invoice in QBO once; Receive payment, then deposit. Entering a synced invoice again counts the firm's fees twice.",
+   "notes": "Ask the firm which invoices the software sends to QBO before you enter any. A synced invoice entered by hand is the same double-counted income trap you saw with deposits.",
+   "qb": true
+  },
+  {
+   "n": 41,
    "title": "Wrap-Up",
    "text": "Wrap-Up. What you learned, the words to know, and what comes next.",
    "notes": "Pull the day together before the lab."
   },
   {
-   "n": 38,
+   "n": 42,
    "title": "Recap",
    "text": "Lists first: customers, vendors (with W-9), products mapped to income; Bank feed: Match before Add; transfers are not expenses; Rules: narrow, tested, auto-add only for fixed bills; Sales: estimate → invoice → payment → Payments to deposit → deposit; Processor deposits: gross − fee = net, fee to Merchant Fees; Routine: daily feed, weekly checks, questions to Marisol.",
    "notes": "Ask trainees to say which of these they think is easiest to get wrong. Usually it is match versus add."
   },
   {
-   "n": 39,
+   "n": 43,
    "title": "Key Terms",
    "text": "Bank feed: Downloaded bank and card lines awaiting review in QBO. Match: Link a bank line to a transaction already in QBO, so it is not recorded twice. Payments to deposit: Holding account for payments received but not yet deposited (was Undeposited Funds). Bank rule: Instructions that categorize bank lines that meet set conditions. Merchant fees: Processor charges deducted from card sales before the net deposit.",
    "notes": "These five terms carry the day. The full glossary is in the course."
   },
   {
-   "n": 40,
+   "n": 44,
    "title": "What's Next",
    "text": "Now apply it: The Nakamura File. Practice Lab: a bakery with a six-week bank-feed backlog; Knowledge Check: 20 questions, pass mark 80; Day 3: bills, collections and 1099 contractors; Bring your questions list: every assistant keeps one.",
    "notes": "Send trainees into the lab. Remind them the arithmetic must tie to the penny."
@@ -978,7 +1018,9 @@
      30,
      32,
      35,
-     36
+     36,
+     38,
+     39
     ],
     "brief": "Running the weekly check of Payments to deposit, you find old items that should have cleared. Compare the Categorized tab with the open items, work out the effect, and fix it the right way.",
     "exhibits": [
@@ -989,6 +1031,10 @@
      {
       "label": "Exhibit 10 - Payments to deposit, open items (as of 12/02/2026, excerpt)",
       "content": "Date        Type            Name / memo                                   Amount\n11/06/2026  Payment         Villa Park Book Club, check #1187, Inv. 1049   $450.00\n11/22/2026  Sales receipt   Daily card sales                               $2,019.80\n\nNote: Invoice 1049 shows as paid. The bank shows no other deposit of $450.00 in November."
+     },
+     {
+      "label": "Exhibit 11 - Whitfield & Osei Law: IOLTA trust bank feed, For review",
+      "content": "WHITFIELD & OSEI LAW, P.C. - BANK TRANSACTIONS - FOR REVIEW\nAccount: IOLTA Client Trust ...4417     Sorted: oldest first\nNo bank rules run on this account (firm policy).\n\nLine  Date        Bank description                          Amount       QBO suggestion\nT1    11/16/2026  WIRE IN PACIFIC MUTUAL INS CLM 77-1043   +25,000.00   Uncategorized Income\nT2    11/18/2026  MOBILE DEPOSIT NOVAK PETER                +3,500.00   Uncategorized Income\nT3    11/20/2026  DEPOSIT OKAFOR GRACE                      +2,000.00   Match: Deposit 11/20/2026 $2,000.00\nT4    11/23/2026  CHECK 1052 ALVAREZ ROSA                  -16,250.00   Match: Check 1052, 11/23/2026\nT5    11/23/2026  CHECK 1052 ALVAREZ ROSA (CSV import)     -16,250.00   Uncategorized Expense\n\nNotes from Atty. Dana Whitfield (trust account attorney), 12/02/2026:\n- T1 is the insurer's settlement for our client Rosa Alvarez. It stays in trust until I approve each payment.\n- T2 is Peter Novak's advance fee under his fee agreement signed 11/17. Nothing is earned yet.\n- I entered Grace Okafor's 11/20 advance fee deposit in QBO myself (Client Trust Liability: Okafor, Grace).\n- I wrote check 1052 to Rosa Alvarez for her share of the settlement on 11/23, approved, and entered it in QBO.\n- The CSV upload on 11/25 brought check 1052 in a second time."
      }
     ],
     "tasks": [
@@ -1093,6 +1139,69 @@
       ],
       "explanation": "Match-first discipline, no auto-add for deposits, and a weekly Payments to deposit check catch this early. Excluding deposits would leave real cash out of the books; booking only net deposits understates sales and hides the fees (and is a policy change for Marisol); deleting open items destroys the record of real sales and payments.",
       "slideRef": 35
+     },
+     {
+      "type": "feed",
+      "prompt": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Work the five lines of its trust account bank feed in Exhibit 11. Choose Add, Match, Transfer or Exclude for each, with its category, match or transfer account.",
+      "bank": "IOLTA Client Trust ...4417",
+      "categories": [
+       "Legal Fee Income",
+       "Uncategorized Income",
+       "Client Trust Liability: Alvarez, Rosa",
+       "Client Trust Liability: Novak, Peter",
+       "Client Trust Liability: Okafor, Grace",
+       "Advanced Client Costs"
+      ],
+      "transferTo": [
+       "Operating Checking ...2281"
+      ],
+      "matches": [
+       "Deposit · 11/20/2026 · Okafor, Grace advance fee · $2,000.00",
+       "Check 1052 · Alvarez, Rosa · 11/23/2026 · $16,250.00"
+      ],
+      "rows": [
+       {
+        "date": "11/16/2026",
+        "desc": "WIRE IN PACIFIC MUTUAL INS CLM 77-1043",
+        "amount": 25000.0,
+        "action": "Add",
+        "category": "Client Trust Liability: Alvarez, Rosa",
+        "why": "Settlement money held for Rosa Alvarez: the firm owes it to her, so it is a liability on her ledger, never income."
+       },
+       {
+        "date": "11/18/2026",
+        "desc": "MOBILE DEPOSIT NOVAK PETER",
+        "amount": 3500.0,
+        "action": "Add",
+        "category": "Client Trust Liability: Novak, Peter",
+        "why": "An advance fee, not yet earned: it is Peter Novak's money in trust, recorded to his ledger, not Legal Fee Income."
+       },
+       {
+        "date": "11/20/2026",
+        "desc": "DEPOSIT OKAFOR GRACE",
+        "amount": 2000.0,
+        "action": "Match",
+        "category": "Deposit · 11/20/2026 · Okafor, Grace advance fee · $2,000.00",
+        "why": "Atty. Whitfield already entered this deposit to Grace Okafor's ledger: same date and amount. Adding it would record it twice."
+       },
+       {
+        "date": "11/23/2026",
+        "desc": "CHECK 1052 ALVAREZ ROSA",
+        "amount": -16250.0,
+        "action": "Match",
+        "category": "Check 1052 · Alvarez, Rosa · 11/23/2026 · $16,250.00",
+        "why": "The approved check to Rosa Alvarez for her share is already in QBO: same payee, number and amount."
+       },
+       {
+        "date": "11/23/2026",
+        "desc": "CHECK 1052 ALVAREZ ROSA (CSV import)",
+        "amount": -16250.0,
+        "action": "Exclude",
+        "why": "The same check brought in a second time by the CSV upload. The real line (T4) is matched, so this duplicate is excluded."
+       }
+      ],
+      "explanation": "Trust deposits are the clients' money: the settlement (T1) and the advance fee (T2) go to each client's Client Trust Liability, never to income, and the client is named on every line. Match what the attorney already entered (T3, T4) and exclude the duplicate import (T5). Rosa Alvarez's ledger: $25,000.00 in, $16,250.00 out, $8,750.00 still held for her.",
+      "slideRef": 39
      }
     ]
    }
@@ -1184,16 +1293,16 @@
    "slideRef": 13
   },
   {
-   "q": "Which journal entry records a $2,350.00 payment on the business credit card from checking?",
+   "q": "Whitfield & Osei Law bills in practice-management software that syncs to QBO. Invoice #2088 and its $2,400.00 payment are already in QBO, and the bank feed for Operating ...2281 shows the $2,400.00 deposit. What do you do?",
    "options": [
-    "Dr Office Expense $2,350.00; Cr Checking $2,350.00",
-    "Dr Checking $2,350.00; Cr Credit Card $2,350.00",
-    "Dr Credit Card (liability) $2,350.00; Cr Checking $2,350.00",
-    "Dr Credit Card $2,350.00; Cr Accounts Payable $2,350.00"
+    "Create invoice #2088 again in QBO so it is recorded",
+    "Add the deposit as Legal Fee Income",
+    "Match the deposit to the payment already in QBO",
+    "Exclude the deposit because the invoice is in the practice software"
    ],
    "answer": 2,
-   "explanation": "The amount owed on the card (a liability) goes down, so it is debited, and cash goes down, so Checking is credited. No expense account appears.",
-   "slideRef": 14
+   "explanation": "The sync already recorded the invoice (income) and the payment. The deposit is matched to it. Re-entering the invoice or adding the deposit as income counts the fee twice; excluding it leaves the payment undeposited.",
+   "slideRef": 40
   },
   {
    "q": "You create a new QBO bank rule for a monthly utility autopay. How should 'Automatically confirm' (auto-add) be set at first?",
@@ -1208,16 +1317,16 @@
    "slideRef": 16
   },
   {
-   "q": "Which kind of bank line should never be auto-added by a bank rule?",
+   "q": "In the bank feed for Whitfield & Osei's IOLTA Client Trust ...4417, a $3,500.00 deposit from client Peter Novak is an advance fee. How is it recorded?",
    "options": [
-    "A same-amount monthly software subscription",
-    "A card-processor deposit that should match sales already in Payments to deposit",
-    "A fixed monthly utility autopay, after testing",
-    "A monthly bank service fee with one category"
+    "Legal Fee Income, because the client paid the firm",
+    "Client Trust Liability: Novak, Peter",
+    "Uncategorized Income until the work is done",
+    "Auto-added by a bank rule for all trust deposits"
    ],
    "answer": 1,
-   "explanation": "Processor and customer deposits must be matched to what is already in Payments to deposit. Auto-adding them as sales double-counts income. Transfers, owner activity and mixed-category vendors are also never auto-added.",
-   "slideRef": 18
+   "explanation": "An advance fee is the client's money held in trust: a liability for that client, not income. It becomes the firm's fee only when earned, billed and moved with the attorney's approval. Trust deposits are never auto-added by a rule.",
+   "slideRef": 39
   },
   {
    "q": "You upload a receipt in Transactions, then Receipts, and the matching charge is already in the bank feed. What do you choose?",

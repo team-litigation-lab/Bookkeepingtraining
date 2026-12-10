@@ -1,14 +1,14 @@
 {
  "day": 1,
  "title": "Bookkeeping Foundations & Setting Up QuickBooks Online",
- "subtitle": "The bookkeeper's role and limits and client data security, business entity types and owner pay, the accounting equation and double-entry, debits, credits and normal balances, the chart of accounts, cash vs. accrual, source documents and record retention, and setting up a new QuickBooks Online company: navigation, settings, users, chart of accounts, products and services, bank feeds and opening balances.",
- "objective": "The goal is to build a solid foundation in bookkeeping and in setting up QuickBooks Online the right way. Participants will learn what a bookkeeping assistant does and what must be routed to the supervising CPA, how to protect client data, how a business's entity type affects the way the owner is paid, and how double-entry bookkeeping works: the accounting equation, debits and credits, normal balances and the five account types. They will then set up a new QuickBooks Online company, configuring company and accounting settings, inviting users with the right access, building a clean chart of accounts and service items, connecting bank feeds, and entering opening balances through Opening Balance Equity for the CPA's review.",
+ "subtitle": "The bookkeeper's role and limits and client data security, business entity types and owner pay, the accounting equation and double-entry, debits, credits and normal balances, the chart of accounts, cash vs. accrual, source documents and record retention, and setting up a new QuickBooks Online company: navigation, settings, users, chart of accounts, products and services, bank feeds and opening balances, and how a law firm's books differ: operating and IOLTA trust accounts, client trust liability and advanced client costs.",
+ "objective": "The goal is to build a solid foundation in bookkeeping and in setting up QuickBooks Online the right way. Participants will learn what a bookkeeping assistant does and what must be routed to the supervising CPA, how to protect client data, how a business's entity type affects the way the owner is paid, and how double-entry bookkeeping works: the accounting equation, debits and credits, normal balances and the five account types. They will then set up a new QuickBooks Online company, configuring company and accounting settings, inviting users with the right access, building a clean chart of accounts and service items, connecting bank feeds, and entering opening balances through Opening Balance Equity for the CPA's review. Because many of the firms they will support are law firms, they will also learn how a law firm's books are set up: an operating account and an IOLTA client trust account, client money recorded as a liability and never as income, costs advanced for clients, and the confidentiality of every client file.",
  "learningOutcomes": [
   "Distinguish the roles of the bookkeeper, the CPA and the tax preparer, and route tax and judgment questions to the supervising CPA",
-  "Apply data security practices: individual logins, MFA, access by invitation and secure file sharing",
+  "Apply data security practices: individual logins, MFA, access by invitation and secure file sharing, and keep a law firm's client information confidential",
   "Explain how sole proprietorships, partnerships, LLCs and S and C corporations affect owner's draws, distributions and payroll",
   "Use the accounting equation and the rules of debits, credits and normal balances to record balanced journal entries",
-  "Classify accounts into the five account types and keep a chart of accounts clean, numbered and free of duplicates",
+  "Classify accounts into the five account types and keep a chart of accounts clean, numbered and free of duplicates, including a law firm's operating, IOLTA trust, Client Trust Liability and Advanced Client Costs accounts",
   "Compare the cash and accrual bases and describe source documents, the accounting cycle and record retention",
   "Set up a QuickBooks Online company: navigation, company and accounting settings, users and roles, chart of accounts and products and services",
   "Connect bank and card feeds and enter opening balances through the bank opening balance and a journal entry to Opening Balance Equity"
@@ -94,9 +94,23 @@
    ]
   },
   {
-   "title": "Wrap-Up",
+   "title": "Bookkeeping in a Law Firm",
    "start": 37,
    "end": 40,
+   "summary": "Many LSH clients are law firms. A law firm is set up like any business (sole practitioner, P.C. or PLLC, LLP) and its owner pay follows its entity type, decided by the CPA. What is different is client money: a firm keeps its own money in an operating account and money it holds for clients in a client trust account (IOLTA), balanced by a Client Trust Liability account, never income. Costs the firm advances for a client are an asset it bills back. Everything about a firm's clients is confidential. The trust account attorney owns the trust account; you record and flag.",
+   "keyPoints": [
+    "Law firms are sole practitioners, P.C.s or PLLCs, or LLPs; owner pay follows the entity type and the CPA decides it",
+    "Two bank accounts: Operating Checking for the firm's money and an IOLTA Client Trust account for clients' money",
+    "Money held in trust is a liability (Client Trust Liability), never income",
+    "Costs advanced for a client (filing fees, experts) go to Advanced Client Costs, an asset billed back",
+    "Client names, matters and ledgers are confidential (ABA Model Rule 1.6)",
+    "The trust account attorney approves every movement of trust money; you record and flag"
+   ]
+  },
+  {
+   "title": "Wrap-Up",
+   "start": 41,
+   "end": 44,
    "summary": "Day 1 set the foundation: the bookkeeper's limits and data security, entity types and owner pay, the accounting equation, debits and credits, the chart of accounts, cash vs. accrual, source documents and retention, and setting up a QuickBooks Online company with users, accounts, items, feeds and opening balances.",
    "keyPoints": [
     "Record and flag; Marisol decides",
@@ -178,6 +192,14 @@
   {
    "term": "Close the books",
    "definition": "A QBO setting (Account and settings → Advanced → Accounting) that locks transactions on or before a closing date, protected by a password the CPA controls."
+  },
+  {
+   "term": "IOLTA (client trust account)",
+   "definition": "Interest on Lawyers' Trust Accounts: the bank account where a law firm holds clients' money, kept separate from the firm's operating account. The money belongs to the clients, not the firm."
+  },
+  {
+   "term": "Client Trust Liability",
+   "definition": "The other current liability account that balances a law firm's trust bank account: what the firm owes its clients, with a sub-account (ledger) per client. Trust money is never income."
   }
  ],
  "slides": [
@@ -196,8 +218,8 @@
   {
    "n": 3,
    "title": "Today's Agenda",
-   "text": "The bookkeeper's role and limits; Entity types and owner pay; The equation, debits and credits; Chart of accounts and basis; QBO tour, settings and users; QBO chart, items, feeds, balances; Wrap-up and key terms; Practice Lab: The Calloway File.",
-   "notes": "Six teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
+   "text": "The bookkeeper's role and limits; Entity types and owner pay; The equation, debits and credits; Chart of accounts and basis; QBO tour, settings and users; QBO chart, items, feeds, balances; Bookkeeping in a law firm; Wrap-up and key terms; Practice Lab: The Calloway File.",
+   "notes": "Seven teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
   },
   {
    "n": 4,
@@ -410,24 +432,50 @@
   },
   {
    "n": 37,
-   "title": "Wrap-Up",
-   "text": "Section 7. Recap, key terms and what comes next.",
-   "notes": "Pull the day together before the lab."
+   "title": "Bookkeeping in a Law Firm",
+   "text": "Section 7. Firm money, client money, confidential files.",
+   "notes": "Law firms are a large share of LSH's work, so today we set one up the right way. You will see this firm, Whitfield & Osei Law, every day this week, and on Day 5 you run its trust account in full."
   },
   {
    "n": 38,
+   "title": "Law Firms as Clients",
+   "text": "The same bookkeeping, with two extra rules. How they are set up: Sole practitioner (Schedule C); Professional corp. (P.C.) or PLLC; Limited liability partnership (LLP); Owner pay: the CPA decides. What is different: Two banks: operating and IOLTA; Client money is a liability; Costs advanced, billed back; Client files are confidential. ABA Model Rule 1.15: keep client money safe and separate. Rule 1.6: keep it confidential.",
+   "notes": "A law firm picks its entity like any business, and the CPA decides how the attorneys are paid. The difference is that a law firm holds other people's money, and every detail about its clients is confidential."
+  },
+  {
+   "n": 39,
+   "title": "A Law Firm's Chart of Accounts",
+   "text": "Whitfield & Osei Law, P.C., set up in QBO. Account | Type | Holds. Operating Checking ...2281 | Bank | The firm's own money. IOLTA Client Trust ...4417 | Bank | Clients' money, held. Client Trust Liability | Other current liability | What the firm owes clients. Advanced Client Costs | Other current asset | Costs to bill back. Legal Fee Income | Income | Fees earned and billed. A sub-account per client (Client Trust Liability: Lin, Grace) keeps each client's ledger.",
+   "notes": "These five accounts are the backbone of every law firm file. Notice that trust money has two sides: the bank account and the liability. It never touches Legal Fee Income until a fee is earned, billed and approved.",
+   "qb": true
+  },
+  {
+   "n": 40,
+   "title": "Advancing a Client's Filing Fee",
+   "text": "Journal entry 12/03/2026: Advanced Client Costs: Park, Daniel Dr $435.00; Operating Checking ...2281 Cr $435.00. Memo: Court filing fee paid for the client from operating; billed back on the next invoice. Paid from operating, never from trust without the attorney's written approval. Day 5 covers trust in full.",
+   "notes": "The firm pays a court filing fee for its client. It is not the firm's expense: it is an asset, money the client owes back, so it goes to Advanced Client Costs and appears on the client's next invoice.",
+   "qb": true
+  },
+  {
+   "n": 41,
+   "title": "Wrap-Up",
+   "text": "Section 8. Recap, key terms and what comes next.",
+   "notes": "Pull the day together before the lab."
+  },
+  {
+   "n": 42,
    "title": "Day 1 Recap",
    "text": "You record and flag; Marisol makes the judgment calls; Own login, MFA, invitations: never a shared password; Draws for sole props and LLCs; payroll for corporate owners; Assets = Liabilities + Equity; debits always equal credits; Five account types, a clean chart, the CPA's chosen basis; Opening balances post to Opening Balance Equity for review.",
    "notes": "Ask trainees which of the six they feel least sure about, and revisit that slide before the lab."
   },
   {
-   "n": 39,
+   "n": 43,
    "title": "Key Terms",
    "text": "Double-entry: Every transaction has equal debits and credits, so the equation stays in balance. Normal balance: The side that increases an account: debit for assets, expenses, draws. Owner's draw: Money a sole proprietor or LLC owner takes out. It reduces equity; it is not an expense. Opening Balance Equity: QBO's holding account for opening balances; the CPA reviews and clears it. Accrual basis: Income when earned and expenses when incurred, no matter when the cash moves.",
    "notes": "The full glossary is in the day's handout."
   },
   {
-   "n": 40,
+   "n": 44,
    "title": "What's Next: Day 2",
    "text": "Day 2 works the bank feed in depth and records the daily transactions: sales, expenses and deposits in QBO. Finish the Practice Lab: The Calloway File. Take the Day 1 Knowledge Check (pass mark 80). Review the debit and credit table once more.",
    "notes": "Close by reminding trainees that tomorrow builds directly on today's chart of accounts and bank connections."
@@ -865,9 +913,10 @@
     "slideRefs": [
      13,
      35,
-     36
+     36,
+     39
     ],
-    "brief": "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance.",
+    "brief": "Marisol has sent her opening-balance instructions. Enter the checking account's opening balance and the van and loan journal entry exactly as she says, then check that the books balance. Then do the same for a law firm Brightline also keeps the books for: Whitfield & Osei Law, P.C.",
     "exhibits": [
      {
       "label": "Exhibit 6 - Email from Marisol Vance, CPA",
@@ -880,6 +929,10 @@
      {
       "label": "Exhibit 8 - Valley Crest Auto Finance loan statement",
       "content": "VALLEY CREST AUTO FINANCE - LOAN STATEMENT\nLoan ending 0619 - Borrower: Renee Calloway\nCollateral: 2021 grooming van\n\nPayoff balance as of 11/30/2026      $11,600.00\nMonthly payment                         $412.00\nNext payment due                     12/15/2026"
+     },
+     {
+      "label": "Exhibit 8A - Whitfield & Osei Law: trust account at take-over",
+      "content": "From: Marisol Vance, CPA\nTo: Bookkeeping Assistant\nDate: 12/03/2026 1:45 p.m.\nRe: Whitfield & Osei Law, P.C. - trust opening balance (QBO start date 7/1/2026)\n\nBrightline took over Whitfield & Osei's books as of 7/1/2026. The prior bookkeeper never entered the trust account's opening balance. Atty. Dana Whitfield (trust account attorney) signed off the June 30 client ledgers below; they agree to the bank.\n\nHarborview Community Bank - IOLTA Client Trust ...4417\nStatement balance 06/30/2026 ............ $18,500.00 (no items in transit)\n\nClient trust ledgers at 06/30/2026 (signed off by Atty. Whitfield)\n  Park, Daniel ......................... $7,250.00\n  Alvarez, Rosa ........................ $11,250.00\n  Total ................................ $18,500.00\n\nPlease record the trust opening balance as of 7/1/2026 by journal entry, a line per client. Trust money is the clients', so none of it goes to Opening Balance Equity or income. - M."
      }
     ],
     "tasks": [
@@ -999,6 +1052,38 @@
       ],
       "explanation": "Opening balances are offset to Opening Balance Equity, a temporary equity account, not income. The CPA reviews it and reclassifies it, so it ends at zero; Marisol told you not to reclassify it yourself. Downloading transactions that are already inside an opening balance double counts them.",
       "slideRef": 36
+     },
+     {
+      "type": "journal",
+      "prompt": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Record the trust account's opening balance as Marisol asks in Exhibit 8A: a line per client.",
+      "date": "07/01/2026",
+      "accounts": [
+       "IOLTA Client Trust ...4417",
+       "Client Trust Liability: Park, Daniel",
+       "Client Trust Liability: Alvarez, Rosa",
+       "Opening Balance Equity",
+       "Legal Fee Income",
+       "Operating Checking ...2281",
+       "Advanced Client Costs",
+       "Owner's Investment"
+      ],
+      "lines": [
+       {
+        "account": "IOLTA Client Trust ...4417",
+        "debit": 18500
+       },
+       {
+        "account": "Client Trust Liability: Park, Daniel",
+        "credit": 7250
+       },
+       {
+        "account": "Client Trust Liability: Alvarez, Rosa",
+        "credit": 11250
+       }
+      ],
+      "memo": "Opening balance 7/1/2026: IOLTA ...4417 per 6/30 statement; client ledgers signed off by Atty. Whitfield",
+      "explanation": "Debit IOLTA Client Trust ...4417 $18,500.00, the June 30 statement balance; credit each client's trust liability, Park, Daniel $7,250.00 and Alvarez, Rosa $11,250.00, which total $18,500.00, so the entry balances and the bank equals the sum of the client ledgers. Unlike the Calloway checking balance, trust money is not the firm's equity: Opening Balance Equity, Owner's Investment and Legal Fee Income are all wrong, because the money belongs to the clients.",
+      "slideRef": 39
      }
     ]
    },
@@ -1255,16 +1340,16 @@
    "slideRef": 18
   },
   {
-   "q": "A business credit card balance belongs to which of the five account types?",
+   "q": "A law firm receives a $5,000 retainer from a new client and deposits it into its IOLTA client trust account. What is the money in the firm's books?",
    "options": [
-    "Asset",
-    "Liability",
-    "Expense",
-    "Equity"
+    "Legal Fee Income, because the client paid it",
+    "A liability: Client Trust Liability for that client, until the fee is earned, billed and approved",
+    "Owner's equity of the trust account attorney",
+    "Opening Balance Equity, for the CPA to reclassify"
    ],
    "answer": 1,
-   "explanation": "A credit card balance is money the business owes, so it is a liability with a normal credit balance. The purchases charged to it are expenses or assets.",
-   "slideRef": 20
+   "explanation": "Money held in trust belongs to the client. It is recorded in the IOLTA bank account and balanced by Client Trust Liability (a sub-account for the client). It becomes income only when a fee is earned, billed and the attorney approves moving it to operating.",
+   "slideRef": 39
   },
   {
    "q": "A groom is done on December 30 and the customer pays on January 4. On the cash basis, when is the income recorded?",
@@ -1339,16 +1424,16 @@
    "slideRef": 27
   },
   {
-   "q": "What does Close the books do in QuickBooks Online?",
+   "q": "In QuickBooks Online, you pay a $435.00 court filing fee for a law firm's client from Operating Checking ...2281; the firm will bill it back. Which entry is right?",
    "options": [
-    "Deletes all transactions older than the closing date",
-    "Closes the client's bank accounts at year-end",
-    "Emails the year's reports to the CPA",
-    "Locks transactions dated on or before a closing date, protected by a password"
+    "Debit Legal Fee Income $435.00; credit Operating Checking ...2281 $435.00",
+    "Debit Client Trust Liability $435.00; credit IOLTA Client Trust ...4417 $435.00",
+    "Debit Office Expense $435.00; credit Operating Checking ...2281 $435.00",
+    "Debit Advanced Client Costs $435.00; credit Operating Checking ...2281 $435.00"
    ],
    "answer": 3,
-   "explanation": "Close the books (Advanced → Accounting) sets a closing date and password so the closed period cannot be changed without them. The CPA sets it, and you never change a closed period without approval.",
-   "slideRef": 27
+   "explanation": "A cost advanced for a client is not the firm's expense: the client owes it back, so it is an asset, Advanced Client Costs (other current asset), paid from operating. Trust money is never used for it without the trust account attorney's written approval.",
+   "slideRef": 40
   },
   {
    "q": "What is the right way for Marisol to get access to a client's QuickBooks Online company?",

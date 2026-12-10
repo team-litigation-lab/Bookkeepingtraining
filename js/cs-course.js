@@ -28,10 +28,10 @@ window.LN_COURSE = {
    "icon": "📒",
    "objectives": [
     "Distinguish the roles of the bookkeeper, the CPA and the tax preparer, and route tax and judgment questions to the supervising CPA",
-    "Apply data security practices: individual logins, MFA, access by invitation and secure file sharing",
+    "Apply data security practices: individual logins, MFA, access by invitation and secure file sharing, and keep a law firm's client information confidential",
     "Explain how sole proprietorships, partnerships, LLCs and S and C corporations affect owner's draws, distributions and payroll",
     "Use the accounting equation and the rules of debits, credits and normal balances to record balanced journal entries",
-    "Classify accounts into the five account types and keep a chart of accounts clean, numbered and free of duplicates",
+    "Classify accounts into the five account types and keep a chart of accounts clean, numbered and free of duplicates, including a law firm's operating, IOLTA trust, Client Trust Liability and Advanced Client Costs accounts",
     "Compare the cash and accrual bases and describe source documents, the accounting cycle and record retention",
     "Set up a QuickBooks Online company: navigation, company and accounting settings, users and roles, chart of accounts and products and services",
     "Connect bank and card feeds and enter opening balances through the bank opening balance and a journal entry to Opening Balance Equity"
@@ -54,6 +54,9 @@ window.LN_COURSE = {
     },
     {
      "h": "QuickBooks Online: Building the Books"
+    },
+    {
+     "h": "Bookkeeping in a Law Firm"
     }
    ],
    "modules": [
@@ -118,7 +121,7 @@ window.LN_COURSE = {
      "kind": "slides",
      "deck": "bk-day1",
      "title": "Bookkeeping & QuickBooks Training · Day 1",
-     "slides": 40
+     "slides": 44
     },
     {
      "id": "d1-sim",
@@ -243,7 +246,7 @@ window.LN_COURSE = {
    "objectives": [
     "Set up customers, vendors (with a Form W-9 collected before the first payment) and products and services mapped to the right income accounts",
     "Review the bank feed and choose correctly between Add, Match, Transfer and Exclude, avoiding duplicate entries",
-    "Record transfers between accounts and credit card payments as transfers, not expenses",
+    "Record transfers and credit card payments as transfers, not expenses, and in a law firm record advance fees and settlements to trust as a client liability, never income",
     "Create, test and safely limit bank rules, and capture and attach receipts and other source documents",
     "Run the QBO sales cycle: estimate, invoice with terms and due date, full or partial payment, Payments to deposit and bank deposit, and choose a sales receipt for paid-on-the-spot sales",
     "Record a card-processor deposit as gross sales less the processor fee so the deposit equals the bank line, and write the journal entries for an invoice, a payment and a deposit with fees",
@@ -268,6 +271,9 @@ window.LN_COURSE = {
     },
     {
      "h": "Recurring Work & Your Routine"
+    },
+    {
+     "h": "Bookkeeping in a Law Firm"
     }
    ],
    "modules": [
@@ -276,7 +282,7 @@ window.LN_COURSE = {
      "kind": "slides",
      "deck": "bk-day2",
      "title": "Bookkeeping & QuickBooks Training · Day 2",
-     "slides": 40
+     "slides": 44
     },
     {
      "id": "d2-sim",
@@ -416,8 +422,8 @@ window.LN_COURSE = {
     "Compute early-payment discounts such as 2/10 net 30 and record vendor credits so that accounts payable is stated correctly",
     "Read the AP aging report and apply controls against duplicate payments and vendor bank-change fraud",
     "Create invoices with the right terms, receive customer payments through Payments to deposit, and read the AR aging report",
-    "Plan a polite, documented collections sequence, apply credit memos, and distinguish delayed charges and refund receipts",
-    "Route bad-debt write-offs to the CPA and record an approved write-off with a credit memo using a Bad debt item",
+    "Plan a polite, documented collections sequence, apply credit memos, distinguish delayed charges and refund receipts, and route bad-debt write-offs to the CPA",
+    "In a law firm, post client costs advanced for a case to Advanced Client Costs and bill them back, keep firm bills out of trust, and apply a trust retainer to an invoice only with the trust account attorney's approval",
     "Determine which payees need a 2026 Form 1099-NEC and set up and review contractors in QuickBooks Online"
    ],
    "topics": [
@@ -438,6 +444,9 @@ window.LN_COURSE = {
     },
     {
      "h": "1099 Contractors"
+    },
+    {
+     "h": "AP & AR in a Law Firm"
     }
    ],
    "modules": [
@@ -446,7 +455,7 @@ window.LN_COURSE = {
      "kind": "slides",
      "deck": "bk-day3",
      "title": "Bookkeeping & QuickBooks Training · Day 3",
-     "slides": 40
+     "slides": 44
     },
     {
      "id": "d3-sim",
@@ -591,7 +600,8 @@ window.LN_COURSE = {
     "Compute gross-to-net pay and the employer's payroll taxes, and name the federal and California payroll forms and their deadlines",
     "Record payroll in QuickBooks Online or by journal entry from an outside provider's summary, and pay payroll liabilities correctly",
     "Set up automated sales tax, apply it to a sale with taxable and non-taxable items, and record the sales tax payment so the liability clears",
-    "Run the month-end close checklist in order, post prepaid and accrual adjusting entries, and set a closing date after CPA approval"
+    "Run the month-end close checklist in order, post prepaid and accrual adjusting entries, and set a closing date after CPA approval",
+    "Reconcile a law firm's operating and IOLTA trust accounts each month, tie the trust balance to the client ledgers, and escalate any trust difference to the trust account attorney"
    ],
    "topics": [
     {
@@ -611,6 +621,9 @@ window.LN_COURSE = {
     },
     {
      "h": "The Month-End Close"
+    },
+    {
+     "h": "The Law Firm Month-End"
     }
    ],
    "modules": [
@@ -619,7 +632,7 @@ window.LN_COURSE = {
      "kind": "slides",
      "deck": "bk-day4",
      "title": "Bookkeeping & QuickBooks Training · Day 4",
-     "slides": 40
+     "slides": 44
     },
     {
      "id": "d4-sim",

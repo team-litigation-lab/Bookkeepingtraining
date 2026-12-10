@@ -31,10 +31,11 @@
     "Chart of accounts and basis",
     "QBO tour, settings and users",
     "QBO chart, items, feeds, balances",
+    "Bookkeeping in a law firm",
     "Wrap-up and key terms",
     "Practice Lab: The Calloway File"
    ],
-   "notes": "Six teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
+   "notes": "Seven teaching sections, then the wrap-up. The Practice Lab and the Knowledge Check follow the deck."
   },
   {
    "layout": "section",
@@ -842,6 +843,106 @@
   {
    "layout": "section",
    "kicker": "Section 7",
+   "title": "Bookkeeping in a Law Firm",
+   "subtitle": "Firm money, client money, confidential files",
+   "summary": "Many LSH clients are law firms. A law firm is set up like any business (sole practitioner, P.C. or PLLC, LLP) and its owner pay follows its entity type, decided by the CPA. What is different is client money: a firm keeps its own money in an operating account and money it holds for clients in a client trust account (IOLTA), balanced by a Client Trust Liability account, never income. Costs the firm advances for a client are an asset it bills back. Everything about a firm's clients is confidential. The trust account attorney owns the trust account; you record and flag.",
+   "keyPoints": [
+    "Law firms are sole practitioners, P.C.s or PLLCs, or LLPs; owner pay follows the entity type and the CPA decides it",
+    "Two bank accounts: Operating Checking for the firm's money and an IOLTA Client Trust account for clients' money",
+    "Money held in trust is a liability (Client Trust Liability), never income",
+    "Costs advanced for a client (filing fees, experts) go to Advanced Client Costs, an asset billed back",
+    "Client names, matters and ledgers are confidential (ABA Model Rule 1.6)",
+    "The trust account attorney approves every movement of trust money; you record and flag"
+   ],
+   "notes": "Law firms are a large share of LSH's work, so today we set one up the right way. You will see this firm, Whitfield & Osei Law, every day this week, and on Day 5 you run its trust account in full."
+  },
+  {
+   "layout": "two",
+   "title": "Law Firms as Clients",
+   "lead": "The same bookkeeping, with two extra rules.",
+   "left": {
+    "h": "How they are set up",
+    "bullets": [
+     "Sole practitioner (Schedule C)",
+     "Professional corp. (P.C.) or PLLC",
+     "Limited liability partnership (LLP)",
+     "Owner pay: the CPA decides"
+    ]
+   },
+   "right": {
+    "h": "What is different",
+    "bullets": [
+     "Two banks: operating and IOLTA",
+     "Client money is a **liability**",
+     "Costs advanced, billed back",
+     "Client files are confidential"
+    ]
+   },
+   "note": "ABA Model Rule 1.15: keep client money safe and separate. Rule 1.6: keep it confidential.",
+   "notes": "A law firm picks its entity like any business, and the CPA decides how the attorneys are paid. The difference is that a law firm holds other people's money, and every detail about its clients is confidential."
+  },
+  {
+   "layout": "table",
+   "qb": true,
+   "title": "A Law Firm's Chart of Accounts",
+   "lead": "Whitfield & Osei Law, P.C., set up in QBO",
+   "head": [
+    "Account",
+    "Type",
+    "Holds"
+   ],
+   "rows": [
+    [
+     "Operating Checking ...2281",
+     "Bank",
+     "The firm's own money"
+    ],
+    [
+     "IOLTA Client Trust ...4417",
+     "Bank",
+     "Clients' money, held"
+    ],
+    [
+     "Client Trust Liability",
+     "Other current liability",
+     "What the firm owes clients"
+    ],
+    [
+     "Advanced Client Costs",
+     "Other current asset",
+     "Costs to bill back"
+    ],
+    [
+     "Legal Fee Income",
+     "Income",
+     "Fees earned and billed"
+    ]
+   ],
+   "note": "A sub-account per client (Client Trust Liability: Lin, Grace) keeps each client's ledger.",
+   "notes": "These five accounts are the backbone of every law firm file. Notice that trust money has two sides: the bank account and the liability. It never touches Legal Fee Income until a fee is earned, billed and approved."
+  },
+  {
+   "layout": "journal",
+   "qb": true,
+   "title": "Advancing a Client's Filing Fee",
+   "date": "12/03/2026",
+   "lines": [
+    {
+     "account": "Advanced Client Costs: Park, Daniel",
+     "debit": "$435.00"
+    },
+    {
+     "account": "Operating Checking ...2281",
+     "credit": "$435.00"
+    }
+   ],
+   "memo": "Court filing fee paid for the client from operating; billed back on the next invoice",
+   "note": "Paid from **operating**, never from trust without the attorney's written approval. Day 5 covers trust in full.",
+   "notes": "The firm pays a court filing fee for its client. It is not the firm's expense: it is an asset, money the client owes back, so it goes to Advanced Client Costs and appears on the client's next invoice."
+  },
+  {
+   "layout": "section",
+   "kicker": "Section 8",
    "title": "Wrap-Up",
    "subtitle": "Recap, key terms and what comes next",
    "summary": "Day 1 set the foundation: the bookkeeper's limits and data security, entity types and owner pay, the accounting equation, debits and credits, the chart of accounts, cash vs. accrual, source documents and retention, and setting up a QuickBooks Online company with users, accounts, items, feeds and opening balances.",

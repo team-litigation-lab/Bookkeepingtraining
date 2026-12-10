@@ -1,16 +1,16 @@
 {
  "day": 3,
  "title": "Accounts Payable, Accounts Receivable & 1099 Contractors",
- "subtitle": "Managing what a business owes and what it is owed in QuickBooks Online: the accounts payable workflow and the three-way match, bills versus expenses versus checks, paying bills, vendor credits and early-payment discounts, the AP aging report, duplicate-payment and vendor-fraud controls, invoicing and receiving payments, the AR aging report and polite collections, credit memos, refunds, delayed charges and CPA-approved bad-debt write-offs, and tracking and reviewing 1099 contractors for 2026.",
- "objective": "The goal is to run a small business's accounts payable and accounts receivable accurately and safely in QuickBooks Online, and to prepare a reliable year-end 1099 review. Participants will learn to verify bills with a three-way match, choose between a bill, an expense and a check, enter and pay bills, apply vendor credits and compute early-payment discounts, read the AP and AR aging reports, prevent duplicate payments and vendor bank-change fraud, invoice customers and record their payments, follow a polite collections sequence, apply credit memos, and track contractors for Form 1099-NEC under the $2,000 threshold that applies to 2026 payments. Throughout, the bookkeeping assistant records, prepares and flags, while the owner approves every payment and the supervising CPA makes every classification, write-off and filing decision.",
+ "subtitle": "Managing what a business owes and what it is owed in QuickBooks Online: the accounts payable workflow and the three-way match, bills versus expenses versus checks, paying bills, vendor credits and early-payment discounts, the AP aging report, duplicate-payment and vendor-fraud controls, invoicing and receiving payments, the AR aging report and polite collections, credit memos, refunds, delayed charges and CPA-approved bad-debt write-offs, and tracking and reviewing 1099 contractors for 2026, and the same work in a law firm: client costs advanced for a case, retainers held in trust and attorneys on the 1099 list.",
+ "objective": "The goal is to run a small business's accounts payable and accounts receivable accurately and safely in QuickBooks Online, and to prepare a reliable year-end 1099 review. Participants will learn to verify bills with a three-way match, choose between a bill, an expense and a check, enter and pay bills, apply vendor credits and compute early-payment discounts, read the AP and AR aging reports, prevent duplicate payments and vendor bank-change fraud, invoice customers and record their payments, follow a polite collections sequence, apply credit memos, and track contractors for Form 1099-NEC under the $2,000 threshold that applies to 2026 payments. They will also apply the same workflow in a law firm, Whitfield & Osei Law, P.C.: separating firm expenses from client costs advanced for a case (Advanced Client Costs, billed back), invoicing by client and matter, applying a retainer held in trust only when the fee is earned and the trust account attorney approves, and reporting fees paid to attorneys. Throughout, the bookkeeping assistant records, prepares and flags, while the owner approves every payment and the supervising CPA makes every classification, write-off and filing decision.",
  "learningOutcomes": [
   "Run the accounts payable workflow from receiving a bill to paying it, using a three-way match of purchase order, receiving slip and vendor invoice",
   "Choose correctly between a bill, an expense, a check and Pay bills in QuickBooks Online, and record the journal entries for entering and paying a bill",
   "Compute early-payment discounts such as 2/10 net 30 and record vendor credits so that accounts payable is stated correctly",
   "Read the AP aging report and apply controls against duplicate payments and vendor bank-change fraud",
   "Create invoices with the right terms, receive customer payments through Payments to deposit, and read the AR aging report",
-  "Plan a polite, documented collections sequence, apply credit memos, and distinguish delayed charges and refund receipts",
-  "Route bad-debt write-offs to the CPA and record an approved write-off with a credit memo using a Bad debt item",
+  "Plan a polite, documented collections sequence, apply credit memos, distinguish delayed charges and refund receipts, and route bad-debt write-offs to the CPA",
+  "In a law firm, post client costs advanced for a case to Advanced Client Costs and bill them back, keep firm bills out of trust, and apply a trust retainer to an invoice only with the trust account attorney's approval",
   "Determine which payees need a 2026 Form 1099-NEC and set up and review contractors in QuickBooks Online"
  ],
  "sections": [
@@ -94,15 +94,28 @@
    ]
   },
   {
-   "title": "Wrap-Up",
+   "title": "AP & AR in a Law Firm",
    "start": 37,
    "end": 40,
-   "summary": "Day 3 covered the full accounts payable workflow, AP controls against duplicates and fraud, invoicing and accounts receivable, collections, credits and write-offs, and 1099 contractor tracking and review for 2026.",
+   "summary": "Brightline also keeps the books for Whitfield & Osei Law, P.C. A law firm's payables split in two: its own expenses (rent, bar dues, malpractice insurance), paid from operating, and costs it advances for a client's case (filing fees, experts, process servers, transcripts), recorded to Advanced Client Costs, tagged to the client and billed back. Invoices go out by client and matter; a retainer held in trust pays an invoice only when the fee is earned and billed and the trust account attorney approves the transfer. Fees paid to attorneys are reported on Form 1099 even when the attorney's firm is a corporation; the CPA decides the form.",
+   "keyPoints": [
+    "Firm expenses are paid from Operating Checking ...2281, never from trust",
+    "Client costs go to Advanced Client Costs, tagged to the client and billed back",
+    "A trust retainer pays an invoice only when earned, billed and approved by the trust account attorney",
+    "Attorneys' fees are reported on 1099 regardless of entity type; the CPA decides the form"
+   ]
+  },
+  {
+   "title": "Wrap-Up",
+   "start": 41,
+   "end": 44,
+   "summary": "Day 3 covered the full accounts payable workflow, AP controls against duplicates and fraud, invoicing and accounts receivable, collections, credits and write-offs, and 1099 contractor tracking and review for 2026, with the law-firm twists: client costs, retainers held in trust and attorneys on the 1099 list.",
    "keyPoints": [
     "Bills are matched, approved, entered and paid through Pay bills",
     "Bank changes are verified by phone on a known number",
     "AR is worked from the aging with a polite, logged collections sequence",
-    "1099-NEC for 2026: $2,000 threshold, due January 31, 2027, CPA approves"
+    "1099-NEC for 2026: $2,000 threshold, due January 31, 2027, CPA approves",
+    "In a law firm, client costs go to Advanced Client Costs and trust retainers move only with the attorney's approval"
    ]
   }
  ],
@@ -120,8 +133,8 @@
    "definition": "The QuickBooks Online form for a purchase that has already been paid by credit card, debit card or electronic transfer. It records the cost and lowers the bank (or raises the card balance) at once."
   },
   {
-   "term": "Check (QBO form)",
-   "definition": "The QuickBooks Online form for a purchase paid on the spot with a paper check. It records the check number and lowers the bank account at once. It is never used to pay a bill already in AP."
+   "term": "Retainer (advance fee)",
+   "definition": "Money a client pays a law firm before the work is done. It is held in the client trust account (IOLTA) as a liability, never income, and moves to operating only when the fee is earned, billed and approved by the trust account attorney."
   },
   {
    "term": "Three-way match",
@@ -156,8 +169,8 @@
    "definition": "The QuickBooks Online holding account (formerly called Undeposited Funds) for customer payments received but not yet deposited. Payments are grouped from it into a bank deposit that matches the bank line."
   },
   {
-   "term": "Customer statement",
-   "definition": "A summary sent to a customer listing open invoices, payments and credits and the balance due. In QuickBooks Online it is created with + New → Statement."
+   "term": "Advanced client costs",
+   "definition": "Costs a law firm pays on a client's case, such as court filing fees, expert witnesses, process servers and transcripts, and expects the client to repay. They are recorded to Advanced Client Costs (an other current asset), tagged to the client and billed back."
   },
   {
    "term": "Credit memo",
@@ -204,8 +217,8 @@
   {
    "n": 3,
    "title": "Day 3 Agenda",
-   "text": "The accounts payable workflow; Paying bills, credits & discounts; AP controls: aging, duplicates, fraud; Invoices & accounts receivable; Collections, credits & write-offs; 1099 contractors; Practice Lab: The Delacroix File; Knowledge Check & takeaways.",
-   "notes": "Six teaching sections, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
+   "text": "The accounts payable workflow; Paying bills, credits & discounts; AP controls: aging, duplicates, fraud; Invoices & accounts receivable; Collections, credits & write-offs; 1099 contractors; AP & AR in a law firm; Practice Lab: The Delacroix File; Knowledge Check & takeaways.",
+   "notes": "Seven teaching sections, the last on AP and AR in a law firm,, then the Practice Lab with Delacroix Landscape Design Co., the Knowledge Check and two written takeaways. Keep QuickBooks open if you have a practice company: about a dozen slides are hands-on lessons."
   },
   {
    "n": 4,
@@ -419,24 +432,49 @@
   },
   {
    "n": 37,
+   "title": "AP & AR in a Law Firm",
+   "text": "Section 7. Firm expense or client cost, retainers and attorney 1099s.",
+   "notes": "Many of you will keep books for law firms. Today's AP and AR skills apply directly, with three law-firm twists: client costs, retainers held in trust, and attorneys on the 1099 list."
+  },
+  {
+   "n": 38,
+   "title": "Firm Expense or Client Cost?",
+   "text": "Whitfield & Osei Law, P.C.: where each bill is posted. Bill | Post to | Billed back?. Court filing fee, Chen case | Advanced Client Costs | Yes, to Chen. Expert witness report | Advanced Client Costs | Yes, to the client. Process server, transcripts | Advanced Client Costs | Yes, to the client. Office rent | Rent Expense | No. Bar dues, malpractice insurance | Firm expenses | No. Every bill is paid from Operating Checking ...2281. Firm bills are never paid from trust.",
+   "notes": "A client cost is money the firm advances on a client's case and expects back, so it is an asset, not an expense, and it carries the client's name. Rent, bar dues and insurance are the firm's own costs of doing business."
+  },
+  {
+   "n": 39,
+   "title": "Worked Entry: A Client Cost",
+   "text": "Journal entry 11/20/2026: Advanced Client Costs Dr $435.00; Accounts Payable Cr $435.00. Memo: Superior Court filing fee, Chen, Marcus matter. Billable to the client. In QBO: + New → Bill, category Advanced Client Costs, customer Chen, Marcus, Billable ticked.",
+   "notes": "The bill is entered like any other, but the category is the asset account Advanced Client Costs and the line names the client, so the cost shows on the client's next invoice and the asset clears when the client repays it.",
+   "qb": true
+  },
+  {
+   "n": 40,
+   "title": "Retainers, Invoices & Attorney 1099s",
+   "text": "A retainer held in trust pays an invoice only when the fee is earned and billed, per the fee agreement, and the trust account attorney approves. Invoice by client and matter; work AR aging by client. The earned fee moves trust → operating: never more. Fees paid to attorneys: 1099 even if a corporation. Settlement paid to an attorney: 1099-MISC box 10. The CPA decides the form; you flag and prepare.",
+   "notes": "Never move the whole retainer because an invoice went out: only the earned, billed amount, with Atty. Whitfield's written approval. On the 1099 side, attorneys are the big exception to the corporation rule, and gross proceeds paid to an attorney have their own box. Marisol decides which form applies."
+  },
+  {
+   "n": 41,
    "title": "Wrap-Up",
    "text": "Wrap-Up. What you can do now, and what's next.",
    "notes": "Let's pull the day together before the Practice Lab."
   },
   {
-   "n": 38,
+   "n": 42,
    "title": "Day 3 Recap",
    "text": "Match PO, receipt and invoice; pay with Pay bills; Take 2/10 net 30 discounts when cash allows; Verify bank changes by phone on a known number; Work the AR aging with polite, logged collections; Credit memos and write-offs need approval; 1099-NEC: $2,000+ in 2026, due Jan 31, 2027.",
    "notes": "If you remember one thing per section, make it these six lines."
   },
   {
-   "n": 39,
+   "n": 43,
    "title": "Key Terms",
    "text": "Three-way match: PO, receiving slip and vendor invoice agree before a bill is approved. 2/10 net 30: 2% discount if paid within 10 days; full amount due in 30 days. Credit memo: Reduces what a customer owes: an invoice in reverse. AR aging: Report of customer balances by days past due. Form W-9: The payee's legal name, entity type and TIN, collected before paying.",
    "notes": "The full glossary is in the course materials; these five come up in almost every lab task."
   },
   {
-   "n": 40,
+   "n": 44,
    "title": "What's Next",
    "text": "Practice Lab: The Delacroix File, five activities; Knowledge Check: 20 questions; Takeaways: two short written responses; Day 4: reconciliations, payroll, sales tax and the month-end close.",
    "notes": "Open the Practice Lab next. Delacroix Landscape Design Co. has a messy AP pile, overdue customers and a year-end 1099 review waiting for you."
@@ -1051,7 +1089,7 @@
      35,
      36
     ],
-    "brief": "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision.",
+    "brief": "Marisol asked for a draft 1099-NEC list for Delacroix's 2026 payments by Friday, December 11. Use the payment summary and the notes to decide who needs a 1099-NEC, who does not, and what has to go to Marisol for a decision. Then enter one bill for Brightline's law-firm client, Whitfield & Osei Law, P.C. (Exhibit 12).",
     "exhibits": [
      {
       "label": "Exhibit 10 - 2026 payments by payee (1/1/2026 to 12/3/2026; no further payments to these payees are planned in 2026)",
@@ -1060,6 +1098,10 @@
      {
       "label": "Exhibit 11 - Notes for the 1099 review",
       "content": "From Simone (email, 12/02/2026):\n- 'Amara did the photos for our website portfolio. She keeps saying she'll\n   send the W-9. We already asked twice, in October and November.'\n- 'Kenji works Monday to Friday, 7 to 3, on Marcus's crews. He drives our\n   trucks, uses our tools, and Marcus tells him what to do each day. We just\n   call him a contractor and pay him by check.'\n- 'Marcus asked whether he needs a 1099 for his guaranteed payments.'\n\nFrom QBO (Payroll → Contractors): only Ray Okafor and Diego Fuentes are\ncurrently marked 'Track payments for 1099'.\n\nQBO expense accounts these payees are paid from:\n  Contract Labor               - Ray Okafor, Diego Fuentes, Coastal Tree Care,\n                                 Amara Wells, Kenji Mori\n  Legal & Professional Fees    - Morrow & Pike LLP, Tessa Lindqvist\n  Job Materials (COGS)         - Harbor Nursery Wholesale"
+     },
+     {
+      "label": "Exhibit 12 - Whitfield & Osei Law: an expert's invoice and Atty. Osei's note",
+      "content": "Brightline also keeps the books for Whitfield & Osei Law, P.C. (Los Angeles).\n\nINVOICE  WR-2026-114                         Date: 11/30/2026\nFrom: Helen Ward Engineering Consulting (Helen Ward, sole proprietor;\n      W-9 on file, SSN)\nTo:   Whitfield & Osei Law, P.C.\nRe:   Chen, Marcus (personal injury) - accident site inspection\n      and expert report\n      14.5 hours x $250.00/hour                         $3,625.00\nTerms: Net 30                              Amount due: $3,625.00\n\nNote from Atty. Kwame Osei (email, 12/02/2026 4:15 p.m.):\n'Ward's report is a case cost for the Chen matter. We advance it\n and bill it back to Marcus. Pay it from operating on the due date,\n not from his trust money. Please mark her for 1099 tracking.'\n\nWhitfield & Osei chart of accounts (extract):\n  Operating Checking ...2281        Bank\n  IOLTA Client Trust ...4417        Bank\n  Advanced Client Costs             Other current asset\n  Client Trust Liability            Other current liability\n  Legal Fee Income                  Income\n  Legal & Professional Fees         Expense"
      }
     ],
     "tasks": [
@@ -1130,18 +1172,67 @@
       "slideRef": 36
      },
      {
-      "type": "mc",
-      "prompt": "Diego Fuentes got a 1099 from us last year. Why isn't he on your 2026 list?",
-      "options": [
-       "Stone masons are exempt from 1099 reporting",
-       "Sole proprietors never receive a 1099-NEC",
-       "His 2026 total of $1,850.00 is below the $2,000 threshold that applies to payments made in 2026; the threshold was $600 through 2025",
-       "He was paid by check, and check payments are reported on 1099-K"
+      "type": "form",
+      "prompt": "Brightline also keeps the books for Whitfield & Osei Law, P.C. Enter Helen Ward's invoice WR-2026-114 (Exhibit 12) in the firm's QuickBooks Online as a bill, set up the way Atty. Osei asks.",
+      "screen": "Bill",
+      "path": "+ New → Bill",
+      "fields": [
+       {
+        "label": "Vendor",
+        "kind": "select",
+        "options": [
+         "Helen Ward Engineering Consulting",
+         "Whitfield & Osei Law, P.C.",
+         "Chen, Marcus",
+         "Harborview Community Bank"
+        ],
+        "answer": "Helen Ward Engineering Consulting"
+       },
+       {
+        "label": "Bill date",
+        "kind": "date",
+        "answer": "11/30/2026"
+       },
+       {
+        "label": "Due date",
+        "kind": "date",
+        "answer": "12/30/2026"
+       },
+       {
+        "label": "Bill no.",
+        "kind": "text",
+        "answer": "WR-2026-114"
+       },
+       {
+        "label": "Category",
+        "kind": "select",
+        "options": [
+         "Advanced Client Costs",
+         "Legal & Professional Fees",
+         "Client Trust Liability",
+         "Legal Fee Income"
+        ],
+        "answer": "Advanced Client Costs"
+       },
+       {
+        "label": "Amount",
+        "kind": "money",
+        "answer": 3625.0
+       },
+       {
+        "label": "Customer (billable to)",
+        "kind": "select",
+        "options": [
+         "Chen, Marcus",
+         "Lin, Grace",
+         "Whitfield & Osei Law, P.C.",
+         "None: not billable"
+        ],
+        "answer": "Chen, Marcus"
+       }
       ],
-      "answer": 2,
-      "explanation": "Oh, so the rule changed. Under the One Big Beautiful Bill Act the 1099-NEC threshold is $2,000 for payments made after December 31, 2025, and Diego's $1,850.00 for 2026 is under it, even though it would have needed a form under the old $600 rule. And I see: we report check payments ourselves; 1099-K is only for card and platform payments.",
-      "slideRef": 34,
-      "from": "Simone Delacroix (client)"
+      "explanation": "The bill copies the expert's invoice: Helen Ward Engineering Consulting, WR-2026-114, dated 11/30/2026, Net 30, so it is due 12/30/2026, for 14.5 hours x $250.00 = $3,625.00. It is a cost the firm advances on the Chen case and will bill back, so it goes to Advanced Client Costs (an asset, not an expense, and never income), with Chen, Marcus as the billable customer so it lands on his next invoice. It is paid from Operating Checking ...2281 on the due date: the firm's bill is never paid with the client's trust money. Helen Ward is a sole proprietor, so mark her 'Track payments for 1099'; Marisol confirms the 1099 list.",
+      "slideRef": 39
      },
      {
       "type": "mc",
@@ -1247,16 +1338,16 @@
    "slideRef": 7
   },
   {
-   "q": "A vendor issues a $420.00 credit for defective valves that were returned. Which entry does the vendor credit record?",
+   "q": "Brightline also keeps the books for Whitfield & Osei Law, P.C. The firm pays a $435.00 Superior Court filing fee for its client Marcus Chen and will bill it back to him. How do you enter the bill in QuickBooks Online?",
    "options": [
-    "Debit Accounts Payable $420.00; credit Job Materials (COGS) $420.00",
-    "Debit Job Materials $420.00; credit Accounts Payable $420.00",
-    "Debit Checking $420.00; credit Accounts Payable $420.00",
-    "Debit Accounts Receivable $420.00; credit Sales $420.00"
+    "Category Advanced Client Costs, customer Chen, Marcus, Billable ticked, paid later from Operating Checking ...2281",
+    "Category Legal Fee Income, because the client will repay it",
+    "Category Client Trust Liability: Chen, Marcus, paid from the IOLTA trust account",
+    "Category Rent Expense, since every firm cost is an expense"
    ],
    "answer": 0,
-   "explanation": "A vendor credit is a bill in reverse: it reduces what the business owes (debit AP) and reduces the cost that was recorded (credit the cost account).",
-   "slideRef": 15
+   "explanation": "A cost the firm advances on a client's case and expects back is an asset, Advanced Client Costs, tagged to the client and marked billable so it lands on his next invoice. It is not income (nothing was earned), not a trust liability (the firm's own money paid it), and firm bills are paid from operating, never from trust.",
+   "slideRef": 39
   },
   {
    "q": "Where in QuickBooks Online do you apply an open vendor credit to a bill?",
@@ -1331,16 +1422,16 @@
    "slideRef": 24
   },
   {
-   "q": "A customer's invoice is about 35 days past due and a friendly reminder and a statement have gone unanswered. What is the next step in the training's collections sequence?",
+   "q": "Grace Lin's $5,000.00 retainer is held in the IOLTA Client Trust ...4417 account. Today Whitfield & Osei sent her a $1,800.00 invoice for work done. What has to be true before $1,800.00 moves from trust to operating?",
    "options": [
-    "Write the invoice off",
-    "Send a letter threatening legal action",
-    "Stop sending invoices to the customer",
-    "Call the customer's AP contact and log any promise to pay"
+    "Nothing: a retainer is firm income the day it is received",
+    "Move the whole $5,000.00 to operating now, so the invoice is covered",
+    "Pay the firm's December rent from trust first and bill Grace for it later",
+    "The fee is earned and billed per the fee agreement, and the trust account attorney approves the transfer"
    ],
    "answer": 3,
-   "explanation": "At 31-60 days the sequence calls for a polite phone call, logged in the file. Final notices are approved by the owner, and threats, collections and write-offs are decisions for the owner and the CPA.",
-   "slideRef": 26
+   "explanation": "Retainer money stays the client's, a liability in trust, until the fee is earned and billed. Only the earned, billed amount ($1,800.00) moves, under the fee agreement and with Atty. Dana Whitfield's approval; the other $3,200.00 stays in trust. Firm bills such as rent are never paid from trust.",
+   "slideRef": 40
   },
   {
    "q": "A customer was overcharged $200.00 on an unpaid invoice that was already sent, and the owner approved a credit in writing. Which QuickBooks Online form do you use?",
