@@ -28,6 +28,14 @@ Inside the course, a trainee goes from the Day cards to the day's **Before you s
   Re-check tax figures and QuickBooks menu names before each new cohort.
 
 ### Design and layout
+- **LSH Academy UI architecture** (`css/lsh-academy.css`, loaded last; the view markup in `index.html` and `js/bk-sim.js`): the locked layout every view follows, one laptop screen with no scrolling (1366×768, 1440×900, 1280×720):
+  - **Top bar:** the LSH emblem and the gold track title; pill navigation (Dashboard · Knowledge Check · Open Lessons · Practice Lab · Scorecard / Batch Sheet · Admin · LSH Academy Index), the active pill in gold.
+  - **Dashboard (4 tiers):** the hero; *Setting of Training Expectations and Company Policies* and *Know Your Tools* (Start →) beside five KPI tiles (Program complete, Lessons finished, Ranking, Batch Sheet, Tests); a 4 × 2 grid: the five Day cards, the Practice Lab, the Knowledge Checks (D1–D5) and the **LSH Atlas** (every slide by topic, searchable, a click to the slide).
+  - **Module Overview / Classroom Activity:** the navy module banner (Day · title, the Step or Slide badge, a gold progress bar, the sub-banner) over a 35 / 65 split: the Activity & Task Sequence and Today's Focus (objective, key takeaways and the day's flow).
+  - **Lesson deck:** the same banner (Slide X of Y) over the wide slide. Every slide is centered, big and bold, with a visual: icon cards and flow chevrons, comparison diagrams, timelines, and a gold Key Takeaway callout.
+  - **Footer bar** on every step: ← Previous · Map · progress dots (and Objectives, Full screen, Presenter view) | Next up · Next →.
+  - **Practice Lab:** the breadcrumb (← Back to Day N · Practice Lab · Day N · Activity X of Y), the day's activities (25%) and the activity (75%): navy header with Skill Activity and 💡 Tips, the Your Case banner, What to do, the work beside the open document, and the case files as navy buttons.
+  - The Ranking tile shows the trainee's own standing (Gold / Silver / Bronze from their average): trainees can't read each other's records, so a batch rank shows only on the trainer's Batch Sheet.
 - **LSH Nexus design layer** (`css/lsh-nexus.css`, loaded last): navy / slate surfaces, the gold gradient, Plus Jakarta Sans for the UI, Merriweather for the hero, Knowledge Check and batch titles, the standard radii and status pills. It is visual only; removing it changes no route, key or handler.
 - **Lesson content font:** League Spartan, the standard for lesson content: every slide, and the lesson stage, its objectives and written work.
 - **Lesson decks:** wide 2:1 slides (2160×1080 source, 1600×800 on the site), a large LSH logo, and QuickBooks practice-view screens with numbered click markers on the QuickBooks lesson slides. On a slide step the stage is the EA / PA deck card: a slim row with the section, a progress pill and the slide counter, and the LSH instructor at the bottom right.

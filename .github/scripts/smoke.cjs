@@ -41,11 +41,11 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
     assert.match(await p.textContent('.topbar .who'), /Ada Lovelace/);
     // The Portal sign-in's "Opening your training…" cover is lifted as soon as the dashboard is drawn (not after its 10 s fallback).
     await p.waitForFunction(() => ![].some.call(document.documentElement.children, (el) => el.style && el.style.zIndex === '2147483000'), null, { timeout: 2000 });
-    // The banner, as in the CM course: the completion ribbon and the title (no Roadmap button).
+    // The LSH Academy hub: the hero's title, the KPI strip (Program complete) and no Roadmap button.
     assert.match(await p.textContent('.dash-top h1'), /Bookkeeping & QuickBooks Professional Training Workshop/);
-    assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^0% /);
+    assert.equal((await p.textContent('.ac-kpis .ac-tile:first-child b')).trim(), '0%', 'Program complete starts at 0%');
     assert.equal(await p.locator('.dash-roadmap-btn').count(), 0, 'the banner has no Roadmap button');
-    assert.deepEqual(await p.$$eval('.day-card .mh-day', (els) => els.map((e) => e.textContent.trim())), ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'], 'the dashboard is Day cards');
+    assert.deepEqual(await p.$$eval('.day-card .ac-kick', (els) => els.map((e) => e.textContent.trim().match(/^Day \d/)[0])), ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'], 'the dashboard is Day cards');
     await noSideScroll(p, `${tag} dashboard`);
 
     // ☰ Topics opens the day's outline.
@@ -122,7 +122,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       }
       await p.click('.next-btn');
       await p.waitForSelector('.stage-done');
-      assert.doesNotMatch(await p.textContent('.stage-banner'), /&amp;|&lt;|&gt;|&#39;|&quot;/, `day ${day}: the wrap-up banner shows its title once escaped`);
+      assert.doesNotMatch(await p.textContent('.ac-banner'), /&amp;|&lt;|&gt;|&#39;|&quot;/, `day ${day}: the wrap-up banner shows its title once escaped`);
       // Days 3 and 5 have a Case Activity: clicking past it doesn't finish the case, so the day isn't complete yet
       // (.github/scripts/desk.cjs plays the case itself). Days 1, 2 and 4 complete on their steps alone.
       const hasLab = false;   // no Case Activity in this course: every day completes on its steps
@@ -131,7 +131,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       assert.equal(await p.locator('.trainer-notes').count(), 0, 'a trainee never sees trainer notes');
       await p.click('.next-btn');   // Finish → the dashboard
       await p.waitForSelector('.day-card');
-      assert.equal(await p.locator(`#day-${day}.mc-done`).count(), hasLab ? 0 : 1, `day ${day} ${hasLab ? 'waits for its case activity' : 'shows as completed'}`);
+      assert.equal(await p.locator(`#day-${day}.ac-done`).count(), hasLab ? 0 : 1, `day ${day} ${hasLab ? 'waits for its case activity' : 'shows as completed'}`);
     }
     // 🧪 the Practice Lab, off the deck (as CM's Skill Builders): its own page with a card per day; a lab opens at the
     // Brightline workstation (Client File + QuickBooks Online practice view) and ← Back returns to the page
@@ -142,22 +142,22 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
     await noSideScroll(p, `${tag} Practice Lab page`);
     await p.click('#lab-1 .module-start-btn'); await p.waitForSelector('.ws-hello');
     await p.click('.ws-hello .btn-primary'); await p.waitForSelector('.ws-file .ws-tab');
-    assert.match(await p.textContent('.ws-top'), /Assignment 1 of 5/);
-    await p.click('.lab-bar .btn:has-text("Back")'); await p.waitForSelector('.lab-card');
+    assert.match(await p.textContent('.ws-top'), /Activity 1 of 5/);
+    await p.click('.ac-trail-lab'); await p.waitForSelector('.lab-card');
     if(await p.locator('.mobile-menu-btn').isVisible()) await p.click('.mobile-menu-btn');
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     // The Slide Map jumps to a step.
     await p.click('#day-1 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
-    await p.click('text=Slide Map'); await p.click('#overlay .map-list li:nth-child(3) button');
+    await p.click('.ac-map'); await p.click('#overlay .map-list li:nth-child(3) button');
     await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.step-count'), /Step \d+ of/, 'the Slide Map jumps to a step');
     if(await p.locator('.mobile-menu-btn').isVisible()) await p.click('.mobile-menu-btn');
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     await p.waitForTimeout(600);   // the save is debounced
     await p.reload();
     await p.waitForSelector('.day-card');
-    assert.equal(await p.locator('.day-card.mc-done').count(), 5, `${tag}: every day saved as complete`);
-    assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^100% /, 'the ribbon shows every day done');
+    assert.equal(await p.locator('.day-card.ac-done').count(), 5, `${tag}: every day saved as complete`);
+    assert.equal((await p.textContent('.ac-kpis .ac-tile:first-child b')).trim(), '100%', 'Program complete shows every day done');
     await p.context().close();
   }
 

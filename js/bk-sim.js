@@ -36,29 +36,62 @@
   const cur = (id) => { const m = window.moduleById(id), sim = sims()[m.sim], all = steps(sim), r = run(id); return { m, sim, all, r, c: all[r.at] }; };
 
   /* ---------- the screens ---------- */
+  /* 🏛 View 4 (the LSH Academy Practice Lab): DAY N'S ACTIVITIES on the left (25%); on the right (75%) the activity:
+     a navy header (title, SKILL ACTIVITY, Your Task, 💡 Tips), the Your Case banner, WHAT TO DO, the work (the app and
+     the open document side by side) and the case files as navy buttons along the bottom. */
+  function side(sim, at, done){
+    return `<aside class="ac-acts" aria-label="Activities"><h3 class="ac-eyebrow">Day ${E(String(sim.day || ""))}'s Activities</h3><ol>${sim.scenarios.map((s, i) => {
+      const st = done || i < at ? "done" : i === at ? "on" : "";
+      return `<li class="${st}"><span class="ac-ck">${st === "done" ? "✓" : i + 1}</span><span class="ac-at">${E(s.title)}</span></li>`; }).join("")}</ol></aside>`;
+  }
+  const WHAT = {
+    choice: ["Read the case file and the message", "Pick the reply that does the job right", "Read the answer, then Next →"],
+    order: ["Read the case file", "Tap the steps in the order you'd do them", "Check the order, then Next →"],
+    journal: ["Read the email and the exhibits", "Post the entry: account, Dr or Cr, amount", "Save: debits must equal credits"],
+    feed: ["Read the email and the bank lines", "Choose Add, Match, Transfer or Exclude", "Pick the category or match, then Save"],
+    reconcile: ["Open the bank statement exhibit", "Tick what cleared the bank", "Difference $0.00, then Finish now"],
+    form: ["Read the email and the exhibits", "Fill in every field from the file", "Save, check the feedback, then Next →"]
+  };
+  const TIPS = {
+    choice: "Think like the job: what would Marisol sign off on? Stay in your lane (record, categorize, reconcile) and route tax or judgment calls to the CPA in writing.",
+    order: "Picture doing it in QuickBooks: you set things up before you record, and you review before you close. ↩ Undo takes back your last pick.",
+    journal: "Every entry balances: total debits = total credits. Assets and expenses rise with a debit; liabilities, equity and income rise with a credit. Use the exact account names from the chart.",
+    feed: "Match when the transaction is already in QuickBooks (an invoice payment, a deposit), so you never count it twice. Transfer moves money between your own accounts. Exclude only duplicates and personal items.",
+    reconcile: "Tick only what's on the bank statement. Beginning balance + cleared items = the statement's ending balance, so the Difference reaches $0.00.",
+    form: "Copy the details from the client file exactly: names, dates (MM/DD/YYYY), amounts and terms. The feedback shows each field you missed."
+  };
   function html(m){
     const sim = sims()[m.sim], r = run(m.id), all = steps(sim), prev = saved(m.id);
-    if(r.at >= all.length) return doneHtml(m, sim, r);
-    if(!r.started) return `<div class="ws ws-intro"><div class="ws-hello">
+    sim.day = sim.day || (window.moduleById(m.id) || {}).day;
+    const trail = (t) => setTimeout(() => { const el = document.getElementById("ac-trail-act"); if(el) el.textContent = t; }, 0);
+    if(r.at >= all.length){ trail(`${sim.scenarios.length} activities · done`); return `<div class="ws ac-ws">${side(sim, 0, true)}<section class="ac-stage">${doneHtml(m, sim, r)}</section></div>`; }
+    if(!r.started){ trail(`${sim.scenarios.length} activities · ${sim.title}`); return `<div class="ws ac-ws ws-intro">${side(sim, -1)}<section class="ac-stage"><div class="ws-hello">
       <div class="ws-badge">🖥 Brightline Bookkeeping Partners · Your workstation</div>
       <h3>${E(sim.title)}</h3><p>${E(sim.intro)}</p>
       <ol class="ws-plan">${sim.scenarios.map((s, i) => `<li><b>${i + 1}</b><span>${E(s.title)}</span><small>${s.steps.length} task${s.steps.length === 1 ? "" : "s"}</small></li>`).join("")}</ol>
       <p class="ws-meta">Work each assignment the way you would on the job: read Marisol's email and the client file, do the work in QuickBooks, and answer the messages. Scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}.</p>
-      <button class="btn btn-primary" type="button" onclick="BKSim.start('${m.id}')">Sign in to the workstation →</button></div></div>`;
+      <button class="btn btn-primary" type="button" onclick="BKSim.start('${m.id}')">Sign in to the workstation →</button></div></section></div>`; }
     const c = all[r.at], sc = sim.scenarios[c.si], st = c.st;
+    trail(`Activity ${c.si + 1} of ${sim.scenarios.length} · ${sc.title}`);
     const docs = [{ icon: "✉", label: "Email · " + (sc.mail ? sc.mail.from : "Marisol Vance, CPA"), mail: true }].concat((sc.docs || []).map((d) => ({ icon: "📎", label: d.label, content: d.content })));
     const tab = Math.min(r.tab || 0, docs.length - 1), d = docs[tab];
     const doc = d.mail ? `<div class="ws-mail"><div class="ws-mh"><b>From:</b> ${E(sc.mail.from)}<br><b>To:</b> You (bookkeeping assistant)<br><b>Subject:</b> ${E(sc.mail.subject)}</div><p>${E(sc.mail.body)}</p></div>`
       : `<pre class="ws-pre">${E(String(d.content || "").replace(/^Exhibit \d+\s*-\s*/i, ""))}</pre>`;
-    return `<div class="ws">
-      <div class="ws-top"><span class="ws-co">📒 ${E(sim.client || "")}</span><span class="mono">Assignment ${c.si + 1} of ${sim.scenarios.length} · Task ${c.k + 1} of ${sc.steps.length}</span><span class="mono">Score so far: ${scoreOf(r)}</span></div>
-      <div class="ws-grid">
-        <aside class="ws-file" aria-label="Client file"><div class="ws-ttl">🗂 Client File · ${E(sc.title)}</div>
-          <div class="ws-tabs" role="tablist">${docs.map((x, i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="ws-tab${i === tab ? " on" : ""}" onclick="BKSim.tab('${m.id}', ${i})">${x.icon} ${E(x.mail ? "Marisol's email" : x.label.replace(/^Exhibit (\d+)\s*-\s*/i, "Ex. $1 · "))}</button>`).join("")}</div>
-          <div class="ws-doc fit">${doc}</div></aside>
-        <section class="ws-app ws-app-${appOf(st)}" aria-label="${E(appName(st, sim))}"><div class="ws-bar"><i></i><i></i><i></i><b>${E(appName(st, sim))}</b></div>
-          <div class="ws-body fit">${stepHtml(m, r, st)}</div></section>
-      </div></div>`;
+    const docName = (x) => x.mail ? "Marisol's email" : x.label.replace(/^Exhibit (\d+)\s*-\s*/i, "Ex. $1 · ");
+    return `<div class="ws ac-ws">${side(sim, c.si)}
+      <section class="ac-stage">
+        <header class="ac-sh"><div class="ac-sh-t"><h2>${E(sc.title)}</h2><span class="ac-skill">Skill Activity</span></div>
+          <p class="ws-top"><b>Your Task</b> · <span class="mono">Activity ${c.si + 1} of ${sim.scenarios.length} · Task ${c.k + 1} of ${sc.steps.length}</span> · <span class="mono">Score so far: ${scoreOf(r)}</span></p>
+          <button class="ac-tips" type="button" onclick="BKSim.tips('${m.id}')">💡 Tips</button></header>
+        <div class="ac-case"><span class="ac-case-ic" aria-hidden="true">📁</span><div><b>Your Case · ${E(sim.client || sim.company || "")}</b><p>${E(sc.mail ? sc.mail.subject : sc.title)}</p></div></div>
+        <div class="ac-what"><span class="ac-eyebrow">What to do</span>${(WHAT[st.t] || WHAT.form).map((x, i) => `<span class="ac-wstep"><i>${i + 1}</i><span class="mono">${E(x)}</span></span>`).join("")}</div>
+        <div class="ac-work ws-grid">
+          <section class="ws-app ws-app-${appOf(st)}" aria-label="${E(appName(st, sim))}"><div class="ws-bar"><i></i><i></i><i></i><b>${E(appName(st, sim))}</b></div>
+            <div class="ws-body fit">${stepHtml(m, r, st)}</div></section>
+          <aside class="ac-doc" aria-label="Case file"><div class="ws-ttl">${d.icon} ${E(docName(d))}</div><div class="ws-doc fit">${doc}</div></aside>
+        </div>
+        <div class="ws-file ac-res" role="tablist" aria-label="Case files">${docs.map((x, i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="ws-tab${i === tab ? " on" : ""}" onclick="BKSim.tab('${m.id}', ${i})">${x.icon} ${E(docName(x))}</button>`).join("")}</div>
+      </section></div>`;
   }
   const appOf = (st) => ({ choice: "chat", order: "tasks" }[st.t] || "qbo");
   function appName(st, sim){
@@ -223,6 +256,7 @@
       if(r.at < all.length && all[r.at].si !== si) r.tab = 0;
       if(r.at >= all.length) finish(id); redraw(id); },
     reset(id){ runs[id] = fresh(true); redraw(id); },
+    tips(id){ const { c } = cur(id); if(c && window.overlay) window.overlay(`<div class="mh-day">Practice Lab · Tips</div><div class="mh-title">💡 ${E(c.st.t === "choice" ? "Answering the message" : c.st.t === "order" ? "Putting the steps in order" : appName(c.st, sims()[window.moduleById(id).sim]).replace(/^.*· /, ""))}</div>`, `<p class="ac-tip">${E(TIPS[c.st.t] || TIPS.form)}</p>`); },
     score: (id) => scoreOf(run(id)),
     // Where a run is (the checks play every lab with it): the step index, how many steps, and the step itself.
     where(id){ const m = window.moduleById(id), all = steps(sims()[m.sim]), r = run(id); return { at: r.at, n: all.length, started: !!r.started, answered: r.answered, step: all[r.at] ? all[r.at].st : null }; }

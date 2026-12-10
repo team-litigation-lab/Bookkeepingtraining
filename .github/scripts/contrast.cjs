@@ -62,7 +62,7 @@ function audit(){
   await p.route(/canva\.com|drive\.google\.com|fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'stub' }));
   const fail = [];
   const check = async (what) => { await p.waitForTimeout(250); (await p.evaluate(audit)).forEach((x) => fail.push(`${what}: ${x}`)); };
-  await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Cora', last: 'Contrast', b: 'B100926', exp: Date.now() + 300000 })));
+  await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Cora', last: 'Contrast' + Date.now().toString(36), b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card'); await check('dashboard');
   for (const day of [1, 2, 3, 4, 5]) {
     await p.click(`#day-${day} .module-start-btn`); await p.waitForSelector('.obj-list'); await check(`day ${day} objectives`);

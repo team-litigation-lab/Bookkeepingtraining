@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@500;700&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* The base tokens and building blocks are the CM course's (Case-Management-Training/index.html), so the two
    programs look the same; the classes keep their names there (.topbar, .card, .module-card, .page-hero). */
@@ -689,11 +689,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-light">   <!-- 🔠 big and bold: the LSH type standard -->
 <link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.03c">   <!-- 🧪 the Practice Lab page and the workstation -->
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">   <!-- ✨ LSH Nexus: the master design layer (visual only) -->
+<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.09c">   <!-- 🏛 LSH Academy: the locked UI architecture -->
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.12.03a"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
 <script src="/js/bk-practice.js?v=2026.12.03b"></script>
-<script src="/js/bk-sim.js?v=2026.12.04a"></script>   <!-- 🖥 the Brightline workstation: every Practice Lab -->
+<script src="/js/bk-sim.js?v=2026.12.09a"></script>   <!-- 🖥 the Brightline workstation: every Practice Lab -->
 <script src="/js/cs-presenter.js?v=2026.11.27h-gold"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.03-re"></script>
@@ -930,15 +931,203 @@ function recordStep(d, from, to){
 }
 
 /* ---------- views ---------- */
+/* 🏛 LSH Academy: the locked UI architecture (the master prompt). The top bar's pills, the 4-tier Dashboard hub, the
+   module banner over every step (Day · title, the Slide / Step badge, a thin gold progress bar, the sub-banner), the
+   35 / 65 Classroom Activity split, the footer bar (Previous · Map · dots | Next up · Next) and the 25 / 75 Practice Lab.
+   Every route, handler and saved key is the one the course already had; these only lay it out. */
+function acCurDay(){ const r = resumeTarget(); if(r) return r.day; const d = COURSE.days.find((x) => !dayProg(x).done); return d ? d.day : 1; }
+function acKcStep(d){ return stepsOf(d).findIndex((st) => st.type === "module" && /knowledge check/i.test(st.module.title)); }
+function acOnKC(){ if(state.view !== "player") return false; const d = dayByNum(state.dayNum), st = d && stepsOf(d)[state.step || 0]; return !!(st && st.module && /knowledge check/i.test(st.module.title)); }
+function acGo(day, i){ state.dayNum = day; state.step = i; goto("player"); }
+function openKC(n){ const d = dayByNum(n || acCurDay()); if(!d) return; const i = acKcStep(d); if(i >= 0) acGo(d.day, i); }
+function openLessons(){ if(resumeTarget()) return resumeDay(); goto("day", acCurDay()); }
+const AC_BADGE = { slides: "Classroom", deck: "Classroom", video: "Watch & Do", videos: "Watch & Do", guide: "Read & Do", files: "Read & Do",
+  tools: "Read & Do", practice: "Skill Activity", questions: "Assessment", lab: "Skill Activity", netsheet: "Skill Activity" };
+function acBadge(m){ return /check/i.test(m.title) ? "Assessment" : AC_BADGE[m.kind] || "Activity"; }
+function acSeq(d, go){
+  const steps = stepsOf(d), cur = state.view === "player" ? steps[state.step || 0] : null;
+  const first = (m) => steps.findIndex((st) => st.type === "module" && st.module.id === m.id);
+  return `<section class="ac-seq" aria-label="Activity and task sequence"><h3 class="ac-eyebrow">Activity &amp; Task Sequence</h3><div class="ac-rows">${deckMods(d).map((m, k) => {
+    const t = acBadge(m), done = !state.isAdmin && moduleDone(Object.assign({ day: d.day }, m)), on = cur && cur.module && cur.module.id === m.id;
+    return `<button type="button" class="ac-row${on ? " on" : ""}${done ? " done" : ""}" onclick="${go(first(m))}"><span class="ac-n mono">${String(k + 1).padStart(2, "0")}</span>
+      <span class="ac-t">${esc(m.title)}${done ? ` <em>✓</em>` : ""}</span><span class="ac-tag${t === "Assessment" ? " ac-tag-a" : ""}">${esc(t)}</span></button>`; }).join("")}</div></section>`;
+}
+/* a compact visual anchor for the key takeaways: the day's sections as a flow of chevrons, the current one pulsing */
+function acFlowSvg(d){
+  const secs = d.topics.map((t) => t.h.split(/:\s|\s\(|,\s/)[0]).slice(0, 6);
+  return `<ol class="ac-flow" aria-label="Today's flow">${secs.map((x, k) => `<li style="animation-delay:${k * 0.12}s"><span>${esc(x)}</span><i class="ac-pulse"></i></li>`).join("")}</ol>`;
+}
+function acBannerHtml(day, title, badge, pct, sub){
+  return `<header class="ac-banner"><div class="ac-btop"><span class="ac-bday mono">Day ${day}</span><h1 class="ac-btitle"><b>${esc(title)}</b></h1><span class="ac-badge mono">${esc(badge)}</span></div>
+    <div class="ac-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+    <div class="ac-sub"><span>${esc(sub)}</span></div></header>`;
+}
+function acPlayerBanner(d, s, i, steps){
+  const deck = s.type === "module" && s.slide != null ? deckOf(s.module) : null;
+  const pct = Math.round((i + 1) / steps.length * 100);
+  if(deck){
+    const secs = []; deck.slides.forEach((sl) => { const t = sl.section || "Overview"; if(secs[secs.length - 1] !== t) secs.push(t); });
+    const cur = (deck.slides[s.slide] || {}).section || "Overview";
+    return acBannerHtml(d.day, d.title, `Slide ${s.slide + 1} of ${deck.slides.length}`, pct, `Section ${secs.indexOf(cur) + 1} of ${secs.length} · ${cur}`);
+  }
+  if(s.type === "agenda") return acBannerHtml(d.day, d.title, `Step ${i + 1} of ${steps.length}`, pct, "Classroom Activity");
+  if(s.type === "done") return acBannerHtml(d.day, d.title, `Step ${i + 1} of ${steps.length}`, pct, "Day Complete");
+  return acBannerHtml(d.day, s.module.title, `Step ${i + 1} of ${steps.length}`, pct, `Module ${s.n} · ${acBadge(s.module)}`);
+}
+function acDots(d, i){
+  const steps = stepsOf(d), cur = i >= 0 ? steps[i] : null;
+  const first = (m) => steps.findIndex((st) => st.type === "module" && st.module.id === m.id);
+  const dots = [{ t: "Training Agenda", at: 0, on: cur && cur.type === "agenda", done: false }].concat(deckMods(d).map((m) => ({ t: m.title, at: first(m), on: !!(cur && cur.module && cur.module.id === m.id), done: !state.isAdmin && moduleDone(Object.assign({ day: d.day }, m)) })));
+  return `<span class="ac-dots" aria-label="Progress">${dots.map((x) => `<button type="button" class="ac-dot${x.on ? " on" : ""}${x.done ? " done" : ""}" title="${esc(x.t)}" aria-label="${esc(x.t)}" onclick="acGo(${d.day},${x.at})"></button>`).join("")}</span>`;
+}
+function acNextUp(d, steps, i){
+  const n = steps[i + 1]; if(!n) return "Back to the Dashboard";
+  if(n.type === "done") return "Day Complete";
+  if(n.slide != null){ const sl = deckOf(n.module).slides[n.slide]; return `Slide ${n.slide + 1} · ${sl.title}`; }
+  return n.module.title;
+}
+/* Tier 1: the hero banner */
+function acHero(){
+  const r = resumeTarget();
+  return `<section class="ac-hero dash-top"><img class="ac-hero-logo" alt="Legal Support Help" src="/js/lsh-logo-dark.png">
+    <div class="ac-hero-t"><h1><span class="ac-spark" aria-hidden="true">✦</span> ${esc(COURSE.headline || COURSE.track || "")} <span class="ac-spark" aria-hidden="true">✦</span></h1>
+    ${COURSE.strapline ? `<p>${esc(COURSE.strapline)}</p>` : ""}</div>
+    ${r ? `<button type="button" class="ac-resume dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue<span>${esc(r.label)}</span></button>` : ""}</section>`;
+}
+/* Tier 2, left: Setting of Training Expectations and Company Policies · Know Your Tools */
+function acUtil(){
+  const d = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")), m = d && d.modules.find((x) => x.kind === "tools");
+  return `<div class="ac-util">
+    <div class="ac-ucard"><span class="ac-opill">Setting of Training Expectations and Company Policies</span><button type="button" class="ac-cta" onclick="showExpectations()">Start →</button></div>
+    <div class="ac-ucard kt-card"><span class="ac-opill">Know Your Tools</span><button type="button" class="ac-cta" ${m ? `onclick="openModule(${d.day},'${m.id}')"` : "disabled"}>Start →</button></div>
+  </div>`;
+}
+/* Tier 2, right: five metric tiles */
+function acKpis(sc){
+  const n = COURSE.days.length, tile = (v, l, sub, click) => `<div class="ac-tile${click ? " ac-link" : ""}"${click ? ` role="button" tabindex="0" onclick="${click}" onkeydown="if(event.key==='Enter'){${click}}"` : ""}><b class="mono">${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  if(state.isAdmin){
+    const kcs = COURSE.days.filter((d) => acKcStep(d) >= 0).length;
+    return `<div class="ac-kpis dash-side">${tile(n, "Training days")}${tile(COURSE.days.reduce((a, d) => a + d.modules.length, 0), "Modules")}${tile("🏅", "Ranking", "Each trainee's standing", "CSScore.openAdmin()")}${tile("📋", "Batch Sheet", "Progress, scores, daily outputs, rank", "CSScore.openAdmin()")}${tile(`${kcs}`, `Tests · ${date}`, `Knowledge Checks · ${CSScore.PASS}% to pass`)}</div>`;
+  }
+  const kcs = sc.days.flatMap((x) => x.pieces).filter((p) => p.kind === "practice" && /knowledge check/i.test(p.title || ""));
+  const taken = kcs.filter((p) => typeof p.score === "number").length, avg = sc.average;
+  const rank = avg == null ? "—" : avg >= 90 ? "🥇 Gold" : avg >= CSScore.PASS ? "🥈 Silver" : avg >= 70 ? "🥉 Bronze" : "Rising";
+  return `<div class="ac-kpis dash-side">
+    ${tile(Math.round(sc.daysDone / n * 100) + "%", "Program complete")}
+    ${tile(`${sc.daysDone}/${n}`, "Lessons finished")}
+    ${tile(rank, "Ranking", avg == null ? "After your first graded piece" : `Your average ${avg}%`)}
+    ${tile("📋", "Batch Sheet", "Progress, scores, daily outputs, rank", "goto('scorecard')")}
+    ${tile(`${taken}/${kcs.length || n}`, `Tests · ${date}`, taken >= (kcs.length || n) ? `All ${kcs.length || n} done` : `Knowledge Checks · ${CSScore.PASS}% to pass`)}
+  </div>`;
+}
+/* Tier 3: the module grid (4 × 2): the five Day cards, the Practice Lab, the Knowledge Checks and the LSH Atlas */
+function acDayCard(d, sc){
+  const st = state.isAdmin ? "new" : dayStatus(d), x = sc && sc.days.find((y) => y.day === d.day);
+  const kick = typeof (x || {}).score === "number" ? `Day ${d.day} · ${x.score}%${x.result === "Passed" ? " ✓" : ""}` : st === "done" ? `Day ${d.day} · ✓ Completed` : st === "open" ? `Day ${d.day} · ${dayCount(d)}/${deckMods(d).length} done` : `Day ${d.day}`;
+  const lab = labOf(d);
+  return `<article class="ac-card day-card ac-${st}" id="day-${d.day}">
+    <div class="ac-head"><span class="ac-kick">${kick}</span><h3>${esc(d.title)}</h3></div>
+    <div class="ac-icon" aria-hidden="true">${d.icon}</div>
+    <div class="ac-bar"><button type="button" class="ac-act module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button></div>
+    <div class="ac-foot"><button type="button" class="module-topics-btn" onclick="event.stopPropagation(); showTopics(${d.day})">☰ Topics · ${d.topics.length}</button>${lab ? `<button type="button" onclick="event.stopPropagation(); goto('lab',${d.day})">🧪 Practice</button>` : ""}</div>
+  </article>`;
+}
+function acLabCard(){
+  if(!LAB_DAYS().length) return "";
+  const px = (state.progress || {}).practice || {}, done = LAB_DAYS().filter((d) => px[labOf(d).id]).length;
+  return `<article class="ac-card ac-extra" id="ac-labs-card">
+    <div class="ac-head"><span class="ac-kick">${done}/${LAB_DAYS().length} files worked</span><h3>Practice Lab</h3></div>
+    <div class="ac-icon" aria-hidden="true">🧪</div>
+    <div class="ac-bar"><button type="button" class="ac-act" onclick="goto('labs')">Open</button></div>
+    <div class="ac-foot"><span>📒 Live client files · 80 to pass</span></div>
+  </article>`;
+}
+function acKcCard(sc){
+  const kcs = sc ? sc.days.flatMap((x) => x.pieces).filter((p) => p.kind === "practice" && /knowledge check/i.test(p.title || "")) : [];
+  return `<article class="ac-card ac-extra" id="ac-kc-card">
+    <div class="ac-head"><span class="ac-kick">Assessment</span><h3>Knowledge Checks</h3></div>
+    <div class="ac-icon" aria-hidden="true">✅</div>
+    <div class="ac-bar ac-split-bar">${COURSE.days.map((d) => { const p = kcs.find((k) => k.day === d.day || new RegExp("Day " + d.day + "\\b").test(k.title || "")); return `<button type="button" class="ac-act${p && typeof p.score === "number" ? " ac-done" : ""}" onclick="openKC(${d.day})" title="Day ${d.day} Knowledge Check">D${d.day}</button>`; }).join("")}</div>
+    <div class="ac-foot"><span>20 questions a day · ${CSScore.PASS}% to pass</span></div>
+  </article>`;
+}
+/* 🧭 the LSH Atlas: every slide of the course by category, a click away */
+const AC_ATLAS = [
+  ["Foundations", "#1D4ED8", /role|equation|debit|credit|chart of accounts|account type|normal balance|double|accrual|cash basis|opening|setup|set up|settings|user|client data|mfa|lane/i],
+  ["Bank Feeds", "#0E7490", /bank feed|bank rule|for review|\bmatch|transfer|exclude|receipt/i],
+  ["Sales & A/R", "#047857", /invoice|payment|sales|receivable|deposit|estimate|customer|statement|credit memo|undeposited/i],
+  ["Bills & A/P", "#B45309", /bill|vendor|payable|1099|expense|check|w-9|purchase/i],
+  ["Payroll & Tax", "#7C3AED", /payroll|tax|w-2|941|940|cdtfa|edd|withhold|wage/i],
+  ["Close & Reports", "#BE123C", /reconcil|close|report|p&l|profit|balance sheet|year-end|trust|iolta|ctapp|1\.15|adjust|audit/i]
+];
+function acAtlasCard(){
+  return `<article class="ac-card ac-extra ac-atlas" id="ac-atlas-card">
+    <div class="ac-head"><span class="ac-kick">Reference</span><h3>LSH Atlas</h3></div>
+    <div class="ac-cats">${AC_ATLAS.map(([n, c]) => `<button type="button" class="ac-cat" style="--c:${c}" onclick="showAtlas('${n}')">${esc(n)}</button>`).join("")}</div>
+    <div class="ac-bar"><button type="button" class="ac-act ac-open" onclick="showAtlas()">Open ↗</button></div>
+  </article>`;
+}
+function acAtlasItems(){
+  const out = [];
+  COURSE.days.forEach((d) => { const steps = stepsOf(d); steps.forEach((st, i) => { if(st.slide == null) return; const sl = deckOf(st.module).slides[st.slide];
+    out.push({ day: d.day, i, n: st.slide + 1, title: sl.title, sec: sl.section || "", hay: `${sl.title} ${sl.section || ""} ${sl.text || ""}` }); }); });
+  return out;
+}
+const AC_AT = { cat: "", q: "", page: 0 };
+function showAtlas(cat, page){
+  if(cat !== undefined && cat !== null){ AC_AT.cat = cat || ""; AC_AT.q = ""; }
+  AC_AT.page = page || 0;
+  const pick = AC_ATLAS.find((x) => x[0] === AC_AT.cat), q = AC_AT.q.toLowerCase();
+  const list = acAtlasItems().filter((x) => (!pick || pick[2].test(x.hay)) && (!q || x.hay.toLowerCase().includes(q)));
+  const per = 12, pages = Math.max(1, Math.ceil(list.length / per)), at = Math.min(AC_AT.page, pages - 1);
+  const body = `<div class="ac-cats ac-cats-o"><button type="button" class="ac-cat${pick ? "" : " on"}" style="--c:#0F172A" onclick="showAtlas('')">All</button>${AC_ATLAS.map(([n, c]) => `<button type="button" class="ac-cat${pick && pick[0] === n ? " on" : ""}" style="--c:${c}" onclick="showAtlas('${n}')">${esc(n)}</button>`).join("")}</div>
+     <input class="ac-atlas-q" id="ac-atlas-q" type="search" placeholder="Search the lessons…" aria-label="Search the lessons" value="${esc(AC_AT.q)}" oninput="acAtlasFilter(this.value)">
+     <ol class="ac-atlas-list">${list.slice(at * per, at * per + per).map((x) => `<li><button type="button" onclick="closeOverlay();acGo(${x.day},${x.i})"><span class="mono">Day ${x.day} · ${x.n}</span><b>${esc(x.title)}</b><em>${esc(x.sec)}</em></button></li>`).join("") || `<li class="ac-none">No lesson matches.</li>`}</ol>
+     <div class="ac-atlas-pg"><button type="button" class="btn ac-btn" ${at ? "" : "disabled"} onclick="showAtlas(null,${at - 1})">‹ Previous</button><span class="mono">Page ${at + 1} of ${pages}</span><button type="button" class="btn ac-btn" ${at < pages - 1 ? "" : "disabled"} onclick="showAtlas(null,${at + 1})">Next ›</button></div>`;
+  overlay(`<div class="mh-day">LSH Atlas · ${list.length} slide${list.length === 1 ? "" : "s"}</div><div class="mh-title">${esc(pick ? pick[0] : "Every lesson, by topic")}</div>`, body);
+}
+function acAtlasFilter(v){ AC_AT.q = String(v || ""); clearTimeout(acAtlasFilter.t); acAtlasFilter.t = setTimeout(() => { showAtlas(null, 0); const i = document.getElementById("ac-atlas-q"); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); }
+/* 📜 Setting of Training Expectations and Company Policies: how the course runs and the rules it teaches */
+function showExpectations(){
+  const n = COURSE.days.length;
+  overlay(`<div class="mh-day">Start here</div><div class="mh-title">Setting of Training Expectations and Company Policies</div>`,
+    `<div class="ac-exp">
+      <section><h4>📅 How the training runs</h4><ul>
+        <li><b>${n} days</b>, one Day card each: the objectives, then the lesson deck slide by slide</li>
+        <li>Each day: the <b>Knowledge Check</b>, the <b>Written Responses</b> and the <b>Handouts</b></li>
+        <li>The <b>Practice Lab</b>: a live client file worked at the Brightline workstation</li>
+        <li>A module counts as done once you move on from it with <b>Next</b></li></ul></section>
+      <section><h4>🏅 How you're scored</h4><ul>
+        <li><b>${CSScore.PASS}%</b> passes every graded piece, a day and the course</li>
+        <li>Knowledge Checks and labs keep your <b>best score</b>: practice again any time</li>
+        <li>Written Responses are <b>graded as you write</b>, on the key concepts</li>
+        <li>Your <b>Scorecard</b> shows every piece; your trainer sees the same Batch Sheet</li></ul></section>
+      <section><h4>🔒 Company policies on client data</h4><ul>
+        <li>Client financial data is <b>confidential</b>: your login is yours alone</li>
+        <li>Turn on <b>MFA</b>; get access by <b>invitation</b>, never by a client's password</li>
+        <li>Send files by the <b>secure portal</b>, never plain email or text</li>
+        <li>Report a lost device or a suspected breach to your supervisor <b>at once</b></li></ul></section>
+      <section><h4>⚖ Your lane</h4><ul>
+        <li>Record, categorize, reconcile and keep the books tidy</li>
+        <li>Tax advice, entity questions, adjusting entries and closed periods go to the <b>CPA</b></li>
+        <li>When unsure, <b>ask in writing</b> and tell the client who will answer</li>
+        <li>The practice files are <b>fictional</b>: no real client data in training</li></ul></section>
+    </div>`);
+}
+
 function topbar(){
   const nav = [];
   if(state.isAdmin || state.traineeId){
-    nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">📚 Dashboard</button>`);
-    if(LAB_DAYS().length) nav.push(`<button class="${state.view === "labs" || state.view === "lab" ? "active" : ""}" onclick="goto('labs')">🧪 Practice Lab</button>`);
+    const onKC = acOnKC();
+    nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">Dashboard</button>`);
+    nav.push(`<button class="${onKC ? "active" : ""}" onclick="openKC()">Knowledge Check</button>`);
+    nav.push(`<button class="${!onKC && (state.view === "day" || state.view === "player") ? "active" : ""}" onclick="openLessons()">Open Lessons</button>`);
+    if(LAB_DAYS().length) nav.push(`<button class="${state.view === "labs" || state.view === "lab" ? "active" : ""}" onclick="goto('labs')">Practice Lab</button>`);
     if(HAS_DESK()) nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
-    nav.push(state.isAdmin ? `<button class="${state.view === "scorecards" ? "active" : ""}" onclick="CSScore.openAdmin()">🏅 Scorecards</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
-    if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">🛡 Admin</button>`);
-    nav.push(`<a class="nav-out nav-portal" href="${PORTAL_HOME}">🎓 LSH Academy Index</a>`);
+    nav.push(state.isAdmin ? `<button class="${state.view === "scorecards" ? "active" : ""}" onclick="CSScore.openAdmin()">Batch Sheet</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">Scorecard</button>`);
+    if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">Admin</button>`);
+    nav.push(`<a class="nav-out nav-portal" href="${PORTAL_HOME}">LSH Academy Index</a>`);
     nav.push(`<button onclick="logout()">Sign out</button>`);
   }
   const who = state.isAdmin ? "Trainer" : (state.trainee && state.trainee.name) || "";
@@ -1060,44 +1249,30 @@ function labOpen(d){ if(state.isAdmin || d.day === 1) return true; const prev = 
 function viewLabs(){
   const cards = LAB_DAYS().map((d) => {
     const m = labOf(d), sim = (window.CS_PRACTICE || {})[m.sim] || { scenarios: [] }, p = ((state.progress || {}).practice || {})[m.id], open = labOpen(d);
-    const status = !open ? `<div class="lab-st st-locked">🔒 Opens with Day ${d.day}</div>` : p ? `<div class="lab-st st-done">✅ Best score <b>${p.best}</b> · ${p.runs} run${p.runs === 1 ? "" : "s"}${p.best >= 80 ? " · passed" : " · 80 to pass"}</div>` : `<div class="lab-st">◻ Not started</div>`;
-    return `<div class="module-card day-card mc-clean lab-card${open ? "" : " locked"}" id="lab-${d.day}">
-      <div class="module-head"><div class="mh-day">Day ${d.day} · Practice Lab${p ? " · Completed" : ""}</div><div class="mh-title">${esc(String(m.title).replace(/^Practice Lab:\s*/, ""))}</div></div>
-      <div class="module-body"><div class="module-icon" aria-hidden="true">${open ? d.icon : "🔒"}</div>
-        <p class="lab-co">📒 ${esc(sim.company || "")}</p>
+    const status = !open ? `<div class="lab-st st-locked">🔒 Opens with Day ${d.day}</div>` : p ? `<div class="lab-st st-done">✅ Best <b>${p.best}</b> · ${p.runs} run${p.runs === 1 ? "" : "s"}${p.best >= 80 ? " · passed" : " · 80 to pass"}</div>` : `<div class="lab-st">◻ Not started</div>`;
+    return `<article class="ac-card lab-card${open ? "" : " locked"}${p && p.best >= 80 ? " ac-done" : ""}" id="lab-${d.day}">
+      <div class="ac-head"><span class="ac-kick">Day ${d.day} · Practice Lab</span><h3>${esc(String(m.title).replace(/^Practice Lab:\s*/, ""))}</h3></div>
+      <div class="module-body ac-lab-body"><p class="lab-co">${open ? d.icon : "🔒"} ${esc(sim.company || "")}</p>
         <ol class="lab-acts">${sim.scenarios.map((s) => `<li>${esc(s.title)}</li>`).join("")}</ol>${status}</div>
-      <div class="mc-grid"><button class="btn module-start-btn btn-navy" ${open ? `onclick="goto('lab',${d.day})"` : "disabled"}>${open ? (p ? "Practice again" : "Open") : "Locked"}</button></div>
-    </div>`; }).join("");
-  // the same page as the Dashboard: the navy banner card, then one card per day in the Day-card grid
-  return `<div class="labs-page"><div class="kt-card lab-banner"><span class="kt-card-ic" aria-hidden="true">🧪</span><div><b>Practice Lab: work the live client files</b>
-    <small>Each day's lab is a client file at Brightline Bookkeeping Partners. Read Marisol's email and the client file, do the work in QuickBooks Online and answer the messages. Scored out of 100 (80 to pass) on your 🏅 Scorecard.</small></div>
-    <button class="btn btn-ghost" type="button" onclick="goto('dashboard')">← Dashboard</button></div>
-    <div class="dash-layout"><div class="dash-main"><div class="module-grid day-grid labs-grid" style="--days:${LAB_DAYS().length}">${cards}</div></div></div></div>`;
+      <div class="ac-bar"><button type="button" class="ac-act module-start-btn" ${open ? `onclick="goto('lab',${d.day})"` : "disabled"}>${open ? (p ? "Practice again" : "Open") : "Locked"}</button></div>
+    </article>`; }).join("");
+  return `<div class="labs-page ac-labs"><section class="ac-hero ac-hero-sm"><span class="ac-hero-ic" aria-hidden="true">🧪</span>
+    <div class="ac-hero-t"><h1><span class="ac-spark" aria-hidden="true">✦</span> Practice Lab: work the live client files <span class="ac-spark" aria-hidden="true">✦</span></h1>
+    <p>Each day's lab is a client file at Brightline Bookkeeping Partners: read Marisol's email and the file, do the work in QuickBooks Online, answer the messages. Scored out of 100 (80 to pass).</p></div>
+    <button class="ac-resume" type="button" onclick="goto('dashboard')">← Dashboard</button></section>
+    <div class="labs-grid ac-labs-grid" style="--days:${LAB_DAYS().length}">${cards}</div></div>`;
 }
 function viewLab(){
   const d = dayByNum(state.labDay), m = Object.assign({ day: d.day }, labOf(d));
   if(!labOpen(d)) return `<div class="labs-page"><a class="back-link" onclick="goto('labs')">← Back to Practice Lab</a><div class="card" style="padding:30px;text-align:center">🔒 Day ${d.day}'s Practice Lab opens with Day ${d.day}.</div></div>`;
-  return `<div class="lab-page"><div class="lab-bar"><button class="btn btn-ghost btn-sm" type="button" onclick="goto('labs')">← Back to Practice Lab</button><b>Day ${d.day} · ${esc(m.title)}</b><button class="btn btn-ghost btn-sm" type="button" onclick="goto('day',${d.day})">📚 Day ${d.day} lesson</button></div>
+  return `<div class="lab-page ac-lab"><div class="lab-bar ac-crumbs"><button class="btn ac-pill" type="button" onclick="goto('day',${d.day})">← Back to Day ${d.day}</button>
+    <nav class="ac-trail" aria-label="Breadcrumb"><a href="javascript:void 0" class="ac-trail-lab" onclick="goto('labs')">Practice Lab</a><span>·</span><b>Day ${d.day}</b><span>·</span><b class="ac-trail-act" id="ac-trail-act">${esc(m.title.replace(/^Practice Lab:\s*/, ""))}</b></nav></div>
     <div class="lab-stage">${CSPractice.html(m)}</div></div>`;
 }
 function viewDashboard(){
   const sc = state.isAdmin ? null : CSScore.compute(state.trainee, state.progress);
-  // the EA / PA Track's Day cards: the day kicker, the day's title in a pill, the icon, a navy START band, then ☰ Topics | 🧪 Practice
-  return dashBanner() + ktBanner() + `<div class="dash-layout"><div class="dash-main"><div class="module-grid day-grid" style="--days:${COURSE.days.length}">${COURSE.days.map((d) => {
-    const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc);
-    const lab = d.modules.find((m) => m.kind === "practice" && !/knowledge check/i.test(m.title)) || d.modules.find((m) => m.kind === "files");
-    return `<div class="module-card day-card mc-clean mc-open mc-${st}" id="day-${d.day}">
-      <div class="module-head">
-        <div class="mh-day">Day ${d.day}</div>
-        <div class="mh-title">${esc(d.title)}</div>
-      </div>
-      <div class="module-body">
-        <div class="module-icon" aria-hidden="true">${d.icon}</div>
-        ${line ? `<div class="dc-status">${line}</div>` : ""}
-      </div>
-      <div class="mc-grid mc-n2"><button class="btn module-start-btn btn-navy" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button type="button" class="btn btn-ghost btn-sm module-finish-btn module-topics-btn" onclick="event.stopPropagation(); showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>${lab ? `<button type="button" class="btn btn-ghost btn-sm module-finish-btn ea-dv-btn dc-foot" onclick="event.stopPropagation(); ${lab.offDeck ? `goto('lab',${d.day})` : `openModule(${d.day},'${lab.id}')`}">🧪 Practice</button>` : ""}</div>
-    </div>`;
-  }).join("")}</div>${statsBand(sc)}</div></div>`;
+  return `<div class="ac-dash">${acHero()}<section class="ac-tier2">${acUtil()}${acKpis(sc)}</section>
+    <section class="ac-grid" aria-label="Modules">${COURSE.days.map((d) => acDayCard(d, sc)).join("")}${acLabCard()}${acKcCard(sc)}${acAtlasCard()}</section></div>`;
 }
 function closeOverlay(){ const o = document.getElementById("overlay"); if(o) o.remove(); }
 function overlay(head, body){
@@ -1118,31 +1293,29 @@ function showTopics(n){
 function viewDay(){
   const d = dayByNum(state.dayNum);
   const p = dayProg(d), resume = !state.isAdmin && p.step && !p.done;
-  const deck = d.modules.find((m) => m.kind === "slides"), sims = d.modules.filter((m) => m.kind === "practice");
-  const lab = sims.find((m) => !/knowledge check/i.test(m.title)), kc = sims.find((m) => /knowledge check/i.test(m.title));
+  const kc = d.modules.find((m) => m.kind === "practice" && /knowledge check/i.test(m.title)), lab = labOf(d);
   const kcN = kc && window.CS_PRACTICE && CS_PRACTICE[kc.sim] ? CSPractice.steps(CS_PRACTICE[kc.sim]).length : 0;
-  return `<div class="day-headline"><span class="mono">Day ${d.day} of ${COURSE.days.length}</span><h1>Day ${d.day} · ${esc(d.title)}</h1></div>
-    <section class="stage-shell">
-      <div class="obj-wrap di-center">
-        <div class="di-card">
-          <div class="di-kicker">Day ${d.day} of ${COURSE.days.length} · Before you start</div>
-          <h2 class="di-title">${esc(d.title)}</h2>
-          <div class="di-grid">
-            <div class="di-box"><b>🎯 By the end of today you'll be able to</b><ul class="obj-list">${d.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>
-            <div class="di-box di-navy"><b>🗺 What today covers</b><ul class="obj-list">${d.topics.map((t) => `<li>${esc(t.h)}</li>`).join("")}</ul></div>
+  const pct = state.isAdmin ? 0 : Math.round(dayCount(d) / Math.max(1, deckMods(d).length) * 100);
+  return `<section class="stage-shell ac-view2">
+      ${acBannerHtml(d.day, d.title, `${COURSE.days.length} days · Day ${d.day}`, pct, "Before You Start · Module Overview")}
+      <div class="obj-wrap ac-split">
+        ${acSeq(d, (i) => `acGo(${d.day},${i})`)}
+        <section class="ac-focus">
+          <h3 class="ac-eyebrow">Today's Focus</h3>
+          <p class="ac-focus-line"><span class="ac-sq"></span>${esc(d.focus || d.theme || d.title)}</p>
+          <h4 class="ac-eyebrow ac-amber">🎯 Objective · by the end of today you'll be able to</h4>
+          <ul class="obj-list ac-cols">${d.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+          <div class="ac-strip">
+            <span><b class="mono">${d.topics.length}</b> topics</span>
+            ${lab ? `<span><b>🧪</b> ${esc(lab.title.replace(/^Practice Lab:\s*/, ""))}</span>` : ""}
+            ${kc ? `<span><b class="mono">${kcN}</b> Knowledge Check questions · ${CSScore.PASS}% to pass</span>` : ""}
           </div>
-          <div class="di-strip">
-            <div><span>📚</span><b>${d.topics.length} topics</b><em>${deck ? deck.slides + " slides" : ""}</em></div>
-            ${lab ? `<div><span>🧪</span><b>Practice Lab</b><em>${esc(lab.title.replace(/^Practice Lab:\s*/, ""))}</em></div>` : ""}
-            ${kc ? `<div><span>✅</span><b>Knowledge Check</b><em>${kcN} questions · ${CSScore.PASS}% to pass</em></div>` : ""}
-            <div><span>🏅</span><b>Scorecard</b><em>Every graded piece counts</em></div>
-          </div>
-        </div>
+        </section>
       </div>
-      <div class="stage-bar">
-        <button class="btn btn-white" onclick="goto('dashboard')">← Dashboard</button>
-        <span class="mono">Objectives</span>
-        <button class="btn btn-primary" onclick="openDay(${d.day})">${resume ? "Continue" : "Start"} Day ${d.day} →</button>
+      <div class="stage-bar ac-footbar">
+        <div class="ac-fl"><button class="btn ac-btn" onclick="goto('dashboard')">← Dashboard</button><button class="btn ac-btn ac-map" onclick="showTopics(${d.day})">☰ Map</button>${acDots(d, -1)}</div>
+        <div class="ac-fr"><span class="ac-nextup"><small>Next up</small><span class="ac-nu-t">${esc(resume ? stepsOf(d)[Math.min(p.step, stepsOf(d).length - 1)].title : "Training Agenda")}</span></span>
+        <button class="btn btn-primary ac-next" onclick="openDay(${d.day})">${resume ? "Continue" : "Start"} Day ${d.day} →</button></div>
       </div>
     </section>`;
 }
@@ -1205,13 +1378,15 @@ function agendaHtml(d){
   let keys = [...new Set(d.topics.map((x) => short(x.h)))].filter((x) => !/handouts?$|process questions/i.test(x));
   if(keys.length < 4) keys = keys.concat(d.objectives.map((o) => short(o.replace(/^(Explain|Tell|Know|Build|Hold|Name|Use|Draft|Work|Read|Follow|Apply|Identify)\s+(the\s+)?/i, "")).replace(/^./, (c) => c.toUpperCase())));
   const takeaways = (d.takeaways || [...new Set(keys)]).slice(0, 6);
-  return `<div class="ag">
-    <section class="ag-seq"><h3>Activity &amp; Task Sequence</h3><div class="ag-list">${rows}</div></section>
-    <section class="ag-focus"><h3>Today's Focus</h3>
-      <p class="ag-focus-line"><span class="ag-sq"></span>${esc(d.focus || "Focus on " + d.theme)}</p>
-      <h4>🎯 Objective</h4><p class="ag-obj">${esc(objective)}</p>
-      <h4>Process Questions / Key Takeaways</h4>
-      <ul class="ag-keys">${takeaways.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+  void rows;
+  return `<div class="ac-split ac-agenda">
+    ${acSeq(d, (i) => `stepTo(${i})`)}
+    <section class="ac-focus">
+      <h3 class="ac-eyebrow">Today's Focus</h3>
+      <p class="ac-focus-line"><span class="ac-sq"></span>${esc(d.focus || "Focus on " + d.theme)}</p>
+      <h4 class="ac-eyebrow ac-amber">🎯 Objective</h4><p class="ac-obj">${esc(objective)}</p>
+      <h4 class="ac-eyebrow">Process Questions / Key Takeaways</h4>
+      <div class="ac-keys-row"><ul class="ac-keys">${takeaways.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${acFlowSvg(d)}</div>
     </section></div>`;
 }
 
@@ -1244,24 +1419,27 @@ function viewPlayer(){
     </div>`;
   }
   const deckBar = s.type === "module" && s.slide != null ? deckTopBar(d, s) : "";
+  const acB = acPlayerBanner(d, s, i, steps);
   return `<div class="player">
     <div class="player-main">
       <section class="stage stage-${s.type}${deckBar ? " stage-deck" : ""}">
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        ${deckBar || `<h1 class="stage-title" title="${esc(head)}">${esc(head)}</h1>
-        <div class="stage-banner">${esc(banner)}</div>
-        <div class="stage-chiprow"><span class="stage-chip">${esc(chip)}</span>${chipExtra}</div>`}
+        ${acB}
         <div class="stage-body">${body}</div>
         ${deckBar ? `<img class="deck-guide" src="/img/presenter.webp" alt="" aria-hidden="true">` : ""}
       </section>
-      <div class="player-bar">
-        <button class="btn btn-ghost" ${i === 0 ? "disabled" : ""} onclick="stepTo(${i - 1})">← Previous</button>
-        <button class="btn btn-ghost pb-obj" onclick="goto('day',${d.day})">📋 Objectives</button>
-        <button class="btn btn-orange" onclick="showSlideMap()">🗺 Slide Map</button>
-        <span class="mono step-count">Step ${i + 1} of ${steps.length}</span>
-        <button class="btn btn-ghost pb-full" onclick="stageFullScreen()">⛶ Full screen</button>
-        <button class="btn btn-ghost pb-pres" onclick="openPresenter()">🖥 Presenter view</button>
-        ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : `<button class="btn btn-primary next-btn" onclick="${s.type === "done" ? "goto('dashboard')" : `stepTo(${i + 1})`}">Finish →</button>`}
+      <div class="player-bar ac-footbar">
+        <div class="ac-fl">
+          <button class="btn ac-btn" ${i === 0 ? "disabled" : ""} onclick="stepTo(${i - 1})">← Previous</button>
+          <button class="btn ac-btn ac-map" onclick="showSlideMap()" title="Slide Map">🗺 Map</button>
+          ${acDots(d, i)}
+          <span class="mono step-count">Step ${i + 1} of ${steps.length}</span>
+          <span class="ac-tools"><button class="btn ac-ic pb-obj" onclick="goto('day',${d.day})" title="Objectives" aria-label="Objectives">📋</button><button class="btn ac-ic pb-full" onclick="stageFullScreen()" title="Full screen" aria-label="Full screen">⛶</button><button class="btn ac-ic pb-pres" onclick="openPresenter()" title="Presenter view" aria-label="Presenter view">🖥</button></span>
+        </div>
+        <div class="ac-fr">
+          <span class="ac-nextup"><small>Next up</small><span class="ac-nu-t">${esc(acNextUp(d, steps, i))}</span></span>
+          ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn ac-next" onclick="stepTo(${i + 1})">Next →</button>` : `<button class="btn btn-primary next-btn ac-next" onclick="${s.type === "done" ? "goto('dashboard')" : `stepTo(${i + 1})`}">Finish →</button>`}
+        </div>
       </div>
     </div>
   </div>`;
@@ -1598,7 +1776,7 @@ function render(){
   else if(state.view === "scorecards" && state.isAdmin) main = CSScore.adminView();
   else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
-  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" || state.view === "lab" ? "main-player" : state.view === "dashboard" || state.view === "labs" ? "main-dash" : ""}">${main}</main>` + footer();
+  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" || state.view === "lab" ? "main-player" : state.view === "dashboard" || state.view === "labs" ? "main-dash" : ""}${/^(dashboard|day|player|lab|labs)$/.test(state.view) ? " ac-main" : ""}">${main}</main>` + footer();
   fitDayIntro();
   fitStage();
   pageLong();
@@ -1611,7 +1789,7 @@ function render(){
 // by step to 55% at the least, until it fits, so nothing on a step scrolls. A phone keeps the normal flow.
 function fitStage(){
   const stage = document.querySelector("main.main-player"); if(!stage) return;
-  const boxes = [...stage.querySelectorAll(".stage-body, .stage-body *, .obj-wrap")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowY));
+  const boxes = [...stage.querySelectorAll(".stage-body, .stage-body *, .obj-wrap, .ac-focus, .ac-rows")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowY));
   boxes.forEach((b) => [...b.children].forEach((c) => { c.style.zoom = ""; }));
   if(!window.matchMedia("(min-width: 1001px) and (min-height: 560px)").matches) return;
   boxes.forEach((b) => {
