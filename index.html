@@ -699,9 +699,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.03-re"></script>
 <script src="/js/cs-course.js?v=2026.12.03a"></script>
-<script src="/js/lsh-scorecard.js?v=2026.12.03-blue"></script>   <!-- 🏅 the standard LSH Scorecard (EA / PA) -->
+<script src="/js/lsh-scorecard.js?v=2026.12.10-acad"></script>   <!-- 🏅 the standard LSH Scorecard (EA / PA) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.03a"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
+<script src="/js/cs-scorecard-setup.js?v=2026.12.10-acad"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
@@ -1868,6 +1868,8 @@ let pageT = 0;
 new MutationObserver((ms) => { if(PG.busy || ms.every((m) => m.target.closest && m.target.closest("#pg-bar"))) return; clearTimeout(pageT); pageT = setTimeout(pageLong, 120); })
   .observe(document.getElementById("app") || document.body, { childList: true, subtree: true });
 let fitStageT = 0;
+// a Batch Sheet day opened or closed: page the sheet again (its height changed)
+document.addEventListener("toggle", (e) => { if(e.target && e.target.closest && e.target.closest(".lsc-page")){ clearTimeout(fitStageT); fitStageT = setTimeout(pageLong, 40); } }, true);
 window.addEventListener("resize", () => { clearTimeout(fitStageT); fitStageT = setTimeout(() => { fitStage(); pageLong(); }, 90); });
 
 // The day's Objectives card is drawn as large as the room allows: if it is taller than the stage, it is zoomed down

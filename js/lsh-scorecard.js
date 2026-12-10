@@ -35,6 +35,8 @@
      (optional) set: (key, obj) => Promise         saves a record (the trainer's feedback); else sharedSet, else api()
      (optional) dims: [{id, icon, label}]          the rubric's dimensions (default: the Case Management rubric's four)
      (optional) dimsOf: piece => ["pc", …]         a piece's dimensions (default: piece.dims, else read from its name)
+     (optional) layout: "academy"                 the trainer's page as the LSH Academy Batch Sheet (header actions, pickers,
+                                                  summary pills, tabs, collapsible days, the cohort ranking); onTab: t => … on a tab change
      (optional) show: v => "4.5", unit: "1–5", passText: "3.5 / 5"   how a 0–100 score is shown, its column label and the
                                                   pass mark as shown (default: a percentage, "%" and "<pass>%")
    })
@@ -74,7 +76,7 @@ function batchShow(b){
 }
 
 /* ---------- 📥 reading every trainee ---------- */
-const S = {rows: null, loading: false, failed: false, at: 0, batch: "", pick: "", seen: new Set(), sig: ""};
+const S = {rows: null, loading: false, failed: false, at: 0, batch: "", pick: "", tab: "days", seen: new Set(), sig: ""};
 const FRESH_MS = 60000, LOAD_MS = 45000;
 const inTime = (p, ms) => Promise.race([p, new Promise((res, rej) => setTimeout(() => rej(new Error("timed out")), ms))]);
 // a read where every 100-key request was answered: a failed request answers null for every one of its keys
@@ -231,6 +233,84 @@ function cardHtml(r, mine){
 function hero(title, sub, tools, chips){
   return `<div class="lsc-hero"><div><p class="lsc-k">Legal Support Help · ${E(C.course || "Training")}</p><h2>🏅 ${E(title)}</h2><p class="lsc-sub">${sub}</p>${tools ? `<div class="lsc-tools">${tools}</div>` : ""}</div>${chips ? `<div class="lsc-chips">${chips}</div>` : ""}</div>`;
 }
+/* 🎓 the LSH Academy Batch Sheet (setup layout: "academy"): a navy header with the actions, the batch and trainee pickers,
+   summary score pills, then tabs (Daily Outputs & Day Scores, Task Tracker Evaluation, Knowledge Checks, Rubric Profile,
+   Weekly Progress & Ranking). The same rows, the same handlers and the same records as the standard page. */
+const isKC = p => /knowledge check|quick check|quiz|assessment|test\b/i.test(`${p.name || ""} ${p.sub || ""}`);
+const avgOf = a => (a = a.filter(fin)).length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function sumOf(r){
+  const ps = []; r.c.days.forEach(d => (d.pieces || []).forEach(p => ps.push(Object.assign({day: d.n}, p))));
+  const done = ps.filter(p => fin(p.score)).length;
+  return {ps, done, assess: avgOf(ps.filter(isKC).map(p => p.score)), comply: ps.length ? done / ps.length * 100 : null,
+    passed: r.c.days.filter(d => d.result === "Passed").length};
+}
+const AC_TABS = [["days", "Daily Outputs & Day Scores"], ["tasks", "Task Tracker Evaluation"], ["kc", "Knowledge Checks"], ["rubric", "Rubric Profile"], ["cohort", "Weekly Progress & Ranking"]];
+const acPill = (l, v, raw) => `<span class="lsc-ac-pill lsc-ac-${tierOf(raw)}"><small>${E(l)}</small><b>${v}</b></span>`;
+function acDays(r){
+  const D = days();
+  return D.map(d => { const x = dayOf(r, d.n), ps = x.pieces || [], done = ps.filter(p => fin(p.score)).length, k = r.id + "|" + d.n;
+    const pass = (C.pass || 80), miss = ps.filter(p => !fin(p.score)), low = ps.filter(p => fin(p.score) && p.score < pass);
+    const started = done > 0 || fin(x.score);
+    const alert = started && (miss.length || low.length) ? `<div class="lsc-ac-alert" role="note"><b>⚠ ${miss.length + low.length} item${miss.length + low.length === 1 ? "" : "s"} to follow up</b><ul>${
+      miss.map(p => `<li>${E(p.name)}: <b>missed</b> (not done, counts as 0)</li>`).join("")}${low.map(p => `<li>${E(p.name)}: <b>${pct(p.score)}</b>, under the ${E(passTxt())} pass mark</li>`).join("")}</ul></div>` : "";
+    return `<details class="lsc-ac-day lsc-day"${isOpen(k, false) ? " open" : ""} ontoggle="LSHScorecard.toggled('${E(k)}',this.open)">
+      <summary><span class="lsc-ac-dn">Day ${E(d.n)}</span><span class="lsc-ac-dt">${E(d.title || "")}</span>
+        <span class="lsc-ac-meta">${x.progress ? `<span>${E(x.progress)}</span>` : ""}<span>🧩 ${done} / ${ps.length} done</span>${started && (miss.length || low.length) ? `<span class="lsc-ac-flag">⚠ ${miss.length + low.length}</span>` : ""}</span>
+        <b class="lsc-sbox lsc-v-${tierOf(x.score)}">${pct(x.score)}</b>${resPill(x.result || "Not started")}<span class="lsc-ac-chev" aria-hidden="true"></span></summary>
+      <div class="lsc-ac-body">${x.remark ? `<p class="lsc-remark">${E(x.remark)}</p>` : ""}${alert}${ps.length ? whyTable(r, x.n != null ? x : d, ps, false) : `<p class="lsc-remark">Nothing graded on this day yet.</p>`}</div></details>`; }).join("");
+}
+function acTasks(r, s){
+  if(!s.ps.length) return `<p class="lsc-ac-empty">No graded task yet.</p>`;
+  const pass = C.pass || 80;
+  return `<div class="lsc-wrap"><table class="lsc-t lsc-ac-tt"><thead><tr><th>Day</th><th class="lsc-name">Task</th><th>Score</th><th>Status</th><th>Trainer feedback</th></tr></thead><tbody>${s.ps.map(p => {
+    const f = r.fb.pieces[`${p.day}|${p.name}`], st = !fin(p.score) ? ["bad", "Missed / not done"] : p.score >= pass ? ["ok", "Passed"] : ["mid", "Below pass mark"];
+    return `<tr><td class="lsc-n">Day ${E(p.day)}</td><td class="lsc-name">${E(p.name)}${p.sub ? `<small>${E(p.sub)}</small>` : ""}</td><td class="lsc-n lsc-c lsc-v-${tierOf(p.score)}">${pct(p.score)}</td>
+      <td class="lsc-n"><span class="lsc-res lsc-${st[0]}">${st[1]}</span></td><td>${f && f.text ? `💬 ${E(f.text.length > 90 ? f.text.slice(0, 90) + "…" : f.text)}` : `<i class="lsc-ac-mute">None yet: add it under the day in Daily Outputs</i>`}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+function acKC(r, s){
+  const k = s.ps.filter(isKC);
+  if(!k.length) return `<p class="lsc-ac-empty">No Knowledge Check graded yet.</p>`;
+  return `<div class="lsc-ac-kcs">${k.map(p => `<div class="lsc-ac-kc lsc-ac-${tierOf(p.score)}"><small>Day ${E(p.day)}</small><b>${pct(p.score)}</b><span>${E(p.name)}</span>${fin(p.score) ? resPill(p.score >= (C.pass || 80) ? "Passed" : "Needs work") : resPill("Not started")}</div>`).join("")}</div>
+    <p class="lsc-key">Assessment = the average of the graded Knowledge Checks: <b>${pct(s.assess)}</b>. ${E(passTxt())} passes.</p>`;
+}
+function acNarr(r, s){
+  const ds = r.c.days.filter(d => fin(d.score)), best = ds.slice().sort((a, b) => b.score - a.score)[0], worst = ds.slice().sort((a, b) => a.score - b.score)[0];
+  const fbs = Object.values(r.fb.pieces || {}).filter(f => f && f.text).sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+  const say = !ds.length ? "Not started yet: no day has a score." : `${s.passed} of ${days().length} days passed, ${s.done} of ${s.ps.length} graded pieces done. Strongest: Day ${E(best.n)} (${pct(best.score)}).${worst && worst !== best && worst.score < (C.pass || 80) ? ` Focus next: Day ${E(worst.n)} (${pct(worst.score)}).` : ""}`;
+  return `<article class="lsc-ac-nar lsc-ac-${tierOf(r.c.overall)}" tabindex="0" onclick="LSHScorecard.pick('${E(r.id)}')" onkeydown="if(event.key==='Enter')LSHScorecard.pick('${E(r.id)}')">
+    <header><b>${E(r.name)}</b><span class="lsc-sbox lsc-v-${tierOf(r.c.overall)}">${pct(r.c.overall)}</span></header><p>${say}</p>${fbs[0] ? `<p class="lsc-ac-q">💬 “${E(fbs[0].text.length > 120 ? fbs[0].text.slice(0, 120) + "…" : fbs[0].text)}”</p>` : ""}</article>`;
+}
+function acCohort(rows){
+  const rk = rows.map(r => ({r, s: sumOf(r)}));
+  const letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  return `${scoresHtml(rows, false)}
+    <section class="lsc-sec lsc-ac-sec"><h3>📝 Narrative feedback <span>a line per trainee, from their scores and the trainer's latest note</span></h3><div class="lsc-ac-nars">${rk.map(x => acNarr(x.r, x.s)).join("") || `<p class="lsc-ac-empty">No approved trainee in this batch yet.</p>`}</div></section>
+    <section class="lsc-sec lsc-ac-sec" id="lsc-ac-rank"><h3>🏆 Weekly Ranking <span>best first</span></h3><div class="lsc-wrap"><table class="lsc-t lsc-sheet lsc-ac-rank">
+      <thead><tr class="lsc-letters">${letters.map((l, i) => `<th${i === 1 ? ` class="lsc-name"` : ""}>${l}</th>`).join("")}</tr>
+      <tr class="lsc-head"><th>Rank</th><th class="lsc-name">Trainee</th><th>Batch</th><th>Overall ${E(unit())}</th><th>Assessment</th><th>Daily compliance</th><th>Days passed</th><th>Result</th></tr></thead>
+      <tbody>${rk.map((x, i) => `<tr tabindex="0" onclick="LSHScorecard.pick('${E(x.r.id)}')" onkeydown="if(event.key==='Enter')LSHScorecard.pick('${E(x.r.id)}')"><td class="lsc-n lsc-ac-rk">${fin(x.r.c.overall) ? ["🥇", "🥈", "🥉"][i] || i + 1 : "—"}</td><td class="lsc-name">${E(x.r.name)}</td><td class="lsc-n">${E(x.r.batch)}</td>
+        <td class="lsc-n lsc-c lsc-v-${tierOf(x.r.c.overall)}"><b>${pct(x.r.c.overall)}</b></td><td class="lsc-n lsc-c lsc-v-${tierOf(x.s.assess)}">${pct(x.s.assess)}</td><td class="lsc-n lsc-c lsc-v-${tierOf(x.s.comply)}">${fin(x.s.comply) ? Math.round(x.s.comply) + "%" : "—"}</td>
+        <td class="lsc-n">${x.s.passed} / ${days().length}</td><td class="lsc-resc">${resPill(x.r.c.result)}</td></tr>`).join("") || `<tr><td colspan="8" class="lsc-none">No approved trainee in this batch yet.</td></tr>`}</tbody></table></div></section>`;
+}
+function academyHtml(rows, on, batches){
+  const tab = AC_TABS.some(t => t[0] === S.tab) ? S.tab : "days";
+  const s = on ? sumOf(on) : null;
+  const head = `<header class="lsc-ac-head"><div class="lsc-ac-ht"><p class="lsc-ac-k">LSH Academy · ${E(C.course || "Training")}</p><h2>Batch Sheet</h2>
+      <p class="lsc-ac-sub">${tab === "cohort" ? "Cohort view" : "Individual trainee view"} · ${S.batch ? `Batch <b>${E(S.batch)}</b>` : "All batches"} · ${rows.length} trainee${rows.length === 1 ? "" : "s"}, ${rows.filter(r => /pass|ready|certif/i.test(r.c.result || "")).length} passing</p></div>
+    <div class="lsc-ac-acts"><button type="button" class="lsc-ac-b" onclick="LSHScorecard.csv()">⬇ Download</button><button type="button" class="lsc-ac-b" onclick="LSHScorecard.reload()">↻ Refresh</button>
+      <button type="button" class="lsc-ac-b lsc-ac-gold" onclick="LSHScorecard.refresh()" title="Read every trainee's records again and recompute every score">★ Update all scores</button></div></header>`;
+  const bar = `<div class="lsc-ac-bar"><label class="lsc-pick lsc-ac-sel"><small>Batch</small><select onchange="LSHScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option value="${E(b)}"${b === S.batch ? " selected" : ""}>${E(b)}</option>`).join("")}</select></label>
+    ${rows.length ? `<label class="lsc-pick lsc-ac-sel"><small>Trainee</small><select onchange="LSHScorecard.pick(this.value)">${rows.map(r => `<option value="${E(r.id)}"${on && r.id === on.id ? " selected" : ""}>${E(r.name)}</option>`).join("")}</select></label>` : ""}
+    ${on ? `<div class="lsc-ac-pills">${acPill("Overall", pct(on.c.overall), on.c.overall)}${acPill("Assessment", pct(s.assess), s.assess)}${acPill("Daily compliance", fin(s.comply) ? Math.round(s.comply) + "%" : "—", s.comply)}
+      <span class="lsc-ac-pill lsc-ac-plain"><small>Days passed</small><b>${s.passed} / ${days().length}</b></span>${resPill(on.c.result)}</div>` : ""}</div>`;
+  const tabs = `<nav class="lsc-ac-tabs" role="tablist">${AC_TABS.map(([id, l]) => `<button type="button" role="tab" aria-selected="${id === tab}" class="lsc-ac-tab${id === tab ? " on" : ""}" onclick="LSHScorecard.tab('${id}')">${E(l)}</button>`).join("")}</nav>`;
+  let body;
+  if(tab === "cohort") body = acCohort(rows);
+  else if(!on) body = `<p class="lsc-ac-empty">No approved trainee in this batch yet: a trainee appears here when they sign in from the Training Portal.</p>`;
+  else body = `<section class="lsc-sec lsc-card lsc-ac-card" id="lsc-card-${E(on.id)}"><h3 class="lsc-ac-ch"><b>👤 ${E(on.name)}</b>${on.batch ? `<i>${E(on.batch)}</i>` : ""}<span>${E(AC_TABS.find(t => t[0] === tab)[1])}</span></h3>
+    <div class="lsc-ac-pane">${tab === "days" ? acDays(on) : tab === "tasks" ? acTasks(on, s) : tab === "kc" ? acKC(on, s) : (rubricHtml(on) || `<p class="lsc-ac-empty">No graded piece has a score yet.</p>`)}</div></section>`;
+  return `<div class="lsc-page lsc-admin lsc-ac">${head}${bar}${tabs}${body}</div>`;
+}
 function adminHtml(){
   if(!C) return "";
   if(!S.rows && !S.loading) loadAll();
@@ -241,6 +321,7 @@ function adminHtml(){
   const tools = `<label class="lsc-pick">Batch <select onchange="LSHScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option value="${E(b)}"${b === S.batch ? " selected" : ""}>${E(b)}</option>`).join("")}</select></label>
     ${rows.length ? `<label class="lsc-pick">Trainee <select onchange="LSHScorecard.pick(this.value)">${rows.map(r => `<option value="${E(r.id)}"${on && r.id === on.id ? " selected" : ""}>${E(r.name)}</option>`).join("")}</select></label>` : ""}
     <button type="button" onclick="LSHScorecard.csv()">⬇ Download</button><button type="button" onclick="LSHScorecard.refresh()">↻ Refresh</button>`;
+  if(C.layout === "academy") return academyHtml(rows, on, batches);
   const chips = `<span>${rows.length} trainee${rows.length === 1 ? "" : "s"}</span><span>${rows.filter(r => /pass|ready|certif/i.test(r.c.result || "")).length} passing</span>`;
   return `<div class="lsc-page lsc-admin">${hero("Scorecards", S.batch ? `Batch <b>${E(S.batch)}</b>` : "All batches", tools, chips)}
     ${scoresHtml(rows, false)}${on ? cardHtml(on, false) : ""}</div>`;
@@ -303,8 +384,9 @@ window.LSHScorecard = {
   setup(cfg){ C = cfg || null; S.rows = null; S.sig = ""; M.row = null; },
   adminHtml, mineHtml, cardHtml, scoresHtml, saveFb, dimsOf, rubricHtml,
   toggled(k, on){ OPEN.set(k, !!on); },
+  tab(t){ S.tab = t || "days"; if(C && typeof C.onTab === "function") try{ C.onTab(S.tab); }catch(e){} redraw(true); },
   batch(b){ S.batch = b || ""; S.pick = ""; redraw(); },
-  pick(id){ S.pick = id || ""; redraw(); setTimeout(() => { const c = document.querySelector(".lsc-card"); if(c) c.scrollIntoView({behavior: "smooth", block: "start"}); }, 30); },
+  pick(id){ S.pick = id || ""; if(S.tab === "cohort") S.tab = "days"; redraw(); setTimeout(() => { const c = document.querySelector(".lsc-card"); if(c) c.scrollIntoView({behavior: "smooth", block: "start"}); }, 30); },
   refresh(){ S.rows = null; S.failed = false; S.sig = ""; M.row = null; loadAll(); redraw(); },
   reload: () => loadAll(), reloadMine: () => loadMine(),
   rows: () => S.rows || [], shown, csv, canonicalBatch, batchShow
@@ -397,6 +479,71 @@ td.lsc-none{text-align:center;font-style:italic;}
 .lsc-pieces{margin:0 0 4px;} .lsc-pieces td small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;}
 .lsc-why > div{margin:2px 0 6px;} .lsc-why b{font:800 14px/1.3 'Inter',sans-serif;} .lsc-why ul{margin:2px 0 0 18px;padding:0;font:600 14px/1.4 'Inter',sans-serif;}
 @media print{ .lsc-tools{display:none;} .lsc-day{break-inside:avoid;} .lsc-pt-h,.lsc-pt-k,.lsc-pt-sec th,.lsc-pt-v,.lsc-sbox{-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
+/* 🎓 the LSH Academy Batch Sheet (layout: "academy"): navy #0F172A/#1E293B, amber #F59E0B, emerald #10B981, coral #EF4444 */
+.lsc-ac{gap:12px;font-family:'Inter',Arial,sans-serif;color:#0F172A;}
+.lsc-ac-head{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);color:#fff;box-shadow:0 14px 30px -20px rgba(15,23,42,.8);}
+.lsc-ac-k{margin:0 0 4px;font:700 12.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#F59E0B;}
+.lsc-ac-head h2{margin:0;font:800 32px/1.1 'Poppins','Inter',sans-serif;color:#fff;letter-spacing:-.01em;}
+.lsc-ac-sub{margin:6px 0 0;font:600 16px/1.35 'Inter',sans-serif;color:#CBD5E1;} .lsc-ac-sub b{color:#fff;}
+.lsc-ac-acts{display:flex;flex-wrap:wrap;gap:10px;}
+.lsc-ac-b{font:700 15px/1 'Inter',sans-serif;padding:11px 16px;border-radius:10px;border:1px solid rgba(203,213,225,.45);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .15s,transform .15s;}
+.lsc-ac-b:hover{background:rgba(255,255,255,.16);transform:translateY(-1px);}
+.lsc-ac-b.lsc-ac-gold{background:#F59E0B;border-color:#F59E0B;color:#0F172A;font-weight:800;} .lsc-ac-b.lsc-ac-gold:hover{background:#D97706;border-color:#D97706;}
+.lsc-ac-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:#fff;border:1px solid #CBD5E1;border-radius:12px;}
+.lsc-ac-sel{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#0F172A;}
+.lsc-ac-sel small,.lsc-ac-pill small{font:700 12px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#475569;}
+.lsc-ac-sel select{font:700 15px/1 'Inter',sans-serif;padding:9px 12px;min-width:170px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer;}
+.lsc-ac-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto;}
+.lsc-ac-pill{display:inline-flex;flex-direction:column;gap:4px;padding:7px 14px;border-radius:12px;border:1px solid #CBD5E1;background:#F8FAFC;min-width:92px;}
+.lsc-ac-pill b{font:800 21px/1 'JetBrains Mono',ui-monospace,monospace;color:#0F172A;}
+.lsc-ac-pill.lsc-ac-ok{border-color:#10B981;background:#ECFDF5;} .lsc-ac-pill.lsc-ac-ok b{color:#047857;}
+.lsc-ac-pill.lsc-ac-mid{border-color:#F59E0B;background:#FFFBEB;} .lsc-ac-pill.lsc-ac-mid b{color:#92400E;}
+.lsc-ac-pill.lsc-ac-bad{border-color:#EF4444;background:#FEF2F2;} .lsc-ac-pill.lsc-ac-bad b{color:#B91C1C;}
+.lsc-ac-pills > .lsc-res{font-size:15px;padding:8px 14px;}
+.lsc-ac-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#1E293B;border-radius:12px;}
+.lsc-ac-tab{font:700 15px/1.2 'Inter',sans-serif;padding:10px 16px;border-radius:9px;border:0;background:transparent;color:#CBD5E1;cursor:pointer;}
+.lsc-ac-tab:hover{background:rgba(255,255,255,.08);color:#fff;} .lsc-ac-tab.on{background:#F59E0B;color:#0F172A;font-weight:800;}
+.lsc-ac-card{border:1px solid #CBD5E1;border-radius:12px;box-shadow:none;}
+.lsc-sec > h3.lsc-ac-ch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;background:#0F172A;}
+.lsc-ac-ch b{font:800 20px/1.2 'Poppins','Inter',sans-serif;color:#fff;} .lsc-ac-ch i{font:700 14px/1 'JetBrains Mono',monospace;font-style:normal;color:#F59E0B;}
+.lsc-sec > h3.lsc-ac-ch span{margin-left:auto;font:700 12.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#CBD5E1;}
+.lsc-ac-pane{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+.lsc-ac-day{border:1px solid #CBD5E1;border-radius:12px;background:#fff;overflow:hidden;}
+.lsc-ac-day > summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;background:#F8FAFC;}
+.lsc-ac-day > summary::-webkit-details-marker{display:none;}
+.lsc-ac-day > summary:hover{background:#F1F5F9;} .lsc-ac-day[open] > summary{background:#1E293B;color:#fff;}
+.lsc-ac-dn{flex:0 0 auto;padding:5px 10px;border-radius:8px;background:#0F172A;color:#F59E0B;font:800 14px/1 'JetBrains Mono',monospace;}
+.lsc-ac-day[open] .lsc-ac-dn{background:#F59E0B;color:#0F172A;}
+.lsc-ac-dt{flex:1 1 auto;min-width:0;font:700 17px/1.3 'Poppins','Inter',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lsc-ac-meta{display:flex;gap:6px;flex-wrap:wrap;font:700 13px/1 'Inter',sans-serif;}
+.lsc-ac-meta span{padding:5px 9px;border-radius:999px;background:#E2E8F0;color:#1E293B;}
+.lsc-ac-meta .lsc-ac-flag{background:#DC2626;color:#fff;}
+.lsc-ac-day > summary .lsc-sbox{min-width:58px;font-size:16px;}
+.lsc-ac-chev::before{content:"▾";display:inline-block;font-size:18px;transition:transform .2s;transform:rotate(-90deg);} .lsc-ac-day[open] .lsc-ac-chev::before{transform:none;}
+.lsc-ac-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;} .lsc-ac-body .lsc-remark{margin:0;}
+.lsc-ac-alert{border:1px solid #FCA5A5;border-left:5px solid #EF4444;background:#FEF2F2;border-radius:10px;padding:8px 12px;color:#7F1D1D;}
+.lsc-ac-alert b{font:800 15px/1.3 'Inter',sans-serif;color:#991B1B;} .lsc-ac-alert ul{margin:4px 0 0;padding-left:20px;font:600 14.5px/1.45 'Inter',sans-serif;} .lsc-ac-alert li b{font-size:14.5px;}
+.lsc-ac-tt td small{display:block;font:600 13px/1.3 'Inter',sans-serif;color:#475569;} .lsc-ac-tt .lsc-name{min-width:220px;white-space:normal;}
+.lsc-ac-mute{color:#64748B;font-weight:600;}
+.lsc-ac-kcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+.lsc-ac-kc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:12px;border:1px solid #CBD5E1;border-top:5px solid #94A3B8;background:#fff;}
+.lsc-ac-kc small{font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#475569;}
+.lsc-ac-kc b{font:800 30px/1 'JetBrains Mono',monospace;color:#0F172A;} .lsc-ac-kc span:not(.lsc-res){font:700 15px/1.3 'Inter',sans-serif;}
+.lsc-ac-kc.lsc-ac-ok{border-top-color:#10B981;} .lsc-ac-kc.lsc-ac-ok b{color:#047857;} .lsc-ac-kc.lsc-ac-mid{border-top-color:#F59E0B;} .lsc-ac-kc.lsc-ac-mid b{color:#92400E;} .lsc-ac-kc.lsc-ac-bad{border-top-color:#EF4444;} .lsc-ac-kc.lsc-ac-bad b{color:#B91C1C;}
+.lsc-ac-empty{margin:0;padding:18px;text-align:center;font:600 16px/1.4 'Inter',sans-serif;color:#475569;background:#fff;border:1px dashed #CBD5E1;border-radius:12px;}
+.lsc-ac .lsc-sec{border:1px solid #CBD5E1;border-radius:12px;box-shadow:none;} .lsc-ac .lsc-sec > h3{background:#0F172A;}
+.lsc-ac .lsc-sec > h3:not(.lsc-ac-ch) span{color:#CBD5E1;}
+.lsc-ac-nars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:12px 14px 14px;}
+.lsc-ac-nar{padding:12px 14px;border-radius:12px;border:1px solid #CBD5E1;border-left:5px solid #94A3B8;background:#fff;cursor:pointer;}
+.lsc-ac-nar:hover{background:#F8FAFC;} .lsc-ac-nar.lsc-ac-ok{border-left-color:#10B981;} .lsc-ac-nar.lsc-ac-mid{border-left-color:#F59E0B;} .lsc-ac-nar.lsc-ac-bad{border-left-color:#EF4444;}
+.lsc-ac-nar header{display:flex;justify-content:space-between;align-items:center;gap:8px;} .lsc-ac-nar header b{font:800 17px/1.2 'Poppins','Inter',sans-serif;}
+.lsc-ac-nar p{margin:6px 0 0;font:600 14.5px/1.45 'Inter',sans-serif;color:#1E293B;} .lsc-ac-nar .lsc-ac-q{color:#475569;font-style:italic;}
+.lsc-ac-rk{font-size:18px;font-weight:800;}
+.lsc-ac .lsc-c.lsc-v-ok{background:#D1FAE5;color:#065F46;} .lsc-ac .lsc-c.lsc-v-mid{background:#FEF3C7;color:#92400E;} .lsc-ac .lsc-c.lsc-v-bad{background:#FEE2E2;color:#991B1B;}
+.lsc-ac .lsc-t tbody tr[tabindex]:hover td:not(.lsc-c),.lsc-ac .lsc-t tbody tr.on td:not(.lsc-c){background:#FFFBEB;} .lsc-ac .lsc-t tbody tr.on td.lsc-name{box-shadow:inset 4px 0 0 #F59E0B;}
+@media (max-width:760px){ .lsc-ac-head h2{font-size:26px;} .lsc-ac-pills{margin-left:0;} .lsc-ac-day > summary{flex-wrap:wrap;} .lsc-ac-dt{white-space:normal;flex-basis:100%;order:2;} .lsc-ac-tab{flex:1 1 45%;} }
+@media (prefers-reduced-motion:reduce){ .lsc-ac-b,.lsc-ac-chev::before{transition:none;} }
+@media print{ .lsc-ac-acts,.lsc-ac-tabs{display:none;} .lsc-ac-head,.lsc-ac-pill,.lsc-ac-dn,.lsc-ac-alert{-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
 `;
 document.head.appendChild(st);
 })();

@@ -1,7 +1,7 @@
 // Colour contrast: every piece of visible text clears WCAG AA against what is behind it (4.5:1; 3:1 for large text,
 // 24px, or 18.66px bold). The background is worked out the way the browser paints it: each ancestor's background
 // colour composited over the next (translucent glass included), a gradient read as the average of its colours. Runs over
-// the dashboard, a day's Objectives page, every kind of step and Admin.
+// the dashboard, a day's Objectives page, every kind of step and the trainer's Batch Sheet (every tab).
 // Usage: node .github/scripts/contrast.cjs http://localhost:8787/   (server.mjs with PORTAL_SSO_SECRET=ci-portal, MASTER_ADMIN_PASSWORD=ci-admin)
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -70,6 +70,16 @@ function audit(){
     const total = Number((await p.textContent('.step-count')).match(/of (\d+)/)[1]);
     for (let i = 1; i <= total; i++) { await check(`day ${day} step ${i}`); if (i < total) await p.click('.next-btn'); }
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
+  }
+  // 🏅 the trainer's Batch Sheet (the LSH Academy layout): every tab, and a day opened
+  const a = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await a.route(/canva\.com|drive\.google\.com|fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'stub' }));
+  await a.goto(BASE); await a.waitForSelector('#gate-apass'); await a.fill('#gate-apass', 'ci-admin'); await a.click('#gate-box .go');
+  await a.waitForSelector('.day-card'); await a.click('.nav button:has-text("Batch Sheet")'); await a.waitForSelector('.lsc-ac-tabs');
+  const checkA = async (what) => { await a.waitForTimeout(250); (await a.evaluate(audit)).forEach((x) => fail.push(`${what}: ${x}`)); };
+  for (const t of ['Daily Outputs', 'Task Tracker', 'Knowledge Checks', 'Rubric Profile', 'Weekly Progress']) {
+    await a.click(`.lsc-ac-tab:has-text("${t}")`); await checkA(`Batch Sheet: ${t}`);
+    if (t === 'Daily Outputs' && await a.locator('.lsc-ac-day').count()) { await a.click('.lsc-ac-day >> nth=0 >> summary'); await checkA('Batch Sheet: a day opened'); }
   }
   await browser.close();
   if (fail.length) { console.error(fail.slice(0, 60).join('\n') + (fail.length > 60 ? `\n… and ${fail.length - 60} more` : '')); process.exit(1); }

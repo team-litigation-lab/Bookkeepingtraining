@@ -59,6 +59,9 @@ LSHScorecard.setup({
   getMany: (keys) => SRC.getMany(keys),
   // the signed-in trainee's own records, as this page holds them (their latest work, saved or about to be)
   me: () => { const S = window.state; return S && S.trainee ? { rec: Object.assign({ id: S.traineeId }, S.trainee), extra: { ["trainee:" + S.traineeId]: S.trainee, ["progress:" + S.traineeId]: S.progress || {} } } : null; },
-  redraw: () => window.render()
+  redraw: () => window.render(),
+  // 🎓 the trainer's page as the LSH Academy Batch Sheet; a new tab starts on its first page
+  layout: "academy",
+  onTab: () => { try{ if(typeof PG !== "undefined") PG.at = 0; }catch(e){} }
 });
 })();

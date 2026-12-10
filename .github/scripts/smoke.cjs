@@ -172,12 +172,20 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.click('#gate-box .go');
   await a.waitForSelector('.day-card');
   await a.click('.nav button:has-text("Admin")');
-  // 🏅 the batch scorecard (the EA PA Scorecard): every trainee once, and a trainee's row opens their card
+  // 🏅 the Batch Sheet (the LSH Academy layout): the navy header's actions, the pickers, the summary pills and the tabs;
+  // Weekly Progress & Ranking has every trainee once, and a trainee's row opens their sheet
+  await a.waitForSelector('.lsc-ac-head .lsc-ac-gold');
+  assert.equal(await a.locator('.lsc-ac-tab').count(), 5, 'the Batch Sheet has its five tabs');
+  await a.waitForSelector('.lsc-ac-pills .lsc-ac-pill');
+  await a.click('.lsc-ac-tab:has-text("Weekly Progress")');
   await a.waitForSelector(`.lsc-sheet tr:has-text("Ada Lovelace1366${RUN}")`);
-  assert.equal(await a.locator('.lsc-sheet tbody tr', { hasText: RUN }).count(), 2, 'this run\'s two trainees, once each');
+  await a.waitForSelector('#lsc-ac-rank');
+  assert.equal(await a.locator('#lsc-scores .lsc-sheet tbody tr', { hasText: RUN }).count(), 2, 'this run\'s two trainees, once each');
   await noSideScroll(a, 'admin');
-  await a.locator('.lsc-sheet tbody tr', { hasText: 'Ada Lovelace1366' + RUN }).click();
+  await a.locator('#lsc-scores .lsc-sheet tbody tr', { hasText: 'Ada Lovelace1366' + RUN }).click();
   await a.waitForSelector(`#lsc-card-ada-lovelace1366${RUN}--b100926`);
+  await a.click(`#lsc-card-ada-lovelace1366${RUN}--b100926 .lsc-ac-day >> nth=0 >> summary`);
+  await a.waitForSelector('.lsc-ac-day[open] .lsc-why-t');
   // (no recorded videos in this course yet: the 🎬 unlock list and video links come back when a day gets a video module)
   await a.click('.nav button:has-text("Dashboard")'); await a.waitForSelector('.day-card'); await a.click('#day-1 .module-start-btn'); await a.waitForSelector('.obj-list');
   await a.click('.stage-bar .btn-primary'); await a.waitForSelector('.stage-agenda');
