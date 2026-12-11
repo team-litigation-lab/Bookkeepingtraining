@@ -689,12 +689,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-light">   <!-- 🔠 big and bold: the LSH type standard -->
 <link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.03c">   <!-- 🧪 the Practice Lab page and the workstation -->
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">   <!-- ✨ LSH Nexus: the master design layer (visual only) -->
-<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.09c">   <!-- 🏛 LSH Academy: the locked UI architecture -->
+<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.11qbo">   <!-- 🏛 LSH Academy: the locked UI architecture -->
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.12.10law"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
 <script src="/js/bk-practice.js?v=2026.12.10law"></script>
-<script src="/js/bk-sim.js?v=2026.12.09a"></script>   <!-- 🖥 the Brightline workstation: every Practice Lab -->
+<script src="/js/bk-sim.js?v=2026.12.11qbo"></script>   <!-- 🖥 the Brightline workstation: every Practice Lab -->
 <script src="/js/cs-presenter.js?v=2026.11.27h-gold"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.03-re"></script>
@@ -1267,7 +1267,7 @@ function viewLab(){
   const d = dayByNum(state.labDay), m = Object.assign({ day: d.day }, labOf(d));
   if(!labOpen(d)) return `<div class="labs-page"><a class="back-link" onclick="goto('labs')">← Back to Practice Lab</a><div class="card" style="padding:30px;text-align:center">🔒 Day ${d.day}'s Practice Lab opens with Day ${d.day}.</div></div>`;
   return `<div class="lab-page ac-lab"><div class="lab-bar ac-crumbs"><button class="btn ac-pill" type="button" onclick="goto('day',${d.day})">← Back to Day ${d.day}</button>
-    <nav class="ac-trail" aria-label="Breadcrumb"><a href="javascript:void 0" class="ac-trail-lab" onclick="goto('labs')">Practice Lab</a><span>·</span><b>Day ${d.day}</b><span>·</span><b class="ac-trail-act" id="ac-trail-act">${esc(m.title.replace(/^Practice Lab:\s*/, ""))}</b></nav></div>
+    <nav class="ac-trail" aria-label="Breadcrumb"><a href="javascript:void 0" class="ac-trail-lab" onclick="goto('labs')">Practice Lab</a><span>·</span><a href="javascript:void 0" class="ac-trail-day" onclick="goto('day',${d.day})">Day ${d.day}</a><span>·</span><b class="ac-trail-act" id="ac-trail-act">${esc(m.title.replace(/^Practice Lab:\s*/, ""))}</b></nav></div>
     <div class="lab-stage">${CSPractice.html(m)}</div></div>`;
 }
 function viewDashboard(){

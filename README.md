@@ -42,6 +42,13 @@ Inside the course, a trainee goes from the Day cards to the day's **Before you s
 - **Lesson content font:** League Spartan, the standard for lesson content: every slide, and the lesson stage, its objectives and written work.
 - **Lesson decks:** wide 2:1 slides (2160×1080 source, 1600×800 on the site), a large LSH logo, and QuickBooks practice-view screens with numbered click markers on the QuickBooks lesson slides. On a slide step the stage is the EA / PA deck card: a slim row with the section, a progress pill and the slide counter, and the LSH instructor at the bottom right.
 - **Practice Lab page** (🧪 in the top bar): the five labs off the deck, each opened at the workstation (`js/bk-sim.js`, `css/bk-sim.css`).
+- **QuickBooks Online practice view (VA practice):** every hands-on task (journal entry, bank feed, reconcile, forms) opens in a QBO-style training replica (`qboShell` in `js/bk-sim.js`, styles at the end of `css/lsh-academy.css`). It has:
+  - the left navigation (Dashboard, Transactions, Sales, Expenses, Payroll, Reports, Taxes, Accounting), with the task's area lit;
+  - the top bar (company, Search, ＋ New, ⚙, help), with ＋ New or ⚙ lit when that is how you reach the screen;
+  - the area's tabs (for example Bank transactions · Reconcile · Rules), the page title and the click path;
+  - for the bank feed, the account card and For review / Categorized / Excluded.
+
+  The page scrolls inside the app window at 13px or larger instead of shrinking, and Save / Next stays pinned in a dark footer bar. It is labelled **LSH training replica**: there are no Intuit marks and nothing connects to QuickBooks. Scoring, field ids and handlers are unchanged.
 - **Written Responses:** graded automatically as the trainee writes (key-concept matching), counted on the Scorecard.
 - **One screen, no scrolling:** long pages (Scorecard, Admin) are shown a page at a time with a page bar; lesson steps shrink to fit.
 - **Day Complete** appears only when every module of the day is finished.

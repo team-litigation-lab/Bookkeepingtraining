@@ -86,8 +86,8 @@
         <div class="ac-case"><span class="ac-case-ic" aria-hidden="true">📁</span><div><b>Your Case · ${E(sim.client || sim.company || "")}</b><p>${E(sc.mail ? sc.mail.subject : sc.title)}</p></div></div>
         <div class="ac-what"><span class="ac-eyebrow">What to do</span>${(WHAT[st.t] || WHAT.form).map((x, i) => `<span class="ac-wstep"><i>${i + 1}</i><span class="mono">${E(x)}</span></span>`).join("")}</div>
         <div class="ac-work ws-grid">
-          <section class="ws-app ws-app-${appOf(st)}" aria-label="${E(appName(st, sim))}"><div class="ws-bar"><i></i><i></i><i></i><b>${E(appName(st, sim))}</b></div>
-            <div class="ws-body fit">${stepHtml(m, r, st)}</div></section>
+          <section class="ws-app ws-app-${appOf(st)}" aria-label="${E(appName(st, sim))}"><div class="ws-bar"><i></i><i></i><i></i><b>${E(appName(st, sim))}</b>${appOf(st) === "qbo" ? `<span class="qbo-rep">LSH training replica</span>` : ""}</div>
+            ${appOf(st) === "qbo" ? qboShell(st, sim, stepHtml(m, r, st)) : `<div class="ws-body fit">${stepHtml(m, r, st)}</div>`}</section>
           <aside class="ac-doc" aria-label="Case file"><div class="ws-ttl">${d.icon} ${E(docName(d))}</div><div class="ws-doc fit">${doc}</div></aside>
         </div>
         <div class="ws-file ac-res" role="tablist" aria-label="Case files">${docs.map((x, i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="ws-tab${i === tab ? " on" : ""}" onclick="BKSim.tab('${m.id}', ${i})">${x.icon} ${E(docName(x))}</button>`).join("")}</div>
@@ -99,6 +99,50 @@
     if(st.t === "order") return "✅ Tasks · Brightline";
     const what = { journal: "Journal entry", feed: "Bank transactions · For review", reconcile: "Reconcile", form: st.screen || "Form" }[st.t];
     return `📗 QuickBooks Online · practice view · ${sim.company || sim.client || ""} · ${what}`;
+  }
+
+  /* 📗 The QuickBooks Online practice view, laid out like the real app so a VA practises where things are: the left
+     navigation (the area the task lives in is lit), the top bar (company, search, + New, ⚙ settings, help), the area's
+     tabs and the page title. The page scrolls inside the app window at a readable size, as QuickBooks does; Save stays
+     pinned at the bottom. A training replica: no Intuit marks, and nothing here talks to QuickBooks. */
+  const QBO_NAV = [["dash", "▦", "Dashboard"], ["tx", "⇄", "Transactions"], ["sales", "$", "Sales"], ["exp", "🧾", "Expenses"], ["pay", "👥", "Payroll"], ["rep", "📊", "Reports"], ["tax", "🏛", "Taxes"], ["acct", "📒", "Accounting"]];
+  const QBO_SUB = {
+    tx: ["Bank transactions", "App transactions", "Receipts", "Reconcile", "Rules", "Chart of accounts"],
+    sales: ["Overview", "All sales", "Invoices", "Customers", "Products & services"],
+    exp: ["Expenses", "Bills", "Vendors", "Contractors"],
+    pay: ["Overview", "Employees", "Contractors", "1099 filings"],
+    rep: ["Standard", "Custom reports", "Management reports"],
+    acct: ["Chart of accounts", "Reconcile", "Journal entries"],
+    gear: ["Account and settings", "Chart of accounts", "Products and services", "Recurring transactions"]
+  };
+  function qboLoc(st){
+    const path = String(st.path || ""), scr = String(st.screen || "");
+    if(st.t === "feed") return { nav: "tx", sub: "Bank transactions", title: "Bank transactions" };
+    if(st.t === "reconcile") return { nav: "tx", sub: "Reconcile", title: "Reconcile · " + (st.account || "") };
+    if(st.t === "journal") return { nav: "acct", sub: "Journal entries", title: "Journal Entry", newOn: true };
+    const title = scr.replace(/ · .*$/, "") || "Form";
+    if(/^⚙/.test(path)) return { nav: "", gear: true, sub: /Chart of accounts/.test(path) ? "Chart of accounts" : /Products and services/.test(path) ? "Products and services" : "Account and settings", title: scr || title };
+    if(/^Reports/.test(path)) return { nav: "rep", sub: "Standard", title: scr || title };
+    if(/^Payroll/.test(path)) return { nav: "pay", sub: /Contractors/.test(path) ? "Contractors" : "Overview", title: scr || title };
+    if(/Rules/.test(path)) return { nav: "tx", sub: "Rules", title: scr || title };
+    if(/^Reconcile/.test(path)) return { nav: "tx", sub: "Reconcile", title, newOn: false };
+    const newOn = /^\+ New/.test(path);
+    if(/Bill|Expense|Check|Vendor/.test(title)) return { nav: "exp", sub: /Bill/.test(title) ? "Bills" : "Expenses", title, newOn };
+    if(/Invoice|payment|Credit memo|Sales receipt|Estimate|Customer/i.test(title)) return { nav: "sales", sub: /Invoice/.test(title) ? "Invoices" : "All sales", title, newOn };
+    if(/deposit|Transfer/i.test(title)) return { nav: "tx", sub: "Bank transactions", title, newOn };
+    return { nav: "acct", sub: "", title, newOn };
+  }
+  function qboShell(st, sim, inner){
+    const L = qboLoc(st), subs = QBO_SUB[L.gear ? "gear" : L.nav] || [];
+    return `<div class="qbo">
+      <nav class="qbo-nav" aria-label="QuickBooks navigation (practice view)">${QBO_NAV.map(([k, ic, t]) => `<span class="qbo-ni${k === L.nav ? " on" : ""}"${k === L.nav ? ' aria-current="page"' : ""}><i aria-hidden="true">${ic}</i><span>${t}</span></span>`).join("")}</nav>
+      <div class="qbo-main">
+        <div class="qbo-top"><b class="qbo-co">${E(sim.company || sim.client || "")}</b><span class="qbo-search" aria-hidden="true">🔍 Search</span>
+          <span class="qbo-new${L.newOn ? " on" : ""}">＋ New</span><span class="qbo-ic${L.gear ? " on" : ""}" title="Settings">⚙</span><span class="qbo-ic" title="Help">?</span><span class="qbo-av" aria-hidden="true">VA</span></div>
+        ${subs.length ? `<div class="qbo-sub">${subs.map((t) => `<span class="${t === L.sub ? "on" : ""}">${E(t)}</span>`).join("")}</div>` : ""}
+        <div class="qbo-h"><h3>${E(L.title)}</h3>${st.path ? `<span class="qbo-crumb">🖱 ${E(st.path)}</span>` : ""}</div>
+        <div class="ws-body fit qbo-page" data-min="13">${inner}</div>
+      </div></div>`;
   }
 
   function fbHtml(ok, part, text){ return `<div class="px-fb ${ok ? "ok" : part ? "part" : "bad"}">${ok ? "✅ " : part ? "◐ " : "✗ "}${E(text)}</div>`; }
@@ -137,7 +181,7 @@
     if(st.t === "feed"){
       const v = r.input || st.rows.map(() => ({}));
       const opts = (a) => a === "Add" ? st.categories : a === "Transfer" ? (st.transferTo || []) : a === "Match" ? (st.matches || []) : [];
-      return `<p class="ws-q">${E(st.q)}</p><div class="qb-feedh">🏦 ${E(st.bank || "Bank account")} · For review (${st.rows.length})</div>
+      return `<p class="ws-q">${E(st.q)}</p><div class="qb-feedh"><div class="qb-acct"><small>Bank account</small><b>🏦 ${E(st.bank || "Bank account")}</b></div><div class="qb-ftabs" aria-hidden="true"><span class="on">For review (${st.rows.length})</span><span>Categorized</span><span>Excluded</span></div></div>
         <table class="qb-t qb-feed"><thead><tr><th>Date</th><th>Description</th><th class="num">Spent</th><th class="num">Received</th><th>Action</th><th>Category or match</th></tr></thead><tbody>
         ${st.rows.map((row, i) => { const x = v[i] || {}, ok = done && x.ok; return `<tr class="${done ? (ok ? "ok" : "bad") : ""}"><td>${E(row.date)}</td><td><b>${E(row.desc)}</b>${done ? `<small class="qb-why">${ok ? "✅" : "✗ " + E(row.action + (row.category ? ": " + row.category : "")) + "."} ${E(row.why)}</small>` : ""}</td>
           <td class="num">${row.amount < 0 ? money(-row.amount) : ""}</td><td class="num">${row.amount > 0 ? money(row.amount) : ""}</td>
@@ -158,7 +202,7 @@
     }
     if(st.t === "form"){
       const v = r.input || st.fields.map(() => "");
-      return `<p class="ws-q">${E(st.q)}</p>${st.path ? `<div class="qb-path">🖱 ${E(st.path)}</div>` : ""}
+      return `<p class="ws-q">${E(st.q)}</p>
         <div class="qb-form"><div class="qb-fh">${E(st.screen || "Form")}</div><div class="qb-fg">${st.fields.map((f, i) => { const ok = done && okField(f, v[i]);
           const ctl = f.kind === "select" ? sel(`qb-${id}-f${i}`, f.options, v[i], done) : `<input id="qb-${id}-f${i}" ${f.kind === "money" ? 'inputmode="decimal" placeholder="0.00"' : f.kind === "date" ? 'placeholder="MM/DD/YYYY"' : ""} value="${E(v[i])}" ${done ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
           return `<label class="${done ? (ok ? "ok" : "bad") : ""}"><span>${E(f.label)}${done ? (ok ? " ✅" : ` ✗ <em>${E(f.kind === "money" ? money(f.answer) : f.answer)}</em>`) : ""}</span>${ctl}</label>`; }).join("")}</div></div>
@@ -184,10 +228,12 @@
   /* ---------- one screen: each pane's type steps down until it fits (never a scrollbar) ---------- */
   function fitWs(root){
     (root || document).querySelectorAll(".ws .fit, .ws-hello, .labs-grid .lab-card .module-body").forEach((el) => {
-      if(getComputedStyle(el).overflow !== "hidden") { el.style.fontSize = ""; return; }   // a phone: the page flows
+      const min = Number(el.dataset.min) || 0, ov = getComputedStyle(el).overflowY;
+      if(min ? ov === "visible" : ov !== "hidden") { el.style.fontSize = ""; return; }   // a phone: the page flows
       [...el.children].forEach((c) => { c.style.zoom = ""; });
       let s = 17; el.style.fontSize = s + "px";
-      while(el.scrollHeight > el.clientHeight + 1 && s > 11){ s -= 0.5; el.style.fontSize = s + "px"; }
+      while(el.scrollHeight > el.clientHeight + 1 && s > (min || 11)){ s -= 0.5; el.style.fontSize = s + "px"; }
+      if(min) return;   // 📗 the QuickBooks page never shrinks past readable: it scrolls inside the app window instead
       // still too tall at 11px (a wide table, a long chat): the pane's content is zoomed down as a whole, to 55% at the least
       for(let z = 1; el.scrollHeight > el.clientHeight + 1 && z > 0.56; ){ z -= 0.03; [...el.children].forEach((c) => { c.style.zoom = z.toFixed(2); }); }
     });
@@ -201,6 +247,8 @@
     const el = document.getElementById("px-" + id), m = window.moduleById(id); if(!el || !m) return;
     el.innerHTML = html(m); fitWs(el);
     const f = el.querySelector(".ws-body select:not([disabled]), .ws-body input:not([disabled])"); if(f && !run(id).answered) f.focus({ preventScroll: true });
+    const fb = run(id).answered && el.querySelector(".qbo-page .px-fb"), pg = fb && fb.closest(".qbo-page");
+    if(pg && pg.scrollHeight > pg.clientHeight + 1) pg.scrollTop = Math.max(0, fb.offsetTop - pg.offsetTop - 8);
   }
   function record(id, earned, w){ const r = run(id); r.got[r.at] = [earned, w]; r.answered = true; }
   function finish(id){

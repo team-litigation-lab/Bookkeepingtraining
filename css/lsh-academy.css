@@ -349,3 +349,92 @@ html:root body:not(#ac1):not(#ac2) main.ac-main > .stage-shell{outline:0 !import
   .ac-exp li{font-size:14px;line-height:1.38;margin:2px 0;}
   .ac-atlas-list button{padding:5px 10px;}
 }
+
+/* ============================================================
+   📗 QuickBooks Online practice view: a training replica of the QBO workspace (js/bk-sim.js qboShell)
+   left navigation · top bar (company, search, + New, ⚙, help) · the area's tabs · page title · the page, which
+   scrolls inside the app window at a readable size (never shrunk below 13px) with Save pinned at the bottom.
+   ============================================================ */
+.qbo-rep{margin-left:auto;flex:0 0 auto;padding:3px 9px;border-radius:9999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font:800 10.5px/1.2 var(--font-ui,'Inter',sans-serif);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+.ws-app-qbo .ws-bar{background:#0D3B1E !important;}
+.qbo{flex:1;min-height:0;display:flex;background:#F4F5F8;}
+.qbo-nav{flex:0 0 72px;display:flex;flex-direction:column;gap:2px;padding:8px 0;background:#23272B;overflow:hidden;}
+.qbo-ni{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-left:3px solid transparent;color:#D1D5DB;font:700 10px/1.1 var(--font-ui,'Inter',sans-serif);text-align:center;cursor:default;user-select:none;}
+.qbo-ni i{font-style:normal;font-size:15px;line-height:1;color:#E5E7EB;}
+.qbo-ni.on{background:#3A4047;border-left-color:#2CA01C;color:#fff;}
+.qbo-ni.on i{color:#7BE06A;}
+.qbo-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;}
+.qbo-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border-bottom:1px solid #DDE1E7;font:700 12.5px/1.2 var(--font-ui,'Inter',sans-serif);color:#393A3D;}
+.qbo-co{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;color:#0F172A;}
+.qbo-search{padding:4px 12px;border:1px solid #C7CDD4;border-radius:9999px;color:#5B6470;font-weight:600;white-space:nowrap;}
+.qbo-new{padding:5px 12px;border-radius:9999px;border:1.5px solid #108000;color:#0B5E00;font-weight:800;white-space:nowrap;}
+.qbo-new.on{background:#108000;color:#fff;}
+.qbo-ic{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;color:#393A3D;font-size:14px;}
+.qbo-ic.on{background:#108000;color:#fff;}
+.qbo-av{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;background:#0D3B1E;color:#fff;font-size:10.5px;font-weight:800;}
+.qbo-sub{flex:0 0 auto;display:flex;gap:16px;padding:0 14px;background:#fff;border-bottom:1px solid #DDE1E7;overflow:hidden;white-space:nowrap;font:700 12px/1 var(--font-ui,'Inter',sans-serif);color:#5B6470;}
+.qbo-sub span{padding:7px 0 6px;border-bottom:3px solid transparent;}
+.qbo-sub span.on{color:#0F172A;border-bottom-color:#2CA01C;}
+.qbo-h{flex:0 0 auto;display:flex;align-items:baseline;gap:10px;padding:7px 14px 2px;min-width:0;}
+.qbo-h h3{margin:0;flex:0 0 auto;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0F172A;font:800 17px/1.2 var(--font-ui,'Inter',sans-serif);}
+.qbo-crumb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0B5E00;font:700 11.5px/1.2 var(--font-ui,'Inter',sans-serif);}
+.ws-app-qbo .qbo-page{flex:1;min-height:0;overflow-y:auto;overflow-x:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:6px 14px 0;}
+.qbo-page .qb-t{background:#fff;}
+.qbo-page .qb-t th{background:#ECEEF1;color:#393A3D;text-transform:uppercase;font-size:.78em;letter-spacing:.03em;border-bottom:1px solid #C7CDD4;}
+.qbo-page .qb-t select,.qbo-page .qb-t input,.qbo-page .qb-fg select,.qbo-page .qb-fg input,.qbo-page .qb-row input{border:1px solid #8D9096;border-radius:4px;background:#fff;}
+.qbo-page .qb-form{background:#fff;border-color:#DDE1E7;}
+.qbo-page .qb-fh{background:#fff;border-bottom:1px solid #DDE1E7;color:#393A3D;}
+.qbo-page .qb-feedh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.qb-acct{padding:6px 12px;border-radius:8px;background:#fff;border:1px solid #DDE1E7;border-top:4px solid #2CA01C;}
+.qb-acct small{display:block;color:#5B6470;font-size:.78em;font-weight:700;}
+.qb-acct b{color:#0F172A;}
+.qb-ftabs{display:flex;gap:14px;font-size:.86em;font-weight:700;color:#5B6470;}
+.qb-ftabs span{padding:4px 0;border-bottom:3px solid transparent;}
+.qb-ftabs span.on{color:#0F172A;border-bottom-color:#2CA01C;}
+.qbo-page .qb-rech > div{background:#fff;border:1px solid #DDE1E7;}
+/* the footer bar: Save and close / Confirm / Finish now, and Next →, stay in reach at the bottom of the page */
+.qbo-page .ws-act,.qbo-page .ws-next{position:sticky;bottom:0;z-index:2;margin:auto -14px 0;padding:7px 14px;background:#393A3D;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.qbo-page .ws-act .ws-meta,.qbo-page .ws-next .mono{color:#E5E7EB;}
+html:root body:not(#ac1):not(#ac2) .qbo-page .ws-act .btn-primary,html:root body:not(#ac1):not(#ac2) .qbo-page .ws-next .btn-primary{background:#108000 !important;border-color:#108000 !important;color:#fff !important;border-radius:9999px !important;}
+/* a short or narrow app window: the navigation keeps its icons only */
+@media (max-height:800px), (max-width:1400px){
+  .qbo-nav{flex-basis:46px;}
+  .qbo-ni span{display:none;}
+  .qbo-ni{padding:7px 2px;}
+  .qbo-search{display:none;}
+}
+/* a phone: the page flows (no inner scroll), the navigation becomes a strip across the top */
+@media (max-width:999px), (max-height:479px){
+  .qbo{flex-direction:column;}
+  .qbo-nav{flex:0 0 auto;flex-direction:row;overflow-x:auto;padding:0 4px;}
+  .qbo-ni{border-left:0;border-bottom:3px solid transparent;padding:6px 8px;}
+  .qbo-ni.on{border-bottom-color:#2CA01C;}
+  .ws-app-qbo .qbo-page{overflow:visible;}
+  .qbo-page .ws-act,.qbo-page .ws-next{position:static;}
+  .qbo-sub{overflow-x:auto;}
+}
+.qbo-page .qb-rech{grid-template-columns:repeat(auto-fit,minmax(8.2em,1fr));}
+.qbo-page .qb-rech b{white-space:nowrap;}
+.qbo-page .ws-q{font-size:.95em;}
+@media (max-height:760px){
+  .qbo-sub{display:none;}
+  .qbo-top{padding:4px 10px;}
+  .qbo-h{padding:5px 14px 0;}
+  .qbo-h h3{font-size:15px;}
+  .qbo-page .ws-act,.qbo-page .ws-next{padding:5px 14px;}
+}
+.qbo-page .qb-fh{display:none;} .qbo-page .qb-form{border-top:3px solid #2CA01C;}
+.qbo-page .qb-feed select{min-width:7.2em;}
+/* a phone: the lab header, the breadcrumb and the QuickBooks tables stay inside the screen */
+@media (max-width:999px), (max-height:479px){
+  html:root body:not(#ac1):not(#ac2) .ac-sh-t{flex-wrap:wrap;}
+  html:root body:not(#ac1):not(#ac2) .ac-sh h2{white-space:normal;overflow:visible;flex:1 1 100%;}
+  html:root body:not(#ac1):not(#ac2) .ac-lab .ac-trail{flex-wrap:wrap;white-space:normal;row-gap:4px;}
+  .qbo-page .qb-t{display:block;overflow-x:auto;max-width:100%;}
+  .qbo-page .qb-feed td b{white-space:normal;}
+  .qbo-top{flex-wrap:wrap;}
+}
+@media (max-width:420px){ html:root body:not(#ac1):not(#ac2) .brand-text{display:none !important;} }
+@media (max-width:420px){ html:root body:not(#ac1):not(#ac2):not(#ac3):not(#ac4) .brand .brand-text{display:none !important;} }
+@media (max-width:999px), (max-height:479px){ html:root body:not(#ac1):not(#ac2):not(#ac3) .ac-lab .ac-trail .ac-trail-act{order:9 !important;flex-basis:100%;} }
+@media (max-width:999px), (max-height:479px){ .qbo-page .qb-feed td:nth-child(2){min-width:13em;} .qbo-page .qb-t td{white-space:nowrap;} .qbo-page .qb-feed td:nth-child(2),.qbo-page .qb-feed td:nth-child(2) *{white-space:normal;} }

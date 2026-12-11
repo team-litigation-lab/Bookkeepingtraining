@@ -42,7 +42,10 @@ const bottom = (p, sel) => p.evaluate((s) => document.querySelector(s).getBoundi
     }
     // 🧪 the Practice Lab page and each lab at the workstation: one screen, nothing cut off or scrolling
     const clipped = () => p.evaluate(() => { const out = []; if (document.documentElement.scrollHeight > innerHeight + 1) out.push('the page scrolls');
-      document.querySelectorAll('.ws .fit, .ws-hello, .lab-card .module-body').forEach((e) => { if (e.scrollHeight > e.clientHeight + 2) out.push((e.className || e.tagName) + ' is cut off'); }); return out; });
+      document.querySelectorAll('.ws .fit, .ws-hello, .lab-card .module-body').forEach((e) => { const o = getComputedStyle(e).overflowY;
+        // the QuickBooks page scrolls inside its app window (QBO-style) instead of shrinking past 13px: never cut off, never tiny
+        if (e.dataset.min) { if (o !== 'auto' && o !== 'scroll' && e.scrollHeight > e.clientHeight + 2) out.push(e.className + ' is cut off'); if (parseFloat(getComputedStyle(e).fontSize) < Number(e.dataset.min)) out.push(e.className + ' shrank below ' + e.dataset.min + 'px'); return; }
+        if (e.scrollHeight > e.clientHeight + 2) out.push((e.className || e.tagName) + ' is cut off'); }); return out; });
     await p.click('.nav button:has-text("Practice Lab")');
     await p.waitForSelector('.lab-card');
     for (const c of await clipped()) fail.push(`${vp.width}×${vp.height} Practice Lab page: ${c}`);
