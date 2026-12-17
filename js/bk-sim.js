@@ -65,12 +65,13 @@
     sim.day = sim.day || (window.moduleById(m.id) || {}).day;
     const trail = (t) => setTimeout(() => { const el = document.getElementById("ac-trail-act"); if(el) el.textContent = t; }, 0);
     if(r.at >= all.length){ trail(`${sim.scenarios.length} activities · done`); return `<div class="ws ac-ws">${side(sim, 0, true)}<section class="ac-stage">${doneHtml(m, sim, r)}</section></div>`; }
-    if(!r.started){ trail(`${sim.scenarios.length} activities · ${sim.title}`); return `<div class="ws ac-ws ws-intro">${side(sim, -1)}<section class="ac-stage"><div class="ws-hello">
-      <div class="ws-badge">🖥 Brightline Bookkeeping Partners · Your workstation</div>
-      <h3>${E(sim.title)}</h3><p>${E(sim.intro)}</p>
-      <ol class="ws-plan">${sim.scenarios.map((s, i) => `<li><b>${i + 1}</b><span>${E(s.title)}</span><small>${s.steps.length} task${s.steps.length === 1 ? "" : "s"}</small></li>`).join("")}</ol>
+    if(!r.started){ trail(`${sim.scenarios.length} activities · ${sim.title}`); return `<div class="ws ac-ws ws-intro">${side(sim, -1)}<section class="ac-stage"><div class="ws-hello ws-hello2" data-min="16">
+      <div class="ws-hello-h"><div class="ws-badge">🖥 Brightline Bookkeeping Partners · Your workstation</div>
+      <h3>${E(sim.title)}</h3></div>
+      <div class="ws-story"><span class="ws-story-k">📁 The client file</span><p>${E(sim.intro)}</p></div>
+      <div class="ws-go"><ol class="ws-plan">${sim.scenarios.map((s, i) => `<li><b>${i + 1}</b><span>${E(s.title)}</span><small>${s.steps.length} task${s.steps.length === 1 ? "" : "s"}</small></li>`).join("")}</ol>
       <p class="ws-meta">Work each assignment the way you would on the job: read Marisol's email and the client file, do the work in QuickBooks, and answer the messages. Scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}.</p>
-      <button class="btn btn-primary" type="button" onclick="BKSim.start('${m.id}')">Sign in to the workstation →</button></div></section></div>`; }
+      <button class="btn btn-primary" type="button" onclick="BKSim.start('${m.id}')">Sign in to the workstation →</button></div></div></section></div>`; }
     const c = all[r.at], sc = sim.scenarios[c.si], st = c.st;
     trail(`Activity ${c.si + 1} of ${sim.scenarios.length} · ${sc.title}`);
     const docs = [{ icon: "✉", label: "Email · " + (sc.mail ? sc.mail.from : "Marisol Vance, CPA"), mail: true }].concat((sc.docs || []).map((d) => ({ icon: "📎", label: d.label, content: d.content })));
@@ -231,8 +232,9 @@
       const min = Number(el.dataset.min) || 0, ov = getComputedStyle(el).overflowY;
       if(min ? ov === "visible" : ov !== "hidden") { el.style.fontSize = ""; return; }   // a phone: the page flows
       [...el.children].forEach((c) => { c.style.zoom = ""; });
-      let s = 17; el.style.fontSize = s + "px";
-      while(el.scrollHeight > el.clientHeight + 1 && s > (min || 11)){ s -= 0.5; el.style.fontSize = s + "px"; }
+      let s = el.classList.contains("ws-hello") ? 26 : 17; el.style.fontSize = s + "px";   // 🔠 the lab's intro starts big and bold
+      const parts = [el, ...el.querySelectorAll(":scope > .ws-story, :scope > .ws-go")], over = () => parts.some((x) => x.scrollHeight > x.clientHeight + 1);
+      while(over() && s > (min || 11)){ s -= 0.5; el.style.fontSize = s + "px"; }
       if(min) return;   // 📗 the QuickBooks page never shrinks past readable: it scrolls inside the app window instead
       // still too tall at 11px (a wide table, a long chat): the pane's content is zoomed down as a whole, to 55% at the least
       for(let z = 1; el.scrollHeight > el.clientHeight + 1 && z > 0.56; ){ z -= 0.03; [...el.children].forEach((c) => { c.style.zoom = z.toFixed(2); }); }

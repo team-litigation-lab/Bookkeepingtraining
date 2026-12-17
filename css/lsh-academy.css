@@ -462,3 +462,29 @@ html:root body:not(#ac1):not(#ac2) .ac-split .ac-strip span{font:800 calc(14.5px
 html:root body:not(#ac1):not(#ac2) .ac-split .ac-obj{font:700 calc(19px * var(--ac-k))/1.45 var(--font-ui);}
 html:root body:not(#ac1):not(#ac2) .ac-split .ac-keys li{font:800 calc(17px * var(--ac-k))/1.42 var(--font-ui);}
 html:root body:not(#ac1):not(#ac2) .ac-split .ac-flow li{font-size:calc(13.5px * var(--ac-k));}
+
+/* 🔠 the Practice Lab's intro (Sign in to the workstation) and the day's activity list: bigger, bolder, laptop-readable.
+   The intro uses the stage's full width, and fitWs (js/bk-sim.js) starts it at 26px, stepping down only until it fits. */
+html:root body:not(#ac1):not(#ac2) .ac-stage > .ws-hello{max-width:min(1500px,100%);padding:clamp(14px,2.2vh,26px) clamp(18px,2.4vw,40px);gap:clamp(8px,1.4vh,16px);}
+.ws-hello p{font-weight:600;color:#0F172A;line-height:1.45;}
+.ws-hello h3{font-size:1.5em;}
+.ws-hello .ws-badge{font-size:.72em;}
+.ws-hello .ws-plan li{font-weight:800;padding:.4em .8em;}
+.ws-hello .ws-plan li small{font-size:.78em;}
+.ws-hello .ws-meta{font-size:.82em;font-weight:700;color:#334155;}
+.ws-hello .btn{font-size:.9em;}
+html:root body:not(#ac1):not(#ac2) .ac-acts li{font:800 clamp(15px, min(1.1vw, 2.35vh), 20px)/1.25 var(--font-ui);padding:clamp(7px,1.1vh,11px) 12px;}
+html:root body:not(#ac1):not(#ac2) .ac-acts .ac-eyebrow{font-size:clamp(13px, min(0.85vw, 1.8vh), 16px);}
+html:root body:not(#ac1):not(#ac2) .ac-acts ol{gap:clamp(6px,1.1vh,12px);}
+html:root body:not(#ac1):not(#ac2) .ac-acts .ac-ck{width:1.7em;height:1.7em;font-size:.75em;}
+/* the intro in two columns: the client file's story (it scrolls in its own box if a short screen needs it, never
+   below 15px) beside the five activities and Sign in to the workstation → */
+.ws-hello.ws-hello2{display:grid !important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(16px,2vw,32px);row-gap:clamp(8px,1.3vh,14px);height:100%;}
+.ws-hello2 .ws-hello-h{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;}
+.ws-hello2 .ws-story{grid-column:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.7em .95em;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:5px solid #F59E0B;}
+.ws-story-k{display:block;margin:0 0 .35em;color:#B45309;font:800 .72em/1.2 var(--font-ui,'Inter',sans-serif);letter-spacing:.1em;text-transform:uppercase;}
+.ws-hello2 .ws-story p{font-weight:600;}
+.ws-hello2 .ws-go{grid-column:2;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.3vh,14px);}
+@media (max-width:1000px){ .ws-hello.ws-hello2{display:flex !important;height:auto;} .ws-hello2 .ws-story{overflow:visible;} }
+.ws-hello2 .ws-plan li{flex-wrap:wrap;row-gap:2px;} .ws-hello2 .ws-plan li span{min-width:8em;}
+@media (min-width:1001px) and (max-width:1400px){ .ws-hello.ws-hello2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);} .ws-hello2 .ws-plan li small{display:none;} }
