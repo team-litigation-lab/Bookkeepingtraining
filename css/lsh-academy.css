@@ -496,3 +496,6 @@ html:root body .topbar-right > :not(.nav),html:root body .topbar-right .nav > *{
 /* 🔠 the QuickBooks tables' small print keeps a 12px floor (QA crawl: headers were 9.3px, notes 10.1px on laptops) */
 html:root body .qbo-page .qb-t th{font-size:max(12px,.78em) !important;}
 html:root body .qbo-page small,html:root body .qbo-page .qb-why{font-size:max(12px,.86em) !important;}
+
+/* one card in the row (Setting of Training Expectations lives in the Foundational course only) */
+.ac-util.ac-util-1{grid-template-columns:1fr;}

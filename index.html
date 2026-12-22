@@ -689,7 +689,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-light">   <!-- 🔠 big and bold: the LSH type standard -->
 <link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.22qa">   <!-- 🧪 the Practice Lab page and the workstation -->
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">   <!-- ✨ LSH Nexus: the master design layer (visual only) -->
-<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.22qa">   <!-- 🏛 LSH Academy: the locked UI architecture -->
+<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.22ex">   <!-- 🏛 LSH Academy: the locked UI architecture -->
 <script src="/js/portal-gate.js?v=2026.12.22rm"></script>
 <script src="/js/cs-decks.js?v=2026.12.10law"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
@@ -1000,11 +1000,10 @@ function acHero(){
     ${COURSE.strapline ? `<p>${esc(COURSE.strapline)}</p>` : ""}</div>
     ${r ? `<button type="button" class="ac-resume dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue<span>${esc(r.label)}</span></button>` : ""}</section>`;
 }
-/* Tier 2, left: Setting of Training Expectations and Company Policies · Know Your Tools */
+/* Tier 2, left: Know Your Tools (Setting of Training Expectations lives in the Foundational course only) */
 function acUtil(){
   const d = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")), m = d && d.modules.find((x) => x.kind === "tools");
-  return `<div class="ac-util">
-    <div class="ac-ucard"><span class="ac-opill">Setting of Training Expectations and Company Policies</span><button type="button" class="ac-cta" onclick="showExpectations()">Start →</button></div>
+  return `<div class="ac-util ac-util-1">
     <div class="ac-ucard kt-card"><span class="ac-opill">Know Your Tools</span><button type="button" class="ac-cta" ${m ? `onclick="openModule(${d.day},'${m.id}')"` : "disabled"}>Start →</button></div>
   </div>`;
 }
@@ -1095,33 +1094,6 @@ function showAtlas(cat, page){
   overlay(`<div class="mh-day">LSH Atlas · ${list.length} slide${list.length === 1 ? "" : "s"}</div><div class="mh-title">${esc(pick ? pick[0] : "Every lesson, by topic")}</div>`, body);
 }
 function acAtlasFilter(v){ AC_AT.q = String(v || ""); clearTimeout(acAtlasFilter.t); acAtlasFilter.t = setTimeout(() => { showAtlas(null, 0); const i = document.getElementById("ac-atlas-q"); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); }
-/* 📜 Setting of Training Expectations and Company Policies: how the course runs and the rules it teaches */
-function showExpectations(){
-  const n = COURSE.days.length;
-  overlay(`<div class="mh-day">Start here</div><div class="mh-title">Setting of Training Expectations and Company Policies</div>`,
-    `<div class="ac-exp">
-      <section><h4>📅 How the training runs</h4><ul>
-        <li><b>${n} days</b>, one Day card each: the objectives, then the lesson deck slide by slide</li>
-        <li>Each day: the <b>Knowledge Check</b>, the <b>Written Responses</b> and the <b>Handouts</b></li>
-        <li>The <b>Practice Lab</b>: a live client file worked at the Brightline workstation</li>
-        <li>A module counts as done once you move on from it with <b>Next</b></li></ul></section>
-      <section><h4>🏅 How you're scored</h4><ul>
-        <li><b>${CSScore.PASS}%</b> passes every graded piece, a day and the course</li>
-        <li>Knowledge Checks and labs keep your <b>best score</b>: practice again any time</li>
-        <li>Written Responses are <b>graded as you write</b>, on the key concepts</li>
-        <li>Your <b>Scorecard</b> shows every piece; your trainer sees the same Batch Sheet</li></ul></section>
-      <section><h4>🔒 Company policies on client data</h4><ul>
-        <li>Client financial data is <b>confidential</b>: your login is yours alone</li>
-        <li>Turn on <b>MFA</b>; get access by <b>invitation</b>, never by a client's password</li>
-        <li>Send files by the <b>secure portal</b>, never plain email or text</li>
-        <li>Report a lost device or a suspected breach to your supervisor <b>at once</b></li></ul></section>
-      <section><h4>⚖ Your lane</h4><ul>
-        <li>Record, categorize, reconcile and keep the books tidy</li>
-        <li>Tax advice, entity questions, adjusting entries and closed periods go to the <b>CPA</b></li>
-        <li>When unsure, <b>ask in writing</b> and tell the client who will answer</li>
-        <li>The practice files are <b>fictional</b>: no real client data in training</li></ul></section>
-    </div>`);
-}
 
 function topbar(){
   const nav = [];
