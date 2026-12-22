@@ -88,8 +88,8 @@
         <div class="ac-what"><span class="ac-eyebrow">What to do</span>${(WHAT[st.t] || WHAT.form).map((x, i) => `<span class="ac-wstep"><i>${i + 1}</i><span class="mono">${E(x)}</span></span>`).join("")}</div>
         <div class="ac-work ws-grid">
           <section class="ws-app ws-app-${appOf(st)}" aria-label="${E(appName(st, sim))}"><div class="ws-bar"><i></i><i></i><i></i><b>${E(appName(st, sim))}</b>${appOf(st) === "qbo" ? `<span class="qbo-rep">LSH training replica</span>` : ""}</div>
-            ${appOf(st) === "qbo" ? qboShell(st, sim, stepHtml(m, r, st)) : `<div class="ws-body fit">${stepHtml(m, r, st)}</div>`}</section>
-          <aside class="ac-doc" aria-label="Case file"><div class="ws-ttl">${d.icon} ${E(docName(d))}</div><div class="ws-doc fit">${doc}</div></aside>
+            ${appOf(st) === "qbo" ? qboShell(st, sim, stepHtml(m, r, st)) : `<div class="ws-body fit" data-min="14">${stepHtml(m, r, st)}</div>`}</section>
+          <aside class="ac-doc" aria-label="Case file"><div class="ws-ttl">${d.icon} ${E(docName(d))}</div><div class="ws-doc fit" data-min="13">${doc}</div></aside>
         </div>
         <div class="ws-file ac-res" role="tablist" aria-label="Case files">${docs.map((x, i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="ws-tab${i === tab ? " on" : ""}" onclick="BKSim.tab('${m.id}', ${i})">${x.icon} ${E(docName(x))}</button>`).join("")}</div>
       </section></div>`;
@@ -161,7 +161,7 @@
     }
     if(st.t === "order"){
       const perm = shuffled(r, st.items.length), picked = r.pick || [];
-      if(done) return `<p class="ws-q">${E(st.q)}</p><ol class="px-order">${st.items.map((t, i) => { const ok = r.input[i] === i; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${E(st.items[r.input[i]])}${ok ? "" : ` <span class="px-should">(should be: ${E(t)})</span>`}</li>`; }).join("")}</ol>${nextBtn(id, r)}`;
+      if(done) return `<p class="ws-q">${E(st.q)}</p><ol class="px-order">${st.items.map((t, i) => { const ok = r.input[i] === i; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${E(st.items[r.input[i]])}${ok ? "" : ` <span class="px-should">(should be: ${E(t)})</span>`}</li>`; }).join("")}</ol>${(() => { const bad = st.items.filter((_, i) => r.input[i] !== i).length; return fbHtml(!bad, false, bad ? `${bad} of ${st.items.length} steps are out of place. Each ✗ shows the step that belongs there: set things up before you record, and review before you close.` : "Right order: set up, record, then review and close."); })()}${nextBtn(id, r)}`;
       return `<p class="ws-q">${E(st.q)}</p><p class="ws-meta">Click the tasks in the order you'd do them.${picked.length ? ` <button class="btn btn-sm btn-ghost" type="button" onclick="BKSim.unpick('${id}')">↶ Undo</button>` : ""}</p>
         <ol class="px-order">${picked.map((i) => `<li>${E(st.items[i])}</li>`).join("")}</ol>
         <div class="ws-picks">${perm.filter((i) => !picked.includes(i)).map((i) => `<button class="px-opt" type="button" onclick="BKSim.pick('${id}', ${i})">${E(st.items[i])}</button>`).join("")}</div>`;
@@ -249,7 +249,8 @@
     const el = document.getElementById("px-" + id), m = window.moduleById(id); if(!el || !m) return;
     el.innerHTML = html(m); fitWs(el);
     const f = el.querySelector(".ws-body select:not([disabled]), .ws-body input:not([disabled])"); if(f && !run(id).answered) f.focus({ preventScroll: true });
-    const fb = run(id).answered && el.querySelector(".qbo-page .px-fb"), pg = fb && fb.closest(".qbo-page");
+    // after a check, the pane that scrolls (the QuickBooks page, a chat or task list) shows the feedback
+    const fb = run(id).answered && el.querySelector(".ws-body .px-fb"), pg = fb && fb.closest(".ws-body");
     if(pg && pg.scrollHeight > pg.clientHeight + 1) pg.scrollTop = Math.max(0, fb.offsetTop - pg.offsetTop - 8);
   }
   function record(id, earned, w){ const r = run(id); r.got[r.at] = [earned, w]; r.answered = true; }

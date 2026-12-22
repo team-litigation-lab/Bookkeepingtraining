@@ -328,8 +328,8 @@ html:root body:not(#ac1):not(#ac2) main.ac-main > .stage-shell{outline:0 !import
   .ac-case-ic{font-size:18px;}
   .ac-case b{font-size:11px;}
   .ac-case p{font-size:14.5px;}
-  .ac-what{flex-wrap:nowrap;overflow:hidden;gap:10px;}
-  .ac-wstep{white-space:nowrap;font-size:12px;}
+  .ac-what{flex-wrap:wrap;gap:2px 10px;}   /* wraps to a second line rather than cut off a step (QA crawl, 1280x720) */
+  .ac-wstep{font-size:12px;}
   .ac-wstep .mono{font-size:11.5px;}
   .ac-wstep i{width:19px;height:19px;font-size:11px;}
   html:root body:not(#ac1):not(#ac2) .ac-work.ws-grid{grid-template-columns:minmax(0,66fr) minmax(0,34fr) !important;gap:8px;}
@@ -488,3 +488,11 @@ html:root body:not(#ac1):not(#ac2) .ac-acts .ac-ck{width:1.7em;height:1.7em;font
 @media (max-width:1000px){ .ws-hello.ws-hello2{display:flex !important;height:auto;} .ws-hello2 .ws-story{overflow:visible;} }
 .ws-hello2 .ws-plan li{flex-wrap:wrap;row-gap:2px;} .ws-hello2 .ws-plan li span{min-width:8em;}
 @media (min-width:1001px) and (max-width:1400px){ .ws-hello.ws-hello2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);} .ws-hello2 .ws-plan li small{display:none;} }
+
+/* the logo opens the Dashboard (QA crawl): the top bar's button row spans over it, so only its buttons take clicks */
+html:root body .topbar .brand{position:relative;z-index:3;}
+html:root body .topbar-right,html:root body .topbar-right .nav{pointer-events:none;}
+html:root body .topbar-right > :not(.nav),html:root body .topbar-right .nav > *{pointer-events:auto;}
+/* 🔠 the QuickBooks tables' small print keeps a 12px floor (QA crawl: headers were 9.3px, notes 10.1px on laptops) */
+html:root body .qbo-page .qb-t th{font-size:max(12px,.78em) !important;}
+html:root body .qbo-page small,html:root body .qbo-page .qb-why{font-size:max(12px,.86em) !important;}

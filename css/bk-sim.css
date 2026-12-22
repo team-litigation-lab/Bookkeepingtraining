@@ -157,3 +157,12 @@ html:root body:not(#a):not(#b) .labs-grid .lab-acts li{counter-increment:act;dis
 html:root body:not(#a):not(#b) .labs-grid .lab-acts li::before{content:counter(act);display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#DB8437;color:#1E1305;font-weight:800;font-size:.85em;margin-top:.05em;}
 html:root body:not(#a):not(#b) .labs-grid .lab-card.locked .lab-acts li::before{background:#C9CEDF;color:#262B45;}
 html:root body:not(#a):not(#b) .labs-grid .lab-st{margin-top:auto;text-align:center;}
+
+/* 🔠 laptop-readable (QA crawl): a chat, task list or case file never shrinks below 13-14px (data-min); below that it scrolls,
+   like the QuickBooks page. Small table text keeps a 12px floor. A phone or narrow window still flows (overflow visible). */
+@media (min-width:1001px){ .ws-body.fit[data-min],.ws-doc.fit[data-min]{overflow-y:auto;overscroll-behavior:contain;} }
+.qbo-page .qb-t th{font-size:max(12px,.78em);}
+.qb-why{font-size:max(12px,.86em);}
+.ws-meta{font-size:max(12px,.88em);}
+.qb-ftabs,.qb-ftabs *{font-size:max(12.5px,1em);}
+.qb-fg label{font-size:max(12.5px,1em);}

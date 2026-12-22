@@ -687,14 +687,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/cs-player.css?v=2026.11.27i">
 <link rel="stylesheet" href="/css/lsh-eapa.css?v=2026.12.03a">
 <link rel="stylesheet" href="/css/bk-bold.css?v=2026.12.03-light">   <!-- 🔠 big and bold: the LSH type standard -->
-<link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.03c">   <!-- 🧪 the Practice Lab page and the workstation -->
+<link rel="stylesheet" href="/css/bk-sim.css?v=2026.12.22qa">   <!-- 🧪 the Practice Lab page and the workstation -->
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">   <!-- ✨ LSH Nexus: the master design layer (visual only) -->
-<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.17lab">   <!-- 🏛 LSH Academy: the locked UI architecture -->
+<link rel="stylesheet" href="/css/lsh-academy.css?v=2026.12.22qa">   <!-- 🏛 LSH Academy: the locked UI architecture -->
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.12.10law"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
 <script src="/js/bk-practice.js?v=2026.12.10law"></script>
-<script src="/js/bk-sim.js?v=2026.12.17lab"></script>
+<script src="/js/bk-sim.js?v=2026.12.22qa"></script>
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>   <!-- 🔠 big, bold type on the day pages, fitted to the window -->   <!-- 🖥 the Brightline workstation: every Practice Lab -->
 <script src="/js/cs-presenter.js?v=2026.11.27h-gold"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
@@ -1819,9 +1819,13 @@ function pageLong(){
   if(total <= room + 1){ if(old) old.remove(); main.classList.remove("pg-on"); PG.pages = [[0, total]]; PG.busy = false; return; }
   room -= 50 - (PG.bonus || 0);   // the page bar (and any room the footer was left with last time)
   // where a page may break: the top of every row, section, heading, paragraph and card
-  const breaks = [...new Set([...main.querySelectorAll("tr, section, h2, h3, p, li, .lsc-hero, nav, .card, .module-card, [class*='-sec'], [class*='-row'], main > * > *")]
+  const breaks = [...new Set([...main.querySelectorAll("tr, summary, section, h2, h3, p, li, .lsc-hero, nav, .card, .module-card, [class*='-sec'], [class*='-row'], main > * > *")]
+    // a break inside a row (a paragraph in a table cell, a line of a card) would cut that row in two: only a row's own top counts
+    // nor does anything inside a collapsed <details> (hidden rows still have a position)
+    .filter((e) => { const d = e.closest("details"); return !d || d.open || !!e.closest("summary"); })
+    .filter((e) => { const row = e.parentElement && e.parentElement.closest("tr, summary, [class*='-row'], .card, .module-card"); return !row || !main.contains(row) || row.getBoundingClientRect().top >= e.getBoundingClientRect().top - 1; })
     .map((e) => Math.round(e.getBoundingClientRect().top - top)).filter((y) => y > 0 && y < total))].sort((a, b) => a - b).concat(total);
-  const heads = [...main.querySelectorAll("h2, h3, .lsc-pt-h, .lsc-hero, thead")].map((e) => Math.round(e.getBoundingClientRect().top - top));
+  const heads = [...main.querySelectorAll("h2, h3, .lsc-pt-h, .lsc-hero, thead")].filter((e) => { const d = e.closest("details"); return !d || d.open || !!e.closest("summary"); }).map((e) => Math.round(e.getBoundingClientRect().top - top));
   const pages = []; let start = 0;
   while(start < total - 1){
     let end = 0; for(const b of breaks){ if(b > start + 40 && b - start <= room) end = b; }
