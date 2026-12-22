@@ -253,6 +253,17 @@ async function blockedIds(env, fresh) {
   }
   return BLOCKED.ids;
 }
+/* 🚫 a trainee an administrator removed (Admin → Remove access sets archived; a rejected registration) or the Portal
+   offboarded loses access at once: their session stops working on the next request, not when it runs out.
+   Restore access (Admin) lets them back in. A trainee with no record yet (a new registration) is not affected. */
+async function traineeRemoved(env, id) {
+  if ((await blockedIds(env))[id]) return true;
+  const kv = kvOf(env);
+  if (!kv) return false;
+  let rec = null; try { rec = JSON.parse((await kv.get(`trainee:${id}`)) || "null"); } catch (e) { rec = null; }
+  return !!(rec && (rec.archived || rec.rejected));
+}
+const REMOVED_MSG = "Your access to this program has been removed. Contact your trainer if you believe this is a mistake.";
 const keyTrainee = (k) => String(k).slice(String(k).lastIndexOf(":") + 1);
 async function withoutBlocked(env, keys) {
   const b = await blockedIds(env);
@@ -331,6 +342,8 @@ export default {
         if (id && id !== chosen && id !== newId && id !== rawId && id !== legacyId) return json({ error: "Name/batch don't match this session" }, 403);
         if (id && id !== chosen && (id === newId || id === rawId || id === legacyId)) { chosen = id; existing = await kv.get(`trainee:${id}`); }
         if ((await blockedIds(env, true))[chosen]) return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
+        { let rec = null; try { rec = existing ? JSON.parse(existing) : null; } catch (e) { rec = null; }
+          if (rec && (rec.archived || rec.rejected)) return json({ error: REMOVED_MSG, code: "access-removed" }, 403); }
         return json({ id: chosen, token: await makeToken(env, "t", chosen, SESSION_IDLE_HOURS), existing: existing ? JSON.parse(existing) : null, batch: canonicalBatch(batch) || String(batch || "").trim() });
       };
       if (path === "/api/auth/trainee") {
@@ -395,6 +408,8 @@ export default {
 
       const tok = secure ? await readToken(env, request) : { role: "a", id: "open-mode" };
       if (!tok) return json({ error: "Sign-in required" }, 401);
+      // a removed trainee's session ends now (401: the page signs out, as it does for a session that ran out)
+      if (secure && tok.role === "t" && await traineeRemoved(env, tok.id)) return json({ error: REMOVED_MSG, code: "access-removed" }, 401);
 
       /* ---------- a session that is still in use is renewed before it runs out ----------
          An open page asks for a fresh token every few minutes (each lasts SESSION_IDLE_HOURS, 8 hours), so a session
