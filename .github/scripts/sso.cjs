@@ -138,5 +138,12 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     r = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'New', last: 'Person', b: 'B100926', exp: exp() }) }); assert.equal(r.status, 200);
     r = await call(base, '/api/storage/get', { key: 'progress:new-person--b100926' }, r.j.token); assert.equal(r.status, 200);
   }
+  // a body of null (or a number, or a list) is a bad request like any other, never a 500 (QA crawl 2026-12-29)
+  {
+    const raw = async (p, body, tok) => (await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body }), base)).status;
+    const adm = (await call(base, '/api/auth/admin', { passphrase: 'admin-pass' })).j.token;
+    for (const p of ['/api/auth/admin', '/api/auth/trainee', '/api/auth/portal', '/api/storage/get', '/api/storage/set', '/api/storage/list', '/api/storage/delete', '/api/checkin'])
+      for (const body of ['null', '7', '[]', '"x"']) { const st = await raw(p, body, adm); assert.ok(st < 500, `${p} with a body of ${body}: ${st}`); }
+  }
   console.log('OK: single sign-on and storage rules hold.');
 })().catch((e) => { console.error(e); process.exit(1); });

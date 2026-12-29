@@ -29,6 +29,13 @@ const KV_PREFIX = "bk:";
    round. The page takes out what a trainer runs (js/lsh-staff.js). A request that is neither goes through exactly as before. */
 const STAFF_PREFIX = "bkstaff:", STAFF_TOPIC = "STAFF BOOKKEEPING", STAFF_SIG = "staff-";
 const SHARED_KEYS = ["settings:course"];   // the course's own links (Admin → Course links): one set for both
+
+// A request's JSON body as an object: no body, bad JSON, or JSON that isn't an object (null, a number, a list) is {},
+// so a body of "null" is a 400 or an empty answer like any other bad request, never a 500 (QA crawl 2026-12-29).
+async function bodyOf(request) {
+  const b = await request.json().catch(() => null);
+  return b && typeof b === "object" && !Array.isArray(b) ? b : {};
+}
 async function editionEnv(request, env) {
   const asStaff = () => Object.assign({}, env, { LSH_STAFF: true });
   const parts = (request.headers.get("Authorization") || "").replace(/^Bearer /, "").split(".");
@@ -348,7 +355,7 @@ export default {
       if (path === "/api/auth/status") return json({ secure, portalOnly: portalOnly(env), portalSecret: !!portalSecret(env) });
       if (path === "/api/auth/admin") {
         if (!secure) return json({ error: "not-configured" }, 501);
-        const { passphrase } = await request.json().catch(() => ({}));
+        const { passphrase } = await bodyOf(request);
         await new Promise((r) => setTimeout(r, 400)); // slow down guessing
         const given = normPass(passphrase), want = normPass(adminPass(env));
         if (!given || !want || !safeEqual(given, want)) return json({ error: "Incorrect password" }, 401);
@@ -377,7 +384,7 @@ export default {
       };
       if (path === "/api/auth/trainee") {
         if (!secure) return json({ error: "not-configured" }, 501);
-        const { name, batch, id } = await request.json().catch(() => ({}));
+        const { name, batch, id } = await bodyOf(request);
         if (!name || !batch) return json({ error: "Name and batch are required" }, 400);
         const { newId, rawId, legacyId } = candidateIds(name, batch);
         let own = null;
@@ -403,7 +410,7 @@ export default {
         // Single sign-on is on, but this Worker has no PORTAL_SSO_SECRET, so no ticket can be checked and nobody
         // can be signed in. Say which setting is missing rather than letting it read as an expired link.
         if (!portalSecret(env)) return json({ error: "This program isn't connected to the LSH Training Portal yet. Please tell your administrator: PORTAL_SSO_SECRET needs to be set on this program's Worker, to the same value as the Portal's.", code: "portal-secret-missing" }, 503);
-        const { ticket } = await request.json().catch(() => ({}));
+        const { ticket } = await bodyOf(request);
         const why = {};
         const who = await readPortalTicket(env, ticket, why);
         if (!who && why.r === "audience") return json({ error: "This sign-in link was made for another program. Open Bookkeeping Training from the LSH Training Portal.", code: "audience" }, 401);
@@ -452,14 +459,14 @@ export default {
       /* ---------- 🕘 automatic Time In: a trainee's first visit today (see checkIn) ---------- */
       if (path === "/api/checkin") {
         if (env.LSH_STAFF) return json({ ok: false, error: "No attendance on the staff edition" });
-        const b = await request.json().catch(() => ({}));
+        const b = await bodyOf(request);
         const id = tok.role === "t" ? tok.id : (!secure && typeof b.id === "string" ? b.id.slice(0, 100) : "");
         if (!id) return json({ ok: false, error: "Trainees only" }, 403);
         return json(await checkIn(kv, id, b.training));
       }
 
       /* ---------- storage ---------- */
-      const body = await request.json().catch(() => ({}));
+      const body = await bodyOf(request);
       const key = String(body.key || "");
       if (path === "/api/storage/get") {
         if (!key) return json({ error: "Missing key" }, 400);
