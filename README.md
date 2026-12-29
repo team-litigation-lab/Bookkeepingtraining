@@ -98,3 +98,6 @@ firm), with the same accounts throughout: `Operating Checking ...2281`, `IOLTA C
 `tools/shift_refs.py N AT COUNT` moves a day's slide references after slides are inserted (run it before `tools/build_slides.py N`).
 The LSH Atlas has a **Law Firm** category.
 
+## 🧑‍💼 Staff edition (self-paced)
+
+LSH staff take this same course from its Staff card on the LSH Training Portal: same site, nothing a trainer runs. The Portal's ticket names the topic `STAFF BOOKKEEPING`; `worker.js` (`editionEnv`) then keeps their records under `bkstaff:`, apart from the trainees', and `js/lsh-staff.js` opens every video, hides rankings, Batch Sheet, Presenter view and trainer feedback, and says staff / admin instead of trainee / trainer. Nothing changes for trainees and trainers. Checked by `.github/scripts/staff-records.mjs` and `staff-walk.cjs`.
