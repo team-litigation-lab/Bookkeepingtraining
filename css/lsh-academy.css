@@ -92,7 +92,7 @@ html:root body:not(#ac1):not(#ac2) .ac-card .ac-act.ac-done{color:#6EE7B7 !impor
 .ac-atlas .ac-bar{background:transparent;justify-content:center;padding:0 10px 10px;}
 html:root body:not(#ac1):not(#ac2) .ac-atlas .ac-act.ac-open{flex:0 1 220px;border-radius:9999px !important;background:#0F172A !important;}
 
-/* the overlays the hub opens: the LSH Atlas and the Expectations & Policies */
+/* the overlay the hub opens: the LSH Atlas */
 .ac-cats-o{flex:0 0 auto;justify-content:flex-start;padding:0 0 10px;}
 .ac-atlas-q{width:100%;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:8px;padding:9px 12px;font:600 15px var(--font-ui);margin:0 0 10px;}
 .ac-atlas-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
@@ -102,11 +102,6 @@ html:root body:not(#ac1):not(#ac2) .ac-atlas .ac-act.ac-open{flex:0 1 220px;bord
 .ac-atlas-list .mono{grid-row:1 / 3;align-self:center;color:#B45309;font-size:12px;font-weight:700;}
 .ac-atlas-list b{color:#0F172A;font-size:14.5px;font-weight:800;}
 .ac-atlas-list em{color:#475569;font-size:12.5px;font-style:normal;font-weight:600;}
-.ac-exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-.ac-exp section{border:1px solid #CBD5E1;border-top:4px solid #F59E0B;border-radius:12px;padding:12px 14px;background:#fff;}
-.ac-exp h4{margin:0 0 6px;color:#0F172A;font:800 17px/1.2 var(--font-ui);}
-.ac-exp ul{margin:0;padding-left:18px;}
-.ac-exp li{color:#1E293B;font-size:15px;font-weight:600;line-height:1.45;margin:3px 0;}
 
 /* ══ VIEW 2 / 3 · the module banner, the stage and the footer bar ══ */
 html:root body:not(#ac1):not(#ac2) main.ac-main .player{display:flex !important;flex-direction:column !important;flex:1 1 auto !important;min-height:0 !important;gap:0 !important;margin:0 !important;}
@@ -207,7 +202,6 @@ html:root body:not(#ac1):not(#ac2) .ac-view2 .obj-list.ac-cols li::before{conten
   html:root body:not(#ac1):not(#ac2) .ac-hero h1{white-space:normal;}
   .ac-hero{grid-template-columns:auto 1fr;}
   .ac-resume{grid-column:1 / -1;}
-  .ac-exp,.ac-atlas-list{grid-template-columns:1fr;}
 }
 @media (max-width:560px){ .ac-grid{grid-template-columns:1fr;} html:root body:not(#ac1):not(#ac2) .ac-kpis{grid-template-columns:repeat(2,minmax(0,1fr));} }
 
@@ -343,10 +337,6 @@ html:root body:not(#ac1):not(#ac2) main.ac-main > .stage-shell{outline:0 !import
 .ac-atlas-pg .mono{color:#475569;font-size:13px;font-weight:700;}
 .ac-none{color:#475569;font-weight:700;padding:8px;}
 @media (min-width:1001px) and (max-height:800px){
-  .ac-exp{gap:8px;}
-  .ac-exp section{padding:8px 12px;}
-  .ac-exp h4{font-size:15.5px;margin-bottom:4px;}
-  .ac-exp li{font-size:14px;line-height:1.38;margin:2px 0;}
   .ac-atlas-list button{padding:5px 10px;}
 }
 
@@ -499,3 +489,12 @@ html:root body .qbo-page small,html:root body .qbo-page .qb-why{font-size:max(12
 
 /* one card in the row (Setting of Training Expectations lives in the Foundational course only) */
 .ac-util.ac-util-1{grid-template-columns:1fr;}
+/* 🧮 reconcile on a short laptop screen (QA crawl): the six summary tiles sit in two tight rows of three, so the list of
+   transactions to tick starts in view instead of below the pane */
+@media (min-width:1001px) and (max-height:820px){
+  .qbo-page .qb-rech{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+  .qbo-page .qb-rech > div{padding:.2em .5em;line-height:1.2;}
+  .qbo-page .qb-rech b{white-space:normal;overflow-wrap:anywhere;}
+}
+/* 🔠 the QuickBooks menu's words (shown on large screens) keep a 12px floor (QA crawl: 10px at 1920): its column widens to fit */
+@media (min-height:801px) and (min-width:1401px){ .qbo-nav{flex-basis:92px;} .qbo-ni{font-size:12px;} .qbo-ni span{overflow-wrap:anywhere;} }
