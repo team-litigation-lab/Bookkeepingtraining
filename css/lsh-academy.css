@@ -498,3 +498,5 @@ html:root body .qbo-page small,html:root body .qbo-page .qb-why{font-size:max(12
 }
 /* 🔠 the QuickBooks menu's words (shown on large screens) keep a 12px floor (QA crawl: 10px at 1920): its column widens to fit */
 @media (min-height:801px) and (min-width:1401px){ .qbo-nav{flex-basis:92px;} .qbo-ni{font-size:12px;} .qbo-ni span{overflow-wrap:anywhere;} }
+/* on a phone the dashboard banner is one column: the logo above, the words the full width (they were squeezed to nothing) */
+@media (max-width:600px){ html:root body:not(#ac1):not(#ac2) .ac-hero{grid-template-columns:minmax(0,1fr);gap:10px;} html:root body:not(#ac1):not(#ac2) .ac-hero .ac-hero-logo{height:44px;width:auto;} html:root body:not(#ac1):not(#ac2) .ac-hero h1,html:root body:not(#ac1):not(#ac2) .ac-hero p{white-space:normal;overflow:visible;} }
