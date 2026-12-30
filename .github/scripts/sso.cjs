@@ -166,5 +166,44 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     for (const p of ['/api/auth/admin', '/api/auth/trainee', '/api/auth/portal', '/api/storage/get', '/api/storage/set', '/api/storage/list', '/api/storage/delete', '/api/checkin'])
       for (const body of ['null', '7', '[]', '"x"']) { const st = await raw(p, body, adm); assert.ok(st < 500, `${p} with a body of ${body}: ${st}`); }
   }
+  // 🔒 QA crawl 2026-12-29
+  {
+    const post = async (p, body, h) => { const r = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, h || {}), body: JSON.stringify(body) }), base); return { status: r.status, j: await r.json() }; };
+    // five wrong admin passwords from one address shut the password sign-in there for 15 minutes, the right one included
+    const ip = { 'CF-Connecting-IP': '203.0.113.9' };
+    for (let i = 0; i < 5; i++) assert.equal((await post('/api/auth/admin', { passphrase: 'guess' + i }, ip)).status, 401);
+    let q = await post('/api/auth/admin', { passphrase: 'admin-pass' }, ip);
+    assert.equal(q.status, 429, 'locked after five wrong passwords'); assert.equal(q.j.code, 'admin-locked');
+    assert.equal((await post('/api/auth/admin', { passphrase: 'admin-pass' }, { 'CF-Connecting-IP': '198.51.100.4' })).status, 200, 'another address still signs in');
+    // a right password clears the count: four wrong, one right, four wrong again is no lockout
+    const ip2 = { 'CF-Connecting-IP': '203.0.113.10' };
+    for (let i = 0; i < 4; i++) await post('/api/auth/admin', { passphrase: 'x' }, ip2);
+    assert.equal((await post('/api/auth/admin', { passphrase: 'admin-pass' }, ip2)).status, 200);
+    for (let i = 0; i < 4; i++) await post('/api/auth/admin', { passphrase: 'x' }, ip2);
+    assert.equal((await post('/api/auth/admin', { passphrase: 'admin-pass' }, ip2)).status, 200, 'the count starts again after a right password');
+
+    // a trainee can't rename themselves or change batch on their own record; a trainer can
+    const t = (await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Ida', last: 'Same', b: 'B100926', exp: exp() }) })).j;
+    const key = 'trainee:' + t.id;
+    const mine = JSON.parse((await call(base, '/api/storage/get', { key }, t.token)).j.value);
+    q = await call(base, '/api/storage/set', { key, value: JSON.stringify(Object.assign({}, mine, { name: 'Someone Else', firstName: 'Someone', lastName: 'Else', batch: 'B010126', note: 'kept' })) }, t.token);
+    assert.equal(q.status, 200);
+    const after = JSON.parse((await call(base, '/api/storage/get', { key }, t.token)).j.value);
+    assert.deepEqual([after.name, after.firstName, after.lastName, after.batch], [mine.name, mine.firstName, mine.lastName, mine.batch], 'name and batch stay as registered');
+    assert.equal(after.note, 'kept', 'the rest of the record still saves');
+    q = await call(base, '/api/storage/set', { key, value: 'x'.repeat(10) + JSON.stringify({ pad: 'y'.repeat(1000001) }) }, t.token);
+    assert.notEqual(q.status, 200, 'a record over 1 MB is refused');
+    const adm = (await post('/api/auth/admin', { passphrase: 'admin-pass' }, { 'CF-Connecting-IP': '198.51.100.5' })).j.token;
+    assert.equal((await call(base, '/api/storage/set', { key, value: JSON.stringify(Object.assign({}, after, { batch: 'B010126' })) }, adm)).status, 200);
+    assert.equal(JSON.parse((await call(base, '/api/storage/get', { key }, adm)).j.value).batch, 'B010126', 'a trainer can change it');
+
+    // a token that ran out more than 7 days ago renews nothing (was 60 days); within 7 days it still renews
+    const later = async (days, fn) => { const real = Date.now; Date.now = () => real() + days * 86400000; try { return await fn(); } finally { Date.now = real; } };
+    const u = (await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Ren', last: 'Ew', b: 'B100926', exp: exp() }) })).j;
+    q = await later(30 + 3, () => call(base, '/api/auth/trainee', { name: 'Ren Ew', batch: 'B100926' }, u.token));
+    assert.equal(q.status, 200, 'three days past its end: renewed');
+    q = await later(30 + 8, () => call(base, '/api/auth/trainee', { name: 'Ren Ew', batch: 'B100926' }, u.token));
+    assert.equal(q.status, 403, 'eight days past its end: the Portal signs them in');
+  }
   console.log('OK: single sign-on and storage rules hold.');
 })().catch((e) => { console.error(e); process.exit(1); });

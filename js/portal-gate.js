@@ -135,7 +135,8 @@ window.portalGate = {
     if(!i.value){ say("Enter the admin password."); return; }
     try{
       var res = await fetch("/api/auth/admin", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({passphrase:i.value})});
-      if(!res.ok){ say("Incorrect password."); return; }
+      // (too many wrong passwords from here: the Worker says when to try again)
+      if(!res.ok){ var x = await res.json().catch(function(){ return {}; }); say(res.status === 429 && x.error ? x.error : "Incorrect password."); return; }
       var j = await res.json();
       setAdminToken(j.token); state.isAdmin = true; goto("dashboard");
     }catch(err){ say("Couldn't reach the server. Please try again."); }

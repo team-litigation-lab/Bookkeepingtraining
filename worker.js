@@ -188,7 +188,9 @@ async function readPortalTicket(env, ticket, why = {}) {
 }
 // Like readToken, but an expired token still counts for a while (same signature, same trainee), so a trainee
 // midway through the course whose 30 days run out isn't sent back to the portal in the middle of a lesson.
-const TOKEN_GRACE_MS = 60 * 24 * 3600 * 1000;
+// 7 days (QA crawl 2026-12-29: was 60): after that, an old token on a device renews nothing; the Portal signs them in.
+const ADMIN_TRIES = 5, ADMIN_LOCK_MINS = 15;
+const TOKEN_GRACE_MS = 7 * 24 * 3600 * 1000;
 async function readTraineeTokenGrace(env, request) {
   const h = request.headers.get("Authorization") || "";
   const parts = (h.startsWith("Bearer ") ? h.slice(7) : "").split(".");
@@ -236,6 +238,7 @@ function candidateIds(name, batch) {
 const PUBLIC_READ = [/^settings:course$/, /^settings:openvideos$/];
 const OWN = (id) => [`trainee:${id}`, `progress:${id}`];
 const PROTECTED_TRAINEE_FIELDS = ["approved", "rejected", "archived", "registeredAt"];
+const IDENTITY_FIELDS = ["name", "firstName", "lastName", "batch"];
 function canRead(tok, key) {
   if (tok.role === "a") return true;
   // assign:<id> (the Lien Desk case a trainer assigned) and release:<id> (a fully executed release a trainer uploaded):
@@ -252,8 +255,11 @@ async function traineeWrite(env, tok, key, value) {
     // Trainees keep their own record current, but can never change their approval.
     const existingRaw = await kv.get(key);
     let existing = null; try { existing = existingRaw ? JSON.parse(existingRaw) : null; } catch (e) { /* a damaged record is replaced */ }
+    if (String(value).length > 1000000) return "Too large";
     const merged = Object.assign({}, incoming);
     PROTECTED_TRAINEE_FIELDS.forEach((f) => { if (existing && f in existing) merged[f] = existing[f]; else delete merged[f]; });
+    // who they are stays as registered: a trainee can't rename themselves or move to another batch (a trainer can, in Admin)
+    if (existing) IDENTITY_FIELDS.forEach((f) => { if (f in existing) merged[f] = existing[f]; });
     if (!existing) { merged.approved = false; merged.registeredAt = new Date().toISOString(); }
     merged.id = id;
     await kv.put(key, JSON.stringify(merged)); return null;
@@ -360,8 +366,18 @@ export default {
         if (!secure) return json({ error: "not-configured" }, 501);
         const { passphrase } = await bodyOf(request);
         await new Promise((r) => setTimeout(r, 400)); // slow down guessing
+        // 🔒 ADMIN_TRIES wrong passwords from one address in ADMIN_LOCK_MINS shut the password sign-in there for the rest of
+        // that time (adminfail:<address>), the right password included (QA crawl 2026-12-29). A trainer signed in on the
+        // Portal still opens this program as a trainer (/api/auth/portal).
+        const failKey = `adminfail:${(request.headers.get("CF-Connecting-IP") || "local").slice(0, 64)}`;
+        const fails = Number(await kv.get(failKey)) || 0;
+        if (fails >= ADMIN_TRIES) return json({ error: `Too many wrong passwords. Try again in ${ADMIN_LOCK_MINS} minutes, or open this program from the LSH Training Portal.`, code: "admin-locked" }, 429);
         const given = normPass(passphrase), want = normPass(adminPass(env));
-        if (!given || !want || !safeEqual(given, want)) return json({ error: "Incorrect password" }, 401);
+        if (!given || !want || !safeEqual(given, want)) {
+          try { await kv.put(failKey, String(fails + 1), { expirationTtl: ADMIN_LOCK_MINS * 60 }); } catch (e) {}
+          return json({ error: "Incorrect password" }, 401);
+        }
+        if (fails) try { await kv.delete(failKey); } catch (e) {}
         return json({ token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
       }
       // The trainee's session for a name + batch: their record id (new or legacy form) and token.
