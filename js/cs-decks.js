@@ -2563,7 +2563,7 @@ window.CS_DECKS = {
     "title": "Habits & Wrap-Up",
     "section": "Habits & Wrap-Up",
     "text": [
-     "Section 7. Deadlines, records, communication and your certificate."
+     "Section 7. Deadlines, records and communication."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 5, slide 36",
     "handout": "/handouts/bk-day5.pdf",
@@ -2599,7 +2599,7 @@ window.CS_DECKS = {
     "title": "Course Recap",
     "section": "Habits & Wrap-Up",
     "text": [
-     "Five days, one cycle:. Record: every transaction, the right account; Reconcile: every bank and card, every month; Report: P&L, Balance Sheet, Cash Flows; Close: the year-end checklist, then lock; Protect: client trust money, three ways; Escalate: judgment calls go to the CPA. Next: the Practice Lab, the final assessment and your certificate."
+     "Five days, one cycle:. Record: every transaction, the right account; Reconcile: every bank and card, every month; Report: P&L, Balance Sheet, Cash Flows; Close: the year-end checklist, then lock; Protect: client trust money, three ways; Escalate: judgment calls go to the CPA. Next: the Practice Lab and the Knowledge Check."
     ],
     "from": "Bookkeeping & QuickBooks Training · Day 5, slide 39",
     "handout": "/handouts/bk-day5.pdf",
